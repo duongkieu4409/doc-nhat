@@ -8,9 +8,10 @@ FILES.forEach((f) => {
   for (const k in f.vocab || {}) { const [r, hv, m, ex] = f.vocab[k]; V[k] = { r, hv, m, ex: ex || null }; }
   Object.assign(G, f.grammar || {});
 });
-const ORDER = { N2: 0, N1: 1 }, DIFF = { 'Dễ': 0, 'Trung bình': 1, 'Khó': 2 };
+export const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'];
+const ORDER = { N5: 0, N4: 1, N3: 2, N2: 3, N1: 4 }, DIFF = { 'Dễ': 0, 'Trung bình': 1, 'Khó': 2 };
 const RAW = [...BASE, ...FILES.map((f) => f.passage)]
-  .sort((x, y) => ORDER[x.lv] - ORDER[y.lv] || DIFF[x.diff] - DIFF[y.diff] || x.id.localeCompare(y.id));
+  .sort((x, y) => ORDER[x.lv] - ORDER[y.lv] || DIFF[x.diff] - DIFF[y.diff] || Number(x.id.slice(1)) - Number(y.id.slice(1)));
 
 export const PUNCT = /[、。「」『』！？：…\s]/;
 

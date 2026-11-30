@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useStore } from '../store.jsx';
 import { useActions } from '../actions.js';
-import { PASSAGES, SOON, V, G, byId, describe, grammarSentence, norm } from '../lib/text.js';
+import { PASSAGES, SOON, LEVELS, V, G, byId, describe, grammarSentence, norm } from '../lib/text.js';
 import { isDue, dueLabel } from '../lib/srs.js';
 import { Seg, AccList, Ruby, ExList, SearchBox, Icon } from '../components/ui.jsx';
 
@@ -14,7 +14,7 @@ export function Library({ onOpen }) {
   const pick = (v) => { setLvl(v); try { localStorage.setItem('docnhat-lvl', v); } catch (e) { /* bỏ qua */ } };
   return (
     <>
-      <Seg label="Cấp độ" value={lvl} onChange={pick} options={[{ value: 'N2', label: 'N2' }, { value: 'N1', label: 'N1' }]} />
+      <Seg label="Cấp độ" compact value={lvl} onChange={pick} options={LEVELS.map((l) => ({ value: l, label: `${l} (${PASSAGES.filter((p) => p.lv === l).length})` }))} />
       {DIFFS.map((d) => {
         const real = PASSAGES.filter((p) => p.lv === lvl && p.diff === d);
         const soon = SOON[lvl]?.[d] || [];

@@ -14,7 +14,7 @@ export function ExList({ ex }) {
 }
 
 // #416 Tabs: thanh chọn dạng viên, ô trắng trượt theo lựa chọn
-export function Seg({ options, value, onChange, label }) {
+export function Seg({ options, value, onChange, label, compact }) {
   const ref = useRef(null);
   const prev = useRef(null);
   useLayoutEffect(() => {
@@ -41,7 +41,7 @@ export function Seg({ options, value, onChange, label }) {
     requestAnimationFrame(() => ref.current.querySelectorAll('.u416-tab')[options.indexOf(n)]?.focus());
   };
   return (
-    <div className="ux u416-tl" role="tablist" aria-label={label} ref={ref} onKeyDown={onKey}>
+    <div className={'ux u416-tl' + (compact ? ' compact' : '')} role="tablist" aria-label={label} ref={ref} onKeyDown={onKey}>
       <span className="u416-th" aria-hidden="true" />
       {options.map((o) => (
         <button key={o.value} type="button" role="tab" className="u416-tab" aria-selected={o.value === value}

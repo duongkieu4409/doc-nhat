@@ -9,7 +9,10 @@ const { V } = await imp('src/data/vocab.js');
 const { G } = await imp('src/data/grammar.js');
 const { PASSAGES } = await imp('src/data/passages.js');
 let err = 0;
+// --ci: chỉ dừng khi lỗi làm hỏng web; từ hoặc mã ngữ pháp trùng giữa các bài chỉ cảnh báo (bài sau ghi đè)
+const CI = process.argv.includes('--ci');
 const bad = (...a) => { err++; console.log('LỖI', ...a); };
+const dup = (...a) => { if (CI) console.log('CẢNH BÁO', ...a); else bad(...a); };
 const vFrom = Object.fromEntries(Object.keys(V).map((k) => [k, 'vocab.js']));
 const gFrom = Object.fromEntries(Object.keys(G).map((k) => [k, 'grammar.js']));
 const all = PASSAGES.map((p) => ({ p, f: 'passages.js' }));
@@ -18,14 +21,14 @@ for (const f of files) {
   const m = (await imp('src/data/bai/' + f)).default;
   if (!m?.passage) { bad(f, 'không có passage'); continue; }
   for (const k in m.vocab || {}) {
-    if (vFrom[k]) bad(f, `từ "${k}" đã có trong ${vFrom[k]}, xoá định nghĩa trùng`);
+    if (vFrom[k]) dup(f, `từ "${k}" đã có trong ${vFrom[k]}, xoá định nghĩa trùng`);
     vFrom[k] = f;
     const [r, hv, mm, ex] = m.vocab[k];
     if (!r || !hv || !mm) bad(f, `từ "${k}" thiếu cách đọc, Hán Việt hoặc nghĩa`);
     if (ex && (!Array.isArray(ex) || ex.some((e) => e.length !== 2))) bad(f, `từ "${k}" sai dạng câu ví dụ`);
     V[k] = { r };
   }
-  for (const g in m.grammar || {}) { if (gFrom[g]) bad(f, `mã ngữ pháp ${g} đã dùng ở ${gFrom[g]}`); gFrom[g] = f; G[g] = m.grammar[g]; }
+  for (const g in m.grammar || {}) { if (gFrom[g]) dup(f, `mã ngữ pháp ${g} đã dùng ở ${gFrom[g]}`); gFrom[g] = f; G[g] = m.grammar[g]; }
   all.push({ p: m.passage, f });
 }
 const ids = {};
@@ -33,7 +36,7 @@ let n = 0;
 for (const { p, f } of all) {
   if (ids[p.id]) bad(f, `mã bài ${p.id} trùng với ${ids[p.id]}`);
   ids[p.id] = f;
-  if (!['N2', 'N1'].includes(p.lv) || !['Dễ', 'Trung bình', 'Khó'].includes(p.diff)) bad(f, 'lv hoặc diff sai');
+  if (!['N5', 'N4', 'N3', 'N2', 'N1'].includes(p.lv) || !['Dễ', 'Trung bình', 'Khó'].includes(p.diff)) bad(f, 'lv hoặc diff sai');
   for (const para of p.paras) for (const s of para) {
     n++;
     let c = 0;
