@@ -1,0 +1,51 @@
+// N1 · Khó · Giao thông
+export default {
+  passage: {
+    id: 'p26120107175', lv: 'N1', diff: 'Khó', title: '追突された後の示談交渉', vt: 'Thương lượng hòa giải sau vụ tông đuôi', genre: 'Giao thông',
+    paras: [[
+      { m: '[信号:しんごう][待ち:まち]で[停まって:とまって:停まる]いたところを[後ろ:うしろ]から/[追突:ついとつ]されたのは、/[先月:せんげつ]の[仕事:しごと][帰り:がえり]のことだった。', c: ['Chuyện tôi bị tông từ phía sau khi đang dừng chờ đèn đỏ', 'xảy ra', 'vào buổi tối đi làm về tháng trước'], t: 'Chuyện tôi bị tông từ phía sau khi đang dừng chờ đèn đỏ xảy ra vào buổi tối đi làm về tháng trước.' },
+      { m: '[幸い:さいわい][車:くるま]の[傷:きず]は[軽く:かるく:軽い]、/[自分:じぶん]も[首:くび]に[違和感:いわかん]がある[程度:ていど]で/[済んだ:すんだ:済む]と[思って:おもって:思う]いた。', c: ['May là vết xước trên xe nhẹ', 'bản thân tôi cũng chỉ thấy hơi khó chịu ở cổ', 'nên tôi tưởng là thoát nhẹ'], t: 'May là vết xước trên xe nhẹ, bản thân tôi cũng chỉ thấy hơi khó chịu ở cổ, nên tôi tưởng là thoát nhẹ.' },
+      { m: 'ところが[翌朝:よくあさ]には、/[首:くび]を[動かせない:うごかせない:動かす]{ほど:g31}[痛み:いたみ]が[出て:でて:出る]、/[病院:びょういん]で[むち打ち:むちうち]と[診断:しんだん]された。', c: ['Thế nhưng sáng hôm sau', 'cơn đau dữ đến mức không xoay nổi cổ', 'và bác sĩ chẩn đoán là chấn thương cổ do va đập'], t: 'Thế nhưng sáng hôm sau, cơn đau dữ đến mức không xoay nổi cổ, và bác sĩ chẩn đoán là chấn thương cổ do va đập.' },
+    ], [
+      { m: '[相手:あいて]の[保険会社:ほけんがいしゃ]の[担当者:たんとうしゃ]は、/[電話:でんわ]の{たびに:g2}/「[早め:はやめ]に[示談:じだん]にしませんか」と[急かして:せかして:急かす]くる。', c: ['Nhân viên công ty bảo hiểm của đối phương', 'lần nào gọi điện cũng', 'giục "Hay là mình sớm hòa giải đi"'], t: 'Nhân viên công ty bảo hiểm của đối phương lần nào gọi điện cũng giục: "Hay là mình sớm hòa giải đi?"' },
+      { m: '[治療:ちりょう]が[終わらない:おわらない:終わる]うちから[示談:じだん]を[持ちかけられる:もちかけられる:持ちかける]のは、/どうにも[腑に落ちない:ふにおちない:腑に落ちない]。', c: ['Việc bị đề nghị hòa giải khi chưa chữa trị xong', 'thật sự khiến tôi không thể chấp nhận'], t: 'Việc bị đề nghị hòa giải khi chưa chữa trị xong thật sự khiến tôi không thể chấp nhận.' },
+      { m: '[示談:じだん]は[一度:いちど][成立:せいりつ]すると、/[後:あと]から[症状:しょうじょう]が[悪化:あっか]しても/[原則:げんそく]として[やり直し:やりなおし]がきかないと[聞いた:きいた:聞く]。', c: ['Tôi nghe nói hòa giải một khi đã thành lập', 'thì dù sau này triệu chứng nặng hơn', 'về nguyên tắc cũng không làm lại được'], t: 'Tôi nghe nói hòa giải một khi đã thành lập thì dù sau này triệu chứng nặng hơn, về nguyên tắc cũng không làm lại được.' },
+      { m: '[完治:かんち]するまでは、/[判子:はんこ]を[押す:おす]{わけにはいかない:g30}。', c: ['Cho đến khi khỏi hẳn', 'tôi không thể nào đóng dấu được'], t: 'Cho đến khi khỏi hẳn, tôi không thể đóng dấu đồng ý được.' },
+    ], [
+      { m: '[知り合い:しりあい]に[勧められて:すすめられて:勧める]、/[自動車保険:じどうしゃほけん]の[弁護士:べんごし][費用:ひよう][特約:とくやく]が[使える:つかえる]か[確認:かくにん]した{ところ:g33}、/[私:わたし]の[契約:けいやく]にはちゃんと[付いて:ついて:付く]いた。', c: ['Được người quen khuyên', 'tôi kiểm tra xem điều khoản chi phí luật sư của bảo hiểm ô tô có dùng được không thì', 'hóa ra hợp đồng của tôi có sẵn thật'], t: 'Được người quen khuyên, tôi kiểm tra xem điều khoản chi phí luật sư của bảo hiểm ô tô có dùng được không thì hóa ra hợp đồng của tôi có sẵn thật.' },
+      { m: '[弁護士:べんごし]の[話:はなし]では、/[停車中:ていしゃちゅう]に[追突:ついとつ]された[側:がわ]の[過失:かしつ][割合:わりあい]はゼロが[基本:きほん]だというし、/そもそも[悪い:わるい]のは[向こう:むこう]{に決まっている:g261201071702}。', c: ['Theo lời luật sư', 'tỷ lệ lỗi của bên bị tông khi đang đỗ xe về cơ bản là không, mà', 'vốn dĩ kẻ sai chắc chắn là đối phương'], t: 'Theo lời luật sư, tỷ lệ lỗi của bên bị tông khi đang đỗ xe về cơ bản là không, mà vốn dĩ kẻ sai chắc chắn là đối phương.' },
+      { m: 'こちらに[落ち度:おちど]がない[以上:いじょう]、/[泣き寝入り:なきねいり]など/{してたまるか:g261201071701}と[思う:おもう]。', c: ['Một khi mình không có lỗi', 'thì chuyện cam chịu ấm ức', 'tôi quyết không chịu'], t: 'Một khi mình không có lỗi, tôi quyết không chịu cam chịu ấm ức.' },
+      { m: '[痛み:いたみ]の[経過:けいか]を[記録:きろく]し、/[通院:つういん]の[領収書:りょうしゅうしょ]も[残して:のこして:残す]おく/{に越したことはない:g21}。', c: ['Ghi lại diễn tiến cơn đau', 'và giữ cả biên lai các lần đi khám thì', 'càng tốt'], t: 'Ghi lại diễn tiến cơn đau và giữ cả biên lai các lần đi khám thì càng tốt.' },
+    ]],
+  },
+  vocab: {
+    'むち打ち': ['むちうち', 'ĐẢ (むち viết bằng kana)', 'chấn thương cổ do va đập (whiplash)', [['追突されてむち打ちになった。', 'Bị tông đuôi nên tôi bị chấn thương cổ.'], ['むち打ちは後から痛みが出ることがある。', 'Chấn thương cổ có khi đến sau mới thấy đau.']]],
+    'やり直し': ['やりなおし', 'TRỰC (やり viết bằng kana)', 'việc làm lại', [['書類に間違いがあって、やり直しになった。', 'Hồ sơ có lỗi nên phải làm lại.'], ['一度決めたら、やり直しはできません。', 'Đã quyết rồi thì không làm lại được.']]],
+    '保険会社': ['ほけんがいしゃ', 'BẢO HIỂM HỘI XÃ', 'công ty bảo hiểm', [['保険会社に事故のことを連絡した。', 'Tôi đã báo vụ tai nạn cho công ty bảo hiểm.'], ['保険会社の担当者から電話が来た。', 'Nhân viên công ty bảo hiểm đã gọi điện đến.']]],
+    '停まる': ['とまる', 'ĐÌNH', 'dừng, đỗ (xe)', [['車が目の前で停まった。', 'Chiếc xe dừng ngay trước mặt tôi.'], ['赤信号で停まっていた。', 'Tôi đang dừng chờ đèn đỏ.']]],
+    '停車中': ['ていしゃちゅう', 'ĐÌNH XA TRUNG', 'đang đỗ xe, đang dừng xe', [['停車中にぶつけられた。', 'Tôi bị đâm khi đang đỗ xe.'], ['停車中はエンジンを切ってください。', 'Khi đang đỗ xin hãy tắt máy.']]],
+    '判子': ['はんこ', 'PHÁN TỬ', 'con dấu', [['ここに判子をお願いします。', 'Xin đóng dấu vào đây ạ.'], ['今日は判子を持ってくるのを忘れた。', 'Hôm nay tôi quên mang con dấu.']]],
+    '割合': ['わりあい', 'CÁT HỢP', 'tỷ lệ', [['外国人の割合が年々増えている。', 'Tỷ lệ người nước ngoài tăng dần theo năm.'], ['事故の過失割合を決める。', 'Quyết định tỷ lệ lỗi của vụ tai nạn.']]],
+    '動かす': ['うごかす', 'ĐỘNG', 'làm cho chuyển động, di chuyển', [['痛くて首が動かせない。', 'Đau quá nên không xoay nổi cổ.'], ['この車、ちょっと動かしてもらえますか。', 'Anh làm ơn dời chiếc xe này một chút được không?']]],
+    '基本': ['きほん', 'CƠ BẢN', 'cơ bản, nguyên tắc chung', [['基本はこの二つだけ覚えればいい。', 'Cơ bản chỉ cần nhớ hai điều này thôi.'], ['基本的に土日は休みです。', 'Về cơ bản thứ bảy chủ nhật là nghỉ.']]],
+    '完治': ['かんち', 'HOÀN TRỊ', 'khỏi hẳn, chữa khỏi hoàn toàn', [['完治まで三か月かかるそうだ。', 'Nghe nói phải ba tháng mới khỏi hẳn.'], ['完治するまで通院してください。', 'Hãy đi khám cho đến khi khỏi hẳn.']]],
+    '弁護士': ['べんごし', 'BIỆN HỘ SĨ', 'luật sư', [['弁護士に相談したほうがいい。', 'Nên hỏi ý kiến luật sư.'], ['弁護士費用は保険でカバーされる。', 'Chi phí luật sư được bảo hiểm chi trả.']]],
+    '待ち': ['まち', 'ĐÃI', 'sự chờ đợi (gắn sau danh từ)', [['信号待ちでスマホを見ていた。', 'Tôi xem điện thoại lúc chờ đèn đỏ.'], ['順番待ちの人がたくさんいる。', 'Có rất nhiều người đang chờ đến lượt.']]],
+    '成立': ['せいりつ', 'THÀNH LẬP', 'thành lập, đạt được (thỏa thuận)', [['契約が成立した。', 'Hợp đồng đã được ký kết.'], ['話し合いが成立しなかった。', 'Cuộc thương lượng đã không thành.']]],
+    '特約': ['とくやく', 'ĐẶC ƯỚC', 'điều khoản bổ sung, điều khoản đặc biệt (bảo hiểm)', [['保険に弁護士特約をつけている。', 'Tôi có gắn điều khoản chi phí luật sư vào bảo hiểm.'], ['この特約を使えば自己負担がなくなる。', 'Dùng điều khoản này thì không phải tự trả tiền.']]],
+    '知り合い': ['しりあい', 'TRI HỢP', 'người quen', [['知り合いの紹介で仕事を見つけた。', 'Tôi tìm được việc nhờ người quen giới thiệu.'], ['駅で知り合いに会った。', 'Tôi gặp người quen ở ga.']]],
+    '示談': ['じだん', 'THỊ ĐÀM', 'hòa giải riêng, thỏa thuận bồi thường ngoài tòa', [['事故は示談で解決した。', 'Vụ tai nạn đã được giải quyết bằng hòa giải.'], ['示談金の額に納得できない。', 'Tôi không đồng ý với số tiền hòa giải.']]],
+    '経過': ['けいか', 'KINH QUÁ', 'diễn tiến, sự trôi qua', [['症状の経過を医者に伝えた。', 'Tôi kể cho bác sĩ diễn tiến triệu chứng.'], ['事故から一か月が経過した。', 'Một tháng đã trôi qua kể từ vụ tai nạn.']]],
+    '自動車保険': ['じどうしゃほけん', 'TỰ ĐỘNG XA BẢO HIỂM', 'bảo hiểm ô tô', [['自動車保険の更新を忘れていた。', 'Tôi quên gia hạn bảo hiểm ô tô.'], ['自動車保険に入っていて助かった。', 'May mà tôi có mua bảo hiểm ô tô.']]],
+    '落ち度': ['おちど', 'LẠC ĐỘ', 'lỗi, sơ suất', [['こちらに落ち度はありません。', 'Phía chúng tôi không có lỗi.'], ['自分の落ち度を認めた。', 'Anh ấy đã thừa nhận sơ suất của mình.']]],
+    '追突': ['ついとつ', 'TRUY ĐỘT', 'tông từ phía sau, va đuôi', [['信号待ちで後ろから追突された。', 'Đang chờ đèn đỏ thì bị tông từ phía sau.'], ['追突事故が増えている。', 'Các vụ tai nạn tông đuôi đang tăng.']]],
+    '通院': ['つういん', 'THÔNG VIỆN', 'đi khám bệnh định kỳ (không nằm viện)', [['週に二回、病院に通院している。', 'Mỗi tuần tôi đi khám bệnh hai lần.'], ['通院のために会社を休んだ。', 'Tôi nghỉ làm để đi khám bệnh.']]],
+    '過失': ['かしつ', 'QUÁ THẤT', 'lỗi, sơ suất (nhất là trong tai nạn)', [['事故の過失は相手にある。', 'Lỗi của vụ tai nạn thuộc về đối phương.'], ['過失は五分五分だと言われた。', 'Người ta bảo lỗi chia năm năm.']]],
+    '違和感': ['いわかん', 'VI HÒA CẢM', 'cảm giác khó chịu, cảm giác lạ', [['首に違和感がある。', 'Tôi thấy cổ hơi khó chịu.'], ['その言い方には違和感がある。', 'Cách nói đó nghe thấy lấn cấn.']]],
+    '首': ['くび', 'THỦ', 'cổ'],
+  },
+  grammar: {
+    g261201071701: { p: '〜てたまるか', m: 'đời nào mà…, quyết không chịu…', n: 'Cách nói mạnh khi nói chuyện, thể hiện ý chí không cho phép điều gì xảy ra. Dạng thân mật của 〜てたまるものか.', ex: [['こんなことで負けてたまるか。', 'Đời nào tôi chịu thua vì chuyện cỏn con thế này.'], ['あんな人にだまされてたまるか。', 'Quyết không để người như thế lừa đâu.']] },
+    g261201071702: { p: '〜に決まっている', m: 'chắc chắn là…, đương nhiên là…', n: 'Khẳng định mạnh điều mình cho là hiển nhiên, hay dùng khi nói chuyện.', ex: [['こんなに安いんだから、偽物に決まってるよ。', 'Rẻ thế này thì chắc chắn là hàng giả rồi.'], ['あの人が悪いに決まっている。', 'Người đó sai là đương nhiên.']] },
+  },
+};
