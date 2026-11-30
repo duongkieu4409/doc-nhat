@@ -1,0 +1,55 @@
+// N1 · Trung bình · Công việc
+const K = 'từ thuần Nhật, không có Hán Việt';
+export default {
+  passage: {
+    id: 'p26120105561', lv: 'N1', diff: 'Trung bình', title: '失業手当の手続き', vt: 'Thủ tục trợ cấp thất nghiệp', genre: 'Công việc',
+    paras: [[
+      { m: '[先月:せんげつ]、/[会社:かいしゃ]の[業績:ぎょうせき]が[悪化:あっか]して、/[私:わたし]を[含む:ふくむ][数人:すうにん]が/[会社都合:かいしゃつごう]で[退職:たいしょく]{せざるを得なかった:せざるをえなかった:g28}。', c: ['Tháng trước', 'công ty làm ăn sa sút', 'vài người trong đó có tôi', 'buộc phải nghỉ việc theo diện công ty cho thôi'], t: 'Tháng trước công ty làm ăn sa sút, vài người trong đó có tôi buộc phải nghỉ việc theo diện công ty cho thôi.' },
+      { m: '[次:つぎ]の[仕事:しごと]が[決まる:きまる]まで、/まずは[失業手当:しつぎょうてあて]を[受け取る:うけとる]{ことにした:g18}。', c: ['Cho đến khi có việc mới', 'trước hết tôi quyết định nhận trợ cấp thất nghiệp'], t: 'Cho đến khi có việc mới, trước hết tôi quyết định nhận trợ cấp thất nghiệp.' },
+      { m: '[手続き:てつづき]には[離職票:りしょくひょう]が[要る:いる]と[聞いた:きいた:聞く]のに、/[前:まえ]の[会社:かいしゃ]からなかなか[届かず:とどかず:届く]、/[やきもき:やきもき]していた。', c: ['Nghe nói làm thủ tục cần phiếu nghỉ việc vậy mà', 'công ty cũ mãi vẫn chưa gửi tới', 'nên tôi cứ nóng ruột'], t: 'Nghe nói làm thủ tục cần phiếu nghỉ việc, vậy mà công ty cũ mãi vẫn chưa gửi tới nên tôi cứ nóng ruột.' },
+      { m: '[ようやく:ようやく][届いた:とどいた:届く][日:ひ]の[翌朝:よくあさ]、/[さっそく:さっそく]ハローワークへ[足を運んだ:あしをはこんだ:足を運ぶ]。', c: ['Sáng hôm sau ngày giấy tờ cuối cùng cũng tới', 'tôi liền đến Hello Work'], t: 'Sáng hôm sau ngày giấy tờ cuối cùng cũng tới, tôi liền đến Hello Work.' },
+    ], [
+      { m: '[窓口:まどぐち]で/[求職:きゅうしょく]の[申し込み:もうしこみ]を[済ませた:すませた:済ませる]あと、/[雇用保険:こようほけん]の[説明会:せつめいかい]に[出る:でる]{ように言われた:ようにいわれた:g261201025703}。', c: ['Ở quầy', 'sau khi xong việc đăng ký tìm việc', 'tôi được dặn đi dự buổi giải thích về bảo hiểm thất nghiệp'], t: 'Ở quầy, sau khi đăng ký tìm việc xong, tôi được dặn đi dự buổi giải thích về bảo hiểm thất nghiệp.' },
+      { m: '[会社都合:かいしゃつごう]の[退職:たいしょく]なら、/[七日間:なのかかん]の[待期期間:たいききかん]が[過ぎれば:すぎれば:過ぎる]、/[手当:てあて]が[出る:でる]{らしい:g12}。', c: ['Nếu là nghỉ việc theo diện công ty cho thôi', 'thì qua 7 ngày chờ', 'nghe nói là sẽ được nhận trợ cấp'], t: 'Nếu là nghỉ việc theo diện công ty cho thôi thì qua 7 ngày chờ là nghe nói sẽ được nhận trợ cấp.' },
+      { m: '[一方:いっぽう]、/[自分:じぶん]から[辞めた:やめた:辞める][場合:ばあい]は、/[給付制限:きゅうふせいげん]があって、/[余計:よけい]に[待たされる:またされる:待つ]と[聞いた:きいた:聞く]。', c: ['Mặt khác', 'nếu tự mình xin nghỉ', 'thì bị hạn chế chi trả', 'nên phải chờ lâu hơn, tôi nghe nói vậy'], t: 'Mặt khác, nếu tự mình xin nghỉ thì bị hạn chế chi trả, nên phải chờ lâu hơn, tôi nghe nói vậy.' },
+    ], [
+      { m: '[失業認定日:しつぎょうにんていび]には/[求職活動:きゅうしょくかつどう]の[実績:じっせき]を[報告:ほうこく]しなければならず、/ただ[待って:まって:待つ]いるだけでは[手当:てあて]はもらえない。', c: ['Vào ngày xác nhận thất nghiệp', 'phải báo cáo kết quả tìm việc', 'chứ chỉ ngồi chờ thì không nhận được trợ cấp'], t: 'Vào ngày xác nhận thất nghiệp phải báo cáo kết quả tìm việc, chứ chỉ ngồi chờ thì không nhận được trợ cấp.' },
+      { m: '[仕事:しごと]を[失った:うしなった:失う]{にもかかわらず:g261201055603}、/[不思議:ふしぎ]と[気持ち:きもち]は[軽く:かるく:軽い]、/[走り続けて:はしりつづけて:走り続ける]きた[自分:じぶん]を[休ませて:やすませて:休ませる]やりたい[気:き]もした。', c: ['Dù đã mất việc', 'lạ thay lòng lại nhẹ nhõm', 'tôi còn thấy muốn cho bản thân đã chạy hết sức bấy lâu được nghỉ ngơi'], t: 'Dù đã mất việc, lạ thay lòng lại nhẹ nhõm, tôi còn thấy muốn cho bản thân đã chạy hết sức bấy lâu được nghỉ ngơi.' },
+      { m: '{とはいえ:g261201045608}、/[再就職:さいしゅうしょく]の[準備:じゅんび]は[怠らない:おこたらない:怠る]よう、/[毎日:まいにち][少し:すこし]ずつ[求人票:きゅうじんひょう]に[目を通す:めをとおす]{ようにしている:g261201005601}。', c: ['Tuy vậy', 'để không lơ là việc chuẩn bị tìm việc lại', 'mỗi ngày tôi đều cố xem qua từng chút phiếu tuyển dụng'], t: 'Tuy vậy, để không lơ là việc chuẩn bị tìm việc lại, mỗi ngày tôi đều cố xem qua từng chút phiếu tuyển dụng.' },
+    ]],
+  },
+  vocab: {
+    'さっそく': ['さっそく', K, 'ngay lập tức, liền', [['さっそく試してみよう。', 'Thử ngay nào.'], ['届いたので、さっそく使ってみた。', 'Hàng đến rồi nên tôi dùng thử ngay.']]],
+    'やきもき': ['やきもき', K, 'nóng ruột, sốt ruột', [['連絡が来なくて、やきもきしている。', 'Mãi không có tin nên tôi nóng ruột.'], ['結果が出るまでやきもきした。', 'Tôi sốt ruột cho đến khi có kết quả.']]],
+    'ようやく': ['ようやく', K, 'mãi mới, cuối cùng cũng', [['ようやく仕事が終わった。', 'Cuối cùng cũng xong việc.'], ['三時間待って、ようやく順番が来た。', 'Chờ ba tiếng mới đến lượt.']]],
+    '一方': ['いっぽう', 'NHẤT PHƯƠNG', 'mặt khác, trong khi đó', [['一方、弟は全然勉強しない。', 'Trong khi đó, em trai chẳng học gì cả.'], ['給料は上がったが、一方で仕事も増えた。', 'Lương tăng nhưng mặt khác việc cũng nhiều thêm.']]],
+    '七日間': ['なのかかん', 'THẤT NHẬT GIAN', 'bảy ngày'],
+    '不思議': ['ふしぎ', 'BẤT TƯ NGHỊ', 'kỳ lạ, khó hiểu', [['不思議なことに、薬を飲んだら治った。', 'Lạ thay, uống thuốc xong là khỏi.'], ['なんだか不思議な気分だ。', 'Cảm giác hơi lạ lùng.']]],
+    '休ませる': ['やすませる', 'HƯU', 'cho nghỉ, để nghỉ ngơi', [['熱があるなら、今日は子どもを休ませます。', 'Con sốt nên hôm nay tôi cho nghỉ học.'], ['たまには体を休ませたほうがいい。', 'Thỉnh thoảng nên để cơ thể nghỉ ngơi.']]],
+    '会社都合': ['かいしゃつごう', 'HỘI XÃ ĐÔ HỢP', 'vì lý do phía công ty (cho thôi việc, sa thải)', [['会社都合で辞めると、手当が早く出る。', 'Nghỉ theo diện công ty cho thôi thì trợ cấp được nhận sớm.'], ['会社都合の退職と書いてあった。', 'Trên đó ghi là nghỉ việc do phía công ty.']]],
+    '余計': ['よけい', 'DƯ KẾ', 'thừa, hơn mức cần thiết', [['余計なことは言わないで。', 'Đừng nói những điều thừa.'], ['雨で、余計に時間がかかった。', 'Vì mưa nên tốn thêm thời gian.']]],
+    '再就職': ['さいしゅうしょく', 'TÁI TỰU CHỨC', 'xin việc lại, đi làm lại', [['再就職先がなかなか決まらない。', 'Mãi chưa tìm được chỗ làm mới.'], ['再就職のために資格を取る。', 'Tôi lấy chứng chỉ để đi làm lại.']]],
+    '失う': ['うしなう', 'THẤT', 'mất, đánh mất', [['事故で家族を失った。', 'Tôi mất người thân vì tai nạn.'], ['信用を失うと、取り戻すのは大変だ。', 'Mất uy tín rồi thì lấy lại rất khó.']]],
+    '失業手当': ['しつぎょうてあて', 'THẤT NGHIỆP THỦ ĐƯƠNG', 'trợ cấp thất nghiệp', [['失業手当をもらいながら、仕事を探している。', 'Tôi vừa nhận trợ cấp thất nghiệp vừa tìm việc.'], ['失業手当の申し込みはハローワークでできる。', 'Có thể đăng ký trợ cấp thất nghiệp ở Hello Work.']]],
+    '失業認定日': ['しつぎょうにんていび', 'THẤT NGHIỆP NHẬN ĐỊNH NHẬT', 'ngày xác nhận thất nghiệp (ngày đến Hello Work báo cáo tìm việc)', [['次の失業認定日は来週の火曜日だ。', 'Ngày xác nhận thất nghiệp tới là thứ ba tuần sau.'], ['失業認定日に行かないと、手当が出ない。', 'Không đến vào ngày xác nhận thì không được nhận trợ cấp.']]],
+    '実績': ['じっせき', 'THỰC TÍCH', 'thành tích, kết quả thực tế', [['営業の実績が評価された。', 'Thành tích kinh doanh được đánh giá cao.'], ['実績のある会社なら安心だ。', 'Công ty có thành tích thì yên tâm.']]],
+    '待期期間': ['たいききかん', 'ĐÃI KỲ KỲ GIAN', 'thời gian chờ (trước khi bắt đầu được nhận trợ cấp)', [['七日間の待期期間がある。', 'Có thời gian chờ bảy ngày.'], ['待期期間中は手当が出ない。', 'Trong thời gian chờ thì không có trợ cấp.']]],
+    '怠る': ['おこたる', 'ĐÃI', 'lơ là, xao nhãng', [['準備を怠ると、あとで困る。', 'Lơ là chuẩn bị thì sau này sẽ khổ.'], ['注意を怠らないでください。', 'Xin đừng lơ là cảnh giác.']]],
+    '悪化': ['あっか', 'ÁC HÓA', 'xấu đi, trở nên tệ hơn', [['天気が悪化してきた。', 'Thời tiết đang xấu đi.'], ['病状が悪化して、入院した。', 'Bệnh nặng thêm nên phải nhập viện.']]],
+    '手当': ['てあて', 'THỦ ĐƯƠNG', 'trợ cấp, phụ cấp', [['通勤手当は毎月出る。', 'Phụ cấp đi lại được trả hàng tháng.'], ['家族手当がついている会社だ。', 'Công ty có phụ cấp gia đình.']]],
+    '数人': ['すうにん', 'SỐ NHÂN', 'vài người'],
+    '気': ['き', 'KHÍ', 'tâm trạng, ý định, cảm giác', [['今日は勉強する気がしない。', 'Hôm nay tôi chẳng có hứng học.'], ['気をつけて帰ってね。', 'Về cẩn thận nhé.']]],
+    '求人票': ['きゅうじんひょう', 'CẦU NHÂN PHIẾU', 'phiếu tuyển dụng', [['求人票に給料と休みが書いてある。', 'Phiếu tuyển dụng ghi lương và ngày nghỉ.'], ['ハローワークで求人票を見せてもらった。', 'Tôi được cho xem phiếu tuyển dụng ở Hello Work.']]],
+    '求職': ['きゅうしょく', 'CẦU CHỨC', 'tìm việc', [['求職の申し込みをしに行く。', 'Tôi đi đăng ký tìm việc.'], ['求職中なので、時間がある。', 'Đang tìm việc nên tôi có thời gian.']]],
+    '求職活動': ['きゅうしょくかつどう', 'CẦU CHỨC HOẠT ĐỘNG', 'hoạt động tìm việc', [['今月は求職活動を二回した。', 'Tháng này tôi đã đi tìm việc hai lần.'], ['求職活動の記録を書く。', 'Tôi ghi lại hoạt động tìm việc.']]],
+    '目を通す': ['めをとおす', 'MỤC THÔNG', 'xem qua, đọc lướt', [['出かける前にメールに目を通した。', 'Trước khi ra ngoài tôi xem qua email.'], ['書類に目を通してから、サインしてください。', 'Xin hãy xem qua giấy tờ rồi hãy ký.']]],
+    '給付制限': ['きゅうふせいげん', 'CẤP PHÓ CHẾ HẠN', 'thời gian bị hạn chế chi trả (chưa được nhận trợ cấp)', [['自己都合だと給付制限がある。', 'Nghỉ vì lý do cá nhân thì có thời gian hạn chế chi trả.'], ['給付制限が終わるまで待つ。', 'Tôi chờ đến khi hết thời gian hạn chế.']]],
+    '走り続ける': ['はしりつづける', 'TẨU TỤC', 'chạy mãi, cứ chạy không nghỉ', [['十年間走り続けてきた。', 'Tôi đã chạy hết sức suốt mười năm.'], ['止まらずに走り続けるのは大変だ。', 'Chạy mãi không dừng thì rất mệt.']]],
+    '足を運ぶ': ['あしをはこぶ', 'TÚC VẬN', 'đích thân đến, bỏ công đến', [['何度も役所に足を運んだ。', 'Tôi đã nhiều lần đến phòng hành chính.'], ['お忙しい中、足を運んでいただきありがとうございます。', 'Cảm ơn anh chị đã bớt thời gian đến.']]],
+    '雇用保険': ['こようほけん', 'CỐ DỤNG BẢO HIỂM', 'bảo hiểm thất nghiệp (bảo hiểm việc làm)', [['雇用保険に入っていたので、手当がもらえる。', 'Vì có đóng bảo hiểm thất nghiệp nên tôi được nhận trợ cấp.'], ['給料から雇用保険料が引かれている。', 'Phí bảo hiểm thất nghiệp bị trừ vào lương.']]],
+    '離職票': ['りしょくひょう', 'LY CHỨC PHIẾU', 'phiếu nghỉ việc (giấy công ty cấp để làm thủ tục trợ cấp)', [['会社に離職票を送ってもらった。', 'Tôi nhờ công ty gửi phiếu nghỉ việc.'], ['離職票がないと、手続きができない。', 'Không có phiếu nghỉ việc thì không làm thủ tục được.']]],
+  },
+  grammar: {
+    g261201055603: { p: '〜にもかかわらず', m: 'mặc dù…, bất chấp…', n: 'Nối sau danh từ, động từ hoặc tính từ ở thể thường, diễn tả kết quả trái với dự đoán. Dùng cả khi nói lẫn khi viết.', ex: [['雨にもかかわらず、たくさんの人が来てくれた。', 'Dù trời mưa, rất nhiều người vẫn đến.'], ['忙しいにもかかわらず、手伝ってくれてありがとう。', 'Bận như vậy mà vẫn giúp tôi, cảm ơn nhé.']] },
+  },
+};
