@@ -16,9 +16,30 @@ Chủ web đang học N2 và N1, dùng điện thoại là chính. Họ muốn h
 
 - 8 đến 12 câu, chia 2 đến 3 đoạn.
 - Văn nói của người thật đang kể: nhật ký, giới thiệu quê hương, chuyện công ty, chuyện nhà ở, đi khám bệnh, ngân hàng, mua sắm, hàng xóm, nuôi con, du lịch trong nước, sở thích, tâm sự. Không viết văn báo chí hay văn nghị luận.
+- Mỗi ngày ít nhất 3 trong 5 bài lấy từ danh sách "Chủ đề thực tế" bên dưới.
 - Ngữ pháp: chỉ dùng mẫu hay gặp khi nói chuyện. Không dùng mẫu chỉ có trong văn viết trang trọng (〜ものの, 〜に際して, 〜をもって, 〜べからず...).
 - N2 Dễ vẫn phải có ít nhất 15 từ mới cấp N3 đến N2. N1 Khó có thành ngữ, từ ghép N1, câu dài nhiều mệnh đề.
 - Bản dịch tiếng Việt viết như phiên dịch viên: đúng ý, tự nhiên, không dịch từng chữ. Không dùng dấu gạch ngang dài.
+
+## Chủ đề thực tế
+
+Đây là những việc người nước ngoài sống ở Nhật hay gặp. Bài nên cho người học từ vựng và câu nói dùng được ngay khi gặp chuyện thật. Mỗi chủ đề có thể viết nhiều bài với tình huống khác nhau.
+
+- Lừa đảo qua điện thoại: giả cảnh sát, giả nhân viên ngân hàng, giả người nhà (オレオレ詐欺), lừa hoàn tiền (還付金詐欺). Cách nhận ra, cách từ chối, gọi cho ai.
+- Lừa đảo qua mạng: tin nhắn giả công ty giao hàng, trang web giả ngân hàng, lừa đầu tư, lừa việc làm thêm trên mạng xã hội.
+- Tài khoản ngân hàng bị dùng trái phép hoặc bị đóng băng (口座凍結): gọi ngân hàng khóa thẻ, báo cảnh sát, giấy tờ cần chuẩn bị.
+- Gọi điện lên cục xuất nhập cảnh (入管): hỏi gia hạn thời hạn lưu trú, đổi tư cách lưu trú, mất thẻ lưu trú (在留カード), xin phép làm thêm (資格外活動許可), báo đổi nơi làm việc.
+- Phòng hành chính (市役所, 区役所): chuyển địa chỉ, bảo hiểm y tế quốc dân, thuế cư trú, lương hưu và tiền rút một lần khi về nước.
+- Bệnh viện: đặt lịch, kể triệu chứng với bác sĩ, gọi cấp cứu, mua thuốc.
+- Công việc: bị nợ lương, làm thêm giờ không được trả, nghỉ phép có lương, hỏi phòng thanh tra lao động.
+- Thuế: quyết toán thuế (確定申告), giấy khấu trừ thuế (源泉徴収票).
+- Nhà ở: ký hợp đồng thuê, hàng xóm ồn, hỏng điều hòa, trả nhà.
+- Động đất, bão: chuẩn bị đồ, đi sơ tán, liên lạc với gia đình.
+- Giao thông: va chạm xe đạp, bị phạt, đổi bằng lái.
+
+Bài kiểu gọi điện thoại thì viết thành hội thoại. Mỗi lượt lời là một câu, tên người nói viết trước bằng dấu hai chấm toàn khổ, ví dụ `[職員:しょくいん]：「...」` hoặc `[私:わたし]：「...」`. Không dùng dấu `:` thường vì dấu này dùng trong cú pháp từ.
+
+Số điện thoại, tên cơ quan và thủ tục phải đúng với thực tế ở Nhật. Chỉ ghi những thứ chắc chắn, ví dụ 110 (cảnh sát), 119 (cứu hỏa, cấp cứu), #9110 (tư vấn cảnh sát không khẩn cấp), 188 (trung tâm tư vấn người tiêu dùng), #7119 (tư vấn có nên gọi cấp cứu hay không, chỉ có ở một số vùng). Không chắc thì không ghi số, chỉ ghi tên cơ quan.
 
 ## Cú pháp câu
 

@@ -12,7 +12,7 @@ const ORDER = { N2: 0, N1: 1 }, DIFF = { 'Dễ': 0, 'Trung bình': 1, 'Khó': 2 
 const RAW = [...BASE, ...FILES.map((f) => f.passage)]
   .sort((x, y) => ORDER[x.lv] - ORDER[y.lv] || DIFF[x.diff] - DIFF[y.diff] || x.id.localeCompare(y.id));
 
-export const PUNCT = /[、。「」！？…\s]/;
+export const PUNCT = /[、。「」『』！？：…\s]/;
 
 // Tách cú pháp bài đọc thành từng mảnh (token)
 function parse(m) {
