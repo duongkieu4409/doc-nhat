@@ -1,0 +1,50 @@
+// N1 · Khó · Cục xuất nhập cảnh
+export default {
+  passage: {
+    id: 'p26120103565', lv: 'N1', diff: 'Khó', title: '永住許可の申請', vt: 'Làm hồ sơ xin vĩnh trú', genre: 'Cục xuất nhập cảnh',
+    paras: [[
+      { m: '[気づけば:きづけば:気づく][十年:じゅうねん]が[過ぎていた:すぎていた:過ぎる]。', c: ['Chớp mắt đã mười năm trôi qua'], t: 'Chớp mắt đã mười năm trôi qua.' },
+      { m: '[在留:ざいりゅう]カードの[更新:こうしん]の{たびに:g2}、/[窓口:まどぐち]で[長い:ながい][時間:じかん]を[待たされる:またされる:待つ]のも[面倒:めんどう]だし、/[この先:このさき]も[日本:にほん]で[暮らす:くらす]つもりなら、/[永住:えいじゅう][許可:きょか]を[取って:とって:取る]おく{に越したことはない:g21}と[思い:おもい:思う]、/[申請:しんせい]を[決めた:きめた:決める]。', c: ['Mỗi lần gia hạn thẻ cư trú', 'phải chờ lâu ở quầy cũng phiền, mà', 'nếu định sống lâu dài ở Nhật thì', 'tốt nhất là lấy sẵn vĩnh trú, nghĩ vậy nên', 'tôi quyết định nộp hồ sơ'], t: 'Mỗi lần gia hạn thẻ cư trú lại phải chờ lâu ở quầy, phiền lắm. Mà nếu định sống lâu dài ở Nhật thì tốt nhất là lấy sẵn vĩnh trú, nghĩ vậy nên tôi quyết định nộp hồ sơ.' },
+    ], [
+      { m: 'ところが、/[調べて:しらべて:調べる]みると、/[条件:じょうけん]は[思った:おもった:思う][以上:いじょう]に[細かかった:こまかかった:細かい]。', c: ['Thế nhưng', 'tìm hiểu thử thì', 'điều kiện chi tiết hơn tôi tưởng'], t: 'Thế nhưng tìm hiểu thử thì điều kiện chi tiết hơn tôi tưởng.' },
+      { m: '[原則:げんそく]として[十年:じゅうねん][以上:いじょう][日本:にほん]に[住んで:すんで:住む]いることに[加えて:くわえて:加える]、/[税金:ぜいきん]や[年金:ねんきん]、[健康:けんこう][保険料:ほけんりょう]を[きちんと:きちんと][納めて:おさめて:納める]いることが[求められる:もとめられる:求める]。', c: ['Về nguyên tắc, ngoài việc phải sống ở Nhật từ mười năm trở lên', 'còn bị yêu cầu đã đóng đầy đủ thuế, lương hưu và bảo hiểm y tế'], t: 'Về nguyên tắc, ngoài việc phải sống ở Nhật từ mười năm trở lên, còn bị yêu cầu đã đóng đầy đủ thuế, lương hưu và bảo hiểm y tế.' },
+      { m: '[納付:のうふ]が[一度:いちど]でも[遅れる:おくれる]と、/[審査:しんさ]に[響き:ひびき:響く]{かねない:g261201035601}と[聞いて:きいて:聞く]、/[慌てて:あわてて:慌てる][過去:かこ]の[分:ぶん]を[確かめた:たしかめた:確かめる]。', c: ['Nghe nói chỉ cần nộp trễ một lần', 'là có thể ảnh hưởng đến việc xét duyệt, nên', 'tôi cuống cuồng kiểm tra lại các khoản trước đây'], t: 'Nghe nói chỉ cần nộp trễ một lần là có thể ảnh hưởng đến việc xét duyệt, nên tôi cuống cuồng kiểm tra lại các khoản trước đây.' },
+      { m: '[幸い:さいわい]、/[大事:だいじ]には[至らなかった:いたらなかった:至る]が、/[転職:てんしょく]した[年:とし]に[保険料:ほけんりょう]を[一か月:いっかげつ][遅れて:おくれて:遅れる][払って:はらって:払う]いたことが[分かり:わかり:分かる]、/ひやっとした。', c: ['May là', 'không đến mức nghiêm trọng, nhưng', 'tôi phát hiện năm đổi việc mình đã đóng bảo hiểm trễ một tháng, nên', 'toát cả mồ hôi lạnh'], t: 'May là không đến mức nghiêm trọng, nhưng tôi phát hiện năm đổi việc mình đã đóng bảo hiểm trễ một tháng, nên toát cả mồ hôi lạnh.' },
+    ], [
+      { m: '[書類:しょるい]を[そろえる:そろえる]だけでも[一苦労:ひとくろう]で、/[会社:かいしゃ]に[在職:ざいしょく][証明書:しょうめいしょ]を[頼み:たのみ:頼む]、/[区役所:くやくしょ]で[納税:のうぜい][証明書:しょうめいしょ]を[取り:とり:取る]、/[年金:ねんきん][定期便:ていきびん]で[記録:きろく]を[確かめた:たしかめた:確かめる]。', c: ['Chỉ gom đủ giấy tờ thôi cũng đã vất vả:', 'nhờ công ty cấp giấy xác nhận đang làm việc', 'lấy giấy chứng nhận nộp thuế ở phòng hành chính quận', 'và kiểm tra hồ sơ qua thư báo lương hưu định kỳ'], t: 'Chỉ gom đủ giấy tờ thôi cũng đã vất vả: nhờ công ty cấp giấy xác nhận đang làm việc, lấy giấy chứng nhận nộp thuế ở phòng hành chính quận, rồi kiểm tra hồ sơ qua thư báo lương hưu định kỳ.' },
+      { m: '[永住:えいじゅう][許可:きょか]{ともなると:g261201035602}、/[審査:しんさ]に[半年:はんとし][以上:いじょう]かかることも[珍しく:めずらしく:珍しい]ないそうだ。', c: ['Nghe nói đã là chuyện vĩnh trú thì', 'việc xét duyệt mất hơn nửa năm cũng chẳng hiếm'], t: 'Nghe nói đã là chuyện vĩnh trú thì việc xét duyệt mất hơn nửa năm cũng chẳng hiếm.' },
+      { m: '[結果:けっか]が[出ない:でない:出る]{ことには:g261201035603}、/[安心:あんしん]できないが、/ここまで[来て:きて:来る]、/[今更:いまさら][諦める:あきらめる]{わけにはいかない:g30}。', c: ['Chừng nào chưa có kết quả', 'thì chưa thể yên tâm, nhưng', 'đã đi đến đây rồi', 'giờ này không thể bỏ cuộc được'], t: 'Chừng nào chưa có kết quả thì chưa thể yên tâm, nhưng đã đi đến đây rồi, giờ này không thể bỏ cuộc được.' },
+      { m: '[結果:けっか]がどうなろうと、/この[十年:じゅうねん]で[築いて:きずいて:築く]きた[暮らし:くらし]が[消える:きえる]{わけじゃない:g22}。', c: ['Dù kết quả có ra sao', 'thì cuộc sống tôi đã gây dựng suốt mười năm qua cũng đâu có biến mất'], t: 'Dù kết quả có ra sao, thì cuộc sống tôi đã gây dựng suốt mười năm qua cũng đâu có biến mất.' },
+    ]],
+  },
+  vocab: {
+    '長い': ['ながい', 'TRƯỜNG', 'dài'],
+    'この先': ['このさき', 'TIÊN', 'từ nay về sau, phía trước', [['この先どうするつもり？', 'Từ giờ cậu định làm sao?'], ['この先は一方通行です。', 'Phía trước là đường một chiều.']]],
+    '永住': ['えいじゅう', 'VĨNH TRÚ', 'định cư lâu dài, vĩnh trú', [['永住を希望している。', 'Tôi mong được định cư lâu dài.'], ['永住者は在留期間の制限がない。', 'Người vĩnh trú không bị giới hạn thời gian lưu trú.']]],
+    '条件': ['じょうけん', 'ĐIỀU KIỆN', 'điều kiện', [['応募の条件を確認する。', 'Tôi kiểm tra điều kiện ứng tuyển.'], ['条件が合えば、契約したい。', 'Nếu điều kiện hợp thì tôi muốn ký.']]],
+    '原則': ['げんそく', 'NGUYÊN TẮC', 'nguyên tắc', [['原則として、予約は必要です。', 'Về nguyên tắc cần đặt chỗ trước.'], ['原則、返品はできません。', 'Về nguyên tắc không được trả hàng.']]],
+    '加える': ['くわえる', 'GIA', 'thêm vào', [['塩を少し加える。', 'Cho thêm một ít muối.'], ['これに加えて、書類も必要だ。', 'Ngoài cái này ra còn cần giấy tờ nữa.']]],
+    '健康': ['けんこう', 'KIỆN KHANG', 'sức khỏe'],
+    'きちんと': ['きちんと', 'từ thuần Nhật, không có Hán Việt', 'đàng hoàng, đầy đủ, ngăn nắp', [['きちんと挨拶する。', 'Chào hỏi đàng hoàng.'], ['書類をきちんとそろえた。', 'Tôi chuẩn bị giấy tờ đầy đủ.']]],
+    '納付': ['のうふ', 'NẠP PHÓ', 'việc nộp (tiền, thuế)', [['納付期限は今月末だ。', 'Hạn nộp là cuối tháng này.'], ['納付書が届いた。', 'Giấy nộp tiền đã gửi tới.']]],
+    '響く': ['ひびく', 'HƯỞNG', 'vang; ảnh hưởng', [['鐘の音が響く。', 'Tiếng chuông vang vọng.'], ['寝不足が仕事に響いた。', 'Thiếu ngủ ảnh hưởng đến công việc.']]],
+    '過去': ['かこ', 'QUÁ KHỨ', 'quá khứ'],
+    '大事': ['だいじ', 'ĐẠI SỰ', 'chuyện lớn, quan trọng', [['大事な書類をなくした。', 'Tôi làm mất giấy tờ quan trọng.'], ['大事には至らなかった。', 'May là không thành chuyện lớn.']]],
+    '至る': ['いたる', 'CHÍ', 'dẫn đến, đi đến', [['最悪の事態には至らなかった。', 'Không đi đến tình huống tệ nhất.'], ['結論に至るまで時間がかかった。', 'Mất thời gian mới đi đến kết luận.']]],
+    '年': ['とし', 'NIÊN', 'năm; tuổi'],
+    '一苦労': ['ひとくろう', 'NHẤT KHỔ LAO', 'một phen vất vả', [['ここまで来るのに一苦労した。', 'Đến được đây là cả một phen vất vả.'], ['説明するだけでも一苦労だ。', 'Chỉ giải thích thôi cũng đã vất vả.']]],
+    '在職': ['ざいしょく', 'TẠI CHỨC', 'đang làm việc (ở công ty)', [['在職期間は三年だ。', 'Thời gian làm việc là ba năm.'], ['在職中はお世話になりました。', 'Cảm ơn mọi người đã giúp đỡ trong thời gian tôi làm việc.']]],
+    '納税': ['のうぜい', 'NẠP THUẾ', 'nộp thuế', [['納税は国民の義務だ。', 'Nộp thuế là nghĩa vụ của công dân.'], ['納税証明書を提出する。', 'Nộp giấy chứng nhận nộp thuế.']]],
+    '定期便': ['ていきびん', 'ĐỊNH KỲ TIỆN', 'thư/chuyến định kỳ', [['ねんきん定期便が届いた。', 'Thư báo lương hưu định kỳ đã gửi tới.'], ['定期便で荷物を送る。', 'Gửi hàng bằng chuyến định kỳ.']]],
+    '珍しい': ['めずらしい', 'TRÂN', 'hiếm, lạ', [['この時期に雪は珍しい。', 'Tuyết vào dịp này là hiếm.'], ['珍しいね、君が遅刻なんて。', 'Hiếm thật, cậu mà đi trễ.']]],
+    '今更': ['いまさら', 'KIM CANH', 'đến giờ này, bây giờ mới', [['今更言っても遅いよ。', 'Giờ này nói thì đã muộn rồi.'], ['今更やめるわけにはいかない。', 'Đến giờ này không thể bỏ được.']]],
+    '諦める': ['あきらめる', 'ĐẾ', 'từ bỏ, bỏ cuộc', [['夢を諦めたくない。', 'Tôi không muốn từ bỏ ước mơ.'], ['簡単に諦めてはいけない。', 'Không được dễ dàng bỏ cuộc.']]],
+    '築く': ['きずく', 'TRÚC', 'xây dựng, gây dựng', [['信頼関係を築く。', 'Xây dựng quan hệ tin cậy.'], ['苦労して今の地位を築いた。', 'Vất vả mới gây dựng được vị trí hiện nay.']]],
+    '暮らし': ['くらし', 'MỘ', 'cuộc sống, sinh hoạt', [['日本の暮らしにも慣れた。', 'Tôi đã quen với cuộc sống ở Nhật.'], ['暮らしが楽になった。', 'Cuộc sống đã dễ thở hơn.']]],
+  },
+  grammar: {
+    g261201035601: { p: '〜かねない', m: 'có thể dẫn đến (điều xấu)', n: 'Gắn sau thể ます bỏ ます. Nói rằng chuyện không hay hoàn toàn có thể xảy ra. Thường đi với những việc tiêu cực.', ex: [['そんなに無理をすると、病気になりかねないよ。', 'Cứ gắng sức như thế thì có thể đổ bệnh đấy.'], ['あの人なら、平気で約束を破りかねない。', 'Nếu là người đó thì rất có thể sẵn sàng nuốt lời.']] },
+    g261201035602: { p: '〜ともなると', m: 'đã đến mức/vị trí… thì (đương nhiên)', n: 'Gắn sau danh từ chỉ vị trí, thời điểm hay việc trọng đại, nói rằng đến lúc đó thì tất nhiên có kết quả khác thường.', ex: [['社長ともなると、毎日の予定がびっしり埋まっている。', 'Đã là giám đốc thì lịch mỗi ngày kín mít.'], ['年末ともなると、駅はどこも混み合う。', 'Hễ đến cuối năm là ga nào cũng đông nghẹt.']] },
+    g261201035603: { p: '〜ないことには', m: 'nếu không… thì không thể…', n: 'Thể ない + ことには. Nói rằng nếu điều kiện chưa xảy ra thì vế sau cũng không thực hiện được. Vế sau thường là câu phủ định.', ex: [['自分で食べてみないことには、おいしいかどうか分からない。', 'Không tự ăn thử thì làm sao biết có ngon hay không.'], ['本人に確認しないことには、先へ進めない。', 'Chưa xác nhận với chính chủ thì không tiến tiếp được.']] },
+  },
+};
