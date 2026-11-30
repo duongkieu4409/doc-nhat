@@ -1,0 +1,50 @@
+// N2 · Trung bình · Công việc
+export default {
+  passage: {
+    id: 'p26120102372', lv: 'N2', diff: 'Trung bình', title: '労働基準監督署に電話する', vt: 'Gọi điện cho phòng thanh tra lao động', genre: 'Công việc',
+    paras: [[
+      { m: '[私:わたし]：「お[忙しい:いそがしい]ところ、[恐れ入ります:おそれいります:恐れ入る]。/[残業代:ざんぎょうだい]が[払われない:はらわれない:払う]{ことについて:g261201023705}、/ご[相談:そうだん]したいのですが。」', c: ['Tôi: "Xin lỗi đã làm phiền lúc anh đang bận.', 'Tôi muốn hỏi', 'về chuyện tiền tăng ca không được trả."'], t: 'Tôi: "Xin lỗi đã làm phiền lúc anh đang bận. Tôi muốn hỏi về chuyện tiền tăng ca không được trả."' },
+      { m: '[職員:しょくいん]：「[労働基準監督署:ろうどうきじゅんかんとくしょ]です。/[具体的:ぐたいてき]に、どんな[状況:じょうきょう]か[教えて:おしえて:教える]いただけますか。」', c: ['Nhân viên: "Đây là phòng thanh tra lao động.', 'Anh vui lòng cho biết cụ thể tình hình thế nào được không?"'], t: 'Nhân viên: "Đây là phòng thanh tra lao động. Anh vui lòng cho biết cụ thể tình hình thế nào được không?"' },
+      { m: '[私:わたし]：「[毎月:まいつき][四十時間:よんじゅうじかん]{ほど:g31}[残業:ざんぎょう]しているのに、/[会社:かいしゃ]からは[一円:いちえん]も[支払われて:しはらわれて:支払う]いません。」', c: ['Tôi: "Tháng nào tôi cũng tăng ca khoảng bốn mươi tiếng', 'vậy mà công ty không trả cho tôi một yên nào."'], t: 'Tôi: "Tháng nào tôi cũng tăng ca khoảng bốn mươi tiếng, vậy mà công ty không trả cho tôi một yên nào."' },
+      { m: '[職員:しょくいん]：「[雇用契約書:こようけいやくしょ]に[残業:ざんぎょう]のことは[書いて:かいて:書く]ありましたか。/[給与明細:きゅうよめいさい]もお[手元:てもと]にありますか。」', c: ['Nhân viên: "Trong hợp đồng lao động có ghi gì về tăng ca không?', 'Anh có giữ phiếu lương không?"'], t: 'Nhân viên: "Trong hợp đồng lao động có ghi gì về tăng ca không? Anh có giữ phiếu lương không?"' },
+    ], [
+      { m: '[私:わたし]：「[固定残業代:こていざんぎょうだい]が[含まれる:ふくまれる:含む]と[書いて:かいて:書く]ありますが、/[実際:じっさい]の[残業:ざんぎょう]はそれを[大幅:おおはば]に[超えて:こえて:超える]います。」', c: ['Tôi: "Hợp đồng ghi đã bao gồm tiền tăng ca cố định', 'nhưng số giờ tăng ca thực tế vượt xa mức đó."'], t: 'Tôi: "Hợp đồng ghi đã bao gồm tiền tăng ca cố định, nhưng số giờ tăng ca thực tế vượt xa mức đó."' },
+      { m: '[職員:しょくいん]：「[固定残業代:こていざんぎょうだい]を[超えた:こえた:超える]{分:ぶん:g261201023706}は、/[別:べつ]に[支払う:しはらう][義務:ぎむ]があります。/[働いた:はたらいた:働く][時間:じかん]の[記録:きろく]はありますか。」', c: ['Nhân viên: "Phần vượt quá tiền tăng ca cố định', 'công ty có nghĩa vụ trả riêng.', 'Anh có ghi chép về thời gian đã làm không?"'], t: 'Nhân viên: "Phần vượt quá tiền tăng ca cố định thì công ty có nghĩa vụ trả riêng. Anh có ghi chép về thời gian đã làm không?"' },
+      { m: '[私:わたし]：「[会社:かいしゃ]のタイムカードは[見られません:みられません:見る]が、/[毎日:まいにち][自分:じぶん]で[手帳:てちょう]にメモしています。」', c: ['Tôi: "Tôi không xem được thẻ chấm công của công ty', 'nhưng mỗi ngày tôi đều tự ghi vào sổ tay."'], t: 'Tôi: "Tôi không xem được thẻ chấm công của công ty, nhưng mỗi ngày tôi đều tự ghi vào sổ tay."' },
+      { m: '[職員:しょくいん]：「それも[立派:りっぱ]な[証拠:しょうこ]になりますよ。/ただ、[請求:せいきゅう]できる[期間:きかん]には[時効:じこう]がありますので、/[早め:はやめ]にご[相談:そうだん]ください。」', c: ['Nhân viên: "Cái đó cũng là bằng chứng đàng hoàng đấy.', 'Có điều thời hạn yêu cầu có thời hiệu', 'nên anh hãy đến tư vấn sớm."'], t: 'Nhân viên: "Cái đó cũng là bằng chứng đàng hoàng đấy. Có điều thời hạn yêu cầu có thời hiệu, nên anh hãy đến tư vấn sớm."' },
+    ], [
+      { m: '[私:わたし]：「[相談:そうだん]したことが、/[会社:かいしゃ]に[伝わって:つたわって:伝わる]しまうことはありませんか。」', c: ['Tôi: "Chuyện tôi đã tư vấn', 'liệu có bị truyền đến tai công ty không?"'], t: 'Tôi: "Chuyện tôi đã tư vấn liệu có bị truyền đến tai công ty không?"' },
+      { m: '[職員:しょくいん]：「[希望:きぼう]されない{限り:かぎり:g261201023704}、/[会社:かいしゃ]にお[名前:なまえ]を[伝える:つたえる]ことはありません。/まずは[資料:しりょう]を[持って:もって:持つ]、[署:しょ]に[来て:きて:来る]ください。」', c: ['Nhân viên: "Chừng nào anh không mong muốn', 'chúng tôi sẽ không báo tên anh cho công ty.', 'Trước hết anh hãy mang tài liệu đến phòng thanh tra."'], t: 'Nhân viên: "Chừng nào anh không muốn thì chúng tôi sẽ không báo tên anh cho công ty. Trước hết anh hãy mang tài liệu đến phòng thanh tra."' },
+    ]],
+  },
+  vocab: {
+    '恐れ入る': ['おそれいる', 'KHỦNG NHẬP', 'xin lỗi, lấy làm ngại (lịch sự)', [['お忙しいところ恐れ入ります。', 'Xin lỗi đã làm phiền lúc anh đang bận.'], ['わざわざ来ていただいて恐れ入ります。', 'Cảm ơn anh đã mất công đến.']]],
+    '残業代': ['ざんぎょうだい', 'TÀN NGHIỆP ĐẠI', 'tiền làm thêm giờ', [['残業代がちゃんと出ているか確認した。', 'Tôi đã kiểm tra xem tiền tăng ca có được trả đủ không.'], ['残業代の計算が間違っている。', 'Cách tính tiền tăng ca bị sai.']]],
+    '具体的': ['ぐたいてき', 'CỤ THỂ ĐÍCH', 'cụ thể', [['具体的な例を挙げてください。', 'Hãy nêu ví dụ cụ thể.'], ['具体的に何が困っていますか。', 'Cụ thể thì bạn đang gặp khó khăn gì?']]],
+    '状況': ['じょうきょう', 'TRẠNG HUỐNG', 'tình hình, hoàn cảnh', [['今の状況を説明します。', 'Tôi xin giải thích tình hình hiện tại.'], ['状況は少しずつ良くなっている。', 'Tình hình đang tốt lên từng chút.']]],
+    '四十時間': ['よんじゅうじかん', 'TỨ THẬP THỜI GIAN', 'bốn mươi tiếng'],
+    '一円': ['いちえん', 'NHẤT VIÊN', 'một yên', [['一円も無駄にしたくない。', 'Tôi không muốn lãng phí dù một yên.'], ['一円玉が足りなくて困った。', 'Thiếu đồng một yên nên khó xử.']]],
+    '支払う': ['しはらう', 'CHI PHẤT', 'thanh toán, chi trả', [['家賃は毎月末までに支払ってください。', 'Hãy trả tiền nhà trước cuối mỗi tháng.'], ['クレジットカードで支払うつもりです。', 'Tôi định thanh toán bằng thẻ tín dụng.']]],
+    '雇用契約書': ['こようけいやくしょ', 'CỔ DỤNG KHẾ ƯỚC THƯ', 'hợp đồng lao động', [['入社のときに雇用契約書にサインした。', 'Lúc vào công ty tôi đã ký hợp đồng lao động.'], ['雇用契約書をなくさないように保管している。', 'Tôi cất kỹ hợp đồng lao động để khỏi mất.']]],
+    '手元': ['てもと', 'THỦ NGUYÊN', 'trong tay, ngay bên mình', [['手元にお金がない。', 'Trong tay tôi không có tiền.'], ['資料をお手元にご用意ください。', 'Xin chuẩn bị tài liệu sẵn bên cạnh.']]],
+    '固定残業代': ['こていざんぎょうだい', 'CỐ ĐỊNH TÀN NGHIỆP ĐẠI', 'tiền tăng ca cố định (đã tính sẵn trong lương)', [['固定残業代が何時間分か確認した。', 'Tôi kiểm tra tiền tăng ca cố định tính cho bao nhiêu giờ.'], ['固定残業代込みの給料だと聞いた。', 'Tôi nghe nói lương đã bao gồm tiền tăng ca cố định.']]],
+    '含む': ['ふくむ', 'HÀM', 'bao gồm', [['料金には税金が含まれています。', 'Giá đã bao gồm thuế.'], ['朝食を含めて一泊一万円だ。', 'Tính cả bữa sáng, một đêm là mười nghìn yên.']]],
+    '大幅': ['おおはば', 'ĐẠI PHÚC', 'đáng kể, rất nhiều', [['物価が大幅に上がった。', 'Giá cả tăng đáng kể.'], ['予定が大幅に遅れている。', 'Kế hoạch đang chậm đi rất nhiều.']]],
+    '超える': ['こえる', 'SIÊU', 'vượt quá', [['気温が三十度を超えた。', 'Nhiệt độ vượt quá ba mươi độ.'], ['予算を超えてしまった。', 'Tôi lỡ vượt quá ngân sách.']]],
+    '記録': ['きろく', 'KÝ LỤC', 'ghi chép, bản ghi', [['毎日の労働時間を記録している。', 'Tôi ghi lại số giờ làm mỗi ngày.'], ['通話の記録が残っている。', 'Bản ghi cuộc gọi vẫn còn.']]],
+    '手帳': ['てちょう', 'THỦ TRƯỚNG', 'sổ tay', [['手帳に予定を書き込む。', 'Tôi ghi lịch hẹn vào sổ tay.'], ['手帳を見れば、日付が分かる。', 'Xem sổ tay là biết ngày.']]],
+    '立派': ['りっぱ', 'LẬP PHÁI', 'đàng hoàng, đáng nể', [['立派な家に住んでいる。', 'Anh ấy sống trong một ngôi nhà đồ sộ.'], ['最後まで頑張って立派だったよ。', 'Cố gắng đến cùng, thật đáng nể.']]],
+    '証拠': ['しょうこ', 'CHỨNG CỨ', 'bằng chứng', [['証拠がないと、信じてもらえない。', 'Không có bằng chứng thì không ai tin.'], ['メールを証拠として保存した。', 'Tôi lưu email làm bằng chứng.']]],
+    '期間': ['きかん', 'KỲ GIAN', 'thời hạn, khoảng thời gian'],
+    '時効': ['じこう', 'THỜI HIỆU', 'thời hiệu', [['借金にも時効がある。', 'Khoản nợ cũng có thời hiệu.'], ['時効になる前に、手続きをしたい。', 'Tôi muốn làm thủ tục trước khi hết thời hiệu.']]],
+    '伝わる': ['つたわる', 'TRUYỀN', 'được truyền đến, lan tới', [['気持ちが相手に伝わった。', 'Tấm lòng đã đến được với đối phương.'], ['うわさが会社中に伝わった。', 'Tin đồn lan khắp công ty.']]],
+    '希望': ['きぼう', 'HY VỌNG', 'nguyện vọng, mong muốn', [['来月から夜勤を希望します。', 'Tôi mong được làm ca đêm từ tháng sau.'], ['希望の日時があれば教えてください。', 'Nếu có ngày giờ mong muốn xin cho biết.']]],
+    '資料': ['しりょう', 'TƯ LIỆU', 'tài liệu', [['会議の資料を配った。', 'Tôi đã phát tài liệu cuộc họp.'], ['必要な資料を持ってきてください。', 'Hãy mang theo các tài liệu cần thiết.']]],
+    '署': ['しょ', 'THỰ', 'sở, đồn (viết tắt của 〜署)', [['署まで来てもらえますか。', 'Anh đến sở giúp được không?'], ['最寄りの署はどこですか。', 'Sở gần nhất ở đâu vậy?']]],
+  },
+  grammar: {
+    g261201023704: { p: '〜ない限り', m: 'chừng nào không…, trừ phi…', n: 'Đi sau thể ない của động từ. Nói: nếu điều kiện đó không xảy ra thì kết quả sẽ không đổi.', ex: [['本人が来ない限り、手続きはできません。', 'Trừ khi đích thân bạn đến, không làm thủ tục được.'], ['練習しない限り、上手にならないよ。', 'Chừng nào không luyện tập thì sẽ không giỏi lên.']] },
+    g261201023705: { p: '〜について', m: 'về…', n: 'Đưa ra đề tài muốn hỏi hay nói. Dùng nhiều khi gọi điện hỏi cơ quan.', ex: [['保険について聞きたいのですが。', 'Tôi muốn hỏi về bảo hiểm.'], ['引っ越しの手続きについて教えてください。', 'Xin hướng dẫn tôi về thủ tục chuyển nhà.']] },
+    g261201023706: { p: '〜た分', m: 'phần đã…', n: 'Động từ thể た + 分: chỉ phần vừa làm hoặc phần vượt. Thường đi với は hoặc を.', ex: [['休んだ分は、後で取り戻します。', 'Phần đã nghỉ tôi sẽ bù lại sau.'], ['使った分だけ払えばいいです。', 'Chỉ cần trả phần mình đã dùng.']] },
+  },
+};
