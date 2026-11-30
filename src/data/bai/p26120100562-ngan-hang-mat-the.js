@@ -10,7 +10,7 @@ export default {
       { m: '[私:わたし]：「はい、/[家:いえ]を[探し:さがし:探す]{たり:g261201005605}、/[駅:えき]に[電話:でんわ]し{たり:g261201005605}しましたが、/ありませんでした。」', c: ['Tôi: "Rồi', 'tôi đã vừa tìm trong nhà', 'vừa gọi điện đến nhà ga', 'nhưng đều không thấy."'], t: 'Tôi: "Rồi, tôi đã tìm trong nhà, gọi điện đến nhà ga nữa, nhưng đều không thấy."' },
     ], [
       { m: '[職員:しょくいん]：「[分かりました:わかりました:分かる]。/では、すぐにカードを[止めます:とめます:止める]。/お[名前:なまえ]と[電話番号:でんわばんごう]を[教えて:おしえて:教える]{ください:g261201005608}。」', c: ['Nhân viên: "Tôi hiểu rồi', 'vậy tôi sẽ khóa thẻ ngay', 'xin quý khách cho biết họ tên và số điện thoại."'], t: 'Nhân viên: "Tôi hiểu rồi. Vậy tôi sẽ khóa thẻ ngay. Xin quý khách cho biết họ tên và số điện thoại."' },
-      { m: '[私:わたし]：「[名前:なまえ]はグエン・ヴァン・ミンで、/[電話番号:でんわばんごう]は、/この[電話:でんわ]の[番号:ばんごう]です。」', c: ['Tôi: "Tên tôi là Nguyen Van Minh', 'còn số điện thoại là số của máy đang gọi này."'], t: 'Tôi: "Tên tôi là Nguyen Van Minh, còn số điện thoại là số của máy đang gọi này."' },
+      { m: '[私:わたし]：「[名前:なまえ]はグエン・ヴァン・ミンで、/[電話番号:でんわばんごう]は、/この[電話:でんわ]の[番号:ばんごう]です。」', c: ['Tôi: "Tên tôi là Nguyen Van Minh', 'còn số điện thoại', 'là số của máy đang gọi này."'], t: 'Tôi: "Tên tôi là Nguyen Van Minh, còn số điện thoại là số của máy đang gọi này."' },
       { m: '[職員:しょくいん]：「カードを[止めました:とめました:止める]。/[新しい:あたらしい]カードは[申し込み:もうしこみ]が[必要:ひつよう]です。」', c: ['Nhân viên: "Tôi đã khóa thẻ rồi', 'thẻ mới thì cần phải đăng ký."'], t: 'Nhân viên: "Tôi đã khóa thẻ rồi. Còn thẻ mới thì cần phải đăng ký."' },
     ], [
       { m: '[私:わたし]：「[新しい:あたらしい]カードが[届く:とどく]まで、/[何日:なんにち]ぐらいかかりますか。」', c: ['Tôi: "Cho đến khi thẻ mới được gửi tới', 'mất khoảng mấy ngày ạ?"'], t: 'Tôi: "Thẻ mới gửi tới mất khoảng mấy ngày ạ?"' },
