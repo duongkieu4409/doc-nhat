@@ -1,0 +1,25 @@
+// Bài đọc. Cú pháp: [chữ:cách đọc:từ gốc]  {ngữ pháp:cách đọc:mã}  / = ranh giới cụm
+export const PASSAGES=[{
+ id:'p1',lv:'N2',diff:'Khó',title:'私のふるさと',vt:'Quê hương tôi',genre:'Giới thiệu quê hương',
+ paras:[[
+  {m:'[私:わたし]の[地元:じもと]は、/[山:やま]に[囲まれた:かこまれた:囲む]/[小さな:ちいさな][盆地:ぼんち]の[町:まち]です。',c:['Quê tôi','bốn bề là núi','là một thị trấn nhỏ nằm trong lòng chảo'],t:'Quê tôi là một thị trấn nhỏ nằm gọn trong lòng chảo, bốn bề là núi.'},
+  {m:'[夏:なつ]は[蒸し暑い:むしあつい]{うえに:g1}/[冬:ふゆ]は[氷点下:ひょうてんか]まで[冷え込む:ひえこむ]ので、/[寒暖差:かんだんさ]が[激しい:はげしい]ことで[知られています:しられています:知られる]。',c:['Hè đã oi nồng','đông lại rét xuống dưới không độ, nên','nơi đây nổi tiếng vì chênh lệch nhiệt độ rất lớn'],t:'Hè ở đây đã oi nồng, đông lại rét xuống dưới không độ, nên vùng này vốn nổi tiếng vì chênh lệch nhiệt độ rất lớn.'},
+  {m:'その[気候:きこう]のおかげで/[果物:くだもの]が[甘く:あまく:甘い][育つ:そだつ]と[言われていて:いわれていて:言う]、/[特に:とくに]ぶどうと[桃:もも]は[町:まち]の[自慢:じまん]です。',c:['Nhờ khí hậu ấy','người ta bảo trái cây ở đây ngọt hơn hẳn','nhất là nho và đào, niềm tự hào của thị trấn'],t:'Người ta bảo chính nhờ khí hậu ấy mà trái cây ở đây ngọt hơn hẳn, trong đó nho và đào là niềm tự hào của cả thị trấn.'},
+  {m:'[収穫:しゅうかく]の[時期:じき]になると、/[県外:けんがい]からわざわざ[買い:かい:買う]に[来る:くる][お客さん:おきゃくさん]で、/[直売所:ちょくばいじょ]はいつも[賑わっています:にぎわっています:賑わう]。',c:['Mỗi mùa thu hoạch','khách từ tỉnh khác cất công tìm về mua','các quầy nông sản bán tận vườn lúc nào cũng đông nghịt'],t:'Mỗi mùa thu hoạch, các quầy nông sản bán tận vườn lúc nào cũng đông nghịt khách từ tỉnh khác cất công tìm về mua.'}
+ ],[
+  {m:'とはいえ、/ここ[十年:じゅうねん]ほどで/[若い:わかい][人:ひと]がどんどん[都会:とかい]に[出ていってしまい:でていってしまい:出ていく]、/[過疎化:かそか]が[深刻:しんこく]になってきました。',c:['Dẫu vậy','chừng mười năm trở lại đây','lớp trẻ lần lượt rời quê lên thành phố','tình trạng vắng người ngày càng trầm trọng'],t:'Dẫu vậy, chừng mười năm trở lại đây, lớp trẻ lần lượt rời quê lên thành phố, khiến tình trạng làng quê vắng người ngày càng trầm trọng.'},
+  {m:'[実家:じっか]の[近所:きんじょ]でも、/[跡を継ぐ:あとをつぐ][人:ひと]がいなくて/[畑:はたけ]を[手放す:てばなす]/[農家:のうか]が/[少なくありません:すくなくありません:少ない]。',c:['Ngay quanh nhà bố mẹ tôi','vì không có người nối nghiệp','đành bỏ ruộng vườn','hộ nông dân','không phải là ít'],t:'Ngay quanh nhà bố mẹ tôi cũng không ít hộ nông dân đành bỏ ruộng vườn vì không có người nối nghiệp.'},
+  {m:'[空き家:あきや]も[年々:ねんねん][増えていて:ふえていて:増える]、/シャッターの[閉まった:しまった:閉まる][商店街:しょうてんがい]を[通る:とおる]{たびに:g2}/[寂しく:さびしく:寂しい]なります。',c:['Nhà bỏ hoang cũng mỗi năm một nhiều','mỗi lần đi qua dãy phố buôn bán cửa cuốn đóng im lìm','lòng tôi lại chùng xuống'],t:'Nhà bỏ hoang cũng mỗi năm một nhiều, mỗi lần đi qua dãy phố buôn bán cửa cuốn đóng im lìm, lòng tôi lại chùng xuống.'},
+  {m:'ただ[最近:さいきん]は、/[町:まち]が[空き家:あきや]を[安く:やすく:安い][貸し出したり:かしだしたり:貸し出す]、/[移住者:いじゅうしゃ]に[補助金:ほじょきん]を[出したり:だしたり:出す]と、/いろいろ[工夫:くふう]しているようです。',c:['Tuy nhiên gần đây','thị trấn cho thuê lại nhà bỏ hoang với giá rẻ','trợ cấp cho người chuyển về sinh sống','có vẻ đã tìm nhiều cách xoay xở'],t:'Tuy nhiên gần đây, có vẻ thị trấn đã tìm nhiều cách xoay xở, chẳng hạn cho thuê lại nhà bỏ hoang với giá rẻ hay trợ cấp cho người chuyển về sinh sống.'},
+  {m:'その{甲斐あって:かいあって:g3}、/[子育て:こそだて][世代:せだい]の[家族:かぞく]が[何組:なんくみ]か[引っ越してきた:ひっこしてきた:引っ越す]と、/[母:はは]が[電話:でんわ]で[嬉しそう:うれしそう:嬉しい]に[話していました:はなしていました:話す]。',c:['Nhờ những nỗ lực ấy','đã có vài gia đình trẻ đang nuôi con nhỏ chuyển về','mẹ tôi gọi điện kể, giọng đầy phấn khởi'],t:'Mẹ tôi gọi điện, giọng đầy phấn khởi, kể rằng nhờ những nỗ lực ấy mà đã có vài gia đình trẻ đang nuôi con nhỏ chuyển về đây.'}
+ ],[
+  {m:'[正直:しょうじき]、/[子ども:こども]の[頃:ころ]は/[何もない:なにもない][田舎:いなか]が[退屈:たいくつ]で、/[早く:はやく:早い][出ていき:でていき:出ていく]たくて{仕方がなかった:しかたがなかった:g4}んです。',c:['Thú thật','hồi nhỏ','tôi thấy làng quê chẳng có gì này tẻ nhạt vô cùng','chỉ mong sớm được rời đi'],t:'Thú thật, hồi nhỏ tôi thấy cái làng quê chẳng có gì này tẻ nhạt vô cùng, chỉ mong sớm được rời đi.'},
+  {m:'でも[東京:とうきょう]で[暮らして:くらして:暮らす]{みて初めて:みてはじめて:g5}、/[水:みず]や[空気:くうき]がおいしいのは/[当たり前:あたりまえ]じゃないと/[気づかされました:きづかされました:気づく]。',c:['Vậy mà phải sống ở Tokyo rồi','nước ngon, không khí trong lành','đâu phải là điều hiển nhiên','tôi mới vỡ lẽ'],t:'Vậy mà phải đến khi sống ở Tokyo, tôi mới vỡ lẽ rằng nước ngon, không khí trong lành đâu phải là điều hiển nhiên.'},
+  {m:'[今:いま]では[帰省:きせい]する{たびに:g2}、/[満員電車:まんいんでんしゃ]から[解放されて:かいほうされて:解放]/[肩の力が抜ける:かたのちからがぬける]のを[感じます:かんじます:感じる]。',c:['Giờ đây, mỗi lần về quê','rời xa những chuyến tàu chen chúc','tôi lại thấy cả người nhẹ nhõm hẳn'],t:'Giờ đây, mỗi lần về quê, rời xa những chuyến tàu chen chúc, tôi lại thấy cả người nhẹ nhõm hẳn.'},
+  {m:'いつかは[地元:じもと]に[戻って:もどって:戻る]、/[町:まち]の[魅力:みりょく]をもっと[発信:はっしん]する[仕事:しごと]が/{できたらいいな:g6}と[思っています:おもっています:思う]。',c:['Một ngày nào đó trở về quê','làm công việc đưa nét đẹp của thị trấn đến với nhiều người hơn','tôi mong là được như vậy'],t:'Tôi mong một ngày nào đó sẽ trở về quê, làm công việc đưa nét đẹp của thị trấn đến với nhiều người hơn.'},
+  {m:'もし[近く:ちかく]に[来る:くる]ことがあったら、/ぜひ[一度:いちど][立ち寄って:たちよって:立ち寄る]みてください。',c:['Nếu có dịp đến gần đây','mời bạn nhất định ghé thăm một lần'],t:'Nếu có dịp đi ngang vùng này, mời bạn nhất định ghé thăm một lần.'}
+ ]]
+}];
+
+// Bài sắp có (chỉ hiện tên)
+export const SOON = { N2: {}, N1: {} };

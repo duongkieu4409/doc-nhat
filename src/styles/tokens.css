@@ -1,0 +1,68 @@
+/* Biến màu Lucian (--ux-*) trỏ sang 3 chủ đề của web.
+   data-palette: washi | mono | night · data-theme: light | dark (JS tự đặt theo cài đặt) */
+:root{
+  color-scheme:light;
+  --f-ui:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-jp:'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif;
+  --ux-ease:cubic-bezier(.2,.8,.2,1);
+  --ux-spring:cubic-bezier(.34,1.45,.64,1);
+  /* Sổ giấy washi, sáng (mặc định) */
+  --ux-page:#ECEEEA; --ux-surface:#FAFAF7; --ux-surface-2:#F1F2EE; --ux-surface-3:#E2E5DF;
+  --ux-ink:#1C2330; --ux-ink-2:#4A5363; --ux-ink-3:#737B88;
+  --ux-line:rgba(28,35,48,.09); --ux-line-2:rgba(28,35,48,.17);
+  --ux-accent:#2E4D84; --ux-accent-2:#4B6FA8; --ux-accent-soft:rgba(46,77,132,.11); --ux-accent-ink:#FFFFFF;
+  --ux-mint:#2F7D5B; --ux-warn:#B8741A; --ux-danger:#B23A3A;
+  --ux-shadow:rgba(28,35,48,.10); --ux-shadow-strong:rgba(28,35,48,.26);
+  --ux-grad:var(--ux-accent);
+  --hl:#FFE14D; --hl-ink:#1C2330; --hl-done:#E7E1BC; --star:#B98200;
+}
+:root[data-palette="washi"][data-theme="dark"]{
+  color-scheme:dark;
+  --ux-page:#111419; --ux-surface:#191D24; --ux-surface-2:#20252E; --ux-surface-3:#2A303A;
+  --ux-ink:#E6E8EC; --ux-ink-2:rgba(230,232,236,.72); --ux-ink-3:rgba(230,232,236,.48);
+  --ux-line:rgba(255,255,255,.08); --ux-line-2:rgba(255,255,255,.16);
+  --ux-accent:#93B2EA; --ux-accent-2:#B5CAF0; --ux-accent-soft:rgba(147,178,234,.15); --ux-accent-ink:#111419;
+  --ux-mint:#7FD3AE; --ux-warn:#F0B35E; --ux-danger:#F08C80;
+  --ux-shadow:rgba(0,0,0,.4); --ux-shadow-strong:rgba(0,0,0,.65);
+  --hl:#E3C63A; --hl-ink:#111419; --hl-done:#47432C; --star:#F0BD3A;
+}
+/* Trắng đen tối giản, điểm nhấn xanh rêu */
+:root[data-palette="mono"][data-theme="light"]{
+  --ux-page:#F5F5F3; --ux-surface:#FFFFFF; --ux-surface-2:#F3F3F1; --ux-surface-3:#E6E6E3;
+  --ux-ink:#141414; --ux-ink-2:#474747; --ux-ink-3:#767676;
+  --ux-line:rgba(0,0,0,.08); --ux-line-2:rgba(0,0,0,.16);
+  --ux-accent:#3D5A40; --ux-accent-2:#5B7A5E; --ux-accent-soft:rgba(61,90,64,.1); --ux-accent-ink:#FFFFFF;
+  --hl:#FFE65C; --hl-ink:#141414; --hl-done:#ECE7C8; --star:#A87C00;
+}
+:root[data-palette="mono"][data-theme="dark"]{
+  color-scheme:dark;
+  --ux-page:#0D0D0D; --ux-surface:#171717; --ux-surface-2:#1F1F1F; --ux-surface-3:#2A2A2A;
+  --ux-ink:#EDEDED; --ux-ink-2:rgba(237,237,237,.72); --ux-ink-3:rgba(237,237,237,.48);
+  --ux-line:rgba(255,255,255,.08); --ux-line-2:rgba(255,255,255,.16);
+  --ux-accent:#A7C9AA; --ux-accent-2:#C2DCC4; --ux-accent-soft:rgba(167,201,170,.14); --ux-accent-ink:#0D0D0D;
+  --ux-mint:#A7C9AA; --ux-warn:#F0B35E; --ux-danger:#F08C80;
+  --ux-shadow:rgba(0,0,0,.45); --ux-shadow-strong:rgba(0,0,0,.7);
+  --hl:#E5CB45; --hl-ink:#0D0D0D; --hl-done:#47442E; --star:#F0BD3A;
+}
+/* Đọc đêm: luôn tối, nâu than ấm, chữ màu kem */
+:root[data-palette="night"]{
+  color-scheme:dark;
+  --ux-page:#1B1713; --ux-surface:#241F1A; --ux-surface-2:#2C2620; --ux-surface-3:#383028;
+  --ux-ink:#EDE3D3; --ux-ink-2:rgba(237,227,211,.74); --ux-ink-3:rgba(237,227,211,.5);
+  --ux-line:rgba(237,227,211,.09); --ux-line-2:rgba(237,227,211,.18);
+  --ux-accent:#D9A55B; --ux-accent-2:#E8BF85; --ux-accent-soft:rgba(217,165,91,.15); --ux-accent-ink:#1B1713;
+  --ux-mint:#A9C98F; --ux-warn:#E8A55B; --ux-danger:#E58E7C;
+  --ux-shadow:rgba(0,0,0,.45); --ux-shadow-strong:rgba(0,0,0,.7);
+  --hl:#C9A93A; --hl-ink:#1B1713; --hl-done:#4A3F27; --star:#E8B640;
+}
+
+/* Quy tắc nền của Lucian · MIT License (c) 2026 Seokwoooo */
+.ux,.ux *,.ux *::before,.ux *::after{box-sizing:border-box}
+.ux{font-family:var(--f-ui);color:var(--ux-ink);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;-webkit-tap-highlight-color:transparent;overflow-wrap:break-word}
+:where(.ux) :is(button,input,textarea,select){font:inherit;color:inherit}
+:where(.ux) button{cursor:pointer}
+.ux :focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
+.ux [hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){
+  .ux,.ux *,.ux *::before,.ux *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}

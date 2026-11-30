@@ -1,0 +1,590 @@
+<title>Đọc Nhật Mỗi Ngày</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Zen+Old+Mincho:wght@400;600;700&display=swap">
+<style>
+/* Layout: one narrow reading column like a pocket book, bottom tab bar, bottom sheets for lookups */
+:root{
+  --bg:#eef0ec; --paper:#fafaf7; --ink:#1c2330; --muted:#677080; --line:#d9ddd6;
+  --ai:#2e4d84; --ai-soft:#e1e8f3; --hl:#ffe14d; --hl-ink:#1c2330; --hl-done:#e9e3bd;
+  --star:#c98a00; --danger:#a5402f;
+  --f-jp:'Zen Old Mincho','Hiragino Mincho ProN','Yu Mincho',serif;
+  --f-ui:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --nav-h:62px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12151b; --paper:#1a1e26; --ink:#e6e8ec; --muted:#98a0ad; --line:#2b313c;
+  --ai:#93b2ea; --ai-soft:#243049; --hl:#e3c63a; --hl-ink:#12151b; --hl-done:#45412b;
+  --star:#f0bd3a; --danger:#e08a78; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --paper:#1a1e26; --ink:#e6e8ec; --muted:#98a0ad; --line:#2b313c;
+  --ai:#93b2ea; --ai-soft:#243049; --hl:#e3c63a; --hl-ink:#12151b; --hl-done:#45412b;
+  --star:#f0bd3a; --danger:#e08a78; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.55;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--ai);outline-offset:2px;border-radius:6px}
+::selection{background:var(--ai-soft)}
+ruby rt{font-size:.5em;color:var(--muted);font-family:var(--f-ui);letter-spacing:.02em}
+[lang="ja"]{font-family:var(--f-jp)}
+
+.app{max-width:600px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 24px)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-block:14px 10px;border-bottom:1px solid var(--line)}
+.top h2{margin:0;font-size:1.05rem;font-weight:700}
+.top small{color:var(--muted);font-size:.75rem;text-align:right}
+
+/* Library */
+.seg{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;margin-block:16px 4px}
+.seg button{padding:6px 18px;border-radius:999px;font-weight:600;color:var(--muted);font-size:.9rem}
+.seg button[aria-pressed="true"]{background:var(--ai);color:var(--paper)}
+.grp{margin-top:18px}
+.grp h3{margin:0 0 8px;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.pcard{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.pcard + .pcard{margin-top:8px}
+.pcard .jp{font-size:1.15rem;font-weight:600;display:block}
+.pcard .vn{color:var(--muted);font-size:.82rem}
+.pcard .tag{font-size:.72rem;color:var(--ai);background:var(--ai-soft);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.pcard[disabled]{opacity:.5;cursor:default}
+.pcard[disabled] .tag{color:var(--muted);background:transparent;border:1px dashed var(--line)}
+
+/* Reader */
+.back{color:var(--ai);font-weight:600;padding:12px 0 0}
+.pmeta{margin-top:14px;font-size:.78rem;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+.pmeta span{border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.ptitle{font-size:1.9rem;margin:10px 0 2px;font-weight:700;line-height:1.3}
+.psub{margin:0;color:var(--muted)}
+#text{margin-top:20px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 18px;font-size:1.22rem;line-height:2.15;letter-spacing:.02em}
+#text p{margin:0;text-indent:1em}
+#text p + p{margin-top:1.1em}
+#text .w{cursor:pointer;border-radius:3px}
+#text .w:active{background:var(--ai-soft)}
+#text .starred{text-decoration:underline;text-decoration-color:var(--ai);text-decoration-thickness:2px;text-underline-offset:6px}
+#text .gr{cursor:pointer;text-decoration:underline dashed;text-decoration-color:var(--star);text-underline-offset:6px;text-decoration-thickness:1.5px}
+#text .hl{background:linear-gradient(transparent 18%,var(--hl) 18%,var(--hl) 86%,transparent 86%);color:var(--hl-ink)}
+#text .hl-done{background:linear-gradient(transparent 18%,var(--hl-done) 18%,var(--hl-done) 86%,transparent 86%)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.78rem;color:var(--muted);margin-top:12px}
+.legend i{font-style:normal;padding:0 4px}
+.lg-hl{background:linear-gradient(transparent 18%,var(--hl) 18%,var(--hl) 86%,transparent 86%);color:var(--hl-ink)}
+.lg-st{text-decoration:underline;text-decoration-color:var(--ai);text-decoration-thickness:2px;text-underline-offset:4px}
+.lg-gr{text-decoration:underline dashed;text-decoration-color:var(--star);text-underline-offset:4px}
+
+/* Lists */
+.toolbar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--ai);color:var(--paper);font-weight:600;padding:9px 14px;border-radius:10px;font-size:.88rem}
+.btn.ghost{background:transparent;color:var(--ai);border:1px solid var(--line)}
+.btn.warn{background:transparent;color:var(--danger);border:1px solid var(--line)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.82rem;color:var(--muted);background:var(--paper)}
+.chip[aria-pressed="true"]{border-color:var(--ai);color:var(--ai);background:var(--ai-soft);font-weight:600}
+.list{list-style:none;margin:14px 0 0;padding:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.item + .item{border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 16px;min-height:56px}
+.row ruby{font-size:1.35rem;font-family:var(--f-jp);font-weight:600;flex:none}
+.row .m{flex:1;min-width:0;color:var(--ink)}
+.row .chev{color:var(--muted);transition:transform .2s}
+.item.open .chev{transform:rotate(90deg)}
+.det{padding:0 16px 16px}
+.hv{margin:0;font-size:.82rem;color:var(--muted);letter-spacing:.03em}
+.ex{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.ex li{border-left:2px solid var(--ai-soft);padding-left:10px;display:grid}
+.ex li span:first-child{font-size:1.05rem}
+.ex li span:last-child{color:var(--muted);font-size:.85rem}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.muted{color:var(--muted)}
+.src{font-size:.78rem;color:var(--muted);margin:10px 0 0}
+.hrow{display:block;width:100%;text-align:left;padding:14px 16px}
+.hrow .hjp{font-size:1.15rem;line-height:1.9}
+.hrow mark,.ctx mark{background:linear-gradient(transparent 18%,var(--hl) 18%,var(--hl) 86%,transparent 86%);color:var(--hl-ink)}
+.hrow .hm{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
+.ctx{font-size:1rem;line-height:2;background:var(--bg);border-radius:10px;padding:10px 12px;margin:8px 0 0}
+.lbl{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;margin:12px 0 0}
+.grow{display:flex;align-items:center;gap:10px;padding:12px 16px}
+.grow .gx{flex:1;min-width:0;text-align:left}
+.grow .gp{font-family:var(--f-jp);font-size:1.15rem;font-weight:600;display:block}
+.grow .gm{color:var(--muted);font-size:.85rem}
+.starbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:1.2rem;color:var(--muted);flex:none}
+.starbtn.on{color:var(--star)}
+.empty{text-align:center;color:var(--muted);padding:36px 16px;background:var(--paper);border:1px dashed var(--line);border-radius:14px;margin-top:14px}
+
+/* Bottom nav */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+nav.tabs .in{max-width:600px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);height:var(--nav-h)}
+nav.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:.68rem;color:var(--muted);position:relative}
+nav.tabs button svg{width:22px;height:22px}
+nav.tabs button[aria-current="page"]{color:var(--ai);font-weight:600}
+nav.tabs .badge{position:absolute;top:7px;left:calc(50% + 6px);background:var(--ai);color:var(--paper);font-size:.6rem;min-width:16px;height:16px;border-radius:8px;display:grid;place-items:center;padding:0 4px}
+
+/* Bottom sheet */
+.sheet{position:fixed;left:0;right:0;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px));z-index:30;display:flex;justify-content:center;pointer-events:none;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+.sheet .card{pointer-events:auto;width:100%;max-width:580px;max-height:58vh;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:16px 16px 12px 12px;box-shadow:0 -8px 30px rgba(0,0,0,.14);padding:16px 18px 18px;transform:translateY(0);transition:transform .22s ease}
+.sheet[hidden]{display:none}
+.sh-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kick{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.x{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--muted);font-size:1.1rem}
+.w-big{font-size:2.2rem;font-weight:700;margin:6px 0 4px}
+.w-big rt{font-size:.38em}
+.mean{font-size:1.05rem;margin:6px 0 0}
+.sel-jp{font-size:1.25rem;line-height:1.8;margin:6px 0 0}
+.sel-read{color:var(--ai);margin:4px 0 0;font-size:1rem}
+.sel-full{color:var(--muted);font-size:.85rem;margin:8px 0 0}
+details{margin-top:10px}
+summary{color:var(--ai);font-weight:600;font-size:.88rem;cursor:pointer}
+
+/* Flashcards */
+.fc{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;padding-top:calc(env(safe-area-inset-top,0px) + 12px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 16px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.fc[hidden]{display:none}
+.fc-top{display:flex;justify-content:space-between;align-items:center;max-width:560px;width:100%;margin:0 auto}
+.fc-prog{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9rem}
+.fc-stage{flex:1;display:grid;place-items:center;perspective:1200px;max-width:560px;width:100%;margin:12px auto}
+.flip{position:relative;width:100%;height:min(62vh,460px);transform-style:preserve-3d;transition:transform .45s ease;cursor:pointer}
+.flip.on{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px 22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:auto}
+.face.back{transform:rotateY(180deg);justify-content:flex-start;text-align:left;align-items:stretch}
+.face .big{font-size:3rem;font-weight:700}
+.face .mid{font-size:1.5rem;line-height:1.8}
+.face .hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:.78rem;color:var(--muted)}
+.fc-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px;width:100%;margin:0 auto}
+.fc-btns button{padding:14px;border-radius:12px;font-weight:700;border:1px solid var(--line);background:var(--paper)}
+.fc-btns .yes{background:var(--ai);color:var(--paper);border-color:var(--ai)}
+.fc-nav{display:flex;justify-content:space-between;max-width:560px;width:100%;margin:10px auto 0}
+.fc-nav button{color:var(--ai);font-weight:600;padding:8px 6px}
+.fc-nav button[disabled]{color:var(--muted);opacity:.5;cursor:default}
+.fc-sum{text-align:center}
+.fc-sum .num{font-size:2.4rem;font-weight:700;font-variant-numeric:tabular-nums}
+
+.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 14px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:.85rem;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.note{font-size:.78rem;color:var(--muted);margin-top:16px;line-height:1.5}
+@media (prefers-reduced-motion:reduce){.flip,.sheet .card,.toast,.row .chev{transition:none}}
+</style>
+
+<div class="app">
+  <header class="top"><h2 id="ttl">Đọc bài</h2><small>Bản mô phỏng · dữ liệu lưu trên máy này</small></header>
+  <main id="view"></main>
+</div>
+
+<div class="sheet" id="sheet" hidden><div class="card" id="sheetCard" role="dialog" aria-live="polite"></div></div>
+<div class="fc" id="fc" hidden></div>
+<div class="toast" id="toast"></div>
+
+<nav class="tabs" aria-label="Các tab"><div class="in">
+  <button data-tab="read" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></svg>Đọc</button>
+  <button data-tab="words"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z"/></svg>★ Từ<span class="badge" id="bW"></span></button>
+  <button data-tab="sents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.5 4.5l5 5L10 19H5v-5z"/><path d="M4 21h16"/></svg>★ Câu<span class="badge" id="bH"></span></button>
+  <button data-tab="gram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5h14M5 10h14M5 15h9M5 20h6"/></svg>Ngữ pháp</button>
+  <button data-tab="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Đã thuộc</button>
+</div></nav>
+
+<script>
+/* ---------- Từ điển (soạn sẵn) ---------- */
+const VRAW = {
+'私':['わたし','TƯ','tôi'],
+'地元':['じもと','ĐỊA NGUYÊN','quê nhà, nơi mình lớn lên',[['地元の友達とは今でもよく飲みに行く。','Đến giờ tôi vẫn hay đi nhậu với bạn ở quê.'],['地元の人しか知らない店に連れて行ってもらった。','Được dẫn tới quán mà chỉ dân địa phương mới biết.']]],
+'山':['やま','SƠN','núi'],
+'囲む':['かこむ','VI','bao quanh, quây quanh',[['家族みんなで鍋を囲んだ。','Cả nhà quây quần bên nồi lẩu.'],['周りをビルに囲まれていて、日当たりが悪い。','Xung quanh toàn nhà cao tầng nên thiếu nắng.']]],
+'小さな':['ちいさな','TIỂU','nhỏ'],
+'盆地':['ぼんち','BỒN ĐỊA','vùng lòng chảo (đất trũng giữa núi)',[['京都は盆地だから、夏は本当に暑い。','Kyoto là lòng chảo nên mùa hè nóng thật sự.'],['盆地の朝は霧が出やすい。','Sáng sớm ở vùng lòng chảo hay có sương mù.']]],
+'町':['まち','ĐINH','thị trấn, phố'],
+'夏':['なつ','HẠ','mùa hè'],
+'冬':['ふゆ','ĐÔNG','mùa đông'],
+'蒸し暑い':['むしあつい','CHƯNG THỬ','oi bức, nóng ẩm',[['今日はやけに蒸し暑いね。','Hôm nay oi bức ghê nhỉ.'],['蒸し暑くて夜なかなか眠れない。','Nóng hầm hập, đêm mãi không ngủ được.']]],
+'氷点下':['ひょうてんか','BĂNG ĐIỂM HẠ','dưới 0 độ',[['明日の朝は氷点下になるらしいよ。','Nghe nói sáng mai xuống dưới 0 độ đấy.'],['氷点下の日は道が凍るから気をつけて。','Hôm nào âm độ đường đóng băng, cẩn thận nhé.']]],
+'冷え込む':['ひえこむ','LÃNH NHẬP','trở lạnh, lạnh buốt',[['夜は急に冷え込むから、上着持っていきな。','Tối trời lạnh hẳn, mang áo khoác theo đi.'],['今朝はだいぶ冷え込んだね。','Sáng nay lạnh hẳn nhỉ.']]],
+'寒暖差':['かんだんさ','HÀN NOÃN SAI','chênh lệch nóng lạnh',[['寒暖差が激しくて、風邪ひいちゃった。','Nhiệt độ thất thường quá nên tôi bị cảm.'],['この時期は寒暖差があるから、何着ればいいか困る。','Mùa này nóng lạnh thất thường, chẳng biết mặc gì.']]],
+'激しい':['はげしい','KHÍCH','dữ dội, mạnh',[['昨日の夜は雨が激しかったね。','Mưa tối qua to ghê.'],['彼は好き嫌いが激しい。','Anh ta yêu ghét rất rõ ràng.']]],
+'知られる':['しられる','TRI','được biết đến, nổi tiếng',[['この店はラーメンがおいしいことで知られている。','Quán này nổi tiếng mì ramen ngon.'],['あまり知られてないけど、いい場所だよ。','Không nhiều người biết nhưng là chỗ hay lắm.']]],
+'気候':['きこう','KHÍ HẬU','khí hậu',[['日本の気候にはもう慣れた？','Quen khí hậu Nhật chưa?'],['気候が穏やかで住みやすい町だ。','Thị trấn khí hậu ôn hoà, dễ sống.']]],
+'果物':['くだもの','QUẢ VẬT','trái cây',[['日本の果物って高いよね。','Trái cây ở Nhật đắt nhỉ.'],['果物はたいてい朝に食べる。','Tôi thường ăn trái cây buổi sáng.']]],
+'甘い':['あまい','CAM','ngọt'],
+'育つ':['そだつ','DỤC','lớn lên, phát triển',[['大阪で生まれて、東京で育った。','Sinh ở Osaka, lớn lên ở Tokyo.'],['ベランダのトマトがよく育ってる。','Cà chua ngoài ban công lớn tốt lắm.']]],
+'言う':['いう','NGÔN','nói'],
+'特に':['とくに','ĐẶC','đặc biệt là, nhất là',[['特に予定はないよ。','Tôi chẳng có kế hoạch gì đặc biệt.'],['日本料理は何でも好きだけど、特に寿司が好き。','Món Nhật gì cũng thích, nhất là sushi.']]],
+'桃':['もも','ĐÀO','quả đào',[['桃は皮をむいてから食べてね。','Gọt vỏ đào rồi hãy ăn nhé.'],['夏になると実家から桃が届く。','Cứ hè là nhà gửi đào lên.']]],
+'自慢':['じまん','TỰ MẠN','niềm tự hào; khoe khoang',[['彼はいつも子どもの自慢ばかりしてる。','Anh ấy lúc nào cũng khoe con.'],['自慢じゃないけど、料理は得意なんだ。','Không phải khoe chứ tôi nấu ăn giỏi lắm.']]],
+'収穫':['しゅうかく','THU HOẠCH','thu hoạch; thành quả',[['今年は米の収穫が少なかったらしい。','Nghe nói năm nay thu hoạch lúa kém.'],['今日の会議は収穫があったね。','Cuộc họp hôm nay có thu hoạch đấy.']]],
+'時期':['じき','THỜI KỲ','thời điểm, mùa',[['この時期はどこも混んでるよ。','Mùa này đâu cũng đông.'],['引っ越しの時期はまだ決めてない。','Chưa quyết thời điểm chuyển nhà.']]],
+'県外':['けんがい','HUYỆN NGOẠI','ngoài tỉnh, tỉnh khác',[['県外から来た人には分かりにくい道だ。','Đường này người tỉnh khác khó tìm.'],['大学は県外に行くつもり。','Tôi định học đại học ở tỉnh khác.']]],
+'買う':['かう','MÃI','mua'],
+'来る':['くる','LAI','đến'],
+'お客さん':['おきゃくさん','KHÁCH','khách',[['今日はお客さんが来るから、部屋片付けて。','Hôm nay có khách, dọn phòng đi.'],['週末はお客さんが多くて忙しい。','Cuối tuần đông khách, bận lắm.']]],
+'直売所':['ちょくばいじょ','TRỰC MẠI SỞ','quầy bán tận vườn (nông sản bán thẳng)',[['直売所の野菜は安くて新鮮だよ。','Rau ở quầy bán tận vườn rẻ mà tươi.'],['道の駅の直売所に寄っていこう。','Ghé quầy nông sản ở trạm dừng chân đi.']]],
+'賑わう':['にぎわう','CHẨN','tấp nập, đông vui',[['週末の駅前はいつも人で賑わってる。','Trước ga cuối tuần lúc nào cũng tấp nập.'],['お祭りで町が賑わってたね。','Thị trấn rộn ràng vì lễ hội nhỉ.']]],
+'十年':['じゅうねん','THẬP NIÊN','mười năm'],
+'若い':['わかい','NHƯỢC','trẻ'],
+'人':['ひと','NHÂN','người'],
+'都会':['とかい','ĐÔ HỘI','thành phố lớn',[['都会の生活はやっぱり便利だ。','Sống ở thành phố đúng là tiện.'],['都会に疲れて田舎に引っ越した。','Mệt với thành phố nên chuyển về quê.']]],
+'出ていく':['でていく','XUẤT','đi ra, rời đi',[['怒って部屋を出ていっちゃった。','Nổi giận bỏ ra khỏi phòng luôn.'],['来月この家を出ていくことになった。','Tháng sau tôi phải dọn khỏi nhà này.']]],
+'過疎化':['かそか','QUÁ SƠ HOÁ','dân cư thưa dần (người bỏ đi)',[['田舎では過疎化が進んでる。','Ở nông thôn dân cư ngày càng thưa.'],['過疎化でバスの本数が減った。','Dân thưa nên số chuyến xe buýt giảm.']]],
+'深刻':['しんこく','THÂM KHẮC','nghiêm trọng',[['そんなに深刻な顔しないでよ。','Đừng làm mặt nghiêm trọng thế.'],['人手不足が深刻だ。','Thiếu người làm nghiêm trọng lắm.']]],
+'実家':['じっか','THỰC GIA','nhà bố mẹ, nhà gốc',[['正月は実家に帰る？','Tết có về nhà bố mẹ không?'],['実家から米が送られてきた。','Nhà gửi gạo lên.']]],
+'近所':['きんじょ','CẬN SỞ','hàng xóm, quanh nhà',[['近所にいいパン屋ができた。','Gần nhà mới mở tiệm bánh mì ngon.'],['近所の人に挨拶しといたほうがいいよ。','Nên chào hỏi hàng xóm trước đi.']]],
+'跡を継ぐ':['あとをつぐ','TÍCH KẾ','nối nghiệp',[['父の店の跡を継ぐつもりはない。','Tôi không định nối nghiệp cửa hàng của bố.'],['長男が家業の跡を継いだ。','Con trưởng nối nghiệp gia đình.']]],
+'畑':['はたけ','chữ do người Nhật tạo, không có âm Hán Việt','ruộng, vườn trồng rau (không phải ruộng lúa)',[['祖父は畑で野菜を作ってる。','Ông tôi trồng rau ngoài vườn.'],['週末は畑仕事を手伝ってる。','Cuối tuần tôi phụ việc đồng áng.']]],
+'手放す':['てばなす','THỦ PHÓNG','buông bỏ, bán đi',[['車を手放してから、ずっと自転車生活だ。','Bán xe rồi nên giờ toàn đi xe đạp.'],['思い出のある家を手放すのはつらい。','Bán căn nhà nhiều kỷ niệm thật buồn.']]],
+'農家':['のうか','NÔNG GIA','nhà nông',[['妻の実家は農家なんだ。','Nhà vợ tôi làm nông.'],['農家さんから直接お米を買ってる。','Tôi mua gạo trực tiếp từ nhà nông.']]],
+'少ない':['すくない','THIỂU','ít'],
+'空き家':['あきや','KHÔNG GIA','nhà bỏ trống',[['隣はずっと空き家なんだ。','Nhà bên cạnh bỏ trống lâu rồi.'],['空き家を直してカフェにした人がいる。','Có người sửa nhà bỏ trống thành quán cà phê.']]],
+'年々':['ねんねん','NIÊN NIÊN','năm qua năm, từng năm',[['年々、夏が暑くなってる気がする。','Cứ thấy mùa hè năm sau nóng hơn năm trước.'],['物価が年々上がってる。','Giá cả tăng theo từng năm.']]],
+'増える':['ふえる','TĂNG','tăng lên',[['最近、体重が増えちゃった。','Dạo này tăng cân mất rồi.'],['外国人のお客さんが増えたね。','Khách nước ngoài đông lên nhỉ.']]],
+'閉まる':['しまる','BẾ','đóng (cửa)',[['スーパーって何時に閉まる？','Siêu thị mấy giờ đóng cửa?'],['ドアがちゃんと閉まってないよ。','Cửa chưa đóng kín kìa.']]],
+'商店街':['しょうてんがい','THƯƠNG ĐIẾM NHAI','khu phố buôn bán',[['駅前の商店街で買い物してきた。','Vừa đi mua đồ ở phố buôn bán trước ga.'],['昔ながらの商店街が好きだ。','Tôi thích những khu phố buôn bán kiểu xưa.']]],
+'通る':['とおる','THÔNG','đi qua',[['毎朝この道を通って会社に行く。','Sáng nào cũng đi qua đường này đến công ty.'],['ちょっと通してください。','Cho tôi đi qua chút ạ.']]],
+'寂しい':['さびしい','TỊCH','buồn, cô đơn',[['一人暮らしは時々寂しくなる。','Sống một mình thỉnh thoảng thấy cô đơn.'],['みんな帰っちゃって寂しいな。','Mọi người về hết, buồn ghê.']]],
+'最近':['さいきん','TỐI CẬN','gần đây, dạo này',[['最近どう？','Dạo này sao rồi?'],['最近、ジムに通い始めた。','Gần đây tôi bắt đầu đi tập gym.']]],
+'安い':['やすい','AN','rẻ'],
+'貸し出す':['かしだす','THẢI XUẤT','cho thuê, cho mượn',[['図書館ではDVDも貸し出してる。','Thư viện cho mượn cả DVD.'],['傘の貸し出しってありますか？','Ở đây có cho mượn ô không ạ?']]],
+'移住者':['いじゅうしゃ','DI TRÚ GIẢ','người chuyển đến sinh sống',[['最近この村は移住者が増えてる。','Dạo này làng này có thêm nhiều người chuyển đến.'],['移住者向けの相談会に行ってきた。','Tôi đi buổi tư vấn cho người muốn chuyển về sống.']]],
+'補助金':['ほじょきん','BỔ TRỢ KIM','tiền trợ cấp',[['引っ越しに補助金が出るらしい。','Nghe nói chuyển nhà được hỗ trợ tiền.'],['補助金の申請って面倒だよね。','Xin trợ cấp phiền phức thật.']]],
+'出す':['だす','XUẤT','đưa ra, chi ra'],
+'工夫':['くふう','CÔNG PHU','nghĩ cách, xoay xở khéo',[['狭い部屋だけど、収納を工夫してる。','Phòng chật nhưng tôi khéo xếp đồ.'],['もうちょっと工夫すれば、もっとおいしくなるよ。','Chịu khó nghĩ cách thêm chút là ngon hơn.']]],
+'子育て':['こそだて','TỬ DỤC','nuôi dạy con',[['子育てしながら働くのは大変だ。','Vừa nuôi con vừa đi làm vất vả lắm.'],['この町は子育てしやすい。','Thị trấn này dễ nuôi con.']]],
+'世代':['せだい','THẾ ĐẠI','thế hệ, lứa tuổi',[['世代が違うと話が合わない。','Khác thế hệ nên nói chuyện không hợp.'],['同じ世代の友達が欲しい。','Muốn có bạn cùng lứa.']]],
+'家族':['かぞく','GIA TỘC','gia đình'],
+'何組':['なんくみ','HÀ TỔ','mấy cặp, mấy nhóm',[['今日は予約が何組入ってる？','Hôm nay có mấy nhóm đặt bàn?'],['結婚式には何組くらい来るの？','Đám cưới có khoảng mấy nhóm khách?']]],
+'引っ越す':['ひっこす','DẪN VIỆT','chuyển nhà',[['来月、会社の近くに引っ越すんだ。','Tháng sau tôi chuyển đến gần công ty.'],['引っ越してきたばかりで、まだ道が分からない。','Mới chuyển đến nên chưa rành đường.']]],
+'母':['はは','MẪU','mẹ (mẹ mình)'],
+'電話':['でんわ','ĐIỆN THOẠI','điện thoại'],
+'嬉しい':['うれしい','HỈ','vui'],
+'話す':['はなす','THOẠI','nói chuyện, kể'],
+'正直':['しょうじき','CHÍNH TRỰC','nói thật, thật lòng',[['正直、あの映画はつまらなかった。','Nói thật, phim đó chán.'],['正直に言ってくれてありがとう。','Cảm ơn đã nói thật với tôi.']]],
+'子ども':['こども','TỬ','trẻ con'],
+'頃':['ころ','KHOẢNH','hồi, thời (khoảng thời gian)',[['子どもの頃、よくここで遊んだ。','Hồi nhỏ hay chơi ở đây.'],['学生の頃はお金がなかった。','Thời sinh viên chẳng có tiền.']]],
+'何もない':['なにもない','HÀ','chẳng có gì',[['冷蔵庫に何もないから、買い物行こう。','Tủ lạnh trống trơn, đi chợ thôi.'],['何もない休日も悪くない。','Ngày nghỉ chẳng làm gì cũng không tệ.']]],
+'田舎':['いなか','ĐIỀN XÁ','quê, nông thôn',[['田舎は車がないと不便だ。','Ở quê không có xe thì bất tiện.'],['夏休みは田舎のおばあちゃんちに行く。','Nghỉ hè về nhà bà ở quê.']]],
+'退屈':['たいくつ','THOÁI KHUẤT','buồn chán, tẻ nhạt',[['雨で出かけられなくて退屈だ。','Mưa không đi đâu được, chán ghê.'],['退屈な会議が二時間も続いた。','Cuộc họp chán ngắt kéo dài tận hai tiếng.']]],
+'早い':['はやい','TẢO','sớm, nhanh'],
+'東京':['とうきょう','ĐÔNG KINH','Tokyo'],
+'暮らす':['くらす','MỘ','sống, sinh sống',[['犬と二人で暮らしてる。','Tôi sống cùng con chó.'],['いつか海の近くで暮らしたい。','Một ngày nào đó muốn sống gần biển.']]],
+'水':['みず','THUỶ','nước'],
+'空気':['くうき','KHÔNG KHÍ','không khí'],
+'当たり前':['あたりまえ','ĐƯƠNG TIỀN','đương nhiên, chuyện thường',[['約束を守るのは当たり前でしょ。','Giữ lời hứa là đương nhiên chứ.'],['当たり前のことを言っただけだよ。','Tôi chỉ nói điều hiển nhiên thôi.']]],
+'気づく':['きづく','KHÍ','nhận ra',[['財布を忘れたことに駅で気づいた。','Đến ga mới nhận ra quên ví.'],['髪切ったの、気づいてくれた？','Có nhận ra tớ cắt tóc không?']]],
+'今':['いま','KIM','bây giờ'],
+'帰省':['きせい','QUY TỈNH','về quê (dịp nghỉ lễ)',[['お盆は帰省する？','Obon có về quê không?'],['帰省ラッシュで新幹線が満席だった。','Cao điểm về quê nên Shinkansen hết chỗ.']]],
+'満員電車':['まんいんでんしゃ','MÃN VIÊN ĐIỆN XA','tàu điện chật cứng',[['毎朝の満員電車にはもう慣れた。','Đã quen tàu chật mỗi sáng rồi.'],['満員電車が嫌で、早めに家を出てる。','Ghét tàu chật nên tôi đi sớm.']]],
+'解放':['かいほう','GIẢI PHÓNG','được giải thoát, thoát khỏi',[['やっと試験から解放された！','Cuối cùng cũng thoát khỏi kỳ thi!'],['仕事から解放される週末が待ち遠しい。','Mong tới cuối tuần để thoát khỏi công việc.']]],
+'肩の力が抜ける':['かたのちからがぬける','KIÊN LỰC BẠT','thả lỏng, bớt căng thẳng',[['肩の力を抜いて、気楽にやればいいよ。','Cứ thả lỏng, làm thoải mái là được.'],['彼女と話すと、なぜか肩の力が抜ける。','Nói chuyện với cô ấy tự nhiên thấy nhẹ người.']]],
+'感じる':['かんじる','CẢM','cảm thấy',[['最近、年を感じるよ。','Dạo này thấy mình già rồi.'],['秋の気配を感じるね。','Thấy hơi thu rồi nhỉ.']]],
+'戻る':['もどる','LỆ','quay lại',[['すぐ戻るから、ちょっと待ってて。','Tôi quay lại ngay, đợi chút nhé.'],['実家に戻って家業を手伝ってる。','Tôi về nhà phụ việc gia đình.']]],
+'魅力':['みりょく','MỊ LỰC','sức hấp dẫn, nét cuốn hút',[['この町の魅力は何といっても食べ物だ。','Điểm hấp dẫn của thị trấn này phải kể đến đồ ăn.'],['彼の魅力がよく分からない。','Tôi chẳng hiểu anh ta có gì cuốn hút.']]],
+'発信':['はっしん','PHÁT TÍN','truyền tải, đăng (thông tin)',[['SNSで毎日情報を発信してる。','Ngày nào cũng đăng thông tin lên mạng xã hội.'],['自分の意見をもっと発信したほうがいい。','Nên nói lên ý kiến của mình nhiều hơn.']]],
+'仕事':['しごと','SĨ SỰ','công việc'],
+'思う':['おもう','TƯ','nghĩ'],
+'近く':['ちかく','CẬN','gần, chỗ gần'],
+'一度':['いちど','NHẤT ĐỘ','một lần'],
+'立ち寄る':['たちよる','LẬP KÝ','ghé qua',[['帰りにコンビニに立ち寄った。','Trên đường về ghé cửa hàng tiện lợi.'],['近くに来たら、気軽に立ち寄ってね。','Đến gần thì cứ ghé chơi nhé.']]]
+};
+const V={}; for(const k in VRAW){const [r,hv,m,ex]=VRAW[k]; V[k]={r,hv,m,ex:ex||null}}
+
+/* ---------- Ngữ pháp văn nói ---------- */
+const G={
+g1:{p:'〜うえに',m:'đã… lại còn…',n:'Nối thêm một điều cùng chiều, thường để kể hoặc than. Gặp nhiều trong hội thoại.',ex:[['この店、安いうえに量も多いんだよ。','Quán này đã rẻ mà phần ăn lại nhiều.'],['道に迷ったうえに、雨まで降ってきた。','Đã lạc đường lại còn mưa nữa.']]},
+g2:{p:'〜たびに',m:'mỗi lần… là lại…',n:'Đi sau động từ thể từ điển hoặc danh từ + の.',ex:[['この曲を聞くたびに、学生時代を思い出す。','Mỗi lần nghe bài này lại nhớ thời đi học.'],['実家に帰るたびに「痩せた？」って聞かれる。','Lần nào về nhà cũng bị hỏi "gầy đi à?".']]},
+g3:{p:'〜甲斐があった / その甲斐あって',m:'công sức bỏ ra thật đáng, nhờ vậy mà…',n:'Dùng khi đã cố gắng và có kết quả. Nói chuyện hằng ngày hay dùng 〜甲斐があった.',ex:[['毎日練習した甲斐があって、試合に勝てた！','Không uổng công tập mỗi ngày, thắng trận rồi!'],['一時間並んだ甲斐があった。めっちゃおいしい！','Xếp hàng một tiếng cũng đáng. Ngon xỉu!']]},
+g4:{p:'〜たくて仕方がない',m:'muốn… không chịu nổi',n:'Nói cảm xúc rất mạnh của chính mình. Văn nói hay đổi thành 〜てしょうがない.',ex:[['旅行に行きたくて仕方がない。','Muốn đi du lịch không chịu nổi.'],['週末が楽しみでしょうがない。','Mong tới cuối tuần quá trời.']]},
+g5:{p:'〜てみて初めて',m:'phải thử… rồi mới (nhận ra)…',n:'Nhấn mạnh rằng chỉ sau khi tự trải qua mới hiểu ra.',ex:[['一人暮らしをしてみて初めて、親のありがたさが分かった。','Sống một mình rồi mới hiểu công ơn bố mẹ.'],['実際に使ってみて初めて、便利さに気づいた。','Dùng thử rồi mới thấy tiện.']]},
+g6:{p:'〜たらいいな',m:'giá mà… thì tốt, mong là…',n:'Nói mong muốn nhẹ nhàng. Thêm と思う để nói lịch sự hơn.',ex:[['明日晴れたらいいな。','Mong mai trời nắng.'],['今年こそ彼女ができたらいいなあ。','Năm nay mà có bạn gái thì tốt quá.']]}
+};
+
+/* ---------- Bài đọc: [chữ:cách đọc:từ gốc] {ngữ pháp:cách đọc:mã} / = ranh giới cụm ---------- */
+const PASSAGES=[{
+ id:'p1',lv:'N2',diff:'Khó',title:'私のふるさと',vt:'Quê hương tôi',genre:'Giới thiệu quê hương',
+ paras:[[
+  {m:'[私:わたし]の[地元:じもと]は、/[山:やま]に[囲まれた:かこまれた:囲む]/[小さな:ちいさな][盆地:ぼんち]の[町:まち]です。',c:['Quê tôi','bốn bề là núi','là một thị trấn nhỏ nằm trong lòng chảo'],t:'Quê tôi là một thị trấn nhỏ nằm gọn trong lòng chảo, bốn bề là núi.'},
+  {m:'[夏:なつ]は[蒸し暑い:むしあつい]{うえに:g1}/[冬:ふゆ]は[氷点下:ひょうてんか]まで[冷え込む:ひえこむ]ので、/[寒暖差:かんだんさ]が[激しい:はげしい]ことで[知られています:しられています:知られる]。',c:['Hè đã oi nồng','đông lại rét xuống dưới không độ, nên','nơi đây nổi tiếng vì chênh lệch nhiệt độ rất lớn'],t:'Hè ở đây đã oi nồng, đông lại rét xuống dưới không độ, nên vùng này vốn nổi tiếng vì chênh lệch nhiệt độ rất lớn.'},
+  {m:'その[気候:きこう]のおかげで/[果物:くだもの]が[甘く:あまく:甘い][育つ:そだつ]と[言われていて:いわれていて:言う]、/[特に:とくに]ぶどうと[桃:もも]は[町:まち]の[自慢:じまん]です。',c:['Nhờ khí hậu ấy','người ta bảo trái cây ở đây ngọt hơn hẳn','nhất là nho và đào, niềm tự hào của thị trấn'],t:'Người ta bảo chính nhờ khí hậu ấy mà trái cây ở đây ngọt hơn hẳn, trong đó nho và đào là niềm tự hào của cả thị trấn.'},
+  {m:'[収穫:しゅうかく]の[時期:じき]になると、/[県外:けんがい]からわざわざ[買い:かい:買う]に[来る:くる][お客さん:おきゃくさん]で、/[直売所:ちょくばいじょ]はいつも[賑わっています:にぎわっています:賑わう]。',c:['Mỗi mùa thu hoạch','khách từ tỉnh khác cất công tìm về mua','các quầy nông sản bán tận vườn lúc nào cũng đông nghịt'],t:'Mỗi mùa thu hoạch, các quầy nông sản bán tận vườn lúc nào cũng đông nghịt khách từ tỉnh khác cất công tìm về mua.'}
+ ],[
+  {m:'とはいえ、/ここ[十年:じゅうねん]ほどで/[若い:わかい][人:ひと]がどんどん[都会:とかい]に[出ていってしまい:でていってしまい:出ていく]、/[過疎化:かそか]が[深刻:しんこく]になってきました。',c:['Dẫu vậy','chừng mười năm trở lại đây','lớp trẻ lần lượt rời quê lên thành phố','tình trạng vắng người ngày càng trầm trọng'],t:'Dẫu vậy, chừng mười năm trở lại đây, lớp trẻ lần lượt rời quê lên thành phố, khiến tình trạng làng quê vắng người ngày càng trầm trọng.'},
+  {m:'[実家:じっか]の[近所:きんじょ]でも、/[跡を継ぐ:あとをつぐ][人:ひと]がいなくて/[畑:はたけ]を[手放す:てばなす]/[農家:のうか]が/[少なくありません:すくなくありません:少ない]。',c:['Ngay quanh nhà bố mẹ tôi','vì không có người nối nghiệp','đành bỏ ruộng vườn','hộ nông dân','không phải là ít'],t:'Ngay quanh nhà bố mẹ tôi cũng không ít hộ nông dân đành bỏ ruộng vườn vì không có người nối nghiệp.'},
+  {m:'[空き家:あきや]も[年々:ねんねん][増えていて:ふえていて:増える]、/シャッターの[閉まった:しまった:閉まる][商店街:しょうてんがい]を[通る:とおる]{たびに:g2}/[寂しく:さびしく:寂しい]なります。',c:['Nhà bỏ hoang cũng mỗi năm một nhiều','mỗi lần đi qua dãy phố buôn bán cửa cuốn đóng im lìm','lòng tôi lại chùng xuống'],t:'Nhà bỏ hoang cũng mỗi năm một nhiều, mỗi lần đi qua dãy phố buôn bán cửa cuốn đóng im lìm, lòng tôi lại chùng xuống.'},
+  {m:'ただ[最近:さいきん]は、/[町:まち]が[空き家:あきや]を[安く:やすく:安い][貸し出したり:かしだしたり:貸し出す]、/[移住者:いじゅうしゃ]に[補助金:ほじょきん]を[出したり:だしたり:出す]と、/いろいろ[工夫:くふう]しているようです。',c:['Tuy nhiên gần đây','thị trấn cho thuê lại nhà bỏ hoang với giá rẻ','trợ cấp cho người chuyển về sinh sống','có vẻ đã tìm nhiều cách xoay xở'],t:'Tuy nhiên gần đây, có vẻ thị trấn đã tìm nhiều cách xoay xở, chẳng hạn cho thuê lại nhà bỏ hoang với giá rẻ hay trợ cấp cho người chuyển về sinh sống.'},
+  {m:'その{甲斐あって:かいあって:g3}、/[子育て:こそだて][世代:せだい]の[家族:かぞく]が[何組:なんくみ]か[引っ越してきた:ひっこしてきた:引っ越す]と、/[母:はは]が[電話:でんわ]で[嬉しそう:うれしそう:嬉しい]に[話していました:はなしていました:話す]。',c:['Nhờ những nỗ lực ấy','đã có vài gia đình trẻ đang nuôi con nhỏ chuyển về','mẹ tôi gọi điện kể, giọng đầy phấn khởi'],t:'Mẹ tôi gọi điện, giọng đầy phấn khởi, kể rằng nhờ những nỗ lực ấy mà đã có vài gia đình trẻ đang nuôi con nhỏ chuyển về đây.'}
+ ],[
+  {m:'[正直:しょうじき]、/[子ども:こども]の[頃:ころ]は/[何もない:なにもない][田舎:いなか]が[退屈:たいくつ]で、/[早く:はやく:早い][出ていき:でていき:出ていく]たくて{仕方がなかった:しかたがなかった:g4}んです。',c:['Thú thật','hồi nhỏ','tôi thấy làng quê chẳng có gì này tẻ nhạt vô cùng','chỉ mong sớm được rời đi'],t:'Thú thật, hồi nhỏ tôi thấy cái làng quê chẳng có gì này tẻ nhạt vô cùng, chỉ mong sớm được rời đi.'},
+  {m:'でも[東京:とうきょう]で[暮らして:くらして:暮らす]{みて初めて:みてはじめて:g5}、/[水:みず]や[空気:くうき]がおいしいのは/[当たり前:あたりまえ]じゃないと/[気づかされました:きづかされました:気づく]。',c:['Vậy mà phải sống ở Tokyo rồi','nước ngon, không khí trong lành','đâu phải là điều hiển nhiên','tôi mới vỡ lẽ'],t:'Vậy mà phải đến khi sống ở Tokyo, tôi mới vỡ lẽ rằng nước ngon, không khí trong lành đâu phải là điều hiển nhiên.'},
+  {m:'[今:いま]では[帰省:きせい]する{たびに:g2}、/[満員電車:まんいんでんしゃ]から[解放されて:かいほうされて:解放]/[肩の力が抜ける:かたのちからがぬける]のを[感じます:かんじます:感じる]。',c:['Giờ đây, mỗi lần về quê','rời xa những chuyến tàu chen chúc','tôi lại thấy cả người nhẹ nhõm hẳn'],t:'Giờ đây, mỗi lần về quê, rời xa những chuyến tàu chen chúc, tôi lại thấy cả người nhẹ nhõm hẳn.'},
+  {m:'いつかは[地元:じもと]に[戻って:もどって:戻る]、/[町:まち]の[魅力:みりょく]をもっと[発信:はっしん]する[仕事:しごと]が/{できたらいいな:g6}と[思っています:おもっています:思う]。',c:['Một ngày nào đó trở về quê','làm công việc đưa nét đẹp của thị trấn đến với nhiều người hơn','tôi mong là được như vậy'],t:'Tôi mong một ngày nào đó sẽ trở về quê, làm công việc đưa nét đẹp của thị trấn đến với nhiều người hơn.'},
+  {m:'もし[近く:ちかく]に[来る:くる]ことがあったら、/ぜひ[一度:いちど][立ち寄って:たちよって:立ち寄る]みてください。',c:['Nếu có dịp đến gần đây','mời bạn nhất định ghé thăm một lần'],t:'Nếu có dịp đi ngang vùng này, mời bạn nhất định ghé thăm một lần.'}
+ ]]
+}];
+const SOON={
+ N2:{'Dễ':[['週末の過ごし方','Cuối tuần của tôi','Nhật ký']],'Trung bình':[['職場の飲み会で','Ở buổi nhậu công ty','Chuyện công ty']],'Khó':[]},
+ N1:{'Dễ':[['祖母の台所','Gian bếp của bà','Nhật ký']],'Trung bình':[['賃貸契約でもめた話','Chuyện cãi nhau vì hợp đồng thuê nhà','Nhà ở']],'Khó':[['転職を決めるまで','Cho đến khi quyết định đổi việc','Tâm sự']]}
+};
+
+const PUNCT=/[、。「」！？…\s]/;
+function parse(m){
+  const out=[];let c=0,i=0;
+  while(i<m.length){
+    const ch=m[i];
+    if(ch==='/'){c++;i++;continue}
+    if(ch==='['||ch==='{'){
+      const j=m.indexOf(ch==='['?']':'}',i);const p=m.slice(i+1,j).split(':');
+      if(ch==='[')out.push({s:p[0],r:p[1],v:p[2]||p[0],c});
+      else out.push(p.length===2?{s:p[0],r:p[0],gr:p[1],c}:{s:p[0],r:p[1],gr:p[2],c});
+      i=j+1;continue;
+    }
+    out.push({s:ch,r:ch,c});i++;
+  }
+  return out;
+}
+PASSAGES.forEach(p=>{p.toks=[];p.sents=[];
+  p.paras.forEach((para,pi)=>para.forEach(sd=>{const si=p.sents.length,start=p.toks.length;
+    parse(sd.m).forEach(t=>{t.si=si;t.pi=pi;t.g=p.toks.length;p.toks.push(t)});
+    p.sents.push({c:sd.c,t:sd.t,pi,start,end:p.toks.length});}));
+});
+const byId=id=>PASSAGES.find(p=>p.id===id);
+
+/* ---------- Lưu trữ (bản thật: tài khoản) ---------- */
+const KEY='docnhat-mock-v1';
+let S={words:{},hls:[],gram:{}};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}badges()}
+function findRange(p,str){const txt=p.toks.map(t=>t.s).join('');const at=txt.indexOf(str);if(at<0)return null;
+  let pos=0,a=-1,b=-1;for(const t of p.toks){const e=pos+t.s.length;if(a<0&&e>at)a=t.g;if(e>=at+str.length){b=t.g;break}pos=e}return[a,b]}
+function load(){
+  let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
+  if(raw){try{S=JSON.parse(raw);return}catch(e){}}
+  const now=Date.now(),p=PASSAGES[0];
+  S.words={'収穫':{st:'learn',ts:now-5},'過疎化':{st:'learn',ts:now-4},'手放す':{st:'learn',ts:now-3},'寒暖差':{st:'done',ts:now-9}};
+  S.gram={g2:{st:'learn',ts:now}};
+  const r=findRange(p,'跡を継ぐ人がいなくて畑を手放す');
+  if(r){const d=describe(p,r[0],r[1]);S.hls=[{id:now,pid:p.id,a:r[0],b:r[1],text:d.text,reading:d.reading,meaning:d.meaning,st:'learn',ts:now}]}
+}
+
+/* ---------- Tiện ích ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let toastT;function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1800)}
+const ruby=(k,r)=>`<ruby lang="ja">${esc(k)}<rt>${esc(r)}</rt></ruby>`;
+function exHtml(ex){if(!ex)return'<p class="muted" style="margin:10px 0 0;font-size:.85rem">Từ cơ bản nên chưa soạn câu mẫu.</p>';
+  return`<ul class="ex">${ex.map(([j,v])=>`<li><span lang="ja">${esc(j)}</span><span>${esc(v)}</span></li>`).join('')}</ul>`}
+function badges(){const w=Object.values(S.words).filter(x=>x.st==='learn').length,h=S.hls.filter(x=>x.st==='learn').length;
+  $('#bW').textContent=w||'';$('#bW').hidden=!w;$('#bH').textContent=h||'';$('#bH').hidden=!h}
+
+function describe(p,a,b){
+  const ts=p.toks.slice(a,b+1),text=ts.map(t=>t.s).join(''),reading=ts.map(t=>t.r).join('');
+  const sis=[...new Set(ts.map(t=>t.si))];
+  if(sis.length>1)return{text,reading,meaning:sis.map(i=>p.sents[i].t).join(' '),full:null};
+  const s=p.sents[sis[0]],core=p.toks.slice(s.start,s.end).filter(t=>!PUNCT.test(t.s)),sel=ts.filter(t=>!PUNCT.test(t.s));
+  if(sel.length>=core.length)return{text,reading,meaning:s.t,full:null};
+  if(sel.length===1&&sel[0].v)return{text,reading,meaning:V[sel[0].v].m,full:s.t};
+  if(sel.length===1&&sel[0].gr)return{text,reading,meaning:G[sel[0].gr].m,full:s.t};
+  const cs=[...new Set(sel.map(t=>t.c))];
+  return{text,reading,meaning:cs.map(c=>s.c[c]).join(' '),full:s.t};
+}
+
+/* ---------- Điều hướng ---------- */
+let tab='read',cur=null,lvl='N2',doneSeg='w',gFilter='all';
+const TITLES={read:'Đọc bài',words:'★ Từ đang học',sents:'★ Câu đã tô',gram:'Ngữ pháp văn nói',done:'Đã thuộc'};
+function go(t){tab=t;closeSheet();document.querySelectorAll('nav.tabs button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.tab===t));
+  if(t==='read')document.querySelector('nav.tabs [data-tab="read"]').setAttribute('aria-current','page');
+  document.querySelectorAll('nav.tabs button[aria-current]').forEach(b=>b.setAttribute('aria-current','page'));
+  $('#ttl').textContent=TITLES[t];render();window.scrollTo(0,0)}
+function render(){const v=$('#view');
+  if(tab==='read')v.innerHTML=cur?readerHtml(cur):libHtml();
+  else if(tab==='words')v.innerHTML=wordsHtml();
+  else if(tab==='sents')v.innerHTML=sentsHtml();
+  else if(tab==='gram')v.innerHTML=gramHtml();
+  else v.innerHTML=doneHtml();
+  if(tab==='read'&&cur)paint();
+}
+
+/* ---------- Thư viện bài ---------- */
+function libHtml(){
+  let h=`<div class="seg" role="group" aria-label="Cấp độ"><button data-act="lvl" data-v="N2" aria-pressed="${lvl==='N2'}">N2</button><button data-act="lvl" data-v="N1" aria-pressed="${lvl==='N1'}">N1</button></div>`;
+  ['Dễ','Trung bình','Khó'].forEach(d=>{
+    const real=PASSAGES.filter(p=>p.lv===lvl&&p.diff===d),soon=SOON[lvl][d];
+    h+=`<section class="grp"><h3>${lvl} · ${d}</h3>`;
+    real.forEach(p=>{h+=`<button class="pcard" data-act="open-p" data-id="${p.id}"><span><span class="jp" lang="ja">${esc(p.title)}</span><span class="vn">${esc(p.vt)} · ${esc(p.genre)} · ${p.sents.length} câu</span></span><span class="tag">Đọc</span></button>`});
+    soon.forEach(([j,v,g])=>{h+=`<button class="pcard" disabled><span><span class="jp" lang="ja">${esc(j)}</span><span class="vn">${esc(v)} · ${esc(g)}</span></span><span class="tag">Sắp có</span></button>`});
+    h+='</section>';
+  });
+  return h+`<p class="note">Bản mô phỏng có 1 bài đọc được (N2 · Khó). Các bài khác chỉ để bạn xem cách sắp xếp.</p>`;
+}
+
+/* ---------- Trang đọc ---------- */
+function readerHtml(p){
+  let h=`<button class="back" data-act="back">← Danh sách bài</button>
+  <div class="pmeta"><span>${p.lv} · ${p.diff}</span><span>${esc(p.genre)}</span><span>${p.sents.length} câu</span></div>
+  <h1 class="ptitle" lang="ja">${esc(p.title)}</h1><p class="psub">${esc(p.vt)}</p><div id="text" lang="ja">`;
+  p.paras.forEach((_,pi)=>{h+='<p>';p.toks.filter(t=>t.pi===pi).forEach(t=>{h+=`<span data-g="${t.g}"${t.v?' class="w"':t.gr?' class="gr"':''}>${esc(t.s)}</span>`});h+='</p>'});
+  return h+`</div><div class="legend"><span><i class="lg-st">từ</i> đang học</span><span><i class="lg-hl">đoạn</i> đã tô</span><span><i class="lg-gr">ngữ pháp</i> chạm để xem</span></div>
+  <p class="note">Chạm vào từ kanji để xem nghĩa. Nhấn giữ rồi kéo để bôi đen một đoạn, nghĩa và cách đọc hiện ở dưới.</p>`;
+}
+function paint(){const p=cur,lv=new Array(p.toks.length).fill(0);
+  S.hls.filter(h=>h.pid===p.id).forEach(h=>{for(let g=h.a;g<=h.b;g++)lv[g]=Math.max(lv[g],h.st==='learn'?2:1)});
+  document.querySelectorAll('#text [data-g]').forEach(el=>{const g=+el.dataset.g,t=p.toks[g];
+    el.classList.toggle('hl',lv[g]===2);el.classList.toggle('hl-done',lv[g]===1);
+    if(t.v)el.classList.toggle('starred',S.words[t.v]?.st==='learn')});
+}
+
+/* ---------- Bảng dưới (sheet) ---------- */
+let sheetSel=null;
+function openSheet(html){$('#sheetCard').innerHTML=html;$('#sheet').hidden=false}
+function closeSheet(){$('#sheet').hidden=true;sheetSel=null}
+const top_=k=>`<div class="sh-top"><span class="kick">${k}</span><button class="x" data-act="close" aria-label="Đóng">✕</button></div>`;
+function wordBtn(k){const st=S.words[k]?.st,del=`<button class="btn warn" data-act="w-del" data-k="${esc(k)}">Bỏ sao (nhấn nhầm)</button>`;
+  if(st==='learn')return`<button class="btn ghost" data-act="w-cycle" data-k="${esc(k)}">★ Đang học · chuyển sang Đã thuộc</button>${del}`;
+  if(st==='done')return`<button class="btn ghost" data-act="w-cycle" data-k="${esc(k)}">✓ Đã thuộc · học lại</button>${del}`;
+  return`<button class="btn" data-act="w-cycle" data-k="${esc(k)}">☆ Gắn sao để học</button>`}
+const hlAt=g=>cur&&S.hls.find(h=>h.pid===cur.id&&g>=h.a&&g<=h.b);
+let sheetG=null;
+function openWord(k,g){const v=V[k];sheetG=g;const h=g!=null?hlAt(g):null;
+  openSheet(`${top_('Từ vựng')}<div class="w-big">${ruby(k,v.r)}</div><p class="hv">Hán Việt · ${esc(v.hv)}</p><p class="mean">${esc(v.m)}</p>
+  ${v.ex?`<details><summary>Câu hay dùng (${v.ex.length})</summary>${exHtml(v.ex)}</details>`:''}<div class="acts">${wordBtn(k)}</div>
+  ${h?`<p class="lbl">Từ này nằm trong đoạn đã tô</p><div class="acts" style="margin-top:6px"><button class="btn ghost" data-act="sel-h" data-id="${h.id}">Xem đoạn đã tô</button><button class="btn warn" data-act="h-del" data-id="${h.id}">Bỏ tô (nhấn nhầm)</button></div>`:''}`)}
+function gramBtn(id){const st=S.gram[id]?.st;
+  return st==='learn'?`<button class="btn ghost" data-act="g-cycle" data-id="${id}">★ Đang học · chuyển sang Đã thuộc</button>`:
+  st==='done'?`<button class="btn ghost" data-act="g-cycle" data-id="${id}">✓ Đã thuộc · học lại</button>`:
+  `<button class="btn" data-act="g-cycle" data-id="${id}">☆ Lưu mẫu ngữ pháp</button>`}
+function openGram(id){const g=G[id];
+  openSheet(`${top_('Ngữ pháp văn nói')}<p class="w-big" lang="ja" style="font-size:1.7rem">${esc(g.p)}</p><p class="mean">${esc(g.m)}</p><p class="muted" style="margin:6px 0 0;font-size:.88rem">${esc(g.n)}</p>${exHtml(g.ex)}<div class="acts">${gramBtn(id)}</div>`)}
+function openSel(a,b){const d=describe(cur,a,b);sheetSel={a,b,d};
+  const ex=S.hls.find(h=>h.pid===cur.id&&h.a===a&&h.b===b);
+  openSheet(`${top_('Đoạn đã chọn')}<p class="sel-jp" lang="ja">${esc(d.text)}</p><p class="sel-read" lang="ja">${esc(d.reading)}</p><p class="mean">${esc(d.meaning)}</p>
+  ${d.full?`<p class="sel-full">Cả câu: ${esc(d.full)}</p>`:''}
+  <div class="acts">${ex?`<button class="btn ghost" data-act="tab" data-v="sents">★ Đã lưu · xem ở tab Câu</button><button class="btn warn" data-act="h-del" data-id="${ex.id}">Bỏ tô (nhấn nhầm)</button>`:`<button class="btn" data-act="save-hl">☆ Lưu và tô vàng</button>`}</div>`)}
+
+/* bôi đen */
+let selT;
+document.addEventListener('selectionchange',()=>{clearTimeout(selT);selT=setTimeout(onSel,320)});
+function onSel(){
+  if(tab!=='read'||!cur)return;const sel=getSelection();if(!sel.rangeCount||sel.isCollapsed)return;
+  const r=sel.getRangeAt(0),box=$('#text');if(!box||!box.contains(r.commonAncestorContainer))return;
+  const hit=[...box.querySelectorAll('[data-g]')].filter(el=>{if(!r.intersectsNode(el))return false;
+    if(el.contains(r.endContainer)&&r.endOffset===0)return false;
+    if(el.contains(r.startContainer)&&r.startContainer.nodeType===3&&r.startOffset===r.startContainer.length)return false;return true});
+  if(!hit.length)return;let a=+hit[0].dataset.g,b=+hit[hit.length-1].dataset.g;
+  while(a<b&&PUNCT.test(cur.toks[a].s))a++;while(b>a&&PUNCT.test(cur.toks[b].s))b--;
+  if(PUNCT.test(cur.toks[a].s))return;
+  if(sheetSel&&sheetSel.a===a&&sheetSel.b===b)return;openSel(a,b);
+}
+
+/* ---------- Tab ★ Từ ---------- */
+function wordItem(k,mode){const v=V[k];
+  return`<li class="item"><button class="row" data-act="exp">${ruby(k,v.r)}<span class="m">${esc(v.m)}</span><span class="chev">›</span></button>
+  <div class="det" hidden><p class="hv">Hán Việt · ${esc(v.hv)}</p>${exHtml(v.ex)}<p class="src">Gặp trong bài: <span lang="ja">私のふるさと</span></p>
+  <div class="acts">${mode==='learn'?`<button class="btn ghost" data-act="w-set" data-k="${esc(k)}" data-v="done">Gỡ sao · chuyển sang Đã thuộc</button>`:`<button class="btn" data-act="w-set" data-k="${esc(k)}" data-v="learn">★ Học lại</button>`}</div></div></li>`}
+const keysBy=st=>Object.keys(S.words).filter(k=>S.words[k].st===st).sort((a,b)=>S.words[b].ts-S.words[a].ts);
+function wordsHtml(){const ks=keysBy('learn');
+  if(!ks.length)return`<div class="empty">Chưa có từ nào.<br>Mở một bài, chạm vào từ kanji rồi bấm ☆ để lưu.</div>`;
+  return`<div class="toolbar"><span class="muted">${ks.length} từ</span><button class="btn" data-act="fc" data-v="w-learn">Ôn bằng thẻ lật</button></div><ul class="list">${ks.map(k=>wordItem(k,'learn')).join('')}</ul>`}
+
+/* ---------- Tab ★ Câu ---------- */
+function ctxHtml(h){const p=byId(h.pid),pa=p.toks[h.a].pi,pb=p.toks[h.b].pi;let s='';
+  p.toks.filter(t=>t.pi>=pa&&t.pi<=pb).forEach(t=>{const inn=t.g>=h.a&&t.g<=h.b;
+    if(inn&&t.g===h.a)s+='<mark>';s+=esc(t.s);if(inn&&t.g===h.b)s+='</mark>'});return s}
+function hlItem(h,mode){
+  return`<li class="item"><button class="hrow" data-act="exp"><span class="hjp" lang="ja"><mark>${esc(h.text)}</mark></span><span class="hm">${esc(describe(byId(h.pid),h.a,h.b).meaning)}</span></button>
+  <div class="det" hidden><p class="lbl">Cách đọc</p><p lang="ja" style="margin:2px 0 0;color:var(--ai)">${esc(h.reading)}</p>
+  <p class="lbl">Đoạn văn gốc</p><p class="ctx" lang="ja">${ctxHtml(h)}</p>
+  <div class="acts"><button class="btn ghost" data-act="open-h" data-id="${h.id}">Mở bài</button>
+  ${mode==='learn'?`<button class="btn ghost" data-act="h-set" data-id="${h.id}" data-v="done">Gỡ sao · chuyển sang Đã thuộc</button>`:`<button class="btn" data-act="h-set" data-id="${h.id}" data-v="learn">★ Học lại</button>`}
+  <button class="btn warn" data-act="h-del" data-id="${h.id}">Bỏ tô</button></div></div></li>`}
+const hlsBy=st=>S.hls.filter(h=>h.st===st).sort((a,b)=>b.ts-a.ts);
+function sentsHtml(){const hs=hlsBy('learn');
+  if(!hs.length)return`<div class="empty">Chưa có câu nào.<br>Bôi đen một đoạn trong bài rồi bấm "Lưu và tô vàng".</div>`;
+  return`<div class="toolbar"><span class="muted">${hs.length} câu</span><button class="btn" data-act="fc" data-v="h-learn">Ôn bằng thẻ lật</button></div><ul class="list">${hs.map(h=>hlItem(h,'learn')).join('')}</ul>`}
+
+/* ---------- Tab Ngữ pháp ---------- */
+function gramFrom(id){for(const p of PASSAGES){const t=p.toks.find(t=>t.gr===id);if(t){const s=p.sents[t.si];return p.toks.slice(s.start,s.end).map(x=>x.gr===id?`<mark>${esc(x.s)}</mark>`:esc(x.s)).join('')}}return''}
+function gItem(id){const g=G[id],st=S.gram[id]?.st;
+  return`<li class="item"><div class="grow"><button class="gx" data-act="exp"><span class="gp">${esc(g.p)}</span><span class="gm">${esc(g.m)}</span></button>
+  <button class="starbtn ${st==='learn'?'on':''}" data-act="g-star" data-id="${id}" aria-label="Lưu">${st==='learn'?'★':st==='done'?'✓':'☆'}</button></div>
+  <div class="det" hidden><p class="muted" style="margin:0;font-size:.88rem">${esc(g.n)}</p>${exHtml(g.ex)}<p class="lbl">Trong bài</p><p class="ctx" lang="ja">${gramFrom(id)}</p></div></li>`}
+function gramHtml(){let ids=Object.keys(G);if(gFilter==='star')ids=ids.filter(i=>S.gram[i]?.st==='learn');
+  const n=Object.keys(G).filter(i=>S.gram[i]?.st==='learn').length;
+  return`<div class="toolbar"><div class="chips"><button class="chip" data-act="gf" data-v="all" aria-pressed="${gFilter==='all'}">Tất cả (${Object.keys(G).length})</button><button class="chip" data-act="gf" data-v="star" aria-pressed="${gFilter==='star'}">★ Đang học (${n})</button></div>
+  ${n?'<button class="btn" data-act="fc" data-v="g-learn">Thẻ lật</button>':''}</div>
+  ${ids.length?`<ul class="list">${ids.map(gItem).join('')}</ul>`:'<div class="empty">Chưa lưu mẫu ngữ pháp nào.</div>'}
+  <p class="note">Chỉ chọn ngữ pháp dùng khi nói chuyện hằng ngày. Mẫu nào xuất hiện trong bài sẽ có gạch đứt màu vàng, chạm vào để xem.</p>`}
+
+/* ---------- Tab Đã thuộc ---------- */
+function doneHtml(){
+  const ws=keysBy('done'),hs=hlsBy('done'),gs=Object.keys(G).filter(i=>S.gram[i]?.st==='done');
+  const seg=`<div class="seg" role="group"><button data-act="dseg" data-v="w" aria-pressed="${doneSeg==='w'}">Từ (${ws.length})</button><button data-act="dseg" data-v="h" aria-pressed="${doneSeg==='h'}">Câu (${hs.length})</button><button data-act="dseg" data-v="g" aria-pressed="${doneSeg==='g'}">Ngữ pháp (${gs.length})</button></div>`;
+  let body='',n=0;
+  if(doneSeg==='w'){n=ws.length;body=ws.map(k=>wordItem(k,'done')).join('')}
+  else if(doneSeg==='h'){n=hs.length;body=hs.map(h=>hlItem(h,'done')).join('')}
+  else{n=gs.length;body=gs.map(gItem).join('')}
+  return seg+(n?`<div class="toolbar"><span class="muted">Gỡ sao thì vào đây, không bị xoá</span><button class="btn" data-act="fc" data-v="${doneSeg}-done">Ôn lại bằng thẻ lật</button></div><ul class="list">${body}</ul>`
+    :`<div class="empty">Chưa có mục nào. Khi bạn gỡ sao, mục đó sẽ chuyển sang đây để ôn lại sau.</div>`)}
+
+/* ---------- Thẻ lật ---------- */
+let FC=null;
+function startFC(kind){const[type,st]=kind.split('-');let items=[];
+  if(type==='w')items=keysBy(st).map(k=>({t:'w',k}));
+  if(type==='h')items=hlsBy(st).map(h=>({t:'h',id:h.id}));
+  if(type==='g')items=Object.keys(G).filter(i=>S.gram[i]?.st===st).map(i=>({t:'g',id:i}));
+  if(!items.length){toast('Chưa có mục nào để ôn');return}
+  items.sort(()=>Math.random()-.5);FC={items,i:0,yes:0,no:[]};document.body.style.overflow='hidden';showFC()}
+function faces(it){
+  if(it.t==='w'){const v=V[it.k],e=v.ex?v.ex[0]:null;
+    return[`<div class="big" lang="ja">${esc(it.k)}</div>`,
+    `<div class="w-big" style="font-size:2rem">${ruby(it.k,v.r)}</div><p class="hv">Hán Việt · ${esc(v.hv)}</p><p class="mean">${esc(v.m)}</p>${v.ex?exHtml(v.ex):''}`]}
+  if(it.t==='h'){const h=S.hls.find(x=>x.id===it.id);
+    return[`<div class="mid" lang="ja">${esc(h.text)}</div>`,
+    `<p class="sel-read" lang="ja" style="margin:0">${esc(h.reading)}</p><p class="mean">${esc(describe(byId(h.pid),h.a,h.b).meaning)}</p><p class="lbl">Đoạn văn gốc</p><p class="ctx" lang="ja">${ctxHtml(h)}</p>`]}
+  const g=G[it.id];return[`<div class="mid" lang="ja">${esc(g.p)}</div>`,`<p class="mean" style="font-weight:600">${esc(g.m)}</p><p class="muted" style="font-size:.88rem;margin:6px 0 0">${esc(g.n)}</p>${exHtml(g.ex)}`]}
+function showFC(){const o=$('#fc');o.hidden=false;
+  if(FC.i>=FC.items.length){
+    o.innerHTML=`<div class="fc-top"><span></span><button class="x" data-act="fc-close" aria-label="Đóng">✕</button></div>
+    <div class="fc-stage"><div class="fc-sum"><p class="kick">Xong lượt ôn</p><p class="num">${FC.yes} / ${FC.items.length}</p><p class="muted">Nhớ ${FC.yes} · Quên ${FC.no.length}</p>
+    <div class="acts" style="justify-content:center">${FC.no.length?'<button class="btn" data-act="fc-retry">Ôn lại các mục quên</button>':''}<button class="btn ghost" data-act="fc-close">Đóng</button></div></div></div>`;return}
+  const [f,b]=faces(FC.items[FC.i]);
+  o.innerHTML=`<div class="fc-top"><span class="fc-prog">${FC.i+1} / ${FC.items.length}</span><button class="x" data-act="fc-close" aria-label="Đóng">✕</button></div>
+  <div class="fc-stage"><div class="flip" data-act="fc-flip"><div class="face">${f}<span class="hint">Chạm để lật</span></div><div class="face back">${b}</div></div></div>
+  <div class="fc-btns"><button data-act="fc-no">Quên</button><button class="yes" data-act="fc-yes">Nhớ</button></div>
+  <div class="fc-nav"><button data-act="fc-prev"${FC.i===0?' disabled':''}>‹ Thẻ trước</button><button data-act="fc-next">Thẻ tiếp ›</button></div>`}
+
+/* ---------- Sự kiện ---------- */
+document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.tab==='read'&&tab==='read'&&cur){cur=null}go(b.dataset.tab)}));
+document.addEventListener('click',e=>{
+  const tokEl=e.target.closest('#text [data-g]');
+  if(tokEl){const s=getSelection();if(s&&!s.isCollapsed)return;const t=cur.toks[+tokEl.dataset.g];
+    if(t.gr)openGram(t.gr);else if(t.v)openWord(t.v,t.g);else{const h=hlAt(t.g);if(h)openSel(h.a,h.b)}return}
+  const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,k=el.dataset.k,id=el.dataset.id,v=el.dataset.v;
+  switch(a){
+    case'close':closeSheet();break;
+    case'lvl':lvl=v;render();break;
+    case'open-p':cur=byId(id);render();window.scrollTo(0,0);break;
+    case'back':cur=null;closeSheet();render();break;
+    case'tab':go(v);break;
+    case'exp':{const li=el.closest('.item'),d=li.querySelector('.det');d.hidden=!d.hidden;li.classList.toggle('open',!d.hidden);break}
+    case'w-cycle':{const st=S.words[k]?.st;
+      if(!st){S.words[k]={st:'learn',ts:Date.now()};toast('Đã lưu vào ★ Từ')}
+      else if(st==='learn'){S.words[k]={st:'done',ts:Date.now()};toast('Đã chuyển sang Đã thuộc')}
+      else{S.words[k]={st:'learn',ts:Date.now()};toast('Đã đưa về ★ Từ')}
+      save();openWord(k,sheetG);if(cur)paint();break}
+    case'w-set':S.words[k]={st:v,ts:Date.now()};save();toast(v==='done'?'Đã chuyển sang Đã thuộc':'Đã đưa về ★ Từ');render();break;
+    case'save-hl':{if(!sheetSel)break;const{a:aa,b:bb,d}=sheetSel;
+      S.hls.push({id:Date.now(),pid:cur.id,a:aa,b:bb,text:d.text,reading:d.reading,meaning:d.meaning,st:'learn',ts:Date.now()});
+      save();paint();try{getSelection().removeAllRanges()}catch(_){}openSel(aa,bb);toast('Đã tô vàng và lưu vào ★ Câu');break}
+    case'h-set':{const h=S.hls.find(x=>x.id==id);h.st=v;h.ts=Date.now();save();toast(v==='done'?'Đã chuyển sang Đã thuộc':'Đã đưa về ★ Câu');render();break}
+    case'h-del':S.hls=S.hls.filter(x=>x.id!=id);save();toast('Đã bỏ tô');if(tab==='read'&&cur){paint();closeSheet()}else render();break;
+    case'sel-h':{const h=S.hls.find(x=>x.id==id);if(h)openSel(h.a,h.b);break}
+    case'open-h':{const h=S.hls.find(x=>x.id==id);cur=byId(h.pid);go('read');setTimeout(()=>{const s=document.querySelector(`#text [data-g="${h.a}"]`);s&&s.scrollIntoView({block:'center'})},30);break}
+    case'g-cycle':case'g-star':{const st=S.gram[id]?.st;
+      S.gram[id]={st:st==='learn'?'done':'learn',ts:Date.now()};save();
+      toast(st==='learn'?'Đã chuyển sang Đã thuộc':'Đã lưu mẫu ngữ pháp');
+      if(a==='g-cycle')openGram(id);else render();break}
+    case'gf':gFilter=v;render();break;
+    case'dseg':doneSeg=v;render();break;
+    case'fc':startFC(v);break;
+    case'fc-flip':el.classList.toggle('on');break;
+    case'fc-yes':FC.yes++;FC.i++;showFC();break;
+    case'fc-no':FC.no.push(FC.items[FC.i]);FC.i++;showFC();break;
+    case'fc-next':FC.i++;showFC();break;
+    case'fc-prev':if(FC.i>0){FC.i--;showFC()}break;
+    case'w-del':delete S.words[k];save();toast('Đã bỏ sao');if(!$('#sheet').hidden&&el.closest('#sheet'))openWord(k,sheetG);else render();if(cur)paint();break;
+    case'fc-retry':FC={items:FC.no,i:0,yes:0,no:[]};showFC();break;
+    case'fc-close':$('#fc').hidden=true;document.body.style.overflow='';FC=null;render();break;
+  }
+});
+
+load();badges();render();
+</script>

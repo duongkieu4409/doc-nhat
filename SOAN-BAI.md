@@ -1,0 +1,60 @@
+# Luật soạn bài đọc
+
+File này dành cho việc soạn bài tự động mỗi ngày. Người soạn đọc hết trước khi viết.
+
+## Người học
+
+Chủ web đang học N2 và N1, dùng điện thoại là chính. Họ muốn học từ vựng và câu nói dùng hằng ngày ở Nhật, nên mỗi bài phải có nhiều từ mới và mẫu câu mới, khó hơn một chút so với mức ghi trên bài.
+
+## Mỗi ngày 5 bài
+
+1. Chạy `node scripts/kiem-tra.mjs`. Dòng "Số bài theo mức" cho biết mỗi mức đã có bao nhiêu bài.
+2. Có 6 mức: N2 Dễ, N2 Trung bình, N2 Khó, N1 Dễ, N1 Trung bình, N1 Khó. Chọn 5 mức đang ít bài nhất, mỗi mức một bài. Hai mức bằng nhau thì ưu tiên N1, rồi ưu tiên mức khó hơn.
+3. Đọc tên và thể loại các bài đã có (`title`, `genre` trong `src/data/bai/*.js` và `src/data/passages.js`) để không trùng chủ đề.
+
+## Nội dung bài
+
+- 8 đến 12 câu, chia 2 đến 3 đoạn.
+- Văn nói của người thật đang kể: nhật ký, giới thiệu quê hương, chuyện công ty, chuyện nhà ở, đi khám bệnh, ngân hàng, mua sắm, hàng xóm, nuôi con, du lịch trong nước, sở thích, tâm sự. Không viết văn báo chí hay văn nghị luận.
+- Ngữ pháp: chỉ dùng mẫu hay gặp khi nói chuyện. Không dùng mẫu chỉ có trong văn viết trang trọng (〜ものの, 〜に際して, 〜をもって, 〜べからず...).
+- N2 Dễ vẫn phải có ít nhất 15 từ mới cấp N3 đến N2. N1 Khó có thành ngữ, từ ghép N1, câu dài nhiều mệnh đề.
+- Bản dịch tiếng Việt viết như phiên dịch viên: đúng ý, tự nhiên, không dịch từng chữ. Không dùng dấu gạch ngang dài.
+
+## Cú pháp câu
+
+```
+[地元:じもと]            từ kanji kèm cách đọc
+[囲まれた:かこまれた:囲む] từ đã chia, phần thứ ba là từ gốc để tra
+[くたくた:くたくた]        từ thuần Nhật cũng tra được
+{たびに:g2}              mẫu ngữ pháp cách đọc trùng chữ
+{甲斐あって:かいあって:g3} mẫu ngữ pháp có kanji
+/                       ranh giới giữa các cụm
+```
+
+Mỗi câu là `{ m: '...', c: ['nghĩa cụm 1', 'nghĩa cụm 2'], t: 'bản dịch cả câu' }`. Số phần tử trong `c` bằng số dấu `/` cộng một. Nghĩa các cụm ghép liền nhau đọc vẫn phải xuôi.
+
+Mọi kanji trong câu phải nằm trong `[...]` hoặc `{...}`. Chữ kana, dấu câu và chữ katakana vay mượn (アパート, カラオケ) được để trơn.
+
+## File bài
+
+Mỗi bài một file `src/data/bai/pSỐ-ten-khong-dau.js`, theo đúng mẫu `src/data/bai/p2-cuoi-tuan.js`:
+
+```js
+export default {
+  passage: { id: 'p7', lv: 'N1', diff: 'Khó', title: '...', vt: 'tên tiếng Việt', genre: '...', paras: [[...], [...]] },
+  vocab: { 'từ gốc': ['cách đọc', 'HÁN VIỆT', 'nghĩa', [['câu ví dụ', 'dịch'], ['câu ví dụ', 'dịch']]] },
+  grammar: { g24: { p: '〜mẫu', m: 'nghĩa', n: 'cách dùng', ex: [['câu', 'dịch'], ['câu', 'dịch']] } },
+};
+```
+
+- Mã bài và mã ngữ pháp tăng tiếp từ số lớn nhất mà `kiem-tra.mjs` in ra.
+- `vocab` chỉ chứa từ chưa có ở đâu. Từ đã có thì dùng lại, không định nghĩa lại.
+- Từ không phải từ cơ bản có đúng 2 câu ví dụ đời thường (câu nói thật, ngắn). Từ cơ bản (私, 山, 食べる...) được bỏ câu ví dụ.
+- Âm Hán Việt viết hoa, đúng từng chữ. Chữ do người Nhật tạo (畑, 匂...) ghi "chữ do người Nhật tạo, không có âm Hán Việt". Từ không có kanji ghi "từ thuần Nhật, không có Hán Việt".
+- Mẫu ngữ pháp đã có thì dùng lại mã cũ, không tạo mã mới.
+
+## Kiểm tra trước khi xong
+
+1. `node scripts/kiem-tra.mjs` phải báo `0 lỗi`.
+2. `npm run build` phải chạy xong không lỗi.
+3. Đọc lại từng câu tiếng Nhật một lần: cách đọc đúng, chia động từ đúng, nghe tự nhiên như người Nhật nói.
