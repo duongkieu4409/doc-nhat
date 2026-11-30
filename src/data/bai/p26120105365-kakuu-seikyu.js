@@ -1,0 +1,53 @@
+// N1 · Dễ · Nhật ký
+export default {
+  passage: {
+    id: 'p26120105365', lv: 'N1', diff: 'Dễ', title: '身に覚えのない請求', vt: 'Khoản đòi tiền vô lý', genre: 'Lừa đảo, nhật ký',
+    paras: [[
+      { m: '[先日:せんじつ]、/[郵便受け:ゆうびんうけ]に[見慣れない:みなれない:見慣れる]ハガキが[入って:はいって:入る]いた。', c: ['Hôm nọ', 'trong hộp thư có một tấm bưu thiếp lạ'], t: 'Hôm nọ, trong hộp thư có một tấm bưu thiếp lạ.' },
+      { m: '「[訴訟:そしょう][最終:さいしゅう][告知書:こくちしょ]」という[物々しい:ものものしい]タイトルで、/[身に覚えのない:みにおぼえのない:身に覚えがない][未納:みのう][料金:りょうきん]を[払わ:はらわ:払う]なければ[裁判:さいばん]になる、と[書いて:かいて:書く]あった。', c: ['Tiêu đề rất đáng sợ: "Thông báo cuối cùng về kiện tụng", nói rằng nếu không trả khoản phí chưa nộp mà tôi chẳng hề nhớ gì', 'thì sẽ ra tòa'], t: 'Tiêu đề rất đáng sợ: "Thông báo cuối cùng về kiện tụng", nói rằng nếu không trả khoản phí chưa nộp mà tôi chẳng hề nhớ gì thì sẽ ra tòa.' },
+      { m: '[連絡:れんらく]がない[場合:ばあい]は、/[給料:きゅうりょう]や[財産:ざいさん]を[差し押さえる:さしおさえる]{おそれがある:g261201052603}とまで[書いて:かいて:書く]あり、/[思わず:おもわず][血の気が引いた:ちのけがひいた:血の気が引く]。', c: ['Còn ghi cả rằng nếu không liên lạc', 'thì có nguy cơ bị tịch thu lương và tài sản', 'khiến tôi tái mặt đi'], t: 'Tấm bưu thiếp còn ghi rằng nếu không liên lạc thì có nguy cơ bị tịch thu lương và tài sản, khiến tôi bất giác tái mặt.' },
+      { m: '[慌てて:あわてて:慌てる][電話:でんわ]し{そうになった:g261201005604}が、/ふと[思いとどまった:おもいとどまった:思いとどまる]。', c: ['Tôi suýt cuống cuồng gọi điện', 'nhưng chợt dừng lại'], t: 'Tôi suýt cuống cuồng gọi điện, nhưng chợt dừng lại.' },
+    ], [
+      { m: '[以前:いぜん]ニュースで、/こうした[架空請求:かくうせいきゅう]が[問題:もんだい]になっていると[知って:しって:知る]いたからだ。', c: ['Vì trước đây trên tin tức', 'tôi đã biết loại đòi tiền khống như thế này đang là vấn đề'], t: 'Vì trước đây tôi từng biết qua tin tức rằng loại đòi tiền khống như thế này đang là vấn đề.' },
+      { m: '[相手:あいて]の[狙い:ねらい]は、/[不安:ふあん]に[つけ込んで:つけこんで:つけ込む]、/こちらから[連絡:れんらく]させることにある。', c: ['Mục đích của đối phương là', 'lợi dụng nỗi bất an', 'để mình chủ động liên lạc'], t: 'Mục đích của đối phương là lợi dụng nỗi bất an để mình chủ động liên lạc.' },
+      { m: '[一度:いちど][電話:でんわ]をかけてしまえば、/[言葉巧み:ことばたくみ]に[個人:こじん][情報:じょうほう]を[聞き出され:ききだされ:聞き出す]、/[お金:おかね]を[振り込まされ:ふりこまされ:振り込む]{かねない:g261201035601}。', c: ['Một khi đã gọi', 'sẽ bị khéo léo moi thông tin cá nhân', 'và có thể bị bắt chuyển tiền'], t: 'Một khi đã gọi, mình sẽ bị khéo léo moi thông tin cá nhân và có thể bị bắt chuyển tiền.' },
+      { m: 'そこで/ハガキの[番号:ばんごう]にはかけず、/[消費生活:しょうひせいかつ]センターにつながる188に[電話:でんわ]して、/[事情:じじょう]を[話した:はなした:話す]。', c: ['Vì thế', 'tôi không gọi số trên bưu thiếp', 'mà gọi 188, số nối đến trung tâm tư vấn người tiêu dùng', 'và kể lại sự việc'], t: 'Vì thế tôi không gọi số trên bưu thiếp, mà gọi 188, số nối đến trung tâm tư vấn người tiêu dùng, rồi kể lại sự việc.' },
+    ], [
+      { m: '[相談員:そうだんいん]は「[典型的:てんけいてき]な[架空請求:かくうせいきゅう]の[手口:てぐち]ですね。/[無視:むし]して[構いません:かまいません:構う]よ。/[連絡:れんらく]しないことが[一番:いちばん]です」と[言って:いって:言う]くれた。', c: ['Nhân viên tư vấn nói: "Đây là thủ đoạn đòi tiền khống điển hình', 'cứ phớt lờ cũng không sao', 'không liên lạc là tốt nhất"'], t: 'Nhân viên tư vấn nói: "Đây là thủ đoạn đòi tiền khống điển hình. Cứ phớt lờ cũng không sao. Không liên lạc là tốt nhất."' },
+      { m: '[念のため:ねんのため]、/[警察:けいさつ][相談:そうだん][専用:せんよう][電話:でんわ]の#9110にも[相談:そうだん]して、/ハガキは[証拠:しょうこ]として[保管:ほかん]{しておく:g261201005611}よう[勧められた:すすめられた:勧める]。', c: ['Để cho chắc', 'tôi cũng hỏi đường dây tư vấn của cảnh sát #9110', 'và được khuyên nên giữ bưu thiếp làm bằng chứng'], t: 'Để cho chắc, tôi cũng hỏi đường dây tư vấn của cảnh sát #9110, và được khuyên nên giữ bưu thiếp làm bằng chứng.' },
+      { m: 'あのとき[慌てて:あわてて:慌てる][電話:でんわ]して{いたら:g261201041604}、/[今ごろ:いまごろ]どうなっていた{ことか:g261201053605}。', c: ['Nếu lúc đó mà cuống cuồng gọi điện', 'không biết bây giờ sẽ ra sao nữa'], t: 'Nếu lúc đó cuống cuồng gọi điện thì không biết bây giờ sẽ ra sao nữa.' },
+      { m: '[怪しい:あやしい]と[思った:おもった:思う]ら、/まず[誰:だれ]かに[相談:そうだん]する。/それが[何:なに]よりの[防御:ぼうぎょ]だと[痛感:つうかん]した。', c: ['Hễ thấy đáng ngờ', 'trước hết hãy hỏi ai đó', 'tôi thấm thía rằng đó là cách phòng thủ tốt hơn hết'], t: 'Hễ thấy đáng ngờ, trước hết hãy hỏi ai đó. Tôi thấm thía rằng đó là cách phòng thủ tốt hơn hết.' },
+    ]],
+  },
+  vocab: {
+    "先日": ["せんじつ", "TIÊN NHẬT", "hôm nọ, mấy hôm trước", [["先日はお世話になりました。", "Hôm nọ cảm ơn anh chị đã giúp đỡ."], ["先日、駅で偶然先生に会った。", "Hôm nọ tôi tình cờ gặp thầy ở ga."]]],
+    "郵便受け": ["ゆうびんうけ", "BƯU TIỆN THỤ", "hộp thư (ở cửa nhà)", [["郵便受けにチラシがたくさん入っていた。", "Hộp thư đầy tờ rơi."], ["毎朝、郵便受けを確認する。", "Sáng nào tôi cũng kiểm tra hộp thư."]]],
+    "見慣れる": ["みなれる", "KIẾN QUÁN", "quen mắt (見慣れない = lạ mắt)", [["見慣れない番号から電話が来た。", "Có cuộc gọi từ một số lạ."], ["この景色にもすっかり見慣れた。", "Tôi đã hoàn toàn quen mắt với cảnh này."]]],
+    "訴訟": ["そしょう", "TỐ TỤNG", "kiện tụng", [["会社を相手に訴訟を起こした。", "Họ đã khởi kiện công ty."], ["訴訟には時間もお金もかかる。", "Kiện tụng tốn cả thời gian lẫn tiền bạc."]]],
+    "最終": ["さいしゅう", "TỐI CHUNG", "cuối cùng", [["最終の電車に乗り遅れた。", "Tôi lỡ chuyến tàu cuối."], ["これが最終の確認です。", "Đây là lần xác nhận cuối cùng."]]],
+    "告知書": ["こくちしょ", "CÁO TRI THƯ", "văn bản thông báo", [["検診の結果の告知書を受け取った。", "Tôi nhận được thông báo kết quả khám."], ["告知書の内容をよく読んでください。", "Hãy đọc kỹ nội dung văn bản thông báo."]]],
+    "物々しい": ["ものものしい", "VẬT VẬT", "nặng nề, rầm rộ, đáng sợ", [["駅の前に物々しい警備が敷かれていた。", "Trước ga có an ninh canh gác rầm rộ."], ["物々しい雰囲気に緊張した。", "Tôi căng thẳng trước bầu không khí nặng nề."]]],
+    "身に覚えがない": ["みにおぼえがない", "THÂN GIÁC", "không nhớ mình đã làm, hoàn toàn không biết", [["身に覚えのない請求書が届いた。", "Có hóa đơn gửi đến mà tôi chẳng hề nhớ gì."], ["そんなことは身に覚えがありません。", "Chuyện đó tôi hoàn toàn không biết."]]],
+    "未納": ["みのう", "VỊ NẠP", "chưa nộp", [["税金が未納になっている。", "Tiền thuế vẫn chưa nộp."], ["未納の料金をお支払いください。", "Xin thanh toán khoản phí chưa nộp."]]],
+    "裁判": ["さいばん", "TÀI PHÁN", "phiên tòa, kiện ra tòa", [["隣人とのトラブルが裁判になった。", "Rắc rối với hàng xóm đã đưa ra tòa."], ["裁判は来月から始まる。", "Phiên tòa bắt đầu từ tháng sau."]]],
+    "財産": ["ざいさん", "TÀI SẢN", "tài sản", [["父の財産を兄弟で分けた。", "Anh em chia nhau tài sản của cha."], ["健康は何よりの財産だ。", "Sức khỏe là tài sản quý hơn hết."]]],
+    "差し押さえる": ["さしおさえる", "SAI ÁP", "tịch thu, kê biên", [["税金を払わないと、給料を差し押さえられることがある。", "Không nộp thuế thì có thể bị kê biên lương."], ["警察は証拠品を差し押さえた。", "Cảnh sát đã thu giữ vật chứng."]]],
+    "思わず": ["おもわず", "TƯ", "bất giác, không kìm được", [["面白くて思わず笑ってしまった。", "Buồn cười quá nên tôi bất giác bật cười."], ["思わず声が出た。", "Tôi bất giác thốt lên."]]],
+    "血の気が引く": ["ちのけがひく", "HUYẾT KHÍ DẪN", "tái mặt, mặt cắt không còn giọt máu", [["財布がないことに気づいて、血の気が引いた。", "Nhận ra mất ví, tôi tái cả mặt."], ["血の気が引く思いだった。", "Tôi có cảm giác tái cả mặt."]]],
+    "思いとどまる": ["おもいとどまる", "TƯ (とどまる: từ thuần Nhật)", "dừng lại, kìm lại, từ bỏ ý định", [["怒って言い返そうとしたが、思いとどまった。", "Tôi giận định cãi lại nhưng đã kìm lại."], ["退職を考えたが、家族のことを思って思いとどまった。", "Tôi từng tính nghỉ việc nhưng nghĩ đến gia đình nên thôi."]]],
+    "架空請求": ["かくうせいきゅう", "GIÁ KHÔNG THỈNH CẦU", "đòi tiền khống (đòi khoản không có thật)", [["架空請求のハガキが届いた。", "Tôi nhận được bưu thiếp đòi tiền khống."], ["架空請求にだまされないよう注意してください。", "Hãy cẩn thận để không bị lừa bởi đòi tiền khống."]]],
+    "狙い": ["ねらい", "THƯ", "mục đích, mục tiêu nhắm tới", [["この企画の狙いは若い客を増やすことだ。", "Mục đích của kế hoạch này là thu hút thêm khách trẻ."], ["犯人の狙いはお金だった。", "Mục tiêu của tên tội phạm là tiền."]]],
+    "つけ込む": ["つけこむ", "chữ do người Nhật tạo (込), không có âm Hán Việt", "lợi dụng, thừa cơ", [["お年寄りの不安につけ込む詐欺が増えている。", "Lừa đảo lợi dụng nỗi bất an của người già đang tăng."], ["相手の弱みにつけ込む。", "Lợi dụng điểm yếu của đối phương."]]],
+    "個人": ["こじん", "CÁ NHÂN", "cá nhân", [["個人情報は教えないでください。", "Xin đừng cho biết thông tin cá nhân."], ["これは個人の意見です。", "Đây là ý kiến cá nhân."]]],
+    "聞き出す": ["ききだす", "VĂN XUẤT", "moi, hỏi cho ra", [["相手から名前を聞き出した。", "Tôi đã hỏi cho ra tên đối phương."], ["うまく話をして暗証番号を聞き出そうとする。", "Chúng nói khéo để moi mã PIN."]]],
+    "消費生活": ["しょうひせいかつ", "TIÊU PHÍ SINH HOẠT", "đời sống tiêu dùng", [["消費生活センターに相談した。", "Tôi đã hỏi trung tâm đời sống tiêu dùng."], ["消費生活の相談は188にかけられる。", "Có thể gọi 188 để tư vấn về đời sống tiêu dùng."]]],
+    "典型的": ["てんけいてき", "ĐIỂN HÌNH ĐÍCH", "điển hình", [["典型的な日本の朝ご飯です。", "Đây là bữa sáng điển hình của Nhật."], ["それは典型的な失敗例だ。", "Đó là ví dụ thất bại điển hình."]]],
+    "無視": ["むし", "VÔ THỊ", "phớt lờ, làm ngơ", [["知らない番号は無視していい。", "Số lạ thì cứ phớt lờ cũng được."], ["信号無視は危ない。", "Vượt đèn đỏ rất nguy hiểm."]]],
+    "構う": ["かまう", "CẤU", "bận tâm, để ý", [["私のことは構わないで先に行って。", "Đừng bận tâm đến tôi, cứ đi trước đi."], ["遅くなっても構いません。", "Muộn một chút cũng không sao."]]],
+    "今ごろ": ["いまごろ", "KIM (ごろ: từ thuần Nhật)", "giờ này, bây giờ (khoảng)", [["今ごろ友達は着いているはずだ。", "Giờ này chắc bạn đã đến nơi rồi."], ["今ごろ謝っても遅い。", "Giờ mới xin lỗi thì đã muộn."]]],
+    "防御": ["ぼうぎょ", "PHÒNG NGỰ", "phòng thủ", [["最大の防御は、知識を持つことだ。", "Cách phòng thủ tốt nhất là có kiến thức."], ["相手の攻撃を防御する。", "Phòng thủ trước đòn tấn công của đối phương."]]],
+  },
+  grammar: {
+    g261201053605: {"p": "〜ことか", "m": "…biết bao! không biết… đến mức nào", "n": "Hay đi với どんなに, どれほど, 何度 hoặc từ để hỏi; diễn tả cảm xúc mạnh.", "ex": [["どんなに心配したことか。", "Tôi đã lo lắng biết bao!"], ["合格の知らせを聞いて、どれほど嬉しかったことか。", "Nghe tin đỗ, tôi vui biết nhường nào."]]},
+  },
+};
