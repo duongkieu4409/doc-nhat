@@ -1,6 +1,6 @@
 # Tạo file âm thanh còn thiếu: python3 scripts/tao-am.py ds.json public/am
 # Giọng Nanami và Keita của Microsoft Edge (miễn phí), nén mp3 32 kbps một kênh cho nhẹ
-import asyncio, json, os, subprocess, sys
+import asyncio, json, os, subprocess, sys, time
 import edge_tts
 
 VOICES = {'nanami': 'ja-JP-NanamiNeural', 'keita': 'ja-JP-KeitaNeural'}
@@ -10,6 +10,9 @@ if os.environ.get('CHI_GIONG'):
 items = json.load(open(sys.argv[1], encoding='utf-8'))
 out = sys.argv[2]
 sem = asyncio.Semaphore(int(os.environ.get('SONG_SONG', '8')))
+# GIOI_HAN_GIAY: quá thời gian thì thôi tạo tiếp, lần chạy sau làm nốt
+LIMIT = float(os.environ.get('GIOI_HAN_GIAY', '0'))
+START = time.time()
 done = fail = 0
 
 async def one(vdir, voice, h, t):
@@ -18,6 +21,8 @@ async def one(vdir, voice, h, t):
     if os.path.exists(dst):
         return
     async with sem:
+        if LIMIT and time.time() - START > LIMIT:
+            return
         for attempt in range(4):
             try:
                 buf = b''

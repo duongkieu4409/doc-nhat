@@ -1,0 +1,45 @@
+# Tạo file âm thanh còn thiếu cho câu và từ mới (giọng Nanami, Keita), lưu vào nhánh am-thanh
+name: Tao am thanh
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '30 21 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: am-thanh
+  cancel-in-progress: false
+jobs:
+  am:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: am-thanh
+          path: public/am
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install edge-tts==7.3.1
+      - run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - run: node scripts/ds-am.mjs > "$RUNNER_TEMP/ds.json"
+      - run: python scripts/tao-am.py "$RUNNER_TEMP/ds.json" public/am
+        env:
+          SONG_SONG: '10'
+          GIOI_HAN_GIAY: '2400'
+      - name: Luu am thanh moi
+        working-directory: public/am
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -qm "Them am thanh"
+          for i in 1 2 3; do git push -q origin HEAD:am-thanh && break; git pull -q --rebase origin am-thanh; done

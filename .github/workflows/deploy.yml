@@ -3,9 +3,13 @@ name: Dua web len GitHub Pages
 on:
   push:
     branches: [main]
+  # Tạo xong âm thanh mới thì đưa web lên lại
+  workflow_run:
+    workflows: [Tao am thanh]
+    types: [completed]
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 concurrency:
@@ -22,25 +26,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node scripts/kiem-tra.mjs --ci
-      # Âm thanh nằm ở nhánh am-thanh để nhánh main nhẹ; tạo thêm file cho câu và từ mới rồi lưu lại
+      # Âm thanh nằm ở nhánh am-thanh (quy trình Tao am thanh tạo và lưu vào đó)
       - uses: actions/checkout@v4
         with:
           ref: am-thanh
           path: public/am
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: pip install edge-tts==7.3.1 && sudo apt-get install -y ffmpeg >/dev/null || true
-      - run: node scripts/ds-am.mjs > "$RUNNER_TEMP/ds.json" && python scripts/tao-am.py "$RUNNER_TEMP/ds.json" public/am
-        continue-on-error: true
-      - name: Luu am thanh moi
-        working-directory: public/am
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git diff --cached --quiet || (git commit -qm "Them am thanh" && git push -q origin HEAD:am-thanh)
-        continue-on-error: true
       - run: rm -rf public/am/.git
       - run: npm run build
         env:
