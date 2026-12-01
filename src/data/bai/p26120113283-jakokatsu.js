@@ -21,8 +21,6 @@ export default {
     'たこ焼き': ['たこやき', 'THIÊU', 'takoyaki, bánh bạch tuộc nướng tròn', [['屋台でたこ焼きを買った。', 'Tôi mua takoyaki ở quầy hàng rong.'], ['たこ焼きは熱いから気をつけて。', 'Takoyaki nóng đấy, cẩn thận nhé.']]],
     '丸ごと': ['まるごと', 'HOÀN', 'nguyên cả, cả con, cả quả', [['りんごを丸ごとかじった。', 'Tôi gặm nguyên quả táo.'], ['魚を丸ごと焼いた。', 'Tôi nướng nguyên cả con cá.']]],
     '会える': ['あえる', 'HỘI', 'gặp được', [['久しぶりに友達に会えた。', 'Lâu rồi mới gặp được bạn.'], ['明日なら会えますよ。', 'Nếu là ngày mai thì gặp được đấy.']]],
-    '出身': ['しゅっしん', 'XUẤT THÂN', 'quê quán, xuất thân', [['出身はどちらですか。', 'Quê bạn ở đâu vậy?'], ['私は大阪出身です。', 'Tôi quê ở Osaka.']]],
-    '司会': ['しかい', 'TƯ HỘI', 'người dẫn chương trình, MC', [['結婚式の司会を頼まれた。', 'Tôi được nhờ làm MC cho đám cưới.'], ['司会の人がとても面白かった。', 'Người dẫn chương trình rất hài hước.']]],
     '小魚': ['こざかな', 'TIỂU NGƯ', 'cá nhỏ', [['小魚を丸ごと食べる。', 'Ăn nguyên cả cá nhỏ.'], ['小魚はカルシウムが多い。', 'Cá nhỏ có nhiều canxi.']]],
     '愛媛': ['えひめ', 'ÁI MÔI', 'Ehime (tỉnh ở đảo Shikoku)'],
     '揚げる': ['あげる', 'DƯƠNG', 'chiên ngập dầu', [['天ぷらを揚げる。', 'Chiên tempura.'], ['魚を丸ごと揚げた。', 'Tôi chiên nguyên cả con cá.']]],

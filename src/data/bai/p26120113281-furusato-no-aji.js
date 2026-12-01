@@ -16,10 +16,7 @@ export default {
     ]],
   },
   vocab: {
-    'なんか': ['なんか', 'từ thuần Nhật, không có Hán Việt', 'hơi…, kiểu như, nghe như là (văn nói, thân mật)', [['なんか変な音がする。', 'Nghe có tiếng gì lạ lạ.'], ['なんか疲れちゃった。', 'Sao đó mà tôi thấy mệt.']]],
-    'めっちゃ': ['めっちゃ', 'từ thuần Nhật, không có Hán Việt', 'rất, cực kỳ (văn nói, thân mật; gốc Kansai)', [['このラーメン、めっちゃうまい。', 'Tô ramen này ngon cực kỳ.'], ['今日はめっちゃ暑いね。', 'Hôm nay nóng kinh khủng nhỉ.']]],
     '汁': ['しる', 'TRẤP', 'nước canh, nước (của món ăn)', [['この汁は魚の味がする。', 'Nước canh này có vị cá.'], ['お汁をこぼした。', 'Tôi làm đổ canh.']]],
-    '記者': ['きしゃ', 'KÝ GIẢ', 'phóng viên', [['新聞記者に取材された。', 'Tôi được phóng viên báo phỏng vấn.'], ['記者が駅前でインタビューをしている。', 'Phóng viên đang phỏng vấn trước ga.']]],
     '青森': ['あおもり', 'THANH SÂM', 'Aomori (tỉnh ở cực bắc đảo Honshu)'],
   },
 };

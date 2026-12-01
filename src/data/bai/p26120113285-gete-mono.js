@@ -17,7 +17,6 @@ export default {
     ]],
   },
   vocab: {
-    'ヤバい': ['ヤバい', 'từ thuần Nhật, không có Hán Việt', 'khủng khiếp, kinh khủng; cũng có thể là tuyệt cực kỳ (văn nói, suồng sã)', [['この料理、ヤバい、うますぎる！', 'Món này khủng thật, ngon quá đi!'], ['財布を忘れた。ヤバい。', 'Quên ví rồi. Toang rồi.']]],
     'タンパク源': ['タンパクげん', 'NGUYÊN (タンパク: từ mượn)', 'nguồn đạm, nguồn protein', [['豆腐は大事なタンパク源だ。', 'Đậu phụ là nguồn đạm quan trọng.'], ['肉のほかに魚もタンパク源になる。', 'Ngoài thịt, cá cũng là nguồn đạm.']]],
     '一瓶': ['ひとびん', 'NHẤT BÌNH', 'một chai, một lọ', [['お土産に一瓶買った。', 'Tôi mua một chai làm quà.'], ['ジャムを一瓶もらった。', 'Tôi được cho một lọ mứt.']]],
     '佃煮': ['つくだに', 'ĐIỀN CHỬ', 'món kho cô đặc ngọt mặn (làm từ cá, rong biển, côn trùng…)', [['ご飯に佃煮をのせて食べた。', 'Tôi ăn cơm với món kho cô đặc ngọt mặn.'], ['のりの佃煮は母の定番だ。', 'Tương rong biển kho là món quen thuộc của mẹ tôi.']]],

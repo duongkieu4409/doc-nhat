@@ -17,7 +17,6 @@ export default {
   },
   vocab: {
     'お願いする': ['おねがいする', 'NGUYỆN', 'nhờ vả, đề nghị (khiêm nhường)', [['書類の確認をお願いします。', 'Xin nhờ anh kiểm tra giấy tờ.'], ['席を替わってもらうようお願いした。', 'Tôi nhờ họ đổi chỗ ngồi.']]],
-    'ぶっちゃけ': ['ぶっちゃけ', 'từ thuần Nhật, không có Hán Việt', 'nói thẳng ra, nói thật (văn nói, suồng sã)', [['ぶっちゃけ、あの映画は微妙だった。', 'Nói thật thì phim đó cũng tàm tạm.'], ['ぶっちゃけ、もう帰りたい。', 'Nói thẳng ra là tôi muốn về lắm rồi.']]],
     '巻く': ['まく', 'QUYỂN', 'quấn, cuộn', [['首にマフラーを巻く。', 'Quấn khăn quanh cổ.'], ['海苔でご飯を巻いた。', 'Tôi cuộn cơm bằng rong biển.']]],
     '店主': ['てんしゅ', 'ĐIẾM CHỦ', 'chủ quán, chủ tiệm', [['店主がおまけしてくれた。', 'Chủ quán cho thêm.'], ['この店の店主は気さくだ。', 'Chủ quán này rất dễ gần.']]],
     '焼く': ['やく', 'THIÊU', 'nướng, rán', [['魚を焼く。', 'Nướng cá.'], ['パンを焼いて朝ご飯にした。', 'Tôi nướng bánh mì làm bữa sáng.']]],
