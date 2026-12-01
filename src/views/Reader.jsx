@@ -99,6 +99,7 @@ export default function Reader({ p, onBack, onNext, focusG }) {
         <span><i className="lg-st">từ</i> đang học</span><span><i className="mk">đoạn</i> đã tô</span><span><i className="lg-gr">ngữ pháp</i> chạm để xem</span>
       </div>
       <p className="note">Chạm vào từ kanji để xem nghĩa. Nhấn giữ rồi kéo để bôi đen một đoạn, nghĩa và cách đọc sẽ hiện ở dưới.</p>
+      <Notes p={p} hls={myHls} />
       <div className="done-bar">
         <span>{read ? 'Bạn đã đọc xong bài này.' : 'Đọc hết bài rồi?'}</span>
         <button className={'btn' + (read ? ' soft' : ' accent')} onClick={() => A.markRead(p.id, !read)}>{read ? 'Bỏ đánh dấu' : 'Đánh dấu đã đọc xong'}</button>
@@ -192,5 +193,33 @@ function SelSheet({ p, a, b, onClose }) {
         </>) : <button className="btn accent" onClick={save}><Icon n="pen" />Lưu và tô vàng</button>}
       </div>
     </Sheet>
+  );
+}
+
+// Ghi chú cuối bài: từ gắn sao, ngữ pháp đang học và đoạn đã tô trong bài này, theo thứ tự xuất hiện, để chụp màn hình học lại
+function Notes({ p, hls }) {
+  const { S } = useStore();
+  const rows = [], seen = new Set();
+  p.toks.forEach((t) => {
+    if (t.v && S.words[t.v]?.st === 'learn' && !seen.has('w' + t.v)) { seen.add('w' + t.v); rows.push({ pos: t.g, kind: 'Từ', jp: t.v, r: V[t.v]?.r, m: V[t.v]?.m }); }
+    if (t.gr && S.gram[t.gr]?.st === 'learn' && G[t.gr] && !seen.has('g' + t.gr)) { seen.add('g' + t.gr); rows.push({ pos: t.g, kind: 'Ngữ pháp', jp: G[t.gr].p, r: '', m: G[t.gr].m }); }
+  });
+  hls.forEach((h) => { const d = describe(p, h.a, h.b); rows.push({ pos: h.a, kind: 'Đoạn tô', jp: h.text, r: h.reading, m: d.meaning, hl: true }); });
+  if (!rows.length) return null;
+  rows.sort((a, b) => a.pos - b.pos);
+  return (
+    <section className="notes" aria-label="Ghi chú cuối bài">
+      <h2>Ghi chú · <span lang="ja">{p.title}</span></h2>
+      <ol>
+        {rows.map((x, i) => (
+          <li key={i}>
+            <span className="n-i">{i + 1}.</span>
+            <span className="n-jp" lang="ja">{x.hl ? <mark className="mk">{x.jp}</mark> : x.jp}</span>
+            {x.r && x.r !== x.jp && <span className="n-r" lang="ja">{x.r}</span>}
+            <span className="n-m">{x.m}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }

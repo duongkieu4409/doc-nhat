@@ -45,6 +45,17 @@ Web có 5 cấp N5, N4, N3, N2, N1, mỗi cấp chia Dễ, Trung bình, Khó. Ng
 - Động đất, bão: chuẩn bị đồ, đi sơ tán, liên lạc với gia đình.
 - Giao thông: va chạm xe đạp, bị phạt, đổi bằng lái.
 
+## Văn nói kiểu truyền hình
+
+Người dùng muốn học từ ngữ người Nhật nói thật ngoài đời, kiểu các chương trình tạp kỹ và phỏng vấn đường phố (月曜から夜ふかし, ナニコレ珍百景...). Không chép lời thoại, phụ đề hay nội dung của chương trình có thật, không dùng tên chương trình hay tên người thật. Tự viết bài mới theo kiểu đó:
+
+- Thể loại `genre: 'Kiểu truyền hình'`. Dạng phỏng vấn người đi đường, khách mời kể chuyện, người dẫn chương trình bình luận, viết thành hội thoại như bài gọi điện.
+- Người nói: `[記者:きしゃ]` (phóng viên), `[男性:だんせい]`, `[女性:じょせい]`, `[司会:しかい]`... kèm tuổi hay nghề nếu cần, ví dụ `[会社員:かいしゃいん]`.
+- Dùng nhiều văn nói suồng sã có thật: めっちゃ, マジで, ヤバい, ぶっちゃけ, ガチで, 〜じゃん, 〜っすね, 〜みたいな, 〜的な, なんか, てか, 〜っていうか, 〜しちゃう, 〜とく. Có thể có vài câu giọng Kansai (〜やねん, あかん, めっちゃ〜やん) và ghi rõ trong nghĩa là giọng Kansai.
+- Chủ đề đời thường: món ăn địa phương lạ, thói quen kỳ cục, chuyện đi làm, tiền lương, chuyện yêu đương, ở trọ, đi nhậu, quê nhà.
+- Mỗi từ lóng hay văn nói phải có trong `vocab` với nghĩa tiếng Việt kèm mức độ suồng sã (ví dụ "rất, cực kỳ (văn nói, thân mật)").
+- Ở N5, N4 cũng viết được nhưng dùng ít từ lóng hơn.
+
 Bài kiểu gọi điện thoại thì viết thành hội thoại. Mỗi lượt lời là một câu, tên người nói viết trước bằng dấu hai chấm toàn khổ, ví dụ `[職員:しょくいん]：「...」` hoặc `[私:わたし]：「...」`. Không dùng dấu `:` thường vì dấu này dùng trong cú pháp từ.
 
 Số điện thoại, tên cơ quan và thủ tục phải đúng với thực tế ở Nhật. Chỉ ghi những thứ chắc chắn, ví dụ 110 (cảnh sát), 119 (cứu hỏa, cấp cứu), #9110 (tư vấn cảnh sát không khẩn cấp), 188 (trung tâm tư vấn người tiêu dùng), #7119 (tư vấn có nên gọi cấp cứu hay không, chỉ có ở một số vùng). Không chắc thì không ghi số, chỉ ghi tên cơ quan.
