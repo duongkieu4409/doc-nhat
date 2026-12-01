@@ -12,15 +12,16 @@ import Flashcards from './views/Flashcards.jsx';
 import Settings from './views/Settings.jsx';
 import Lookup from './views/Lookup.jsx';
 import Pronounce from './views/Pronounce.jsx';
+import Watch from './views/Watch.jsx';
 
-const TITLES = { read: 'Đọc bài', words: 'Từ đang học', sents: 'Câu đã tô', gram: 'Ngữ pháp văn nói', done: 'Đã thuộc', am: 'Luyện phát âm', set: 'Cài đặt', tra: 'Tra từ' };
+const TITLES = { read: 'Đọc bài', words: 'Từ đang học', sents: 'Câu đã tô', gram: 'Ngữ pháp văn nói', done: 'Đã thuộc', am: 'Luyện phát âm', xem: 'Xem video', set: 'Cài đặt', tra: 'Tra từ' };
 const SUB = ['set', 'tra']; // trang phụ: có nút quay lại, không thuộc thanh tab
 
 // Địa chỉ dạng #words, #read/p1 để nút Quay lại của điện thoại hoạt động đúng
 function parseHash() {
   const h = location.hash.replace('#', '');
-  const [tab, pid] = h.split(/[/-]/);
-  return { tab: TITLES[tab] ? tab : 'read', pid: tab === 'read' && pid && byId(pid) ? pid : null };
+  const tab = h.split(/[/-]/)[0], pid = h.slice(tab.length + 1) || null;
+  return { tab: TITLES[tab] ? tab : 'read', pid: tab === 'read' ? (pid && byId(pid) ? pid : null) : tab === 'xem' ? pid : null };
 }
 
 function useTheme(settings) {
@@ -61,10 +62,11 @@ export default function App() {
   const dueH = S.hls.filter((h) => h.st === 'learn' && isDue(h)).length;
   const tabs = [
     { id: 'read', label: 'Đọc', icon: 'book' },
+    { id: 'xem', label: 'Xem', icon: 'tv' },
     { id: 'words', label: 'Từ', icon: 'star', badge: dueW },
     { id: 'sents', label: 'Câu', icon: 'pen', badge: dueH },
     { id: 'gram', label: 'Ngữ pháp', icon: 'list' },
-    { id: 'done', label: 'Đã thuộc', icon: 'check' },
+    { id: 'done', label: 'Thuộc', icon: 'check' },
     { id: 'am', label: 'Phát âm', icon: 'wave' },
   ];
   const onReview = (kind, st, onlyDue) => setFc({ kind, st, onlyDue });
@@ -75,7 +77,7 @@ export default function App() {
     <>
       <div className="app">
         <header className="top">
-          <div className="lead">{SUB.includes(route.tab) && <button className="icon-btn" onClick={() => (history.length > 1 ? history.back() : go('read'))} aria-label="Quay lại"><Icon n="back" /></button>}<div><h1>{TITLES[route.tab]}</h1>{route.tab === 'read' && !passage && <span className="sub">Bài đọc tiếng Nhật đời thường · N5 đến N1</span>}</div></div>
+          <div className="lead">{(SUB.includes(route.tab) || (route.tab === 'xem' && route.pid)) && <button className="icon-btn" onClick={() => (history.length > 1 ? history.back() : go(route.tab === 'xem' ? 'xem' : 'read'))} aria-label="Quay lại"><Icon n="back" /></button>}<div><h1>{TITLES[route.tab]}</h1>{route.tab === 'read' && !passage && <span className="sub">Bài đọc tiếng Nhật đời thường · N5 đến N1</span>}</div></div>
           {!SUB.includes(route.tab) && <div className="top-acts"><button className="top-btn" onClick={() => go('tra')}><Icon n="search" /><span>Tra từ</span></button><button className="top-btn" onClick={() => go('set')}><Icon n="gear" /><span>Cài đặt</span></button></div>}
         </header>
         {syncErr && <p className="sync-warn">Chưa lưu được lên tài khoản. Dữ liệu vẫn nằm trên máy và sẽ lưu lại khi có mạng.</p>}
@@ -88,11 +90,12 @@ export default function App() {
           {route.tab === 'gram' && <Grammar onReview={onReview} />}
           {route.tab === 'done' && <Done onReview={onReview} onOpenHl={onOpenHl} />}
           {route.tab === 'am' && <Pronounce />}
+          {route.tab === 'xem' && <Watch key={route.pid || ''} vid={route.pid} onOpen={(id) => go('xem', id)} />}
           {route.tab === 'set' && <Settings />}
           {route.tab === 'tra' && <Lookup onOpen={(id) => go('read', id)} />}
         </main>
       </div>
-      <TabBar tabs={tabs} value={route.tab} onChange={(t) => go(t)} />
+      {!(route.tab === 'xem' && route.pid) && <TabBar tabs={tabs} value={route.tab} onChange={(t) => go(t)} />}
       <UndoToast />
       {fc && <Flashcards {...fc} onClose={() => setFc(null)} />}
     </>

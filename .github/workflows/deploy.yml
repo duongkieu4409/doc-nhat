@@ -5,7 +5,7 @@ on:
     branches: [main]
   # Tạo xong âm thanh mới thì đưa web lên lại
   workflow_run:
-    workflows: [Tao am thanh]
+    workflows: [Tao am thanh, Lam phu de video]
     types: [completed]
   workflow_dispatch:
 permissions:

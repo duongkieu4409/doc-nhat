@@ -243,3 +243,54 @@ a.icon-btn{display:inline-grid;place-items:center;color:inherit;text-decoration:
 .top-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .top-acts{gap:6px}
 .top-btn{white-space:nowrap;flex-shrink:0}.top-acts{flex-shrink:0}
+
+/* Xem video: video dính trên đầu, phụ đề cuộn bên dưới, thanh điều khiển dính dưới */
+.vw{margin:0 -16px;padding-bottom:84px}
+.vw-top{position:sticky;top:0;z-index:5;background:#000}
+.vw-frame{position:relative;aspect-ratio:16/9;max-height:42vh;margin:0 auto;width:100%}
+.vw-frame > div,.vw-frame iframe,.vw-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.vw-meta{padding:12px 16px 4px;display:grid;gap:2px}
+.vw-meta b{font-size:.95rem;line-height:1.4}
+.vw-meta small{color:var(--ux-ink-3);font-size:.75rem}
+.vw-send{padding:4px 16px 0}
+.vw-list{list-style:none;margin:8px 0 0;padding:0 12px;display:grid;gap:8px}
+.vw-line{display:grid;grid-template-columns:40px 1fr;gap:6px;padding:10px 10px 12px 4px;border-radius:16px;background:var(--ux-surface);box-shadow:inset 0 0 0 1px var(--ux-line);transition:box-shadow .2s,background .2s}
+.vw-line.on{box-shadow:inset 0 0 0 2px var(--ux-accent);background:color-mix(in srgb,var(--ux-accent) 6%,var(--ux-surface))}
+.vw-time{font-size:.7rem;color:var(--ux-ink-3);font-variant-numeric:tabular-nums;align-self:start;padding-top:22px;min-height:44px}
+.vw-line.on .vw-time{color:var(--ux-accent);font-weight:600}
+.vw-jp{margin:0;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:flex-end}
+.vw-ch{display:inline-grid;justify-items:center;padding:2px 6px 3px;border-radius:10px;background:var(--ux-surface-2);cursor:pointer;line-height:1.2}
+.vw-ch:active{background:var(--ux-accent-soft)}
+.vw-ch-jp{font-family:var(--f-jp);font-size:1.15rem;font-weight:500}
+.vw-ch-jp ruby rt{font-size:.55em}
+.vw-ch-jp > span{display:inline}
+.vw-ro{font-size:.68rem;color:var(--ux-ink-3);letter-spacing:.01em;margin-top:1px}
+.vw-vi{margin:8px 2px 0;font-size:.92rem;line-height:1.55;color:var(--ux-ink-2)}
+.vw-vi.muted{font-size:.78rem;color:var(--ux-ink-3)}
+.vw-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:20;width:min(560px,calc(100% - 16px));display:flex;justify-content:space-between;align-items:center;gap:2px;padding:6px 8px;border-radius:22px;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line),0 8px 24px var(--ux-shadow)}
+.vw-bar button{display:grid;justify-items:center;gap:2px;min-width:44px;min-height:44px;padding:4px 2px;border-radius:14px;color:var(--ux-ink-2);font-size:.62rem;font-weight:600;flex:1}
+.vw-bar button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.vw-bar button.on{color:var(--ux-accent)}
+.vw-bar .vw-play{flex:none;width:52px;height:52px;border-radius:50%;background:var(--ux-accent);color:var(--ux-accent-ink);place-content:center}
+.vw-bar .vw-play svg{width:24px;height:24px;fill:currentColor}
+.vw-w{padding:10px 0;border-top:1px solid var(--ux-line)}
+.vw-w ruby{font-family:var(--f-jp);font-size:1.2rem;font-weight:600}
+.vw-w .m{color:var(--ux-ink-2);margin-left:6px}
+.vw-add{margin-top:12px;padding:14px;border-radius:18px;background:var(--ux-surface);box-shadow:inset 0 0 0 1px var(--ux-line)}
+.vw-pick{margin-top:12px;display:grid;gap:8px}
+.vw-pick label.btn{cursor:pointer}
+.vw-step{padding:14px;border-radius:16px;background:var(--ux-surface);box-shadow:inset 0 0 0 1px var(--ux-line)}
+.vw-step p{margin:0 0 8px;font-size:.88rem}
+.vw-step progress{width:100%;accent-color:var(--ux-accent)}
+.vw-cards{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.vw-cards li{display:flex;align-items:center;gap:6px}
+.vw-card{flex:1;display:flex;gap:12px;align-items:center;text-align:left;padding:8px;border-radius:18px;background:var(--ux-surface);box-shadow:inset 0 0 0 1px var(--ux-line);min-width:0}
+.vw-thumb{flex:none;width:112px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--ux-surface-2);display:grid;place-items:center;color:var(--ux-ink-3)}
+.vw-thumb img{width:100%;height:100%;object-fit:cover}
+.vw-thumb svg{width:26px;height:26px;fill:currentColor}
+.vw-info{display:grid;gap:4px;min-width:0}
+.vw-info b{font-size:.88rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vw-info small{font-size:.72rem;color:var(--ux-ink-3)}
+.vw-h{font-size:.95rem;margin:20px 0 8px}
+.tabbar .u041-tabs{padding:0 4px}
+.tabbar .u041-lab{font-size:10.5px;letter-spacing:-.01em}

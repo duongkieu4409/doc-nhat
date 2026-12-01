@@ -16,7 +16,7 @@ const RAW = [...BASE, ...FILES.map((f) => f.passage)]
 export const PUNCT = /[、。「」『』！？：…\s]/;
 
 // Tách cú pháp bài đọc thành từng mảnh (token)
-function parse(m) {
+export function parse(m) {
   const out = [];
   let c = 0, i = 0;
   while (i < m.length) {
