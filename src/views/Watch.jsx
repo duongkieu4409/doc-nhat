@@ -84,15 +84,27 @@ function Line({ g, on, showRo, showVi, onSeek, onWord }) {
 function ChunkSheet({ c, g, onClose }) {
   const { S } = useStore();
   const A = useActions();
-  const words = [...new Map(c.toks.filter((x) => /[一-鿿々ぁ-ゖァ-ヺ]/.test(x.s) && x.s.length > 0).map((x) => [x.v || x.s, x])).values()]
-    .filter((x) => x.v && (V[x.v] || /[一-鿿々]/.test(x.s)));
+  // Tìm từ trong kho: thử ghép các mảnh liền nhau (容疑+者 = 容疑者), lấy từ dài nhất trước
+  const ts = c.toks, found = [], used = new Set();
+  for (let len = ts.length; len >= 1; len--) {
+    for (let i = 0; i + len <= ts.length; i++) {
+      const part = ts.slice(i, i + len);
+      if (part.some((x, j) => used.has(i + j)) || !part.some((x) => /[一-鿿々]/.test(x.s))) continue;
+      const head = part.slice(0, -1).map((x) => x.s).join(''), last = part[len - 1];
+      const k = [head + last.s, head + (last.v || last.s)].find((x) => V[x]) || (len === 1 && /[一-鿿々]/.test(last.s) ? last.v || last.s : null);
+      if (!k || found.some((f) => f.k === k)) continue;
+      found.push({ k, i, r: part.map((x) => x.r).join('') });
+      part.forEach((x, j) => used.add(i + j));
+    }
+  }
+  const words = found.sort((a, b) => a.i - b.i);
   return (
     <Sheet kicker="Cụm trong phụ đề" onClose={onClose}>
       <div className="w-big" lang="ja">{c.toks.map((x) => x.s).join('')}</div>
       <p className="sel-read">{c.toks.map((x) => x.r).join('')} · {c.ro}</p>
       {g.t && <p className="mean">{g.t}</p>}
       {words.map((x) => {
-        const k = x.v, w = V[k], st = S.words[k]?.st;
+        const k = x.k, w = V[k], st = S.words[k]?.st;
         return (
           <div className="vw-w" key={k}>
             <div><Ruby k={k} r={w?.r || x.r} /> <span className="m">{w ? w.m : 'chưa có trong kho từ'}</span></div>
