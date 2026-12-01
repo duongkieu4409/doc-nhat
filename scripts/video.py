@@ -40,8 +40,20 @@ def whisper(audio):
     _wm = _wm or WhisperModel(MODEL, device='cpu', compute_type='int8')
     import numpy as np
     raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', audio, '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'], capture_output=True).stdout
-    segs, _ = _wm.transcribe(np.frombuffer(raw, np.float32), language='ja', vad_filter=True, beam_size=5)
-    return [{'s': s.start, 'e': s.end, 'x': s.text.strip()} for s in segs if s.text.strip()]
+    segs, _ = _wm.transcribe(np.frombuffer(raw, np.float32), language='ja', vad_filter=True, beam_size=5, word_timestamps=True)
+    # Chia câu ngắn: ngắt sau đuôi câu (ます, です, た...) khi đã đủ 12 chữ, hoặc khi dài quá 32 chữ
+    out, cur = [], None
+    for g in segs:
+        for w in g.words or []:
+            t = w.word.strip()
+            if not t: continue
+            if cur is None: cur = {'s': w.start, 'e': w.end, 'x': ''}
+            cur['x'] += t; cur['e'] = w.end
+            if len(cur['x']) >= 32 or len(cur['x']) >= 12 and re.search(r'(ます|です|ました|でした|ません|ください|ね|よ|か|[。！？!?])$', cur['x']):
+                out.append(cur); cur = None
+        if cur and g.words and len(cur['x']) >= 8: out.append(cur); cur = None
+    if cur: out.append(cur)
+    return [{'s': round(x['s'], 2), 'e': round(x['e'], 2), 'x': x['x']} for x in out]
 
 # ---------- Tách từ, cách đọc ----------
 _tg = None
