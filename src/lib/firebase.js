@@ -28,6 +28,8 @@ export async function loadCloud(uid) {
   return snap.exists() ? snap.data() : null;
 }
 export const saveCloud = (uid, data) => setDoc(doc(db, 'users', uid), data);
+// Gửi danh sách từ đã tra để lượt soạn bài sau dùng viết đoạn văn
+export const sendWords = (uid, words) => setDoc(doc(db, 'tuChoSoan', uid), { words, ts: Date.now() });
 
 export function loginError(e) {
   const c = e?.code || '';

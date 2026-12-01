@@ -12,12 +12,22 @@ export function Library({ onOpen }) {
   const { S } = useStore();
   const [lvl, setLvl] = useState(() => { try { return localStorage.getItem('docnhat-lvl') || 'N2'; } catch (e) { return 'N2'; } });
   const pick = (v) => { setLvl(v); try { localStorage.setItem('docnhat-lvl', v); } catch (e) { /* bỏ qua */ } };
+  // Bài đã đọc tách sang mục riêng để danh sách chính chỉ còn bài chưa đọc
+  const [show, setShow] = useState('new');
+  const inLv = PASSAGES.filter((p) => p.lv === lvl);
+  const nRead = inLv.filter((p) => S.read[p.id]).length;
+  const want = (p) => (show === 'done' ? !!S.read[p.id] : !S.read[p.id]);
   return (
     <>
       <Seg label="Cấp độ" compact value={lvl} onChange={pick} options={LEVELS.map((l) => ({ value: l, label: `${l} (${PASSAGES.filter((p) => p.lv === l).length})` }))} />
+      <div style={{ marginTop: 10 }}>
+        <Seg label="Bài" value={show} onChange={setShow} options={[{ value: 'new', label: `Chưa đọc (${inLv.length - nRead})` }, { value: 'done', label: `Đã đọc (${nRead})` }]} />
+      </div>
+      {show === 'done' && !nRead && <p className="muted empty-note">Chưa có bài {lvl} nào được đánh dấu đọc xong.</p>}
+      {show === 'new' && inLv.length > 0 && nRead === inLv.length && <p className="muted empty-note">Bạn đã đọc hết bài {lvl}. Bài mới sẽ hiện ở đây khi có.</p>}
       {DIFFS.map((d) => {
-        const real = PASSAGES.filter((p) => p.lv === lvl && p.diff === d);
-        const soon = SOON[lvl]?.[d] || [];
+        const real = PASSAGES.filter((p) => p.lv === lvl && p.diff === d && want(p));
+        const soon = show === 'new' ? SOON[lvl]?.[d] || [] : [];
         if (!real.length && !soon.length) return null;
         return (
           <section className="grp" key={d}>

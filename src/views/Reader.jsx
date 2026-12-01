@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useStore } from '../store.jsx';
 import { useActions } from '../actions.js';
-import { V, G, PUNCT, describe } from '../lib/text.js';
+import { V, G, PUNCT, PASSAGES, describe } from '../lib/text.js';
 import { Sheet, Ruby, ExList, Icon } from '../components/ui.jsx';
 import ReadAloud, { SpeakBtn } from '../components/ReadAloud.jsx';
 
-export default function Reader({ p, onBack, focusG }) {
+export default function Reader({ p, onBack, onNext, focusG }) {
   const { S } = useStore();
   const A = useActions();
   const [sheet, setSheet] = useState(null);
@@ -71,6 +71,10 @@ export default function Reader({ p, onBack, focusG }) {
 
   const close = () => setSheet(null);
   const read = !!S.read[p.id];
+  // Bài tiếp: bài chưa đọc kế tiếp cùng cấp, hết thì sang cấp khác
+  const idx = PASSAGES.indexOf(p);
+  const after = [...PASSAGES.slice(idx + 1), ...PASSAGES.slice(0, idx)];
+  const next = after.find((q) => q.lv === p.lv && !S.read[q.id]) || after.find((q) => !S.read[q.id]);
 
   return (
     <>
@@ -99,6 +103,16 @@ export default function Reader({ p, onBack, focusG }) {
         <span>{read ? 'Bạn đã đọc xong bài này.' : 'Đọc hết bài rồi?'}</span>
         <button className={'btn' + (read ? ' soft' : ' accent')} onClick={() => A.markRead(p.id, !read)}>{read ? 'Bỏ đánh dấu' : 'Đánh dấu đã đọc xong'}</button>
       </div>
+      {read && next && (
+        <button className="pcard next-card" onClick={() => onNext(next.id)}>
+          <span>
+            <span className="vn">Bài tiếp theo · {next.lv} · {next.diff}</span>
+            <span className="jp" lang="ja">{next.title}</span>
+            <span className="vn">{next.vt}</span>
+          </span>
+          <span className="go" aria-hidden="true">›</span>
+        </button>
+      )}
 
       {sheet?.type === 'word' && <WordSheet k={sheet.k} h={hlAt(sheet.g)} pid={p.id} onClose={close} onHl={(h) => setSheet({ type: 'sel', a: h.a, b: h.b })} />}
       {sheet?.type === 'gram' && <GramSheet id={sheet.id} onClose={close} />}

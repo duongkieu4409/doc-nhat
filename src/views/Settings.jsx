@@ -3,6 +3,10 @@ import { useActions } from '../actions.js';
 import { cloudOn, logout } from '../lib/firebase.js';
 import { Seg } from '../components/ui.jsx';
 import { PASSAGES } from '../lib/text.js';
+import { speak, VOICES, voiceOf } from '../lib/speech.js';
+
+// Câu nghe thử: câu đầu của bài đầu tiên
+const SAMPLE = PASSAGES[0] ? PASSAGES[0].toks.slice(PASSAGES[0].sents[0].start, PASSAGES[0].sents[0].end).map((t) => t.s).join('') : 'こんにちは。';
 
 const PALS = [
   { id: 'washi', name: 'Sổ giấy washi', note: 'Giấy nhạt, màu chàm', sw: ['#ECEEEA', '#2E4D84', '#FFE14D'] },
@@ -33,6 +37,19 @@ export default function Settings() {
           <Seg label="Độ sáng" value={mode} onChange={(v) => A.setSetting('mode', v)}
             options={[{ value: 'auto', label: 'Theo máy' }, { value: 'light', label: 'Sáng' }, { value: 'dark', label: 'Tối' }]} />
         )}
+      </section>
+
+      <section className="set-sec">
+        <h2>Giọng đọc</h2>
+        <div className="pal voices">
+          {VOICES.map((v) => (
+            <button key={v.id} aria-pressed={voiceOf(st.ttsVoice).id === v.id}
+              onClick={() => { A.setSetting('ttsVoice', v.id); speak(SAMPLE, { rate: st.ttsRate ?? 1, volume: st.ttsVol ?? 1, voice: v.id }); }}>
+              <b>{v.name}</b><small>{v.note}</small>
+            </button>
+          ))}
+        </div>
+        <p className="muted" style={{ margin: '8px 0 0', fontSize: '.85rem' }}>Bấm một giọng để chọn và nghe thử. Tốc độ và âm lượng chỉnh ở thanh Nghe cả bài trong mỗi bài đọc.</p>
       </section>
 
       <section className="set-sec">

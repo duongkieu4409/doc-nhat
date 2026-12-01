@@ -10,8 +10,11 @@ import Reader from './views/Reader.jsx';
 import { Library, Words, Sents, Grammar, Done } from './views/Lists.jsx';
 import Flashcards from './views/Flashcards.jsx';
 import Settings from './views/Settings.jsx';
+import Lookup from './views/Lookup.jsx';
+import Pronounce from './views/Pronounce.jsx';
 
-const TITLES = { read: 'Đọc bài', words: 'Từ đang học', sents: 'Câu đã tô', gram: 'Ngữ pháp văn nói', done: 'Đã thuộc', set: 'Cài đặt' };
+const TITLES = { read: 'Đọc bài', words: 'Từ đang học', sents: 'Câu đã tô', gram: 'Ngữ pháp văn nói', done: 'Đã thuộc', am: 'Luyện phát âm', set: 'Cài đặt', tra: 'Tra từ' };
+const SUB = ['set', 'tra']; // trang phụ: có nút quay lại, không thuộc thanh tab
 
 // Địa chỉ dạng #words, #read/p1 để nút Quay lại của điện thoại hoạt động đúng
 function parseHash() {
@@ -62,6 +65,7 @@ export default function App() {
     { id: 'sents', label: 'Câu', icon: 'pen', badge: dueH },
     { id: 'gram', label: 'Ngữ pháp', icon: 'list' },
     { id: 'done', label: 'Đã thuộc', icon: 'check' },
+    { id: 'am', label: 'Phát âm', icon: 'wave' },
   ];
   const onReview = (kind, st, onlyDue) => setFc({ kind, st, onlyDue });
   const onOpenHl = (h) => { setFocusG(h.a); go('read', h.pid); };
@@ -71,19 +75,21 @@ export default function App() {
     <>
       <div className="app">
         <header className="top">
-          <div className="lead">{route.tab === 'set' && <button className="icon-btn" onClick={() => (history.length > 1 ? history.back() : go('read'))} aria-label="Quay lại"><Icon n="back" /></button>}<div><h1>{TITLES[route.tab]}</h1>{route.tab === 'read' && !passage && <span className="sub">Bài đọc tiếng Nhật đời thường · N2 và N1</span>}</div></div>
-          {route.tab !== 'set' && <button className="icon-btn" onClick={() => go('set')} aria-label="Cài đặt"><Icon n="gear" /></button>}
+          <div className="lead">{SUB.includes(route.tab) && <button className="icon-btn" onClick={() => (history.length > 1 ? history.back() : go('read'))} aria-label="Quay lại"><Icon n="back" /></button>}<div><h1>{TITLES[route.tab]}</h1>{route.tab === 'read' && !passage && <span className="sub">Bài đọc tiếng Nhật đời thường · N5 đến N1</span>}</div></div>
+          {!SUB.includes(route.tab) && <div className="top-acts"><button className="icon-btn" onClick={() => go('tra')} aria-label="Tra từ"><Icon n="search" /></button><button className="icon-btn" onClick={() => go('set')} aria-label="Cài đặt"><Icon n="gear" /></button></div>}
         </header>
         {syncErr && <p className="sync-warn">Chưa lưu được lên tài khoản. Dữ liệu vẫn nằm trên máy và sẽ lưu lại khi có mạng.</p>}
         <main>
           {route.tab === 'read' && (passage
-            ? <Reader key={passage.id} p={passage} focusG={focusG} onBack={() => { setFocusG(null); go('read'); }} />
+            ? <Reader key={passage.id} p={passage} focusG={focusG} onBack={() => { setFocusG(null); go('read'); }} onNext={(id) => { setFocusG(null); go('read', id); window.scrollTo(0, 0); }} />
             : <Library onOpen={(id) => go('read', id)} />)}
           {route.tab === 'words' && <Words onReview={onReview} />}
           {route.tab === 'sents' && <Sents onReview={onReview} onOpenHl={onOpenHl} />}
           {route.tab === 'gram' && <Grammar onReview={onReview} />}
           {route.tab === 'done' && <Done onReview={onReview} onOpenHl={onOpenHl} />}
+          {route.tab === 'am' && <Pronounce />}
           {route.tab === 'set' && <Settings />}
+          {route.tab === 'tra' && <Lookup onOpen={(id) => go('read', id)} />}
         </main>
       </div>
       <TabBar tabs={tabs} value={route.tab} onChange={(t) => go(t)} />

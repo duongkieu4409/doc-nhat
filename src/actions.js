@@ -17,6 +17,10 @@ export function useActions() {
     gramDone: (id) => act((d) => { d.gram[id].st = 'done'; d.gram[id].ts = now(); }, `Đã chuyển ${G[id].p} sang Đã thuộc`),
     gramRemove: (id) => act((d) => { delete d.gram[id]; }, `Đã bỏ lưu ${G[id].p}`),
     markRead: (pid, on) => act((d) => { if (on) d.read[pid] = now(); else delete d.read[pid]; }, on ? 'Đã đánh dấu đọc xong' : 'Đã bỏ dấu đọc xong'),
+    // Lịch sử tra từ: found = từ có trong kho hay chưa
+    lookAdd: (w, found) => act((d) => { d.look = { ...(d.look || {}), [w]: { ts: now(), n: (d.look?.[w]?.n || 0) + 1, found } }; }),
+    lookRemove: (w) => act((d) => { d.look = { ...(d.look || {}) }; delete d.look[w]; }, `Đã xoá 「${w}」 khỏi lịch sử tra`),
+    lookClear: () => act((d) => { d.look = {}; }, 'Đã xoá lịch sử tra'),
     setSetting: (k, v) => act((d) => { d.settings = { ...d.settings, [k]: v }; }),
     review: (kind, key, item) => act((d) => {
       if (kind === 'w') d.words[key] = item;

@@ -52,7 +52,7 @@ export function Seg({ options, value, onChange, label, compact }) {
 }
 
 // #424 Accordion: mỗi dòng mở ra phần chi tiết, mỗi lúc mở một dòng
-export function AccList({ items, render, head, aside }) {
+export function AccList({ items, render, head, aside, onOpen }) {
   const [open, setOpen] = useState(null);
   return (
     <ul className="ux u424-ls list">
@@ -62,7 +62,7 @@ export function AccList({ items, render, head, aside }) {
         return (
           <li key={id} className={'u424-it' + (on ? ' open' : '')}>
             <div style={{ display: 'flex', alignItems: 'center' }}>
-              <button type="button" className="u424-q" aria-expanded={on} onClick={() => setOpen(on ? null : id)}>
+              <button type="button" className="u424-q" aria-expanded={on} onClick={() => { if (!on) onOpen?.(it); setOpen(on ? null : id); }}>
                 {head(it)}<i className="u424-pm" aria-hidden="true" />
               </button>
               {aside && aside(it)}
@@ -143,6 +143,8 @@ export function SearchBox({ value, onChange, placeholder }) {
 
 const PATHS = {
   book: <><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z" /><path d="M12 6v13.5" /></>,
+  wave: <path d="M3 12h2M7 8v8M11 4v16M15 7v10M19 10v4M21 12h0" />,
+  search: <><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></>,
   star: <path d="M12 3.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z" />,
   pen: <><path d="M14.5 4.5l5 5L10 19H5v-5z" /><path d="M4 21h16" /></>,
   list: <path d="M5 5h14M5 10h14M5 15h9M5 20h6" />,
