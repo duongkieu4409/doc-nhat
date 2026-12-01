@@ -70,7 +70,7 @@ export default function App() {
     { id: 'am', label: 'Phát âm', icon: 'wave' },
   ];
   const onReview = (kind, st, onlyDue) => setFc({ kind, st, onlyDue });
-  const onOpenHl = (h) => { setFocusG(h.a); go('read', h.pid); };
+  const onOpenHl = (h) => { if (h.pid.startsWith('v-')) { go('xem', h.pid.slice(2)); return; } setFocusG(h.a); go('read', h.pid); };
   const passage = route.pid ? byId(route.pid) : null;
 
   return (

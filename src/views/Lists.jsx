@@ -145,7 +145,7 @@ function HlBody({ h, mode, A, onOpenHl }) {
     <Ctx h={h} />
     {mode === 'learn' && <p className="due">{dueLabel(h)}</p>}
     <div className="acts">
-      <button className="btn soft" onClick={() => onOpenHl(h)}>Mở bài</button>
+      <button className="btn soft" onClick={() => onOpenHl(h)}>{h.pid.startsWith('v-') ? 'Mở video' : 'Mở bài'}</button>
       {mode === 'learn' ? <button className="btn soft" onClick={() => A.hlSet(h.id, 'done')}>Gỡ sao · chuyển sang Đã thuộc</button>
         : <button className="btn accent" onClick={() => A.hlSet(h.id, 'learn')}>Học lại</button>}
       <button className="btn danger" onClick={() => A.hlRemove(h.id)}>Bỏ tô</button>

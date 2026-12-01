@@ -5,29 +5,8 @@ import { V, G, PUNCT, PASSAGES, describe } from '../lib/text.js';
 import { Sheet, Ruby, ExList, Icon } from '../components/ui.jsx';
 import ReadAloud, { SpeakBtn } from '../components/ReadAloud.jsx';
 
-export default function Reader({ p, onBack, onNext, focusG }) {
-  const { S } = useStore();
-  const A = useActions();
-  const [sheet, setSheet] = useState(null);
-  const [say, setSay] = useState(null);
-  const onSentence = useCallback((i) => {
-    setSay(i);
-    if (i == null) return;
-    const el = box.current?.querySelector(`[data-si="${i}"]`);
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    if (r.top < 80 || r.bottom > innerHeight - 160) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
-  }, []);
-  const box = useRef(null);
-  const sheetRef = useRef(null);
-  sheetRef.current = sheet;
-
-  useEffect(() => {
-    if (focusG == null) return;
-    box.current?.querySelector(`[data-g="${focusG}"]`)?.scrollIntoView({ block: 'center' });
-  }, [focusG]);
-
-  // Bôi đen: đợi người dùng thả tay rồi mới tra nghĩa
+// Bôi đen: đợi người dùng thả tay rồi mới tra nghĩa (dùng chung cho bài đọc và phụ đề video)
+export function useSelect(box, p, sheetRef, setSheet) {
   useEffect(() => {
     let t = 0;
     const check = () => {
@@ -55,6 +34,32 @@ export default function Reader({ p, onBack, onNext, focusG }) {
     document.addEventListener('selectionchange', on);
     return () => { document.removeEventListener('selectionchange', on); clearTimeout(t); };
   }, [p]);
+
+}
+
+export default function Reader({ p, onBack, onNext, focusG }) {
+  const { S } = useStore();
+  const A = useActions();
+  const [sheet, setSheet] = useState(null);
+  const [say, setSay] = useState(null);
+  const onSentence = useCallback((i) => {
+    setSay(i);
+    if (i == null) return;
+    const el = box.current?.querySelector(`[data-si="${i}"]`);
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    if (r.top < 80 || r.bottom > innerHeight - 160) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }, []);
+  const box = useRef(null);
+  const sheetRef = useRef(null);
+  sheetRef.current = sheet;
+
+  useEffect(() => {
+    if (focusG == null) return;
+    box.current?.querySelector(`[data-g="${focusG}"]`)?.scrollIntoView({ block: 'center' });
+  }, [focusG]);
+
+  useSelect(box, p, sheetRef, setSheet);
 
   const myHls = S.hls.filter((h) => h.pid === p.id);
   const hlAt = (g) => myHls.find((h) => g >= h.a && g <= h.b);
@@ -124,17 +129,29 @@ export default function Reader({ p, onBack, onNext, focusG }) {
         </button>
       )}
 
-      {sheet?.type === 'word' && <WordSheet k={sheet.k} h={hlAt(sheet.g)} pid={p.id} onClose={close} onHl={(h) => setSheet({ type: 'sel', a: h.a, b: h.b })} />}
+      {sheet?.type === 'word' && <WordSheet k={sheet.k} r={p.toks[sheet.g]?.r} h={hlAt(sheet.g)} pid={p.id} onClose={close} onHl={(h) => setSheet({ type: 'sel', a: h.a, b: h.b })} />}
       {sheet?.type === 'gram' && <GramSheet id={sheet.id} onClose={close} />}
       {sheet?.type === 'sel' && <SelSheet p={p} a={sheet.a} b={sheet.b} onClose={close} />}
     </>
   );
 }
 
-function WordSheet({ k, h, pid, onClose, onHl }) {
+export function WordSheet({ k, r, h, pid, onClose, onHl }) {
   const { S } = useStore();
   const A = useActions();
   const v = V[k], st = S.words[k]?.st;
+  // Từ trong phụ đề video chưa có trong kho: hiện cách đọc, cho lưu để routine soạn nghĩa
+  if (!v) return (
+    <Sheet kicker="Từ vựng" onClose={onClose}>
+      <div className="w-big"><Ruby k={k} r={r || ''} /></div>
+      <p className="mean">Chưa có trong kho từ. Routine 6:00 sáng sẽ thêm nghĩa cho từ trong video.</p>
+      <div className="acts">
+        <SpeakBtn text={r || k} />
+        {S.look?.[k] ? <span className="tag">Đã lưu để soạn bài</span> : <button className="btn soft" onClick={() => A.lookAdd(k, false)}>Lưu để soạn bài</button>}
+        {h && <button className="btn soft" onClick={() => onHl(h)}>Xem đoạn đã tô</button>}
+      </div>
+    </Sheet>
+  );
   return (
     <Sheet kicker="Từ vựng" onClose={onClose}>
       <div className="w-big"><Ruby k={k} r={v.r} /></div>
@@ -179,7 +196,7 @@ export function GramSheet({ id, onClose }) {
   );
 }
 
-function SelSheet({ p, a, b, onClose }) {
+export function SelSheet({ p, a, b, onClose }) {
   const { S } = useStore();
   const A = useActions();
   const d = describe(p, a, b);
@@ -206,7 +223,7 @@ function SelSheet({ p, a, b, onClose }) {
 }
 
 // Ghi chú cuối bài: từ gắn sao, ngữ pháp đang học và đoạn đã tô trong bài này, theo thứ tự xuất hiện, để chụp màn hình học lại
-function Notes({ p, hls }) {
+export function Notes({ p, hls }) {
   const { S } = useStore();
   const rows = [], seen = new Set();
   p.toks.forEach((t) => {

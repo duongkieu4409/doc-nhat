@@ -44,7 +44,9 @@ export const PASSAGES = RAW.map((raw) => {
   return p;
 });
 export { SOON, V, G };
-export const byId = (id) => PASSAGES.find((p) => p.id === id);
+// Phụ đề video cũng được dựng thành dạng bài (mã bắt đầu bằng v-) để tô, gắn sao như bài đọc
+export const EXTRA = new Map();
+export const byId = (id) => PASSAGES.find((p) => p.id === id) || EXTRA.get(id);
 
 // Nghĩa và cách đọc của đoạn được chọn (từ mảnh a đến b)
 export function describe(p, a, b) {
@@ -57,10 +59,11 @@ export function describe(p, a, b) {
   const core = p.toks.slice(s.start, s.end).filter((t) => !PUNCT.test(t.s));
   const sel = ts.filter((t) => !PUNCT.test(t.s));
   if (sel.length >= core.length) return { text, reading, meaning: s.t, full: null };
-  if (sel.length === 1 && sel[0].v) return { text, reading, meaning: V[sel[0].v].m, full: s.t };
+  if (sel.length === 1 && sel[0].v && V[sel[0].v]) return { text, reading, meaning: V[sel[0].v].m, full: s.t };
   if (sel.length === 1 && sel[0].gr) return { text, reading, meaning: G[sel[0].gr].m, full: s.t };
   const cs = [...new Set(sel.map((t) => t.c))];
-  return { text, reading, meaning: cs.map((c) => s.c[c]).join(' '), full: s.t };
+  const part = cs.map((c) => s.c[c]).filter(Boolean).join(' ');
+  return part ? { text, reading, meaning: part, full: s.t } : { text, reading, meaning: s.t || 'Câu này chưa có nghĩa, routine 6:00 sáng sẽ dịch.', full: null };
 }
 
 export function findRange(p, str) {

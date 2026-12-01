@@ -294,3 +294,9 @@ a.icon-btn{display:inline-grid;place-items:center;color:inherit;text-decoration:
 .vw-h{font-size:.95rem;margin:20px 0 8px}
 .tabbar .u041-tabs{padding:0 4px}
 .tabbar .u041-lab{font-size:10.5px;letter-spacing:-.01em}
+/* Tô, sao trong phụ đề video: giống phần Đọc */
+.vw-ch-jp .w{cursor:pointer;border-radius:3px}
+.vw-ch-jp .starred{background:color-mix(in srgb,var(--ux-accent) 16%,transparent);border-radius:4px;text-decoration:underline;text-decoration-color:var(--ux-accent);text-decoration-thickness:2px;text-underline-offset:4px}
+.vw-ch-jp .hl{background:linear-gradient(transparent 30%,var(--hl) 30%,var(--hl) 92%,transparent 92%);color:var(--hl-ink)}
+.vw-ch-jp .hl-done{background:linear-gradient(transparent 30%,var(--hl-done) 30%,var(--hl-done) 92%,transparent 92%)}
+.vw-after{padding:0 16px}

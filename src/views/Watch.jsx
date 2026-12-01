@@ -1,12 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '../store.jsx';
-import { useActions } from '../actions.js';
-import { V } from '../lib/text.js';
 import { VIDEOS, videoById, prep } from '../lib/video.js';
 import { vidList, vidGet, vidPut, vidDel } from '../lib/vidstore.js';
 import { amKey } from '../lib/amkey.js';
-import { Sheet, Ruby, Icon, Seg } from '../components/ui.jsx';
-import { SpeakBtn } from '../components/ReadAloud.jsx';
+import { Ruby, Icon, Seg } from '../components/ui.jsx';
+import { useSelect, WordSheet, GramSheet, SelSheet, Notes } from './Reader.jsx';
 import Nguon from '../components/Nguon.jsx';
 
 const REPO = 'duongkieu4409/doc-nhat';
@@ -61,15 +59,20 @@ function usePlayer(v, src) {
 }
 
 // ---------- Câu phụ đề ----------
-function Line({ g, on, showRo, showVi, onSeek, onWord }) {
+// Mỗi mảnh chữ có data-g như bài đọc: chạm từ để xem nghĩa, bôi đen để tô, từ gắn sao được tô màu
+function Line({ g, on, showRo, showVi, onSeek, cls, onTap }) {
   return (
     <li className={'vw-line' + (on ? ' on' : '')} data-on={on || undefined}>
       <button className="vw-time" onClick={onSeek} aria-label={'Tua tới ' + mmss(g.s)}>{mmss(g.s)}</button>
       <div className="vw-body">
         <p className="vw-jp" lang="ja">
           {g.ch.map((c, i) => (
-            <span key={i} className="vw-ch" onClick={() => onWord(c)}>
-              <span className="vw-ch-jp">{c.toks.map((x, j) => (/[一-鿿々]/.test(x.s) && x.r !== x.s ? <Ruby key={j} k={x.s} r={x.r} /> : <span key={j}>{x.s}</span>))}</span>
+            <span key={i} className="vw-ch">
+              <span className="vw-ch-jp">{c.toks.map((x) => (
+                <span key={x.g} data-g={x.g} className={cls(x) || undefined} onClick={() => onTap(x)}>
+                  {/[一-鿿々]/.test(x.s) && x.r !== x.s ? <Ruby k={x.s} r={x.r} /> : x.s}
+                </span>
+              ))}</span>
               {showRo && c.ro && <small className="vw-ro">{c.ro}</small>}
             </span>
           ))}
@@ -80,55 +83,31 @@ function Line({ g, on, showRo, showVi, onSeek, onWord }) {
   );
 }
 
-// Bấm vào một cụm: hiện các từ trong cụm, từ có trong kho thì có nghĩa và nút gắn sao
-function ChunkSheet({ c, g, onClose }) {
-  const { S } = useStore();
-  const A = useActions();
-  // Tìm từ trong kho: thử ghép các mảnh liền nhau (容疑+者 = 容疑者), lấy từ dài nhất trước
-  const ts = c.toks, found = [], used = new Set();
-  for (let len = ts.length; len >= 1; len--) {
-    for (let i = 0; i + len <= ts.length; i++) {
-      const part = ts.slice(i, i + len);
-      if (part.some((x, j) => used.has(i + j)) || !part.some((x) => /[一-鿿々]/.test(x.s))) continue;
-      const head = part.slice(0, -1).map((x) => x.s).join(''), last = part[len - 1];
-      const k = [head + last.s, head + (last.v || last.s)].find((x) => V[x]) || (len === 1 && /[一-鿿々]/.test(last.s) ? last.v || last.s : null);
-      if (!k || found.some((f) => f.k === k)) continue;
-      found.push({ k, i, r: part.map((x) => x.r).join('') });
-      part.forEach((x, j) => used.add(i + j));
-    }
-  }
-  const words = found.sort((a, b) => a.i - b.i);
-  return (
-    <Sheet kicker="Cụm trong phụ đề" onClose={onClose}>
-      <div className="w-big" lang="ja">{c.toks.map((x) => x.s).join('')}</div>
-      <p className="sel-read">{c.toks.map((x) => x.r).join('')} · {c.ro}</p>
-      {g.t && <p className="mean">{g.t}</p>}
-      {words.map((x) => {
-        const k = x.k, w = V[k], st = S.words[k]?.st;
-        return (
-          <div className="vw-w" key={k}>
-            <div><Ruby k={k} r={w?.r || x.r} /> <span className="m">{w ? w.m : 'chưa có trong kho từ'}</span></div>
-            <div className="acts" style={{ marginTop: 6 }}>
-              <SpeakBtn text={k} />
-              {w ? (st ? <span className="tag">{st === 'done' ? 'Đã thuộc' : 'Đang học'}</span>
-                : <button className="btn accent" onClick={() => A.wordLearn(k)}><Icon n="star" />Gắn sao</button>)
-                : S.look?.[k] ? <span className="tag">Đã lưu để soạn bài</span>
-                  : <button className="btn soft" onClick={() => A.lookAdd(k, false)}>Lưu để soạn bài</button>}
-            </div>
-          </div>
-        );
-      })}
-    </Sheet>
-  );
-}
-
 function Player({ v, src, local }) {
   const P = usePlayer(v, src);
   const [loop, setLoop] = useState(false), [rate, setRate] = useState(1);
   const [showRo, setRo] = useState(true), [showVi, setVi] = useState(true);
   const [sheet, setSheet] = useState(null);
   const list = useRef(null);
-  const segs = v.segs;
+  const segs = v.segs, p = v.p;
+  const { S } = useStore();
+  const sheetRef = useRef(null);
+  sheetRef.current = sheet;
+  useSelect(list, p, sheetRef, setSheet);
+  const myHls = S.hls.filter((h) => h.pid === p.id);
+  const hlAt = (gi) => myHls.find((h) => gi >= h.a && gi <= h.b);
+  const lv = new Array(p.toks.length).fill(0);
+  myHls.forEach((h) => { for (let gi = h.a; gi <= h.b; gi++) lv[gi] = Math.max(lv[gi], h.st === 'learn' ? 2 : 1); });
+  const cls = (t) => [t.v ? 'w' : '', t.gr ? 'gr' : '', lv[t.g] === 2 ? 'hl' : lv[t.g] === 1 ? 'hl-done' : '',
+    t.v && S.words[t.v]?.st === 'learn' ? 'starred' : ''].filter(Boolean).join(' ');
+  const tap = (t) => {
+    const sel = getSelection();
+    if (sel && !sel.isCollapsed) return;
+    if (t.gr) setSheet({ type: 'gram', id: t.gr });
+    else if (t.v) setSheet({ type: 'word', k: t.v, g: t.g });
+    else { const h = hlAt(t.g); if (h) setSheet({ type: 'sel', a: h.a, b: h.b }); }
+  };
+  const close = () => setSheet(null);
   const cur = useMemo(() => {
     let i = -1;
     for (let k = 0; k < segs.length; k++) if (segs[k].s <= P.t + 0.05) i = k;
@@ -161,7 +140,7 @@ function Player({ v, src, local }) {
       <ol className="vw-list" ref={list}>
         {segs.map((g, i) => (
           <Line key={i} g={g} on={i === cur} showRo={showRo} showVi={showVi}
-            onSeek={() => goSeg(i)} onWord={(c) => setSheet({ c, g })} />
+            onSeek={() => goSeg(i)} cls={cls} onTap={tap} />
         ))}
       </ol>
       <div className="vw-bar" role="toolbar" aria-label="Điều khiển video">
@@ -173,7 +152,13 @@ function Player({ v, src, local }) {
           <Icon n="list" /><span>{showVi && showRo ? 'Ẩn romaji' : showVi ? 'Ẩn nghĩa' : 'Hiện hết'}</span></button>
         <button onClick={() => goSeg(cur + 1)} aria-label="Câu sau"><Icon n="next" /><span>Sau</span></button>
       </div>
-      {sheet && <ChunkSheet c={sheet.c} g={sheet.g} onClose={() => setSheet(null)} />}
+      <div className="vw-after">
+        <p className="note">Chạm vào từ kanji để xem nghĩa và gắn sao. Nhấn giữ rồi kéo để bôi đen một đoạn, nghĩa và cách đọc hiện ở dưới, bấm Lưu và tô vàng để học ở tab Câu.</p>
+        <Notes p={p} hls={myHls} />
+      </div>
+      {sheet?.type === 'word' && <WordSheet k={sheet.k} r={p.toks[sheet.g]?.r} h={hlAt(sheet.g)} pid={p.id} onClose={close} onHl={(h) => setSheet({ type: 'sel', a: h.a, b: h.b })} />}
+      {sheet?.type === 'gram' && <GramSheet id={sheet.id} onClose={close} />}
+      {sheet?.type === 'sel' && <SelSheet p={p} a={sheet.a} b={sheet.b} onClose={close} />}
     </div>
   );
 }
@@ -285,8 +270,8 @@ export default function Watch({ vid, onOpen }) {
       if (!m) return setLocal(false);
       url = URL.createObjectURL(m.blob);
       // Có bản đã dịch trong kho thì dùng phụ đề đó
-      const segs = built?.segs?.length ? built.segs : prep({ id: m.id, segs: m.segs }).segs;
-      setLocal({ v: { id: m.id, name: m.name, title: m.name, dur: m.dur, src: 'file', cach: 'whisper', segs }, url });
+      const pv = built?.segs?.length ? built : prep({ id: m.id, name: m.name, segs: m.segs });
+      setLocal({ v: { ...pv, id: m.id, name: m.name, title: m.name, dur: m.dur, src: 'file', cach: 'whisper' }, url });
     });
     return () => url && URL.revokeObjectURL(url);
   }, [vid]);
