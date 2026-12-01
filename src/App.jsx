@@ -76,7 +76,7 @@ export default function App() {
       <div className="app">
         <header className="top">
           <div className="lead">{SUB.includes(route.tab) && <button className="icon-btn" onClick={() => (history.length > 1 ? history.back() : go('read'))} aria-label="Quay lại"><Icon n="back" /></button>}<div><h1>{TITLES[route.tab]}</h1>{route.tab === 'read' && !passage && <span className="sub">Bài đọc tiếng Nhật đời thường · N5 đến N1</span>}</div></div>
-          {!SUB.includes(route.tab) && <div className="top-acts"><button className="icon-btn" onClick={() => go('tra')} aria-label="Tra từ"><Icon n="search" /></button><button className="icon-btn" onClick={() => go('set')} aria-label="Cài đặt"><Icon n="gear" /></button></div>}
+          {!SUB.includes(route.tab) && <div className="top-acts"><button className="top-btn" onClick={() => go('tra')}><Icon n="search" /><span>Tra từ</span></button><button className="top-btn" onClick={() => go('set')}><Icon n="gear" /><span>Cài đặt</span></button></div>}
         </header>
         {syncErr && <p className="sync-warn">Chưa lưu được lên tài khoản. Dữ liệu vẫn nằm trên máy và sẽ lưu lại khi có mạng.</p>}
         <main>

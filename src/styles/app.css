@@ -239,3 +239,7 @@ summary{color:var(--ux-accent);font-weight:600;font-size:.9rem;cursor:pointer;mi
 .btn:disabled{opacity:.45;pointer-events:none}
 a.hist-w{color:inherit;text-decoration:none}
 a.icon-btn{display:inline-grid;place-items:center;color:inherit;text-decoration:none}
+.top-btn{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 10px;border-radius:999px;background:var(--ux-surface-2);box-shadow:inset 0 0 0 1px var(--ux-line-2);color:var(--ux-ink);font-size:.8rem;font-weight:500}
+.top-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.top-acts{gap:6px}
+.top-btn{white-space:nowrap;flex-shrink:0}.top-acts{flex-shrink:0}
