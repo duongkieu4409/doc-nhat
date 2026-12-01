@@ -49,6 +49,18 @@ export const EXTRA = new Map();
 export const byId = (id) => PASSAGES.find((p) => p.id === id) || EXTRA.get(id);
 
 // Nghĩa và cách đọc của đoạn được chọn (từ mảnh a đến b)
+// Trợ từ, đuôi câu hay gặp: để bôi đen phần kana cũng có nghĩa
+const PART = {
+  は: 'trợ từ chủ đề (đọc là wa)', を: 'trợ từ tân ngữ', に: 'ở, vào, tới, cho', で: 'ở (nơi làm việc), bằng', と: 'và, với; rằng', の: 'của; danh từ hoá',
+  のは: 'cái (việc, người) ... thì là', のが: 'cái (việc) ... (làm chủ ngữ)', のを: 'cái (việc) ... (làm tân ngữ)', には: 'ở, đối với (nhấn mạnh)', では: 'ở (nhấn mạnh); thì', とは: 'cái gọi là', も: 'cũng', へ: 'về phía (đọc là e)', から: 'từ; vì', まで: 'đến', より: 'hơn; từ', や: 'và (liệt kê)', など: 'vân vân, những thứ như', か: 'không? (câu hỏi); hoặc',
+  ね: 'nhỉ, nhé', よ: 'đấy (nhấn mạnh)', って: 'rằng, nghe nói (văn nói)', けど: 'nhưng', が: 'trợ từ chủ ngữ; nhưng', し: 'và còn (liệt kê lý do)',
+  です: 'là (lịch sự)', でした: 'đã là (lịch sự)', ます: 'đuôi lịch sự', ました: 'đã (lịch sự)', ません: 'không (lịch sự)', ている: 'đang', ています: 'đang (lịch sự)', ていた: 'đã đang',
+  た: 'đã (quá khứ)', ない: 'không', れる: 'bị, được (bị động)', られる: 'bị, được (bị động)', される: 'bị (làm gì)', された: 'đã bị (làm gì)', たい: 'muốn',
+  という: 'gọi là, rằng', ので: 'vì', のに: 'mặc dù', ながら: 'vừa ... vừa', ば: 'nếu', たら: 'nếu, khi', ても: 'dù', だけ: 'chỉ', しか: 'chỉ (đi với phủ định)', ずつ: 'mỗi',
+};
+const KJ = /[一-鿿々]/;
+
+// Nghĩa của đúng đoạn được bôi đen (từ mảnh a đến b): từ trong kho, cụm, rồi tách từng từ
 export function describe(p, a, b) {
   const ts = p.toks.slice(a, b + 1);
   const text = ts.map((t) => t.s).join('');
@@ -56,17 +68,46 @@ export function describe(p, a, b) {
   const sis = [...new Set(ts.map((t) => t.si))];
   if (sis.length > 1) return { text, reading, meaning: sis.map((i) => p.sents[i].t).join(' '), full: null };
   const s = p.sents[sis[0]];
-  const core = p.toks.slice(s.start, s.end).filter((t) => !PUNCT.test(t.s));
+  const all = p.toks.slice(s.start, s.end);
+  const core = all.filter((t) => !PUNCT.test(t.s));
   const sel = ts.filter((t) => !PUNCT.test(t.s));
   if (sel.length >= core.length) return { text, reading, meaning: s.t, full: null };
-  if (sel.length === 1 && sel[0].v && V[sel[0].v]) return { text, reading, meaning: V[sel[0].v].m, full: s.t };
-  if (sel.length === 1 && sel[0].gr) return { text, reading, meaning: G[sel[0].gr].m, full: s.t };
-  const cs = [...new Set(sel.map((t) => t.c))];
-  const part = cs.map((c) => s.c[c]).filter(Boolean).join(' ');
-  if (part) return { text, reading, meaning: part, full: s.t };
-  // Chưa có nghĩa từng cụm (phụ đề video mới): ghép nghĩa các từ có trong kho
-  const ws = [...new Set(sel.filter((t) => t.v && V[t.v]).map((t) => t.v))].map((k) => `${k}: ${V[k].m}`);
-  return { text, reading, meaning: ws.length ? ws.join(' · ') : 'Đoạn này chưa có nghĩa riêng, routine 6:00 sáng sẽ thêm.', full: s.t || null };
+  const plain = sel.map((t) => t.s).join('');
+  // 1. Đúng một từ: có trong kho, là ngữ pháp, hoặc trợ từ
+  if (sel.length === 1 && sel[0].gr && G[sel[0].gr]) return { text, reading, meaning: G[sel[0].gr].m, full: s.t };
+  const one = [plain, sel.length === 1 ? sel[0].v : null, sel[sel.length - 1].v ? sel.slice(0, -1).map((t) => t.s).join('') + sel[sel.length - 1].v : null].find((k) => k && V[k]);
+  if (one) return { text, reading, meaning: V[one].m, full: s.t };
+  if (PART[plain]) return { text, reading, meaning: PART[plain], full: s.t };
+  // 2. Trọn một hay nhiều cụm có nghĩa sẵn
+  const first = (t) => !core.some((x) => x.c === t.c && x.g < t.g), last = (t) => !core.some((x) => x.c === t.c && x.g > t.g);
+  if (first(sel[0]) && last(sel[sel.length - 1])) {
+    const cs = [...new Set(sel.map((t) => t.c))];
+    if (cs.every((c) => s.c[c])) return { text, reading, meaning: cs.map((c) => s.c[c]).join(' '), full: s.t };
+  }
+  // 3. Tách thành từng từ: ghép mảnh dài nhất có trong kho / ngữ pháp / trợ từ
+  const parts = [];
+  for (let i = 0; i < sel.length;) {
+    let hit = null;
+    for (let j = sel.length; j > i && !hit; j--) {
+      const run = sel.slice(i, j), str = run.map((t) => t.s).join('');
+      const k = [str, run[run.length - 1].v ? run.slice(0, -1).map((t) => t.s).join('') + run[run.length - 1].v : null].find((x) => x && V[x]);
+      if (k) hit = { s: str, r: run.map((t) => t.r).join(''), m: V[k].m, n: j - i };
+      else if (run.length === 1 && run[0].gr && G[run[0].gr]) hit = { s: str, r: run[0].r, m: G[run[0].gr].m, n: 1 };
+      else if (PART[str]) hit = { s: str, r: str, m: PART[str], n: j - i };
+    }
+    if (!hit) {
+      // Không tra được: gom các mảnh liền nhau cùng loại (chữ Hán / kana) thành một phần chưa có nghĩa
+      let j = i + 1;
+      while (j < sel.length && KJ.test(sel[j].s) === KJ.test(sel[i].s) && !V[sel[j].s] && !PART[sel[j].s]) j++;
+      const run = sel.slice(i, j);
+      hit = { s: run.map((t) => t.s).join(''), r: run.map((t) => t.r).join(''), m: '', n: j - i };
+    }
+    parts.push(hit); i += hit.n;
+  }
+  const known = parts.filter((x) => x.m);
+  if (known.length === 1 && parts.length === 1) return { text, reading, meaning: known[0].m, full: s.t };
+  const meaning = known.length ? parts.map((x) => (x.m ? `${x.s}: ${x.m}` : `${x.s} (${x.r})`)).join(' · ') : 'Chưa có nghĩa riêng cho đoạn này.';
+  return { text, reading, meaning, parts: parts.length > 1 ? parts : null, full: s.t || null };
 }
 
 export function findRange(p, str) {

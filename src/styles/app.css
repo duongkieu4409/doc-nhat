@@ -300,3 +300,9 @@ a.icon-btn{display:inline-grid;place-items:center;color:inherit;text-decoration:
 .vw-ch-jp .hl{background:linear-gradient(transparent 30%,var(--hl) 30%,var(--hl) 92%,transparent 92%);color:var(--hl-ink)}
 .vw-ch-jp .hl-done{background:linear-gradient(transparent 30%,var(--hl-done) 30%,var(--hl-done) 92%,transparent 92%)}
 .vw-after{padding:0 16px}
+.sel-parts{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.sel-parts li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding:6px 0;border-bottom:1px solid var(--ux-line)}
+.sel-parts li > span:first-child{font-family:var(--f-jp);font-size:1.05rem;font-weight:600}
+.sel-parts small{color:var(--ux-accent);font-size:.78rem}
+.sel-parts li > span:last-child{flex-basis:100%;font-size:.92rem}
+.sel-parts .muted{color:var(--ux-ink-3)}

@@ -8,10 +8,12 @@ import ReadAloud, { SpeakBtn } from '../components/ReadAloud.jsx';
 // Bôi đen: đợi người dùng thả tay rồi mới tra nghĩa (dùng chung cho bài đọc và phụ đề video)
 export function useSelect(box, p, sheetRef, setSheet) {
   useEffect(() => {
-    let t = 0;
+    let t = 0, inSheet = false;
+    const down = (e) => { inSheet = !!e.target.closest?.('.sheet'); };
     const check = () => {
       const sel = getSelection();
-      if (!sel.rangeCount || sel.isCollapsed) return;
+      // Bỏ bôi đen (chạm ra ngoài) thì bảng nghĩa của đoạn bôi đen tự đóng
+      if (!sel.rangeCount || sel.isCollapsed) { if (!inSheet && sheetRef.current?.fromSel) setSheet(null); return; }
       const r = sel.getRangeAt(0);
       const el = box.current;
       if (!el || !el.contains(r.commonAncestorContainer)) return;
@@ -28,11 +30,12 @@ export function useSelect(box, p, sheetRef, setSheet) {
       if (PUNCT.test(p.toks[a].s)) return;
       const cur = sheetRef.current;
       if (cur?.type === 'sel' && cur.a === a && cur.b === b) return;
-      setSheet({ type: 'sel', a, b });
+      setSheet({ type: 'sel', a, b, fromSel: true });
     };
     const on = () => { clearTimeout(t); t = setTimeout(check, 320); };
     document.addEventListener('selectionchange', on);
-    return () => { document.removeEventListener('selectionchange', on); clearTimeout(t); };
+    document.addEventListener('pointerdown', down, true);
+    return () => { document.removeEventListener('selectionchange', on); document.removeEventListener('pointerdown', down, true); clearTimeout(t); };
   }, [p]);
 
 }
@@ -209,7 +212,13 @@ export function SelSheet({ p, a, b, onClose }) {
     <Sheet kicker="Đoạn đã chọn" onClose={onClose}>
       <p className="sel-jp" lang="ja">{d.text}</p>
       <p className="sel-read" lang="ja">{d.reading}</p>
-      <p className="mean">{d.meaning}</p>
+      {d.parts ? (
+        <ul className="sel-parts">
+          {d.parts.map((x, i) => (
+            <li key={i}><span lang="ja">{x.s}</span>{x.r !== x.s && <small lang="ja">{x.r}</small>}<span className={x.m ? '' : 'muted'}>{x.m || 'chưa có nghĩa'}</span></li>
+          ))}
+        </ul>
+      ) : <p className="mean">{d.meaning}</p>}
       {d.full && <p className="sel-full">Cả câu: {d.full}</p>}
       <div className="acts">
         <SpeakBtn text={d.text} />

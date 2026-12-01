@@ -114,14 +114,19 @@ export function UndoToast() {
 }
 
 export function Sheet({ kicker, onClose, children }) {
+  const card = useRef(null), close = useRef(onClose);
+  close.current = onClose;
   useEffect(() => {
-    const k = (e) => { if (e.key === 'Escape') onClose(); };
+    const k = (e) => { if (e.key === 'Escape') close.current(); };
+    // Chạm ra ngoài bảng thì đóng bảng, không cần bấm X
+    const down = (e) => { if (card.current && !card.current.contains(e.target)) close.current(); };
     window.addEventListener('keydown', k);
-    return () => window.removeEventListener('keydown', k);
-  }, [onClose]);
+    document.addEventListener('pointerdown', down);
+    return () => { window.removeEventListener('keydown', k); document.removeEventListener('pointerdown', down); };
+  }, []);
   return (
     <div className="sheet">
-      <div className="card ux" role="dialog" aria-label={kicker}>
+      <div className="card ux" role="dialog" aria-label={kicker} ref={card}>
         <div className="grab" aria-hidden="true" />
         <div className="sh-top"><span className="kick">{kicker}</span>
           <button className="icon-btn" onClick={onClose} aria-label="Đóng"><Icon n="x" /></button></div>
