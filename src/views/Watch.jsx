@@ -186,7 +186,7 @@ function LocalSend({ v }) {
 
 // ---------- Danh sách ----------
 function Pick({ onDone }) {
-  const [file, setFile] = useState(null), [kind, setKind] = useState('nhanh');
+  const [file, setFile] = useState(null), [kind, setKind] = useState('ky');
   const [step, setStep] = useState(null), [err, setErr] = useState('');
   const start = async () => {
     setErr('');
@@ -230,7 +230,7 @@ function List({ onOpen }) {
     <div className="acts" style={{ marginTop: 12 }}>
       <button className="btn accent" onClick={() => setAdd(!add)}><Icon n="plus" />Thêm link video</button>
     </div>
-    {add && <div className="vw-add"><p className="note" style={{ marginTop: 0 }}>Dán link YouTube, TikTok, Facebook… GitHub tự tải và chép lời trong khoảng 10 đến 20 phút, nghĩa tiếng Việt có vào 6:00 sáng hôm sau.</p><Nguon /></div>}
+    {add && <div className="vw-add"><p className="note" style={{ marginTop: 0 }}>Dán link TikTok, Facebook, Instagram… GitHub tự tải và chép lời trong khoảng 10 đến 20 phút, nghĩa tiếng Việt có vào 6:00 sáng hôm sau. Link YouTube thì YouTube không cho máy chủ tải: hãy quay màn hình video đó rồi dùng nút Chọn video trong máy.</p><Nguon /></div>}
     <Pick onDone={(id) => { reload(); onOpen(id); }} />
 
     {ok.length + mine.length === 0 && <div className="empty"><b>Chưa có video nào</b>Thêm link hoặc chọn video trong máy để bắt đầu.</div>}

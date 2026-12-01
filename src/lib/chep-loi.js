@@ -83,7 +83,7 @@ export async function chepLoi(file, kind, onStep) {
   const res = await asr(audio, { language: 'japanese', task: 'transcribe', return_timestamps: true, chunk_length_s: 30, stride_length_s: 5 });
   const segs = [];
   for (const c of res.chunks || [{ timestamp: [0, dur], text: res.text }]) {
-    const x = (c.text || '').trim();
+    const x = (c.text || '').replace(/\s+/g, '');
     if (!x) continue;
     const [s, e] = c.timestamp;
     segs.push({ s: +(s || 0).toFixed(2), e: +(e ?? dur).toFixed(2), m: markup(t, x), t: '' });

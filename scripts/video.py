@@ -89,6 +89,8 @@ def split_long(segs):
 def lam(name, url, note):
     r = run('yt-dlp', '-J', '--no-playlist', url)
     info = json.loads(r.stdout or '{}')
+    if not info and 'not a bot' in r.stderr:
+        return {'loi': 'YouTube không cho máy chủ GitHub tải video. Hãy quay màn hình video này trên điện thoại rồi dùng nút Chọn video trong máy.'}
     if not info: print(r.stderr[-800:]); return {'loi': 'Không mở được link: ' + (r.stderr.strip().split('\n') or [''])[-1][-200:]}
     dur = info.get('duration') or 0
     base = {'id': name, 'url': url, 'note': note, 'title': info.get('title') or '', 'dur': dur,
