@@ -87,8 +87,9 @@ def split_long(segs):
     return out
 
 def lam(name, url, note):
-    info = json.loads(run('yt-dlp', '-J', '--no-playlist', url).stdout or '{}')
-    if not info: return {'loi': 'Không mở được link'}
+    r = run('yt-dlp', '-J', '--no-playlist', url)
+    info = json.loads(r.stdout or '{}')
+    if not info: print(r.stderr[-800:]); return {'loi': 'Không mở được link: ' + (r.stderr.strip().split('\n') or [''])[-1][-200:]}
     dur = info.get('duration') or 0
     base = {'id': name, 'url': url, 'note': note, 'title': info.get('title') or '', 'dur': dur,
             'kenh': info.get('uploader') or info.get('channel') or '', 'nen': info.get('extractor_key', '')}
