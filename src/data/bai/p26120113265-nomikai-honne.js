@@ -22,7 +22,7 @@ export default {
     '赤提灯': ['あかちょうちん', 'XÍCH ĐỀ ĐĂNG', 'đèn lồng đỏ treo trước quán nhậu bình dân; quán nhậu bình dân', [['駅裏の赤提灯でよく飲む。', 'Tôi hay uống ở quán đèn lồng đỏ sau ga.'], ['赤提灯の灯りが恋しくなる。', 'Tôi nhớ ánh đèn lồng đỏ trước quán nhậu.']]],
     '路地': ['ろじ', 'LỘ ĐỊA', 'con hẻm', [['細い路地に小さな居酒屋がある。', 'Trong con hẻm nhỏ có một quán nhậu nhỏ.'], ['路地を抜けると駅に出る。', 'Đi hết con hẻm là ra ga.']]],
     '直撃': ['ちょくげき', 'TRỰC KÍCH', 'đánh trúng; phỏng vấn trực tiếp, bất ngờ', [['台風が九州を直撃した。', 'Bão đã đổ thẳng vào Kyushu.'], ['本人に直撃インタビューした。', 'Chúng tôi phỏng vấn thẳng đương sự.']]],
-    '部下': ['ぶか', 'BỘ HẠ', 'cấp dưới, nhân viên dưới quyền', [['部下の相談に乗る。', 'Tôi lắng nghe tâm sự của cấp dưới.'], ['部下が三人いる。', 'Tôi có ba nhân viên dưới quyền.']]],
+    '部下': ['ぶか', 'BỘ HẠ', 'cấp dưới, nhân viên dưới quyền', [['部下の相談に乗る。', 'Tôi lắng nghe tâm sự của cấp dưới.'], ['部下が3人いる。', 'Tôi có ba nhân viên dưới quyền.']]],
     '気を遣う': ['きをつかう', 'KHÍ KHIỂN', 'để ý, ý tứ, quan tâm giữ ý', [['先輩の前では気を遣う。', 'Trước mặt tiền bối thì phải giữ ý.'], ['気を遣わなくていいよ。', 'Không cần khách sáo đâu.']]],
     '遣う': ['つかう', 'KHIỂN', 'dùng (chỉ dùng trong 気を遣う, 心を遣う…)', [['神経を遣う仕事だ。', 'Đó là công việc cần căng thẳng thần kinh.'], ['気を遣いすぎて疲れた。', 'Giữ ý quá nên mệt.']]],
     '割り勘': ['わりかん', 'CÁT KHÁM', 'chia đều tiền (mỗi người trả một phần)', [['今日は割り勘にしよう。', 'Hôm nay chia đều tiền nhé.'], ['割り勘だと気楽だ。', 'Chia đều tiền thì thoải mái.']]],

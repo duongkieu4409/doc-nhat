@@ -25,7 +25,7 @@ export default {
     '信号待ち': ['しんごうまち', 'TÍN HIỆU ĐÃI', 'chờ đèn tín hiệu', [['信号待ちの間にメールを見た。', 'Tôi xem tin nhắn lúc chờ đèn đỏ.'], ['信号待ちの車が長く並んでいる。', 'Xe chờ đèn xếp hàng dài.']]],
     '鞭打ち': ['むちうち', 'BIÊN ĐẢ', 'chấn thương vùng cổ (do va chạm)', [['事故のあと、むちうちになった。', 'Sau tai nạn tôi bị chấn thương cổ.'], ['むちうちは後から痛くなることがある。', 'Chấn thương cổ đôi khi đau muộn sau đó.']]],
     '事故証明書': ['じこしょうめいしょ', 'SỰ CỐ CHỨNG MINH THƯ', 'giấy chứng nhận tai nạn giao thông', [['保険の請求には事故証明書が必要だ。', 'Yêu cầu bảo hiểm cần giấy chứng nhận tai nạn.'], ['事故証明書は警察の届け出がないと取れない。', 'Không báo cảnh sát thì không lấy được giấy chứng nhận tai nạn.']]],
-    '保険金': ['ほけんきん', 'BẢO HIỂM KIM', 'tiền bảo hiểm (nhận được)', [['保険金が下りるまで一か月かかった。', 'Phải mất một tháng tiền bảo hiểm mới được chi.'], ['保険金の請求をする。', 'Làm yêu cầu chi trả tiền bảo hiểm.']]],
+    '保険金': ['ほけんきん', 'BẢO HIỂM KIM', 'tiền bảo hiểm (nhận được)', [['保険金が下りるまで1か月かかった。', 'Phải mất một tháng tiền bảo hiểm mới được chi.'], ['保険金の請求をする。', 'Làm yêu cầu chi trả tiền bảo hiểm.']]],
     '修理費': ['しゅうりひ', 'TU LÝ PHÍ', 'phí sửa chữa', [['修理費が思ったより高かった。', 'Phí sửa cao hơn tôi nghĩ.'], ['修理費の見積もりをお願いします。', 'Xin báo giá phí sửa chữa.']]],
     '控える': ['ひかえる', 'KHÓA', 'ghi lại, chép lại; hạn chế', [['番号を控えておいてください。', 'Xin hãy ghi lại số này.'], ['お酒を控えるようにしている。', 'Tôi đang cố hạn chế rượu.']]],
     '同士': ['どうし', 'ĐỒNG SĨ', 'những người/bên cùng loại với nhau', [['友達同士で旅行に行く。', 'Bạn bè rủ nhau đi du lịch.'], ['会社同士の話し合いになった。', 'Việc này thành chuyện hai công ty bàn với nhau.']]],

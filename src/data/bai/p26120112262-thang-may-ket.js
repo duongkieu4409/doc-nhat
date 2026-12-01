@@ -9,10 +9,10 @@ export default {
     ], [
       { m: '[管理会社:かんりがいしゃ]の[人:ひと]：「[大丈夫:だいじょうぶ]ですか。/[怪我:けが]はありませんか。」', c: ['Nhân viên công ty quản lý: "Anh có sao không?', 'Có bị thương không?"'], t: 'Nhân viên công ty quản lý hỏi: "Anh có sao không? Có bị thương không?"' },
       { m: '[私:わたし]：「[大丈夫:だいじょうぶ]です。/[地震:じしん]で[止まって:とまって:止まる]{しまいました:g261201005606}。/[早く:はやく][出たい:でたい:出る]{です:g261201005609}。」', c: ['"Tôi không sao.', 'Thang máy dừng vì động đất.', 'Tôi muốn ra ngoài sớm."'], t: 'Tôi trả lời: "Tôi không sao. Thang máy dừng vì động đất. Tôi muốn ra ngoài sớm."' },
-      { m: '[管理会社:かんりがいしゃ]の[人:ひと]：「[係員:かかりいん]が[向かって:むかって:向かう]います。/[三十分:さんじゅっぷん]ぐらいかかる{と思います:とおもいます:g261201005607}が、/[待って:まって:待つ]{ください:g261201005608}。」', c: ['"Nhân viên đang trên đường đến.', 'Tôi nghĩ sẽ mất khoảng 30 phút, nhưng', 'xin anh vui lòng chờ."'], t: 'Nhân viên công ty quản lý nói: "Nhân viên đang trên đường đến. Tôi nghĩ sẽ mất khoảng 30 phút, xin anh vui lòng chờ."' },
+      { m: '[管理会社:かんりがいしゃ]の[人:ひと]：「[係員:かかりいん]が[向かって:むかって:向かう]います。/[30分:さんじゅっぷん]ぐらいかかる{と思います:とおもいます:g261201005607}が、/[待って:まって:待つ]{ください:g261201005608}。」', c: ['"Nhân viên đang trên đường đến.', 'Tôi nghĩ sẽ mất khoảng 30 phút, nhưng', 'xin anh vui lòng chờ."'], t: 'Nhân viên công ty quản lý nói: "Nhân viên đang trên đường đến. Tôi nghĩ sẽ mất khoảng 30 phút, xin anh vui lòng chờ."' },
     ], [
       { m: '[暗い:くらい]ので、/スマホのライトをつけて、/[家族:かぞく]に[連絡:れんらく]しました。', c: ['Vì tối nên', 'tôi bật đèn điện thoại', 'và nhắn tin cho gia đình'], t: 'Vì tối nên tôi bật đèn điện thoại và nhắn tin cho gia đình.' },
-      { m: '[四十分:よんじゅっぷん]ぐらいでドアが[開いて:あいて:開く]、/[係員:かかりいん]の[人:ひと]が/「もう[大丈夫:だいじょうぶ]ですよ」と[言って:いって:言う]{くれました:g261201005612}。', c: ['Khoảng 40 phút sau cửa mở ra', 'và nhân viên', 'nói với tôi: "Ổn rồi nhé"'], t: 'Khoảng 40 phút sau cửa mở ra, nhân viên nói với tôi: "Ổn rồi nhé."' },
+      { m: '[40分:よんじゅっぷん]ぐらいでドアが[開いて:あいて:開く]、/[係員:かかりいん]の[人:ひと]が/「もう[大丈夫:だいじょうぶ]ですよ」と[言って:いって:言う]{くれました:g261201005612}。', c: ['Khoảng 40 phút sau cửa mở ra', 'và nhân viên', 'nói với tôi: "Ổn rồi nhé"'], t: 'Khoảng 40 phút sau cửa mở ra, nhân viên nói với tôi: "Ổn rồi nhé."' },
       { m: '[怖かった:こわかった:怖い]けど、/これから[地震:じしん]のときは/エレベーターに[乗らない:のらない:乗る]{ようにします:g261201025702}。', c: ['Tuy sợ thật nhưng', 'từ giờ khi có động đất', 'tôi sẽ cố không đi thang máy'], t: 'Tuy sợ thật, nhưng từ giờ khi có động đất tôi sẽ cố không đi thang máy.' },
     ]],
   },

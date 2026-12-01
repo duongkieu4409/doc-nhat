@@ -22,7 +22,7 @@ export default {
     '世代間': ['せだいかん', 'THẾ ĐẠI GIAN', 'giữa các thế hệ', [['世代間の考え方の違いは大きい。', 'Khác biệt cách nghĩ giữa các thế hệ rất lớn.'], ['世代間で交流する。', 'Giao lưu giữa các thế hệ.']]],
     '中堅': ['ちゅうけん', 'TRUNG KIÊN', 'nhân viên cốt cán, tầng giữa (có kinh nghiệm)', [['中堅社員が会社を支えている。', 'Nhân viên cốt cán đang gánh công ty.'], ['中堅になって責任が増えた。', 'Lên tầng cốt cán nên trách nhiệm tăng.']]],
     '新人': ['しんじん', 'TÂN NHÂN', 'người mới, nhân viên mới', [['新人が入ってきた。', 'Có người mới vào.'], ['新人の頃はよく失敗した。', 'Hồi mới vào tôi hay mắc lỗi.']]],
-    '終業': ['しゅうぎょう', 'CHUNG NGHIỆP', 'hết giờ làm việc', [['終業は五時半だ。', 'Hết giờ làm là năm giờ rưỡi.'], ['終業後に飲みに行く。', 'Sau giờ làm đi nhậu.']]],
+    '終業': ['しゅうぎょう', 'CHUNG NGHIỆP', 'hết giờ làm việc', [['終業は5時半だ。', 'Hết giờ làm là năm giờ rưỡi.'], ['終業後に飲みに行く。', 'Sau giờ làm đi nhậu.']]],
     '白い目': ['しろいめ', 'BẠCH MỤC', 'ánh mắt lạnh nhạt, khinh khỉnh', [['白い目で見られた。', 'Tôi bị nhìn bằng ánh mắt lạnh nhạt.'], ['周りの白い目が気になる。', 'Tôi bận tâm đến ánh mắt dè bỉu của mọi người.']]],
     '羨ましい': ['うらやましい', 'TIỆN', 'ghen tị, đáng ghen tị', [['海外に住めるなんて羨ましい。', 'Sống được ở nước ngoài thật đáng ghen tị.'], ['休みが多くて羨ましい。', 'Được nghỉ nhiều ghen tị ghê.']]],
     '複雑': ['ふくざつ', 'PHỨC TẠP', 'phức tạp', [['複雑な気持ちだ。', 'Tâm trạng phức tạp.'], ['手続きが複雑でわからない。', 'Thủ tục phức tạp nên tôi không hiểu.']]],

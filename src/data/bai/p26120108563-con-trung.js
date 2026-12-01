@@ -23,7 +23,7 @@ export default {
     '退治': ['たいじ', 'THOÁI TRỊ', 'tiêu diệt, trừ khử', [['夜中にゴキブリを退治した。', 'Nửa đêm tôi diệt con gián.'], ['ネズミの退治は専門家に頼んだ。', 'Việc diệt chuột tôi nhờ chuyên gia.']]],
     '入居者': ['にゅうきょしゃ', 'NHẬP CƯ GIẢ', 'người đang thuê/ở trong tòa nhà', [['入居者全員に通知が配られた。', 'Thông báo được phát cho toàn bộ người đang ở.'], ['入居者のマナーが悪くて困っている。', 'Cách cư xử của một số người ở cùng tòa nhà làm tôi khó chịu.']]],
     '生ごみ': ['なまごみ', 'SINH', 'rác thực phẩm, rác nhà bếp', [['生ごみは水を切って捨てる。', 'Rác thực phẩm phải ráo nước rồi mới bỏ.'], ['夏は生ごみのにおいが気になる。', 'Mùa hè mùi rác thực phẩm rất khó chịu.']]],
-    '駆除': ['くじょ', 'KHU TRỪ', 'diệt trừ (côn trùng, sâu bọ)', [['シロアリの駆除に五万円かかった。', 'Diệt mối mất năm vạn yên.'], ['害虫駆除の業者に見積もりを頼んだ。', 'Tôi nhờ công ty diệt côn trùng báo giá.']]],
+    '駆除': ['くじょ', 'KHU TRỪ', 'diệt trừ (côn trùng, sâu bọ)', [['シロアリの駆除に5万円かかった。', 'Diệt mối mất năm vạn yên.'], ['害虫駆除の業者に見積もりを頼んだ。', 'Tôi nhờ công ty diệt côn trùng báo giá.']]],
   },
   grammar: {},
 };

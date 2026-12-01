@@ -4,7 +4,7 @@ export default {
   passage: {
     id: 'p26120110073', lv: 'N3', diff: 'Trung bình', title: 'レジのお金が合わない', vt: 'Tiền ở quầy thu ngân bị lệch', genre: 'Làm thêm',
     paras: [[
-      { m: '[先週:せんしゅう]、/コンビニのバイトで、/レジのお[金:かね]が[三千円:さんぜんえん][足りなかった:たりなかった:足りる]。', c: ['Tuần trước', 'khi làm thêm ở cửa hàng tiện lợi', 'tiền ở quầy thu ngân thiếu ba nghìn yên'], t: 'Tuần trước, khi làm thêm ở cửa hàng tiện lợi, tiền ở quầy thu ngân bị thiếu ba nghìn yên.' },
+      { m: '[先週:せんしゅう]、/コンビニのバイトで、/レジのお[金:かね]が[3000円:さんぜんえん][足りなかった:たりなかった:足りる]。', c: ['Tuần trước', 'khi làm thêm ở cửa hàng tiện lợi', 'tiền ở quầy thu ngân thiếu ba nghìn yên'], t: 'Tuần trước, khi làm thêm ở cửa hàng tiện lợi, tiền ở quầy thu ngân bị thiếu ba nghìn yên.' },
       { m: '[店長:てんちょう]に[報告:ほうこく]したら、/「[足りない:たりない:足りる][分:ぶん]は、/お[前:まえ]の[給料:きゅうりょう]から[引く:ひく]からな」と[言われた:いわれた:言う]。', c: ['Khi báo với cửa hàng trưởng', 'ông ấy nói "Phần thiếu', 'sẽ trừ vào lương của cậu đấy"'], t: 'Khi tôi báo với cửa hàng trưởng, ông ấy nói: "Phần thiếu sẽ trừ vào lương của cậu đấy."' },
       { m: '[私:わたし]は、/[自分:じぶん]のミスかどうかもわからないのに、/[払う:はらう]のは[納得:なっとく]できなかった。', c: ['Tôi', 'còn chẳng biết có phải lỗi của mình hay không vậy mà', 'phải trả tiền thì tôi không thể chấp nhận'], t: 'Tôi còn chẳng biết có phải lỗi của mình hay không, vậy mà phải trả tiền thì tôi không thể chấp nhận.' },
     ], [

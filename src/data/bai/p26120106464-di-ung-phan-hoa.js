@@ -4,8 +4,8 @@ export default {
   passage: {
     id: 'p26120106464', lv: 'N2', diff: 'Dễ', title: '花粉症で耳鼻科へ', vt: 'Đi khoa tai mũi họng vì dị ứng phấn hoa', genre: 'Bệnh viện',
     paras: [[
-      { m: '[毎年:まいとし]、/[二月:にがつ]の[終わり:おわり]ごろになると、/[目:め]がかゆくなったり[鼻水:はなみず]が[止まらなくなったり:とまらなくなったり:止まる]する。', c: ['Hằng năm', 'cứ đến cuối tháng Hai', 'mắt thì ngứa, mũi thì chảy nước không ngừng'], t: 'Hằng năm cứ đến cuối tháng Hai là mắt ngứa, mũi chảy nước không dứt.' },
-      { m: '[花粉症:かふんしょう]だと[わかって:わかって:わかる]から[今年:ことし]で[三年目:さんねんめ]だが、/[年々:ねんねん][症状:しょうじょう]が[ひどく:ひどく:ひどい]なっている/{気がする:きがする:g14}。', c: ['Năm nay là năm thứ ba kể từ khi biết mình bị dị ứng phấn hoa, nhưng', 'triệu chứng mỗi năm một nặng hơn', 'tôi có cảm giác vậy'], t: 'Năm nay là năm thứ ba kể từ khi biết mình bị dị ứng phấn hoa, nhưng tôi có cảm giác triệu chứng mỗi năm một nặng hơn.' },
+      { m: '[毎年:まいとし]、/[2月:にがつ]の[終わり:おわり]ごろになると、/[目:め]がかゆくなったり[鼻水:はなみず]が[止まらなくなったり:とまらなくなったり:止まる]する。', c: ['Hằng năm', 'cứ đến cuối tháng Hai', 'mắt thì ngứa, mũi thì chảy nước không ngừng'], t: 'Hằng năm cứ đến cuối tháng Hai là mắt ngứa, mũi chảy nước không dứt.' },
+      { m: '[花粉症:かふんしょう]だと[わかって:わかって:わかる]から[今年:ことし]で[3年目:さんねんめ]だが、/[年々:ねんねん][症状:しょうじょう]が[ひどく:ひどく:ひどい]なっている/{気がする:きがする:g14}。', c: ['Năm nay là năm thứ ba kể từ khi biết mình bị dị ứng phấn hoa, nhưng', 'triệu chứng mỗi năm một nặng hơn', 'tôi có cảm giác vậy'], t: 'Năm nay là năm thứ ba kể từ khi biết mình bị dị ứng phấn hoa, nhưng tôi có cảm giác triệu chứng mỗi năm một nặng hơn.' },
       { m: '[市販:しはん]の[薬:くすり]では[間に合わなくなって:まにあわなくなって:間に合う]、/とうとう/[耳鼻科:じびか]に[行く:いく]{ことにした:g18}。', c: ['Thuốc bán sẵn ở hiệu thuốc không còn đủ sức nên', 'cuối cùng', 'tôi quyết định đi khoa tai mũi họng'], t: 'Thuốc bán sẵn không còn đủ sức nữa nên cuối cùng tôi quyết định đi khoa tai mũi họng.' },
     ], [
       { m: '[受付:うけつけ]で[問診票:もんしんひょう]を[渡されて:わたされて:渡す]、/[症状:しょうじょう]や/アレルギーの[有無:うむ]を[記入:きにゅう]した。', c: ['Ở quầy tiếp nhận được đưa phiếu hỏi bệnh', 'tôi điền triệu chứng', 'và có hay không dị ứng'], t: 'Ở quầy tiếp nhận, tôi được đưa phiếu hỏi bệnh và điền triệu chứng cũng như có bị dị ứng gì khác hay không.' },
@@ -21,8 +21,8 @@ export default {
   vocab: {
     '花粉症': ['かふんしょう', 'HOA PHẤN CHỨNG', 'dị ứng phấn hoa', [['春になると花粉症がひどくなる。', 'Cứ đến mùa xuân là dị ứng phấn hoa nặng lên.'], ['花粉症で目がかゆい。', 'Tôi bị dị ứng phấn hoa nên ngứa mắt.']]],
     'わかる': ['わかる', K, 'hiểu, biết, nhận ra', [['先生の説明がよくわかった。', 'Tôi đã hiểu rõ lời giải thích của thầy.'], ['検査で原因がわかった。', 'Nhờ xét nghiệm mà biết được nguyên nhân.']]],
-    '三年目': ['さんねんめ', 'TAM NIÊN MỤC', 'năm thứ ba', [['この会社で働いて三年目になる。', 'Tôi làm ở công ty này đã sang năm thứ ba.'], ['日本に来て三年目です。', 'Tôi sang Nhật đã là năm thứ ba.']]],
-    '診察': ['しんさつ', 'CHẨN SÁT', 'khám bệnh', [['診察の順番が来るまで待っていた。', 'Tôi ngồi đợi đến lượt khám.'], ['午後の診察は二時からです。', 'Buổi khám chiều bắt đầu từ hai giờ.']]],
+    '3年目': ['さんねんめ', 'TAM NIÊN MỤC', 'năm thứ ba', [['この会社で働いて3年目になる。', 'Tôi làm ở công ty này đã sang năm thứ ba.'], ['日本に来て3年目です。', 'Tôi sang Nhật đã là năm thứ ba.']]],
+    '診察': ['しんさつ', 'CHẨN SÁT', 'khám bệnh', [['診察の順番が来るまで待っていた。', 'Tôi ngồi đợi đến lượt khám.'], ['午後の診察は2時からです。', 'Buổi khám chiều bắt đầu từ hai giờ.']]],
     '今まで': ['いままで', 'KIM', 'từ trước đến giờ', [['今まで病気をしたことがない。', 'Từ trước đến giờ tôi chưa bị bệnh bao giờ.'], ['今まで黙っていてごめん。', 'Xin lỗi vì đến giờ vẫn giấu cậu.']]],
     '眠い': ['ねむい', 'MIÊN', 'buồn ngủ', [['昼ご飯のあとは眠い。', 'Sau bữa trưa là buồn ngủ.'], ['この薬を飲むと眠くなる。', 'Uống thuốc này sẽ buồn ngủ.']]],
     '目薬': ['めぐすり', 'MỤC DƯỢC', 'thuốc nhỏ mắt', [['寝る前に目薬をさす。', 'Trước khi ngủ tôi nhỏ thuốc nhỏ mắt.'], ['目薬は一日四回です。', 'Thuốc nhỏ mắt dùng bốn lần một ngày.']]],

@@ -45,7 +45,7 @@ export default {
     '恥ずかしい': ['はずかしい', 'SỈ', 'xấu hổ, ngượng', [['みんなの前で転んで恥ずかしかった。', 'Ngã trước mặt mọi người nên tôi ngượng lắm.'], ['恥ずかしいから、写真は撮らないで。', 'Ngại lắm, đừng chụp ảnh.']]],
     '訓練': ['くんれん', 'HUẤN LUYỆN', 'huấn luyện, diễn tập', [['避難の訓練をした。', 'Chúng tôi đã diễn tập lánh nạn.'], ['毎日訓練を続けている。', 'Ngày nào tôi cũng luyện tập.']]],
     '配る': ['くばる', 'PHỐI', 'phát, chia', [['チラシを配っている人がいた。', 'Có người đang phát tờ rơi.'], ['資料を配ってください。', 'Hãy phát tài liệu giúp tôi.']]],
-    '非常食': ['ひじょうしょく', 'PHI THƯỜNG THỰC', 'lương thực dự phòng khẩn cấp', [['非常食を三日分用意している。', 'Tôi chuẩn bị lương thực dự phòng đủ ba ngày.'], ['非常食の期限を確認した。', 'Tôi đã kiểm tra hạn dùng của lương thực dự phòng.']]],
+    '非常食': ['ひじょうしょく', 'PHI THƯỜNG THỰC', 'lương thực dự phòng khẩn cấp', [['非常食を3日分用意している。', 'Tôi chuẩn bị lương thực dự phòng đủ ba ngày.'], ['非常食の期限を確認した。', 'Tôi đã kiểm tra hạn dùng của lương thực dự phòng.']]],
     '乾パン': ['かんぱん', 'CAN (パン là từ mượn)', 'bánh quy khô dự phòng', [['防災セットに乾パンが入っている。', 'Bộ đồ phòng chống thiên tai có bánh quy khô.'], ['乾パンは意外とおいしい。', 'Bánh quy khô dự phòng bất ngờ lại ngon.']]],
     'かじる': ['かじる', K, 'gặm, nhấm', [['りんごをかじりながら歩く。', 'Vừa đi vừa gặm táo.'], ['犬が靴をかじってしまった。', 'Con chó đã gặm hỏng giày.']]],
     '立ち話': ['たちばなし', 'LẬP THOẠI', 'đứng nói chuyện (tại chỗ)', [['道で近所の人と立ち話をした。', 'Tôi đứng nói chuyện với hàng xóm giữa đường.'], ['立ち話もなんですから、中へどうぞ。', 'Đứng nói chuyện cũng ngại, mời vào trong.']]],

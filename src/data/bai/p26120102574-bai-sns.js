@@ -3,11 +3,11 @@ export default {
   passage: {
     id: 'p26120102574', lv: 'N2', diff: 'Dễ', title: 'SNSで見つけた高額バイト', vt: 'Việc làm thêm lương cao thấy trên mạng xã hội', genre: 'Lừa đảo qua mạng',
     paras: [[
-      { m: '[先月:せんげつ]、/インスタに「スマホだけでできる[副業:ふくぎょう]、[日給:にっきゅう][三万円:さんまんえん]」{という:g261201023707}メッセージが[届いた:とどいた:届く]。', c: ['Tháng trước', 'trên Instagram có một tin nhắn nói rằng "việc phụ chỉ cần điện thoại, lương ngày ba vạn yên"'], t: 'Tháng trước, trên Instagram có một tin nhắn nói rằng "việc phụ chỉ cần điện thoại, lương ngày ba vạn yên".' },
+      { m: '[先月:せんげつ]、/インスタに「スマホだけでできる[副業:ふくぎょう]、[日給:にっきゅう][3万円:さんまんえん]」{という:g261201023707}メッセージが[届いた:とどいた:届く]。', c: ['Tháng trước', 'trên Instagram có một tin nhắn nói rằng "việc phụ chỉ cần điện thoại, lương ngày ba vạn yên"'], t: 'Tháng trước, trên Instagram có một tin nhắn nói rằng "việc phụ chỉ cần điện thoại, lương ngày ba vạn yên".' },
       { m: '[生活費:せいかつひ]が[苦しかった:くるしかった:苦しい]こともあって、/[怪しい:あやしい]とは[思った:おもった:思う]けど、/[興味:きょうみ]が[湧いて:わいて:湧く]LINEで[連絡:れんらく]を[取って:とって:取る]みた。', c: ['Cũng vì chi phí sinh hoạt đang eo hẹp', 'tuy thấy đáng ngờ', 'nhưng tò mò nên tôi thử liên lạc qua LINE'], t: 'Cũng vì chi phí sinh hoạt đang eo hẹp, tuy thấy đáng ngờ nhưng tò mò nên tôi thử liên lạc qua LINE.' },
       { m: '[相手:あいて]は[丁寧:ていねい]な[口調:くちょう]で、/「[誰:だれ]でもすぐ[稼げます:かせげます:稼ぐ]よ」と[言った:いった:言う]。', c: ['Đối phương nói bằng giọng lịch sự', '"Ai cũng kiếm được tiền ngay đấy"'], t: 'Đối phương nói bằng giọng rất lịch sự: "Ai cũng kiếm được tiền ngay đấy."' },
     ], [
-      { m: 'ところが、/[仕事:しごと]を[始める:はじめる]には/[登録料:とうろくりょう]として[二万円:にまんえん]を[先:さき]に[振り込む:ふりこむ]{ように言われた:g261201025703}。', c: ['Thế nhưng', 'để bắt đầu công việc', 'tôi bị bảo phải chuyển trước hai vạn yên làm phí đăng ký'], t: 'Thế nhưng, để bắt đầu công việc, tôi bị bảo phải chuyển trước hai vạn yên làm phí đăng ký.' },
+      { m: 'ところが、/[仕事:しごと]を[始める:はじめる]には/[登録料:とうろくりょう]として[2万円:にまんえん]を[先:さき]に[振り込む:ふりこむ]{ように言われた:g261201025703}。', c: ['Thế nhưng', 'để bắt đầu công việc', 'tôi bị bảo phải chuyển trước hai vạn yên làm phí đăng ký'], t: 'Thế nhưng, để bắt đầu công việc, tôi bị bảo phải chuyển trước hai vạn yên làm phí đăng ký.' },
       { m: 'さらに、/[身分証:みぶんしょう]の[写真:しゃしん]まで[送って:おくって:送る]{ほしい:g261201021708}と[頼まれた:たのまれた:頼む]。', c: ['Hơn nữa', 'họ còn nhờ tôi gửi cả ảnh giấy tờ tùy thân'], t: 'Hơn nữa, họ còn nhờ tôi gửi cả ảnh giấy tờ tùy thân.' },
       { m: 'その[瞬間:しゅんかん]、/「これは[詐欺:さぎ]{かもしれない:g261201013708}」と[思って:おもって:思う]、/[背筋:せすじ]がぞっとした。', c: ['Khoảnh khắc đó', 'tôi nghĩ "cái này có thể là lừa đảo"', 'và thấy sống lưng lạnh toát'], t: 'Khoảnh khắc đó, tôi nghĩ "cái này có thể là lừa đảo", và thấy sống lưng lạnh toát.' },
     ], [
@@ -25,8 +25,8 @@ export default {
     '湧く': ['わく', 'DŨNG', 'nảy sinh, trào ra', [['やる気が湧いてきた。', 'Tôi thấy có động lực rồi.'], ['疑問が湧いた。', 'Nảy sinh thắc mắc.']]],
     '稼ぐ': ['かせぐ', 'GIA', 'kiếm tiền', [['月に二十万円稼ぎたい。', 'Tôi muốn kiếm hai chục vạn yên mỗi tháng.'], ['バイトで生活費を稼いでいる。', 'Tôi làm thêm để kiếm chi phí sinh hoạt.']]],
     '登録料': ['とうろくりょう', 'ĐĂNG LỤC LIỆU', 'phí đăng ký', [['登録料はいくらですか。', 'Phí đăng ký là bao nhiêu ạ?'], ['登録料を取る仕事は怪しい。', 'Việc nào thu phí đăng ký là đáng ngờ.']]],
-    '三万円': ['さんまんえん', 'TAM VẠN VIÊN', '30.000 yên'],
-    '二万円': ['にまんえん', 'NHỊ VẠN VIÊN', '20.000 yên'],
+    '3万円': ['さんまんえん', 'TAM VẠN VIÊN', '30.000 yên'],
+    '2万円': ['にまんえん', 'NHỊ VẠN VIÊN', '20.000 yên'],
     '身分証': ['みぶんしょう', 'THÂN PHẬN CHỨNG', 'giấy tờ tùy thân', [['身分証を見せてください。', 'Xin cho xem giấy tờ tùy thân.'], ['身分証の写真は簡単に送らないほうがいい。', 'Không nên tùy tiện gửi ảnh giấy tờ tùy thân.']]],
     '瞬間': ['しゅんかん', 'THUẤN GIAN', 'khoảnh khắc', [['目が合った瞬間、気づいた。', 'Khoảnh khắc ánh mắt chạm nhau, tôi nhận ra.'], ['電話を切った瞬間、ほっとした。', 'Cúp máy xong là tôi thở phào.']]],
     '背筋': ['せすじ', 'BỐI CÂN', 'sống lưng', [['背筋を伸ばして座る。', 'Ngồi thẳng lưng.'], ['背筋が寒くなる話だった。', 'Câu chuyện làm sống lưng lạnh toát.']]],

@@ -5,7 +5,7 @@ export default {
     paras: [[
       { m: '[先週:せんしゅう]、/[区役所:くやくしょ]で/マイナンバーカードの[申請:しんせい]の[仕方:しかた]を[聞いて:きいて:聞く]きた。', c: ['Tuần trước', 'ở phòng hành chính quận', 'tôi đã đi hỏi cách đăng ký thẻ My Number'], t: 'Tuần trước, tôi đã đến phòng hành chính quận hỏi cách đăng ký thẻ My Number.' },
       { m: '[今:いま]まで[通知:つうち]カードがあれば[十分:じゅうぶん]だと[思って:おもって:思う]いたが、/[身分証:みぶんしょう]としては[使えない:つかえない:使う]と[知って:しって:知る]、/[慌てて:あわてて:慌てる][行った:いった:行く]のだ。', c: ['Từ trước đến giờ tôi cứ nghĩ có thẻ thông báo là đủ, nhưng', 'biết là không dùng làm giấy tờ tùy thân được', 'nên mới vội vã đi'], t: 'Từ trước đến giờ tôi cứ nghĩ có thẻ thông báo là đủ, nhưng biết là nó không dùng làm giấy tờ tùy thân được nên mới vội vã đi.' },
-      { m: '[窓口:まどぐち]の[職員:しょくいん]に{よると:g261201045603}、/[申請:しんせい]してから[受け取る:うけとる]までに/[一か月:いっかげつ][ほど:ほど]かかる{そうだ:g261201013710}。', c: ['Theo nhân viên ở quầy', 'từ lúc đăng ký đến lúc nhận được', 'nghe nói mất khoảng một tháng'], t: 'Theo nhân viên ở quầy, từ lúc đăng ký đến lúc nhận được thẻ nghe nói mất khoảng một tháng.' },
+      { m: '[窓口:まどぐち]の[職員:しょくいん]に{よると:g261201045603}、/[申請:しんせい]してから[受け取る:うけとる]までに/[1か月:いっかげつ][ほど:ほど]かかる{そうだ:g261201013710}。', c: ['Theo nhân viên ở quầy', 'từ lúc đăng ký đến lúc nhận được', 'nghe nói mất khoảng một tháng'], t: 'Theo nhân viên ở quầy, từ lúc đăng ký đến lúc nhận được thẻ nghe nói mất khoảng một tháng.' },
     ], [
       { m: '[顔写真:かおじゃしん]はスマホで[撮った:とった:撮る]ものでもいいので、/わざわざ[写真館:しゃしんかん]へ{行かなくて済んだ:いかなくてすんだ:g261201045604}。', c: ['Ảnh chân dung chụp bằng điện thoại cũng được nên', 'tôi đỡ phải cất công đến tiệm chụp ảnh'], t: 'Ảnh chân dung chụp bằng điện thoại cũng được nên tôi đỡ phải cất công đến tiệm chụp ảnh.' },
       { m: 'ただ、/[外国人:がいこくじん]の[場合:ばあい]は、/[在留カード:ざいりゅうカード]も[一緒:いっしょ]に[持って:もって:持つ][行か:いか:行く]{なければならない:g261201013709}と[言われた:いわれた:言う]。', c: ['Có điều', 'nếu là người nước ngoài', 'thì bị dặn là phải mang theo cả thẻ lưu trú'], t: 'Có điều, nếu là người nước ngoài thì bị dặn là phải mang theo cả thẻ lưu trú.' },
@@ -18,6 +18,7 @@ export default {
     ]],
   },
   vocab: {
+    '十分': ['じゅうぶん', 'THẬP PHÂN', 'đủ, đầy đủ', [['時間は十分ありますから、ゆっくりでいいですよ。', 'Còn đủ thời gian, cứ từ từ cũng được.'], ['もう十分食べました。', 'Tôi ăn đủ rồi.']]],
     '仕方': ['しかた', 'SĨ PHƯƠNG', 'cách (làm)', [['申し込みの仕方が分からない。', 'Tôi không biết cách đăng ký.'], ['申請の仕方を聞きたい。', 'Tôi muốn hỏi cách đăng ký.']]],
     '顔写真': ['かおじゃしん', 'NHAN TẢ CHÂN', 'ảnh chân dung', [['顔写真を一枚貼ってください。', 'Hãy dán một tấm ảnh chân dung.'], ['顔写真がぼやけている。', 'Ảnh chân dung bị mờ.']]],
     '写真館': ['しゃしんかん', 'TẢ CHÂN QUÁN', 'tiệm chụp ảnh', [['写真館で証明写真を撮った。', 'Tôi chụp ảnh thẻ ở tiệm ảnh.'], ['駅前に古い写真館がある。', 'Trước ga có một tiệm ảnh cũ.']]],

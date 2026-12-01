@@ -4,7 +4,7 @@ export default {
   passage: {
     id: 'p26120103172', lv: 'N1', diff: 'Dễ', title: '娘が熱を出した夜', vt: 'Đêm con gái bị sốt', genre: 'Nuôi con',
     paras: [[
-      { m: '[先週:せんしゅう]の[土曜日:どようび]の[夜:よる]、/[三歳:さんさい]の[娘:むすめ]が[急に:きゅうに][三十九度:さんじゅうくど][近い:ちかい][熱を出した:ねつをだした:熱を出す]。', c: ['Tối thứ bảy tuần trước', 'cô con gái ba tuổi của tôi bỗng sốt gần 39 độ'], t: 'Tối thứ bảy tuần trước, cô con gái ba tuổi của tôi bỗng sốt gần 39 độ.' },
+      { m: '[先週:せんしゅう]の[土曜日:どようび]の[夜:よる]、/[3歳:さんさい]の[娘:むすめ]が[急に:きゅうに][39度:さんじゅうくど][近い:ちかい][熱を出した:ねつをだした:熱を出す]。', c: ['Tối thứ bảy tuần trước', 'cô con gái ba tuổi của tôi bỗng sốt gần 39 độ'], t: 'Tối thứ bảy tuần trước, cô con gái ba tuổi của tôi bỗng sốt gần 39 độ.' },
       { m: '[翌日:よくじつ]まで[待てる:まてる:待つ]のか、/[今すぐ:いますぐ][病院:びょういん]に[行く:いく]べきなのか、/[判断:はんだん]がつかず[頭:あたま]が[真っ白:まっしろ]になった。', c: ['Không biết có thể đợi đến hôm sau được không', 'hay phải đi bệnh viện ngay bây giờ', 'tôi không phán đoán nổi và đầu óc trống rỗng'], t: 'Không biết có thể đợi đến hôm sau được không hay phải đi bệnh viện ngay bây giờ, tôi không phán đoán nổi và đầu óc trống rỗng.' },
       { m: 'そんなとき、/[保育園:ほいくえん]の[先生:せんせい]に[教わった:おそわった:教わる]「#8000」を[思い出した:おもいだした:思い出す]。', c: ['Đúng lúc đó', 'tôi nhớ ra số "#8000" mà cô giáo nhà trẻ đã chỉ cho'], t: 'Đúng lúc đó, tôi nhớ ra số "#8000" mà cô giáo nhà trẻ đã chỉ cho.' },
     ], [
@@ -20,10 +20,10 @@ export default {
     ]],
   },
   vocab: {
-    '三歳': ['さんさい', 'TAM TUẾ', 'ba tuổi'],
+    '3歳': ['さんさい', 'TAM TUẾ', 'ba tuổi'],
     '娘': ['むすめ', 'NƯƠNG', 'con gái (của mình)', [['娘は来年小学生になる。', 'Con gái tôi sang năm vào tiểu học.'], ['娘が熱を出して会社を休んだ。', 'Con gái bị sốt nên tôi nghỉ làm.']]],
     '熱を出す': ['ねつをだす', 'NHIỆT XUẤT', 'bị sốt', [['子どもが急に熱を出した。', 'Đứa nhỏ bỗng nhiên bị sốt.'], ['雨にぬれて熱を出してしまった。', 'Dầm mưa nên tôi bị sốt mất rồi.']]],
-    '三十九度': ['さんじゅうくど', 'TAM THẬP CỬU ĐỘ', '39 độ'],
+    '39度': ['さんじゅうくど', 'TAM THẬP CỬU ĐỘ', '39 độ'],
     '判断': ['はんだん', 'PHÁN ĐOÁN', 'phán đoán, quyết định', [['どうするか、判断に迷う。', 'Tôi phân vân không biết nên quyết thế nào.'], ['その判断は正しかったと思う。', 'Tôi nghĩ phán đoán đó là đúng.']]],
     '保育園': ['ほいくえん', 'BẢO DỤC VIÊN', 'nhà trẻ', [['朝、娘を保育園に送っていく。', 'Buổi sáng tôi đưa con đến nhà trẻ.'], ['保育園から電話がかかってきた。', 'Nhà trẻ gọi điện tới.']]],
     '看護師': ['かんごし', 'KHÁN HỘ SƯ', 'y tá', [['看護師さんが親切に教えてくれた。', 'Chị y tá chỉ dẫn rất tận tình.'], ['姉は看護師として働いている。', 'Chị gái tôi làm y tá.']]],

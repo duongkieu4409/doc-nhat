@@ -5,7 +5,7 @@ export default {
     id: 'p26120107462', lv: 'N4', diff: 'Dễ', title: '電気代が高くなった', vt: 'Tiền điện tăng cao', genre: 'Nhật ký',
     paras: [[
       { m: '[先月:せんげつ]の[電気代:でんきだい]が/[思った:おもった:思う]より[高くて:たかくて:高い]、びっくりした。', c: ['Tiền điện tháng trước', 'cao hơn tôi nghĩ nên giật mình'], t: 'Tiền điện tháng trước cao hơn tôi nghĩ nên tôi giật mình.' },
-      { m: '[一人:ひとり][暮らし:くらし]なのに/[八千円:はっせんえん]も[かかった:かかった:かかる]のだ。', c: ['Tuy sống một mình', 'mà tốn tận tám nghìn yên'], t: 'Tuy sống một mình mà tốn tận tám nghìn yên.' },
+      { m: '[一人:ひとり][暮らし:くらし]なのに/[8000円:はっせんえん]も[かかった:かかった:かかる]のだ。', c: ['Tuy sống một mình', 'mà tốn tận tám nghìn yên'], t: 'Tuy sống một mình mà tốn tận tám nghìn yên.' },
       { m: '[原因:げんいん]を[考えて:かんがえて:考える]{みたら:g261201005614}、/[夏:なつ]の[間:あいだ]ずっとエアコンを[つけた:つけた:つける]まま[寝て:ねて:寝る]いたからだと[思う:おもう]。', c: ['Thử nghĩ về nguyên nhân thì', 'chắc là vì suốt mùa hè tôi để điều hòa bật cả khi ngủ'], t: 'Thử nghĩ về nguyên nhân thì chắc là vì suốt mùa hè tôi để điều hòa bật cả khi ngủ.' },
     ], [
       { m: 'それで、/[使わない:つかわない:使う][部屋:へや]の[電気:でんき]は/[こまめに:こまめに][消す:けす]{ようにしている:g261201005601}。', c: ['Vì vậy', 'đèn ở phòng không dùng', 'tôi cố gắng tắt thường xuyên'], t: 'Vì vậy tôi cố gắng tắt đèn ở những phòng không dùng.' },

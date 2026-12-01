@@ -12,7 +12,7 @@ export default {
       { m: '[警察:けいさつ]の[人:ひと]が[来て:きて:来る]、/[名前:なまえ]と[電話番号:でんわばんごう]を/[聞きました:ききました:聞く]。', c: ['Cảnh sát đến', 'và hỏi tên với số điện thoại', 'của tôi'], t: 'Cảnh sát đến và hỏi tên với số điện thoại của tôi.' },
       { m: '[それから:それから]、/[病院:びょういん]に[行きました:いきました:行く]。', c: ['Sau đó', 'tôi đến bệnh viện'], t: 'Sau đó tôi đến bệnh viện.' },
     ], [
-      { m: '[医者:いしゃ]は/「[大丈夫:だいじょうぶ]ですよ。/[三日:みっか][休んで:やすんで:休む]{ください:g261201005608}」{と言いました:といいました:g261201013706}。', c: ['Bác sĩ', 'nói: "Không sao đâu.', 'Hãy nghỉ ba ngày nhé."'], t: 'Bác sĩ nói: "Không sao đâu. Hãy nghỉ ba ngày nhé."' },
+      { m: '[医者:いしゃ]は/「[大丈夫:だいじょうぶ]ですよ。/[3日:みっか][休んで:やすんで:休む]{ください:g261201005608}」{と言いました:といいました:g261201013706}。', c: ['Bác sĩ', 'nói: "Không sao đâu.', 'Hãy nghỉ ba ngày nhé."'], t: 'Bác sĩ nói: "Không sao đâu. Hãy nghỉ ba ngày nhé."' },
       { m: '[足:あし]が[痛い:いたい]{から:g261201013707}、/しばらく[自転車:じてんしゃ]に[乗りません:のりません:乗る]。', c: ['Vì chân còn đau nên', 'một thời gian tôi sẽ không đi xe đạp'], t: 'Vì chân còn đau nên một thời gian tôi sẽ không đi xe đạp.' },
     ]],
   },
@@ -24,7 +24,7 @@ export default {
     '足': ['あし', 'TÚC', 'chân'],
     '血': ['ち', 'HUYẾT', 'máu'],
     'それから': ['それから', K, 'sau đó, rồi thì', [['朝ご飯を食べて、それから出かけた。', 'Tôi ăn sáng, rồi mới ra khỏi nhà.'], ['まず名前を書いて、それから番号を書いてください。', 'Trước hết hãy viết tên, sau đó viết số.']]],
-    '三日': ['みっか', 'TAM NHẬT', 'ba ngày; ngày mùng ba', [['三日休みます。', 'Tôi nghỉ ba ngày.'], ['三日に会いましょう。', 'Hẹn gặp vào ngày mùng ba nhé.']]],
+    '3日': ['みっか', 'TAM NHẬT', 'ba ngày; ngày mùng ba', [['三日休みます。', 'Tôi nghỉ ba ngày.'], ['3日に会いましょう。', 'Hẹn gặp vào ngày mùng ba nhé.']]],
     'ゆっくり': ['ゆっくり', K, 'chậm rãi, thong thả', [['もう少しゆっくり話してください。', 'Xin hãy nói chậm hơn một chút.'], ['家でゆっくり休む。', 'Nghỉ ngơi thong thả ở nhà.']]],
     '乗る': ['のる', 'THỪA', 'đi (xe), lên (xe)', [['毎朝、電車に乗る。', 'Sáng nào tôi cũng đi tàu.'], ['バスに乗って病院へ行く。', 'Tôi đi xe buýt đến bệnh viện.']]],
   },

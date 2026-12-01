@@ -3,7 +3,7 @@ export default {
   passage: {
     id: 'p26120101174', lv: 'N3', diff: 'Dễ', title: '給料が入らない', vt: 'Lương mãi không vào', genre: 'Công việc',
     paras: [[
-      { m: '[今月:こんげつ]で[二か月:にかげつ]、/[給料:きゅうりょう]が[振り込まれて:ふりこまれて:振り込む]いない。', c: ['Tính đến tháng này đã hai tháng', 'lương vẫn chưa được chuyển vào'], t: 'Tính đến tháng này đã hai tháng mà lương vẫn chưa được chuyển vào.' },
+      { m: '[今月:こんげつ]で[2か月:にかげつ]、/[給料:きゅうりょう]が[振り込まれて:ふりこまれて:振り込む]いない。', c: ['Tính đến tháng này đã hai tháng', 'lương vẫn chưa được chuyển vào'], t: 'Tính đến tháng này đã hai tháng mà lương vẫn chưa được chuyển vào.' },
       { m: '[店長:てんちょう]に[聞く:きく]と、/いつも[同じ:おなじ]ことを[言って:いって:言う]{ばかり:g261201011702}で、/はっきりした[答え:こたえ]がもらえない。', c: ['Hỏi quản lý cửa hàng thì', 'lúc nào ông ấy cũng chỉ nói đi nói lại một điều', 'chẳng có câu trả lời rõ ràng nào'], t: 'Hỏi quản lý cửa hàng thì lúc nào ông ấy cũng chỉ nói đi nói lại một điều, chẳng có câu trả lời rõ ràng nào.' },
       { m: '[家賃:やちん]の[支払い:しはらい]もあるので、/[本当:ほんとう]に[困って:こまって:困る]いる。', c: ['Còn phải trả tiền nhà nữa nên', 'tôi thật sự rất bí'], t: 'Còn phải trả tiền nhà nữa nên tôi thật sự rất bí.' },
     ], [
@@ -18,7 +18,7 @@ export default {
   },
   vocab: {
     '今月': ['こんげつ', 'KIM NGUYỆT', 'tháng này'],
-    '二か月': ['にかげつ', 'NHỊ NGUYỆT', 'hai tháng', [['二か月前に引っ越した。', 'Tôi đã chuyển nhà hai tháng trước.'], ['二か月分の家賃を払った。', 'Tôi đã trả tiền nhà hai tháng.']]],
+    '2か月': ['にかげつ', 'NHỊ NGUYỆT', 'hai tháng', [['2か月前に引っ越した。', 'Tôi đã chuyển nhà hai tháng trước.'], ['二か月分の家賃を払った。', 'Tôi đã trả tiền nhà hai tháng.']]],
     '給料': ['きゅうりょう', 'CẤP LIỆU', 'lương', [['給料は毎月二十五日に出る。', 'Lương được trả vào ngày 25 hằng tháng.'], ['給料が上がった。', 'Lương của tôi được tăng.']]],
     '店長': ['てんちょう', 'ĐIẾM TRƯỞNG', 'quản lý cửa hàng', [['店長に休みを相談した。', 'Tôi xin ý kiến quản lý cửa hàng về ngày nghỉ.'], ['店長はいつも優しい。', 'Quản lý cửa hàng lúc nào cũng hiền.']]],
     '答え': ['こたえ', 'ĐÁP', 'câu trả lời, đáp án', [['まだ答えが出ない。', 'Vẫn chưa có câu trả lời.'], ['答えを教えてください。', 'Xin cho tôi biết đáp án.']]],
@@ -31,7 +31,7 @@ export default {
     '給与明細': ['きゅうよめいさい', 'CẤP DỰ MINH TẾ', 'bảng lương (phiếu ghi chi tiết lương)', [['給与明細をなくさないでね。', 'Đừng làm mất bảng lương nhé.'], ['給与明細を見たら、残業代が入っていなかった。', 'Xem bảng lương thì thấy không có tiền tăng ca.']]],
     '親切': ['しんせつ', 'THÂN THIẾT', 'tử tế, tận tình', [['駅員さんが親切に教えてくれた。', 'Nhân viên nhà ga đã chỉ cho tôi rất tận tình.'], ['親切な人でよかった。', 'May là gặp được người tử tế.']]],
     '毎日': ['まいにち', 'MỖI NHẬT', 'mỗi ngày'],
-    '勤務時間': ['きんむじかん', 'CẦN VỤ THỜI GIAN', 'giờ làm việc', [['勤務時間は九時から六時までだ。', 'Giờ làm việc từ chín giờ đến sáu giờ.'], ['勤務時間が長すぎる。', 'Giờ làm dài quá.']]],
+    '勤務時間': ['きんむじかん', 'CẦN VỤ THỜI GIAN', 'giờ làm việc', [['勤務時間は9時から6時までだ。', 'Giờ làm việc từ chín giờ đến sáu giờ.'], ['勤務時間が長すぎる。', 'Giờ làm dài quá.']]],
     '書く': ['かく', 'THƯ', 'viết'],
     '早く': ['はやく', 'TẢO', 'nhanh, sớm'],
     '解決': ['かいけつ', 'GIẢI QUYẾT', 'giải quyết', [['問題が解決してよかった。', 'May là vấn đề đã được giải quyết.'], ['話し合って解決した。', 'Chúng tôi nói chuyện và đã giải quyết xong.']]],

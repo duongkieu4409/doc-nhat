@@ -4,7 +4,7 @@ export default {
     id: 'p26120109163', lv: 'N3', diff: 'Dễ', title: '友達にお金を貸してほしいと言われて', vt: 'Bạn nhờ cho vay tiền', genre: 'Tâm sự',
     paras: [[
       { m: '[先週:せんしゅう]、/[同じ:おなじ][国:くに]の[友達:ともだち]から/[電話:でんわ]がありました。', c: ['Tuần trước', 'một người bạn cùng quê', 'gọi điện cho tôi'], t: 'Tuần trước, một người bạn cùng quê gọi điện cho tôi.' },
-      { m: '「[急:きゅう]に[お金:おかね]が[必要:ひつよう]になったから、/[十万円:じゅうまんえん]/{貸してほしい:かしてほしい:g261201021708}」と[言う:いう]のです。', c: ['"Tự nhiên cần tiền gấp nên', 'mười vạn yên', 'mong cậu cho mượn", cậu ấy nói vậy'], t: 'Cậu ấy nói: "Tự nhiên cần tiền gấp, mong cậu cho mượn mười vạn yên."' },
+      { m: '「[急:きゅう]に[お金:おかね]が[必要:ひつよう]になったから、/[10万円:じゅうまんえん]/{貸してほしい:かしてほしい:g261201021708}」と[言う:いう]のです。', c: ['"Tự nhiên cần tiền gấp nên', 'mười vạn yên', 'mong cậu cho mượn", cậu ấy nói vậy'], t: 'Cậu ấy nói: "Tự nhiên cần tiền gấp, mong cậu cho mượn mười vạn yên."' },
       { m: '[去年:きょねん]、/[日本:にほん]に{来たばかり:きたばかり:g261201005602}のころ、/[彼:かれ]にはずいぶん[助けて:たすけて:助ける]もらったので、/[断りにくくて:ことわりにくくて:断る]、/[困りました:こまりました:困る]。', c: ['Năm ngoái', 'hồi tôi mới đến Nhật', 'tôi được cậu ấy giúp đỡ rất nhiều nên', 'khó mà từ chối', 'tôi rất bối rối'], t: 'Năm ngoái, hồi tôi mới đến Nhật, tôi được cậu ấy giúp đỡ rất nhiều nên khó mà từ chối, tôi rất bối rối.' },
     ], [
       { m: 'でも、/{理由を聞いても:りゆうをきいても:g261201063704}、/はっきり[言いません:いいません:言う]。', c: ['Thế nhưng', 'dù hỏi lý do', 'cậu ấy cũng không nói rõ'], t: 'Thế nhưng dù tôi hỏi lý do, cậu ấy cũng không nói rõ.' },

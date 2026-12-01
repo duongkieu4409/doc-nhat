@@ -6,6 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const imp = (p) => import(pathToFileURL(path.join(root, p)).href);
 const { V } = await imp('src/data/vocab.js');
+const { kanjiSo } = await imp('src/lib/so.js');
 const { G } = await imp('src/data/grammar.js');
 const { PASSAGES } = await imp('src/data/passages.js');
 let err = 0;
@@ -43,6 +44,7 @@ for (const { p, f } of all) {
     for (const t of s.m.matchAll(/\[([^\]]+)\]|\{([^}]+)\}|\//g)) {
       if (t[0] === '/') { c++; continue; }
       if (t[1]) { const q = t[1].split(':'); if (q.length < 2) bad(f, 'thiếu cách đọc', t[0]); const key = q[2] || q[0]; if (!V[key]) bad(f, 'thiếu từ', key); }
+      if (t[1]) { const q = t[1].split(':'); const so = kanjiSo(q[0], q[1]); if (so !== q[0]) bad(f, `số viết bằng chữ số: ${q[0]} thành ${so}`); }
       if (t[2]) { const q = t[2].split(':'); if (!G[q[q.length - 1]]) bad(f, 'thiếu ngữ pháp', t[0]); }
     }
     if (/[[\]{}]/.test(s.m.replace(/\[[^\]]+\]|\{[^}]+\}/g, ''))) bad(f, 'ngoặc không khớp', s.m.slice(0, 20));

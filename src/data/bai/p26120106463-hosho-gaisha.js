@@ -13,7 +13,7 @@ export default {
       { m: 'また、/[契約:けいやく]の[前:まえ]に/[緊急連絡先:きんきゅうれんらくさき]を[書く:かく]{ことになっている:g261201041601}。', c: ['Ngoài ra', 'trước khi ký hợp đồng', 'quy định là phải ghi người liên lạc khẩn cấp'], t: 'Ngoài ra, theo quy định trước khi ký hợp đồng phải ghi người liên lạc khẩn cấp.' },
       { m: '[書類:しょるい]は/[在留カード:ざいりゅうカード]のコピーと、/[収入:しゅうにゅう]を[証明:しょうめい]するものが[必要:ひつよう]だった。', c: ['Giấy tờ thì', 'cần bản sao thẻ lưu trú', 'và giấy chứng minh thu nhập'], t: 'Giấy tờ cần có bản sao thẻ lưu trú và giấy chứng minh thu nhập.' },
     ], [
-      { m: '[審査:しんさ]の[結果:けっか]は/[三日:みっか]ほどで[出る:でる]{はずだ:g261201005603}と[言われた:いわれた:言う]。', c: ['Họ nói kết quả xét duyệt', 'chắc khoảng ba ngày là có'], t: 'Họ nói kết quả xét duyệt chắc khoảng ba ngày là có.' },
+      { m: '[審査:しんさ]の[結果:けっか]は/[3日:みっか]ほどで[出る:でる]{はずだ:g261201005603}と[言われた:いわれた:言う]。', c: ['Họ nói kết quả xét duyệt', 'chắc khoảng ba ngày là có'], t: 'Họ nói kết quả xét duyệt chắc khoảng ba ngày là có.' },
       { m: '[結果:けっか]が[出る:でる]まで、/[毎日:まいにち][落ち着かなかった:おちつかなかった:落ち着く]が、/[無事:ぶじ]に[通った:とおった:通る]と[聞いて:きいて:聞く]/ほっとした。', c: ['Cho đến khi có kết quả', 'ngày nào tôi cũng thấp thỏm, nhưng', 'nghe tin đã qua suôn sẻ', 'là tôi thở phào'], t: 'Cho đến khi có kết quả, ngày nào tôi cũng thấp thỏm, nhưng nghe tin đã qua xét duyệt suôn sẻ là tôi thở phào.' },
       { m: '[外国人:がいこくじん]{にとって:g261201064603}、/[保証会社:ほしょうがいしゃ]は/[部屋:へや]を[借りる:かりる]ための[大事:だいじ]な[手段:しゅだん]だと/[思った:おもった:思う]。', c: ['Đối với người nước ngoài', 'công ty bảo lãnh', 'là phương tiện quan trọng để thuê nhà', 'tôi nghĩ vậy'], t: 'Tôi nghĩ đối với người nước ngoài, công ty bảo lãnh là phương tiện quan trọng để thuê được nhà.' },
     ]],

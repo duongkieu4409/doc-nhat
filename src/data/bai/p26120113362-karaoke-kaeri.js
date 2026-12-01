@@ -4,7 +4,7 @@ export default {
     id: 'p26120113362', lv: 'N4', diff: 'Dễ', title: 'カラオケの帰り道', vt: 'Trên đường về sau buổi karaoke', genre: 'Kiểu truyền hình',
     paras: [[
       { m: '[記者:きしゃ]：「カラオケの[帰り:かえり]ですか。」', c: ['Phóng viên: "Chị đang trên đường về từ karaoke à?"'], t: 'Phóng viên: "Chị đang trên đường về từ karaoke à?"' },
-      { m: '[女性:じょせい]：「はい。/[会社:かいしゃ]の[友達:ともだち]と、/[三時間:さんじかん]も[歌:うた:歌う]{っちゃいました:g261201132801}。」', c: ['Phụ nữ: "Vâng.', 'Tôi đi với bạn ở công ty', 'lỡ hát tới ba tiếng luôn."'], t: 'Phụ nữ: "Vâng. Tôi đi với bạn ở công ty, lỡ hát tới ba tiếng luôn."' },
+      { m: '[女性:じょせい]：「はい。/[会社:かいしゃ]の[友達:ともだち]と、/[3時間:さんじかん]も[歌:うた:歌う]{っちゃいました:g261201132801}。」', c: ['Phụ nữ: "Vâng.', 'Tôi đi với bạn ở công ty', 'lỡ hát tới ba tiếng luôn."'], t: 'Phụ nữ: "Vâng. Tôi đi với bạn ở công ty, lỡ hát tới ba tiếng luôn."' },
       { m: '[記者:きしゃ]：「どんな[歌:うた]を/[歌い:うたい:歌う]ますか。」', c: ['Phóng viên: "Những bài kiểu nào', 'chị hay hát?"'], t: 'Phóng viên: "Chị hay hát những bài kiểu nào?"' },
       { m: '[女性:じょせい]：「[昔:むかし]のアニメの[歌:うた]とか、/なんか、/みんなで[歌える:うたえる:歌う][歌:うた]が[好き:すき]です。」', c: ['Phụ nữ: "Mấy bài nhạc anime ngày xưa', 'kiểu như là', 'những bài mọi người cùng hát được thì tôi thích."'], t: 'Phụ nữ: "Mấy bài nhạc anime ngày xưa, kiểu như là những bài mọi người cùng hát được thì tôi thích."' },
     ], [

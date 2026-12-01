@@ -10,7 +10,7 @@ export default {
     ], [
       { m: '[机:つくえ]の[下:した]に[入った:はいった:入る]{か入らないかのうちに:かはいらないかのうちに:g261201110602}、/[下:した]から[突き上げる:つきあげる]ような[揺れ:ゆれ]が[来た:きた:来る]。', c: ['Tôi vừa chui xuống gầm bàn thì', 'một cú rung như chồi từ dưới lên ập đến'], t: 'Tôi vừa chui xuống gầm bàn thì một cú rung như chồi từ dưới lên ập đến.' },
       { m: '[食器棚:しょっきだな]の[皿:さら]が[ガチャガチャ:がちゃがちゃ]と[音:おと]を[立てて:たてて:立てる]、/[本棚:ほんだな]から[本:ほん]が[何冊:なんさつ]も[落ちた:おちた:落ちる]。', c: ['Đĩa trong tủ chén kêu loảng xoảng', 'và nhiều cuốn sách rơi khỏi giá'], t: 'Đĩa trong tủ chén kêu loảng xoảng và nhiều cuốn sách rơi khỏi giá.' },
-      { m: '[揺れ:ゆれ]は[一分:いっぷん]ほどで[収まった:おさまった:収まる]が、/[怖くて:こわくて:怖い][しばらく:しばらく][動けなかった:うごけなかった:動く]。', c: ['Rung lắc dịu đi sau khoảng một phút nhưng', 'tôi sợ quá nên một lúc lâu không nhúc nhích được'], t: 'Rung lắc dịu đi sau khoảng một phút nhưng tôi sợ quá nên một lúc lâu không nhúc nhích được.' },
+      { m: '[揺れ:ゆれ]は[1分:いっぷん]ほどで[収まった:おさまった:収まる]が、/[怖くて:こわくて:怖い][しばらく:しばらく][動けなかった:うごけなかった:動く]。', c: ['Rung lắc dịu đi sau khoảng một phút nhưng', 'tôi sợ quá nên một lúc lâu không nhúc nhích được'], t: 'Rung lắc dịu đi sau khoảng một phút nhưng tôi sợ quá nên một lúc lâu không nhúc nhích được.' },
     ], [
       { m: 'テレビで[震源:しんげん]は[隣:となり]の[県:けん]だと[知り:しり:知る]、/[津波:つなみ]の[心配:しんぱい]はないと[わかって:わかって:分かる]ほっとした。', c: ['Xem tivi biết tâm chấn ở tỉnh bên cạnh', 'và hiểu là không lo sóng thần nên tôi thở phào'], t: 'Xem tivi biết tâm chấn ở tỉnh bên cạnh và hiểu là không lo sóng thần, tôi thở phào.' },
       { m: 'それから[家族:かぞく]に[無事:ぶじ]だと[連絡:れんらく]して、/ガスの[元栓:もとせん]を[確認:かくにん]した。', c: ['Sau đó tôi báo cho gia đình biết mình bình an', 'rồi kiểm tra van tổng của gas'], t: 'Sau đó tôi báo cho gia đình biết mình bình an rồi kiểm tra van tổng của gas.' },

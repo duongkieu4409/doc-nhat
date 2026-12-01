@@ -13,7 +13,7 @@ export default {
       { m: 'でも[私:わたし]は[家:いえ]が[気になって:きになって:気になる]、/[同僚:どうりょう]と[二人:ふたり]で/[歩いて:あるいて:歩く][帰る:かえる]{ことにした:g18}。', c: ['Nhưng tôi cứ lo cho nhà', 'nên cùng một đồng nghiệp', 'quyết định đi bộ về'], t: 'Nhưng tôi cứ lo cho nhà, nên cùng một đồng nghiệp quyết định đi bộ về.' },
     ], [
       { m: '[道:みち]には[同じ:おなじ]ように[歩く:あるく][人:ひと]が[大勢:おおぜい]いて、/コンビニやガソリンスタンドが/トイレと[水:みず]を[提供:ていきょう]してくれていた。', c: ['Trên đường có rất nhiều người cũng đi bộ như mình', 'các cửa hàng tiện lợi và trạm xăng', 'đã cho dùng nhà vệ sinh và cấp nước'], t: 'Trên đường có rất nhiều người cũng đi bộ như mình, và các cửa hàng tiện lợi, trạm xăng đã cho dùng nhà vệ sinh, cấp nước.' },
-      { m: '[四時間:よじかん]かけて[家:いえ]に[着いた:ついた:着く]ときには、/[足:あし]が[棒:ぼう]のようになっていた。', c: ['Khi về đến nhà sau bốn tiếng', 'chân tôi đã cứng đờ như cây gậy'], t: 'Khi về đến nhà sau bốn tiếng, chân tôi đã cứng đờ như cây gậy.' },
+      { m: '[4時間:よじかん]かけて[家:いえ]に[着いた:ついた:着く]ときには、/[足:あし]が[棒:ぼう]のようになっていた。', c: ['Khi về đến nhà sau bốn tiếng', 'chân tôi đã cứng đờ như cây gậy'], t: 'Khi về đến nhà sau bốn tiếng, chân tôi đã cứng đờ như cây gậy.' },
       { m: 'あとで[調べる:しらべる]と、/[災害:さいがい]の[直後:ちょくご]は/むやみに[移動:いどう]しない{ほうがいい:g261201011703}とされているらしい。', c: ['Sau này tìm hiểu thì', 'ngay sau thiên tai', 'tốt nhất đừng tùy tiện di chuyển, nghe nói người ta khuyến cáo như vậy'], t: 'Sau này tìm hiểu mới biết, ngay sau thiên tai thì tốt nhất đừng tùy tiện di chuyển, nghe nói người ta khuyến cáo như vậy.' },
       { m: '[次:つぎ]は/[歩きやすい:あるきやすい:歩きやすい][靴:くつ]を[会社:かいしゃ]に[置いて:おいて:置く]{おこう:g261201005611}と[思った:おもった:思う]。', c: ['Lần tới', 'tôi nghĩ sẽ để sẵn một đôi giày dễ đi bộ ở công ty'], t: 'Lần tới tôi nghĩ sẽ để sẵn ở công ty một đôi giày dễ đi bộ.' },
     ]],
@@ -30,7 +30,7 @@ export default {
     '災害用': ['さいがいよう', 'TAI HẠI DỤNG', 'dùng cho thiên tai', [['災害用の水を買っておく。', 'Mua sẵn nước dùng cho khi có thiên tai.'], ['災害用の食べ物を家に置いている。', 'Tôi để sẵn đồ ăn dùng khi có thiên tai ở nhà.']]],
     '泊まる': ['とまる', 'BẠC', 'ngủ lại, trọ lại', [['友達の家に泊まった。', 'Tôi ngủ lại nhà bạn.'], ['今夜はホテルに泊まる。', 'Đêm nay tôi ngủ ở khách sạn.']]],
     '提供': ['ていきょう', 'ĐỀ CUNG', 'cung cấp', [['この店はWi-Fiを無料で提供している。', 'Quán này cung cấp Wi-Fi miễn phí.'], ['情報を提供してくださった方に感謝します。', 'Xin cảm ơn người đã cung cấp thông tin.']]],
-    '四時間': ['よじかん', 'TỨ THỜI GIAN', 'bốn tiếng'],
+    '4時間': ['よじかん', 'TỨ THỜI GIAN', 'bốn tiếng'],
     '棒': ['ぼう', 'BỔNG', 'cái gậy, thanh gậy', [['足が棒になるまで歩いた。', 'Tôi đi đến mức chân cứng đờ.'], ['棒で地面に絵を描いた。', 'Tôi vẽ tranh trên đất bằng một cây gậy.']]],
     '災害': ['さいがい', 'TAI HẠI', 'thiên tai, thảm họa', [['災害のときは、まず安全を守ること。', 'Khi có thiên tai, trước hết phải giữ an toàn.'], ['災害に備えて、水を用意している。', 'Tôi chuẩn bị nước phòng khi có thiên tai.']]],
     '直後': ['ちょくご', 'TRỰC HẬU', 'ngay sau khi', [['食事の直後に走るのは良くない。', 'Chạy ngay sau bữa ăn không tốt.'], ['地震の直後は余震に注意して。', 'Ngay sau động đất hãy chú ý dư chấn.']]],

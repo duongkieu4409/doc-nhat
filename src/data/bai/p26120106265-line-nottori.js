@@ -5,7 +5,7 @@ export default {
     id: 'p26120106265', lv: 'N5', diff: 'Khó', title: '友達からへんなLINE', vt: 'Tin nhắn LINE lạ từ bạn', genre: 'Lừa đảo qua mạng',
     paras: [[
       { m: 'きのうの[夜:よる]、/[友達:ともだち]のマイさんからLINEが[来ました:きました:来る]。', c: ['Tối hôm qua', 'tôi nhận được LINE của bạn Mai'], t: 'Tối hôm qua, tôi nhận được LINE của bạn Mai.' },
-      { m: '「[今:いま]、お[金:かね]がありません。[一万円:いちまんえん][貸して:かして:貸す]{ください:g261201005608}」と/[書いて:かいて:書く]ありました。', c: ['"Bây giờ mình hết tiền rồi, cho mình mượn một vạn yên nhé"', 'tin nhắn viết như vậy'], t: 'Tin nhắn viết: "Bây giờ mình hết tiền rồi, cho mình mượn một vạn yên nhé."' },
+      { m: '「[今:いま]、お[金:かね]がありません。[1万円:いちまんえん][貸して:かして:貸す]{ください:g261201005608}」と/[書いて:かいて:書く]ありました。', c: ['"Bây giờ mình hết tiền rồi, cho mình mượn một vạn yên nhé"', 'tin nhắn viết như vậy'], t: 'Tin nhắn viết: "Bây giờ mình hết tiền rồi, cho mình mượn một vạn yên nhé."' },
       { m: 'マイさんは[いつも:いつも]こんなことを[言いません:いいません:言う]から、/[私:わたし]は[変:へん]だと[思いました:おもいました:思う]。', c: ['Bạn Mai không bao giờ nói những chuyện như thế', 'nên tôi thấy lạ'], t: 'Bạn Mai không bao giờ nói những chuyện như thế nên tôi thấy lạ.' },
     ], [
       { m: 'それで、/すぐ[電話:でんわ]をかけました。', c: ['Vì vậy', 'tôi gọi điện ngay'], t: 'Vì vậy, tôi gọi điện ngay.' },

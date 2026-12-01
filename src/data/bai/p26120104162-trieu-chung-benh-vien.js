@@ -3,9 +3,9 @@ export default {
   passage: {
     id: 'p26120104162', lv: 'N4', diff: 'Khó', title: '喉が痛くて病院へ', vt: 'Đau họng nên đi bệnh viện', genre: 'Bệnh viện',
     paras: [[
-      { m: '[私:わたし]：「[三日前:みっかまえ]から[喉:のど]が[痛くて:いたくて:痛い]、/[夜:よる]は[咳:せき]がたくさん[出ます:でます:出る]。」', c: ['Tôi: "Từ ba ngày trước tôi bị đau họng', 'ban đêm thì ho rất nhiều."'], t: 'Tôi: "Từ ba ngày trước tôi bị đau họng, ban đêm thì ho rất nhiều."' },
+      { m: '[私:わたし]：「[3日前:みっかまえ]から[喉:のど]が[痛くて:いたくて:痛い]、/[夜:よる]は[咳:せき]がたくさん[出ます:でます:出る]。」', c: ['Tôi: "Từ ba ngày trước tôi bị đau họng', 'ban đêm thì ho rất nhiều."'], t: 'Tôi: "Từ ba ngày trước tôi bị đau họng, ban đêm thì ho rất nhiều."' },
       { m: '[医者:いしゃ]：「[熱:ねつ]はありますか。」', c: ['Bác sĩ: "Có sốt không?"'], t: 'Bác sĩ: "Có sốt không?"' },
-      { m: '[私:わたし]：「[今朝:けさ][測った:はかった:測る]ら、/[三十八度:さんじゅうはちど]ありました。」', c: ['Tôi: "Sáng nay đo thử thì', 'được 38 độ."'], t: 'Tôi: "Sáng nay đo thử thì được 38 độ."' },
+      { m: '[私:わたし]：「[今朝:けさ][測った:はかった:測る]ら、/[38度:さんじゅうはちど]ありました。」', c: ['Tôi: "Sáng nay đo thử thì', 'được 38 độ."'], t: 'Tôi: "Sáng nay đo thử thì được 38 độ."' },
     ], [
       { m: '[医者:いしゃ]：「[薬:くすり]や[食べ物:たべもの]で、/アレルギーが[出た:でた:出る]{ことがありますか:g261201005615}。」', c: ['Bác sĩ: "Anh/chị đã từng bị dị ứng', 'vì thuốc hay đồ ăn chưa?"'], t: 'Bác sĩ: "Anh/chị đã từng bị dị ứng vì thuốc hay đồ ăn chưa?"' },
       { m: '[私:わたし]：「いいえ、/ありません。」', c: ['Tôi: "Chưa,', 'chưa bao giờ ạ."'], t: 'Tôi: "Chưa, chưa bao giờ ạ."' },

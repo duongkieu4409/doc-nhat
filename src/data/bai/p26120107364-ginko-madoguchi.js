@@ -10,7 +10,7 @@ export default {
     ], [
       { m: '[呼ばれて:よばれて:呼ぶ]から、/[振込用紙:ふりこみようし]に[相手:あいて]の[口座番号:こうざばんごう]や[名前:なまえ]を[書いた:かいた:書く]。', c: ['Sau khi được gọi', 'tôi viết số tài khoản và tên người nhận vào phiếu chuyển tiền'], t: 'Sau khi được gọi, tôi viết số tài khoản và tên người nhận vào phiếu chuyển tiền.' },
       { m: '[名前:なまえ]のカタカナを[間違えて:まちがえて:間違える]{しまい:g261201005606}、/[書き直す:かきなおす]ことになった。', c: ['Tôi viết sai tên bằng chữ katakana mất', 'nên phải viết lại'], t: 'Tôi viết sai tên bằng chữ katakana mất nên phải viết lại.' },
-      { m: '[銀行員:ぎんこういん]の[人:ひと]は[笑顔:えがお]で「[大丈夫:だいじょうぶ]ですよ、/もう[一枚:いちまい][書いて:かいて:書く]ください」と[言って:いって:言う]{くれた:g261201005612}。', c: ['Nhân viên ngân hàng mỉm cười', 'nói "Không sao đâu ạ, anh viết thêm một tờ nữa nhé"'], t: 'Nhân viên ngân hàng mỉm cười nói "Không sao đâu ạ, anh viết thêm một tờ nữa nhé".' },
+      { m: '[銀行員:ぎんこういん]の[人:ひと]は[笑顔:えがお]で「[大丈夫:だいじょうぶ]ですよ、/もう[1枚:いちまい][書いて:かいて:書く]ください」と[言って:いって:言う]{くれた:g261201005612}。', c: ['Nhân viên ngân hàng mỉm cười', 'nói "Không sao đâu ạ, anh viết thêm một tờ nữa nhé"'], t: 'Nhân viên ngân hàng mỉm cười nói "Không sao đâu ạ, anh viết thêm một tờ nữa nhé".' },
     ], [
       { m: '[手数料:てすうりょう]はATMより[高い:たかい]けど、/[窓口:まどぐち]は[安心:あんしん]だ。', c: ['Phí thì cao hơn ATM', 'nhưng ở quầy thì yên tâm'], t: 'Phí thì cao hơn ATM, nhưng ở quầy thì yên tâm.' },
       { m: '[お金:おかね]を[出して:だして:出す]、/[受付印:うけつけいん]のある[控え:ひかえ]をもらった。', c: ['Tôi đưa tiền', 'và nhận bản lưu có đóng dấu tiếp nhận'], t: 'Tôi đưa tiền và nhận bản lưu có đóng dấu tiếp nhận.' },

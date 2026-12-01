@@ -4,7 +4,7 @@ export default {
   passage: {
     id: 'p26120102172', lv: 'N2', diff: 'Khó', title: '帰国前の年金の手続き', vt: 'Thủ tục lương hưu trước khi về nước', genre: 'Phòng hành chính',
     paras: [[
-      { m: '[五年:ごねん][間:かん]の[日本:にほん][生活:せいかつ]を[終えて:おえて:終える]、/[来月:らいげつ][帰国:きこく]する{ことになった:g8}。', c: ['Kết thúc 5 năm sống ở Nhật', 'tháng sau tôi sẽ về nước'], t: 'Sau 5 năm sống ở Nhật, tháng sau tôi sẽ về nước.' },
+      { m: '[5年:ごねん][間:かん]の[日本:にほん][生活:せいかつ]を[終えて:おえて:終える]、/[来月:らいげつ][帰国:きこく]する{ことになった:g8}。', c: ['Kết thúc 5 năm sống ở Nhật', 'tháng sau tôi sẽ về nước'], t: 'Sau 5 năm sống ở Nhật, tháng sau tôi sẽ về nước.' },
       { m: '[荷物:にもつ]の[整理:せいり]もあるが、/[一番:いちばん][気がかり:きがかり]なのは、/[今:いま]まで[払って:はらって:払う]きた[年金:ねんきん]のことだ。', c: ['Còn phải sắp xếp hành lý nữa', 'nhưng điều tôi lo nhất', 'là khoản lương hưu đã đóng từ trước đến giờ'], t: 'Còn phải sắp xếp hành lý nữa, nhưng điều tôi lo nhất là khoản lương hưu đã đóng từ trước đến giờ.' },
       { m: '[会社:かいしゃ]の[先輩:せんぱい]に[聞く:きく]と、/「[帰国:きこく]した[後:あと]で、/[脱退一時金:だったいいちじきん]というお[金:かね]を[請求:せいきゅう]できる」と[教えて:おしえて:教える]{くれた:g261201005612}。', c: ['Hỏi anh đồng nghiệp lớn tuổi trong công ty thì', '"sau khi về nước', 'em có thể xin một khoản gọi là tiền rút một lần khi thôi tham gia" anh ấy đã chỉ cho tôi như vậy'], t: 'Hỏi anh đồng nghiệp lớn tuổi trong công ty, anh bảo sau khi về nước tôi có thể xin một khoản gọi là "tiền rút một lần khi thôi tham gia lương hưu".' },
     ], [
@@ -13,14 +13,14 @@ export default {
       { m: '[知らなかった:しらなかった:知る]ことばかりで、/[区役所:くやくしょ]の[窓口:まどぐち]で[何度:なんど]も[聞き返して:ききかえして:聞き返す]しまった。', c: ['Toàn là chuyện tôi chưa biết', 'nên ở quầy của phòng hành chính quận tôi đã hỏi lại không biết bao nhiêu lần'], t: 'Toàn là chuyện tôi chưa biết nên ở quầy của phòng hành chính quận tôi đã hỏi lại không biết bao nhiêu lần.' },
     ], [
       { m: '[窓口:まどぐち]の[職員:しょくいん]は[嫌:いや]な[顔:かお][一つ:ひとつ]せず、/[手続き:てつづき]の[流れ:ながれ]を[紙:かみ]に[書いて:かいて:書く][説明:せつめい]して{くれた:g261201005612}。', c: ['Nhân viên ở quầy không tỏ vẻ khó chịu chút nào', 'mà viết trình tự thủ tục ra giấy rồi giải thích cho tôi'], t: 'Nhân viên ở quầy không tỏ vẻ khó chịu chút nào, còn viết trình tự thủ tục ra giấy rồi giải thích cho tôi.' },
-      { m: '[帰国:きこく]してから[二年:にねん][以内:いない]に[日本:にほん][年金:ねんきん][機構:きこう]へ[請求:せいきゅう]すれば、/[払った:はらった:払う][年数:ねんすう]に{応じて:おうじて:g261201021704}/お[金:かね]が[戻って:もどって:戻る]くるという。', c: ['Nếu trong vòng hai năm sau khi về nước gửi yêu cầu đến Cơ quan Lương hưu Nhật Bản', 'thì tùy theo số năm đã đóng', 'sẽ có tiền hoàn lại cho mình'], t: 'Nếu trong vòng hai năm sau khi về nước gửi yêu cầu đến Cơ quan Lương hưu Nhật Bản thì tùy theo số năm đã đóng, mình sẽ được hoàn lại một khoản tiền.' },
+      { m: '[帰国:きこく]してから[2年:にねん][以内:いない]に[日本:にほん][年金:ねんきん][機構:きこう]へ[請求:せいきゅう]すれば、/[払った:はらった:払う][年数:ねんすう]に{応じて:おうじて:g261201021704}/お[金:かね]が[戻って:もどって:戻る]くるという。', c: ['Nếu trong vòng hai năm sau khi về nước gửi yêu cầu đến Cơ quan Lương hưu Nhật Bản', 'thì tùy theo số năm đã đóng', 'sẽ có tiền hoàn lại cho mình'], t: 'Nếu trong vòng hai năm sau khi về nước gửi yêu cầu đến Cơ quan Lương hưu Nhật Bản thì tùy theo số năm đã đóng, mình sẽ được hoàn lại một khoản tiền.' },
       { m: '[必要:ひつよう]なのは、/パスポートのコピーと[基礎年金番号:きそねんきんばんごう]の[分かる:わかる][書類:しょるい]、/それに[海外:かいがい]の[口座:こうざ]の[情報:じょうほう]だそうだ。', c: ['Những thứ cần là', 'bản sao hộ chiếu và giấy tờ có ghi mã số lương hưu cơ bản', 'cùng với thông tin tài khoản ngân hàng ở nước ngoài'], t: 'Những thứ cần là bản sao hộ chiếu, giấy tờ có ghi mã số lương hưu cơ bản, cùng thông tin tài khoản ngân hàng ở nước ngoài.' },
       { m: '[忘れない:わすれない:忘れる]{うちに:g261201021705}、/リストにして[準備:じゅんび]を[進めて:すすめて:進める]おこう。', c: ['Nhân lúc chưa quên', 'tôi sẽ lập danh sách rồi chuẩn bị dần'], t: 'Nhân lúc chưa quên, tôi sẽ lập danh sách rồi chuẩn bị dần.' },
     ]],
   },
   vocab: {
     '生活': ['せいかつ', 'SINH HOẠT', 'cuộc sống'],
-    '終える': ['おえる', 'CHUNG', 'kết thúc (làm xong)', [['やっと仕事を終えて帰れる。', 'Cuối cùng làm xong việc để về được rồi.'], ['五年の留学生活を終えた。', 'Tôi đã kết thúc 5 năm du học.']]],
+    '終える': ['おえる', 'CHUNG', 'kết thúc (làm xong)', [['やっと仕事を終えて帰れる。', 'Cuối cùng làm xong việc để về được rồi.'], ['5年の留学生活を終えた。', 'Tôi đã kết thúc 5 năm du học.']]],
     '帰国': ['きこく', 'QUY QUỐC', 'về nước', [['来月、帰国する予定だ。', 'Tháng sau tôi dự định về nước.'], ['帰国前に荷物を送った。', 'Trước khi về nước tôi đã gửi hành lý.']]],
     '整理': ['せいり', 'CHỈNH LÝ', 'sắp xếp, dọn gọn', [['引き出しの中を整理した。', 'Tôi sắp xếp lại bên trong ngăn kéo.'], ['頭の中を整理したい。', 'Tôi muốn sắp xếp lại suy nghĩ.']]],
     '気がかり': ['きがかり', 'KHÍ', 'điều lo lắng, canh cánh', [['母の体のことが気がかりだ。', 'Tôi canh cánh lo về sức khỏe của mẹ.'], ['一つだけ気がかりな点がある。', 'Chỉ có một điểm khiến tôi lo.']]],
@@ -38,8 +38,8 @@ export default {
     '聞き返す': ['ききかえす', 'VĂN PHẢN', 'hỏi lại', [['よく聞こえなくて聞き返した。', 'Nghe không rõ nên tôi hỏi lại.'], ['何度も聞き返してすみません。', 'Xin lỗi vì cứ hỏi lại mãi.']]],
     '嫌': ['いや', 'HIỀM', 'ghét, khó chịu', [['嫌な予感がする。', 'Tôi có linh cảm chẳng lành.'], ['朝早く起きるのは嫌だ。', 'Tôi không thích dậy sớm.']]],
     '流れ': ['ながれ', 'LƯU', 'dòng, trình tự', [['仕事の流れを覚えた。', 'Tôi đã nhớ trình tự công việc.'], ['手続きの流れを説明します。', 'Tôi xin giải thích trình tự thủ tục.']]],
-    '二年': ['にねん', 'NHỊ NIÊN', 'hai năm'],
-    '以内': ['いない', 'DĨ NỘI', 'trong vòng', [['一週間以内にお返事ください。', 'Xin trả lời trong vòng một tuần.'], ['駅から五分以内の部屋を探している。', 'Tôi đang tìm phòng cách ga trong vòng 5 phút.']]],
+    '2年': ['にねん', 'NHỊ NIÊN', 'hai năm'],
+    '以内': ['いない', 'DĨ NỘI', 'trong vòng', [['1週間以内にお返事ください。', 'Xin trả lời trong vòng một tuần.'], ['駅から5分以内の部屋を探している。', 'Tôi đang tìm phòng cách ga trong vòng 5 phút.']]],
     '機構': ['きこう', 'CƠ CẤU', 'cơ quan, tổ chức', [['日本年金機構に問い合わせた。', 'Tôi đã hỏi Cơ quan Lương hưu Nhật Bản.'], ['国の機構が変わった。', 'Cơ cấu của nhà nước đã thay đổi.']]],
     '年数': ['ねんすう', 'NIÊN SỐ', 'số năm', [['働いた年数に応じて給料が上がる。', 'Lương tăng theo số năm đã làm.'], ['払った年数を確認した。', 'Tôi đã kiểm tra số năm đã đóng.']]],
     '応じる': ['おうじる', 'ỨNG', 'đáp ứng, tùy theo', [['希望に応じて部屋を選べる。', 'Có thể chọn phòng tùy theo nguyện vọng.'], ['インタビューに応じてくれた。', 'Họ đã đồng ý trả lời phỏng vấn.']]],

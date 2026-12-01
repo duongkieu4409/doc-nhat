@@ -3,7 +3,7 @@ export default {
   passage: {
     id: 'p26120108261', lv: 'N1', diff: 'Trung bình', title: '社会保険に入れてもらえない', vt: 'Công ty không cho tham gia bảo hiểm xã hội', genre: 'Công việc',
     paras: [[
-      { m: '[入社:にゅうしゃ]して[三か月:さんかげつ]になるのに、/[給与明細:きゅうよめいさい]を[見る:みる]と、/[社会保険料:しゃかいほけんりょう]がまったく[引かれて:ひかれて:引く]いないことに[気づいた:きづいた:気づく]。', c: ['Vào công ty đã ba tháng rồi vậy mà', 'nhìn bảng lương', 'tôi nhận ra khoản phí bảo hiểm xã hội hoàn toàn không bị trừ'], t: 'Vào công ty đã ba tháng rồi mà khi nhìn bảng lương, tôi mới nhận ra khoản phí bảo hiểm xã hội hoàn toàn không bị trừ.' },
+      { m: '[入社:にゅうしゃ]して[3か月:さんかげつ]になるのに、/[給与明細:きゅうよめいさい]を[見る:みる]と、/[社会保険料:しゃかいほけんりょう]がまったく[引かれて:ひかれて:引く]いないことに[気づいた:きづいた:気づく]。', c: ['Vào công ty đã ba tháng rồi vậy mà', 'nhìn bảng lương', 'tôi nhận ra khoản phí bảo hiểm xã hội hoàn toàn không bị trừ'], t: 'Vào công ty đã ba tháng rồi mà khi nhìn bảng lương, tôi mới nhận ra khoản phí bảo hiểm xã hội hoàn toàn không bị trừ.' },
       { m: '[社長:しゃちょう]に[尋ねた:たずねた:尋ねる]{ところ:g33}、/「うちは[小さい:ちいさい][会社:かいしゃ]だから、/[国民健康保険:こくみんけんこうほけん]に[自分:じぶん]で[入って:はいって:入る]くれ」と[言われた:いわれた:言う]。', c: ['Khi tôi hỏi giám đốc thì', 'công ty mình nhỏ nên', 'anh tự đi tham gia bảo hiểm y tế quốc dân đi, tôi bị nói vậy'], t: 'Tôi hỏi giám đốc thì bị nói: "Công ty mình nhỏ nên anh tự đi tham gia bảo hiểm y tế quốc dân đi."' },
       { m: 'でも、/[法人:ほうじん]の[会社:かいしゃ]は、/[従業員:じゅうぎょういん]を[健康保険:けんこうほけん]と[厚生年金:こうせいねんきん]に[入れる:いれる][義務:ぎむ]があるはずだ。', c: ['Nhưng', 'công ty có tư cách pháp nhân', 'có nghĩa vụ cho nhân viên tham gia bảo hiểm sức khỏe và lương hưu phúc lợi mới đúng'], t: 'Nhưng công ty có tư cách pháp nhân thì lẽ ra phải có nghĩa vụ cho nhân viên tham gia bảo hiểm sức khỏe và lương hưu phúc lợi.' },
     ], [
@@ -24,7 +24,7 @@ export default {
     '堂々と': ['どうどうと', 'ĐƯỜNG ĐƯỜNG', 'đường hoàng, đàng hoàng', [['堂々と意見を言えばいい。', 'Cứ đường hoàng nói ý kiến của mình.'], ['彼は堂々とした態度で答えた。', 'Anh ấy trả lời với thái độ đường hoàng.']]],
     '声をひそめる': ['こえをひそめる', 'THANH', 'hạ giọng, nói nhỏ', [['先生は声をひそめて話し始めた。', 'Thầy hạ giọng bắt đầu nói.'], ['ここは図書館だから声をひそめて。', 'Đây là thư viện nên nói nhỏ thôi.']]],
     '年金事務所': ['ねんきんじむしょ', 'NIÊN KIM SỰ VỤ SỞ', 'văn phòng lương hưu (cơ quan lo bảo hiểm xã hội, lương hưu)', [['年金事務所に予約を入れた。', 'Tôi đã đặt lịch ở văn phòng lương hưu.'], ['年金のことは年金事務所で聞ける。', 'Chuyện lương hưu có thể hỏi ở văn phòng lương hưu.']]],
-    '従業員': ['じゅうぎょういん', 'TÒNG NGHIỆP VIÊN', 'nhân viên, người lao động của một công ty', [['従業員が十人ほどの小さな店だ。', 'Đó là cửa hàng nhỏ với khoảng mười nhân viên.'], ['従業員用の入り口はこちらです。', 'Lối vào dành cho nhân viên ở đây.']]],
+    '従業員': ['じゅうぎょういん', 'TÒNG NGHIỆP VIÊN', 'nhân viên, người lao động của một công ty', [['従業員が10人ほどの小さな店だ。', 'Đó là cửa hàng nhỏ với khoảng mười nhân viên.'], ['従業員用の入り口はこちらです。', 'Lối vào dành cho nhân viên ở đây.']]],
     '損する': ['そんする', 'TỔN', 'chịu thiệt, lỗ', [['知らないと損する話だよ。', 'Chuyện này không biết là thiệt đấy.'], ['安いと思って買ったら、かえって損した。', 'Tưởng rẻ mà mua, hóa ra lại lỗ.']]],
     '法人': ['ほうじん', 'PHÁP NHÂN', 'pháp nhân, công ty có tư cách pháp lý', [['法人の会社には加入の義務がある。', 'Công ty pháp nhân có nghĩa vụ tham gia.'], ['この店は法人ではなく個人経営だ。', 'Quán này là kinh doanh cá nhân chứ không phải pháp nhân.']]],
     '負担分': ['ふたんぶん', 'PHỤ ĐAM PHÂN', 'phần phải gánh, phần đóng góp', [['会社の負担分は半分だ。', 'Phần công ty chịu là một nửa.'], ['自分の負担分は先に払っておいた。', 'Phần của mình tôi đã trả trước.']]],

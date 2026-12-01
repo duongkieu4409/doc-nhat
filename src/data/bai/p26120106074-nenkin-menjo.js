@@ -6,7 +6,7 @@ export default {
     paras: [[
       { m: '[私:わたし]は[日本:にほん]の[大学:だいがく]に[通って:かよって:通う]いる[留学生:りゅうがくせい]です。', c: ['Tôi là du học sinh đang học ở một trường đại học Nhật'], t: 'Tôi là du học sinh đang học ở một trường đại học Nhật.' },
       { m: '[先月:せんげつ]、/[国民年金:こくみんねんきん]の[紙:かみ]が[家:いえ]に[届きました:とどきました:届く]。', c: ['Tháng trước', 'giấy báo lương hưu quốc dân gửi đến nhà tôi'], t: 'Tháng trước, giấy báo lương hưu quốc dân gửi đến nhà tôi.' },
-      { m: '[毎月:まいつき]の[金額:きんがく]は[約:やく][一万七千円:いちまんななせんえん]で、/[私:わたし]には[高い:たかい]です。', c: ['Số tiền mỗi tháng khoảng 17.000 yên', 'với tôi thì đắt'], t: 'Số tiền mỗi tháng khoảng 17.000 yên, với tôi thì đắt.' },
+      { m: '[毎月:まいつき]の[金額:きんがく]は[約:やく][1万7000円:いちまんななせんえん]で、/[私:わたし]には[高い:たかい]です。', c: ['Số tiền mỗi tháng khoảng 17.000 yên', 'với tôi thì đắt'], t: 'Số tiền mỗi tháng khoảng 17.000 yên, với tôi thì đắt.' },
     ], [
       { m: '[友達:ともだち]に[話したら:はなしたら:話す]、/「[区役所:くやくしょ]で[免除:めんじょ]の[相談:そうだん]ができる{と思う:とおもう:g261201005607}よ」と[教えて:おしえて:教える]{くれました:g261201005612}。', c: ['Khi tôi kể với bạn', 'bạn bảo: "Mình nghĩ là có thể nhờ tư vấn xin miễn đóng ở ủy ban phường đấy"'], t: 'Khi tôi kể với bạn, bạn bảo: "Mình nghĩ là có thể nhờ tư vấn xin miễn đóng ở ủy ban phường đấy."' },
       { m: '[今日:きょう]、/[区役所:くやくしょ]の[窓口:まどぐち]へ[行きました:いきました:行く]。', c: ['Hôm nay', 'tôi đã đến quầy ở ủy ban phường'], t: 'Hôm nay tôi đã đến quầy ở ủy ban phường.' },
@@ -18,8 +18,8 @@ export default {
     ]],
   },
   vocab: {
-    '一万七千円': ['いちまんななせんえん', 'NHẤT VẠN THẤT THIÊN VIÊN', '17.000 yên', [['保険料は一万七千円ぐらいだ。', 'Phí bảo hiểm khoảng 17.000 yên.'], ['家賃が一万七千円上がった。', 'Tiền nhà tăng 17.000 yên.']]],
-    '国民年金': ['こくみんねんきん', 'QUỐC DÂN NIÊN KIM', 'lương hưu quốc dân (người sống ở Nhật từ 20 đến 59 tuổi đều phải đóng)', [['国民年金は二十歳から払う。', 'Lương hưu quốc dân phải đóng từ 20 tuổi.'], ['国民年金の通知が届いた。', 'Giấy báo lương hưu quốc dân đã gửi đến.']]],
+    '1万7000円': ['いちまんななせんえん', 'NHẤT VẠN THẤT THIÊN VIÊN', '17.000 yên', [['保険料は1万7000円ぐらいだ。', 'Phí bảo hiểm khoảng 17.000 yên.'], ['家賃が一万七千円上がった。', 'Tiền nhà tăng 17.000 yên.']]],
+    '国民年金': ['こくみんねんきん', 'QUỐC DÂN NIÊN KIM', 'lương hưu quốc dân (người sống ở Nhật từ 20 đến 59 tuổi đều phải đóng)', [['国民年金は20歳から払う。', 'Lương hưu quốc dân phải đóng từ 20 tuổi.'], ['国民年金の通知が届いた。', 'Giấy báo lương hưu quốc dân đã gửi đến.']]],
     '免除': ['めんじょ', 'MIỄN TRỪ', 'miễn (không phải đóng)', [['収入が少ないと、保険料が免除されることがある。', 'Khi thu nhập thấp, có khi được miễn phí bảo hiểm.'], ['授業料の免除を申請した。', 'Tôi đã xin miễn học phí.']]],
     '学生納付特例': ['がくせいのうふとくれい', 'HỌC SINH NẠP PHÓ ĐẶC LỆ', 'chế độ hoãn đóng lương hưu dành cho sinh viên', [['学生納付特例を申請すれば、今は払わなくていい。', 'Nếu xin chế độ hoãn đóng dành cho sinh viên thì hiện giờ không phải đóng.'], ['学生納付特例は毎年申請が必要だ。', 'Chế độ hoãn đóng cho sinh viên phải xin lại mỗi năm.']]],
   },

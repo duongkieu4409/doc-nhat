@@ -4,7 +4,7 @@ export default {
     id: 'p26120102575', lv: 'N1', diff: 'Khó', title: '留学から就職へ、在留資格の変更', vt: 'Từ du học sang đi làm: đổi tư cách lưu trú', genre: 'Cục xuất nhập cảnh',
     paras: [[
       { m: '[内定:ないてい]をもらった[喜び:よろこび]も[束の間:つかのま]、/[在留資格:ざいりゅうしかく]の[変更:へんこう]という[大仕事:おおしごと]が[待っている:まっている:待つ]ことに[気づいて:きづいて:気づく]、/[気が重く:きがおもく:気が重い]なった。', c: ['Niềm vui nhận được thư mời làm việc chỉ thoáng qua', 'tôi chợt nhớ ra còn một việc lớn là đổi tư cách lưu trú đang chờ', 'và thấy lòng nặng trĩu'], t: 'Niềm vui nhận được thư mời làm việc chỉ thoáng qua, tôi chợt nhớ ra còn việc lớn là đổi tư cách lưu trú đang chờ, và thấy lòng nặng trĩu.' },
-      { m: '[人事:じんじ]の[担当者:たんとうしゃ]から/「[十二月:じゅうにがつ]に[入って:はいって:入る]から[申請:しんせい]すれば[間に合う:まにあう]」と[聞いて:きいて:聞く]いたけど、/[必要:ひつよう]な[書類:しょるい]が[多すぎて:おおすぎて:多すぎる]、/どこから[手をつければ:てをつければ:手をつける]{いい:g261201005613}のか[見当:けんとう]もつかなかった。', c: ['Bên nhân sự từng bảo', '"sang tháng 12 rồi nộp đơn thì vẫn kịp"', 'nhưng giấy tờ cần thiết nhiều quá', 'nên tôi chẳng biết bắt đầu từ đâu cho phải'], t: 'Bên nhân sự từng bảo "sang tháng 12 rồi nộp đơn thì vẫn kịp", nhưng giấy tờ cần thiết nhiều quá, tôi chẳng biết bắt đầu từ đâu cho phải.' },
+      { m: '[人事:じんじ]の[担当者:たんとうしゃ]から/「[12月:じゅうにがつ]に[入って:はいって:入る]から[申請:しんせい]すれば[間に合う:まにあう]」と[聞いて:きいて:聞く]いたけど、/[必要:ひつよう]な[書類:しょるい]が[多すぎて:おおすぎて:多すぎる]、/どこから[手をつければ:てをつければ:手をつける]{いい:g261201005613}のか[見当:けんとう]もつかなかった。', c: ['Bên nhân sự từng bảo', '"sang tháng 12 rồi nộp đơn thì vẫn kịp"', 'nhưng giấy tờ cần thiết nhiều quá', 'nên tôi chẳng biết bắt đầu từ đâu cho phải'], t: 'Bên nhân sự từng bảo "sang tháng 12 rồi nộp đơn thì vẫn kịp", nhưng giấy tờ cần thiết nhiều quá, tôi chẳng biết bắt đầu từ đâu cho phải.' },
       { m: '[卒業:そつぎょう][見込み:みこみ]の[証明書:しょうめいしょ]に[雇用契約書:こようけいやくしょ]、/[おまけに:おまけに][会社:かいしゃ]の[決算書:けっさんしょ]の[写し:うつし]まで[求められて:もとめられて:求める]、/[学生:がくせい]の[身:み]にはなかなか[荷が重かった:にがおもかった:荷が重い]。', c: ['Giấy chứng nhận dự kiến tốt nghiệp, hợp đồng lao động', 'lại còn đòi cả bản sao báo cáo quyết toán của công ty', 'nên với một sinh viên thì khá là quá sức'], t: 'Giấy chứng nhận dự kiến tốt nghiệp, hợp đồng lao động, lại còn đòi cả bản sao báo cáo quyết toán của công ty, nên với một sinh viên thì khá là quá sức.' },
     ], [
       { m: '[幸い:さいわい]、/[担当者:たんとうしゃ]が[慣れていて:なれていて:慣れる]、/[会社:かいしゃ]が[用意:ようい]する[分:ぶん]の[書類:しょるい]はほとんど[そろえて:そろえて:そろえる]{くれた:g261201005612}。', c: ['May thay', 'người phụ trách đã quen việc', 'nên phần giấy tờ do công ty chuẩn bị gần như đã gom đủ giúp tôi'], t: 'May thay người phụ trách đã quen việc, nên phần giấy tờ do công ty chuẩn bị gần như đã gom đủ giúp tôi.' },
@@ -22,10 +22,10 @@ export default {
     '喜び': ['よろこび', 'HỈ', 'niềm vui', [['合格の喜びを家族と分かち合った。', 'Tôi chia sẻ niềm vui đỗ với gia đình.'], ['喜びも束の間、問題が起きた。', 'Vui chưa được bao lâu thì có chuyện xảy ra.']]],
     '束の間': ['つかのま', 'THÚC GIAN', 'khoảnh khắc ngắn ngủi', [['楽しい時間は束の間だった。', 'Thời gian vui vẻ chỉ ngắn ngủi.'], ['束の間の休みを楽しんだ。', 'Tôi tận hưởng kỳ nghỉ ngắn ngủi.']]],
     '在留資格': ['ざいりゅうしかく', 'TẠI LƯU TƯ CÁCH', 'tư cách lưu trú', [['在留資格を変更する手続きをした。', 'Tôi làm thủ tục đổi tư cách lưu trú.'], ['在留資格によってできる仕事が違う。', 'Công việc làm được khác nhau tùy tư cách lưu trú.']]],
-    '大仕事': ['おおしごと', 'ĐẠI SĨ SỰ', 'việc lớn, việc nặng nhọc', [['引っ越しは大仕事だ。', 'Chuyển nhà là việc lớn.'], ['一日で終わらせるのは大仕事だ。', 'Làm xong trong một ngày là việc rất nặng.']]],
+    '大仕事': ['おおしごと', 'ĐẠI SĨ SỰ', 'việc lớn, việc nặng nhọc', [['引っ越しは大仕事だ。', 'Chuyển nhà là việc lớn.'], ['1日で終わらせるのは大仕事だ。', 'Làm xong trong một ngày là việc rất nặng.']]],
     '気が重い': ['きがおもい', 'KHÍ TRỌNG', 'lòng nặng trĩu, ngại làm', [['月曜日の会議を思うと気が重い。', 'Nghĩ đến cuộc họp thứ hai là thấy nặng lòng.'], ['手続きが多くて気が重い。', 'Thủ tục nhiều quá nên thấy ngán.']]],
     '人事': ['じんじ', 'NHÂN SỰ', 'nhân sự', [['人事の担当者に確認した。', 'Tôi hỏi bên phòng nhân sự.'], ['人事に書類を出した。', 'Tôi nộp giấy tờ cho phòng nhân sự.']]],
-    '十二月': ['じゅうにがつ', 'THẬP NHỊ NGUYỆT', 'tháng 12'],
+    '12月': ['じゅうにがつ', 'THẬP NHỊ NGUYỆT', 'tháng 12'],
     '間に合う': ['まにあう', 'GIAN HỢP', 'kịp', [['電車に間に合った。', 'Tôi kịp chuyến tàu.'], ['締め切りに間に合わない。', 'Không kịp hạn chót.']]],
     '多すぎる': ['おおすぎる', 'ĐA', 'nhiều quá'],
     '手をつける': ['てをつける', 'THỦ', 'bắt tay vào làm', [['どこから手をつけていいか分からない。', 'Không biết bắt tay vào từ đâu.'], ['まだ宿題に手をつけていない。', 'Tôi chưa bắt đầu làm bài tập.']]],

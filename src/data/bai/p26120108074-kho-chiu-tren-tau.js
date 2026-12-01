@@ -13,7 +13,7 @@ export default {
       { m: '「[ちょっと:ちょっと][頭:あたま]がふらふらして、/[吐き気:はきけ]もします」と[答えた:こたえた:答える]。', c: ['Tôi đáp "Tôi hơi choáng đầu', 'và còn buồn nôn nữa"'], t: 'Tôi đáp: "Tôi hơi choáng đầu và còn buồn nôn nữa."' },
       { m: '[駅員:えきいん]さんは[水:みず]を[持って:もって:持つ]きて、/「[しばらく:しばらく][休んで:やすんで:休む]{ください:g261201005608}。[救急車:きゅうきゅうしゃ]を[呼びましょうか:よびましょうか:呼ぶ]」と[言って:いって:言う]くれた。', c: ['Nhân viên nhà ga mang nước đến', 'nói "Chị cứ nghỉ một lát đi. Có cần gọi xe cấp cứu không ạ?"'], t: 'Nhân viên nhà ga mang nước đến, nói: "Chị cứ nghỉ một lát đi. Có cần gọi xe cấp cứu không ạ?"' },
     ], [
-      { m: '[三十分:さんじゅっぷん][ぐらい:ぐらい][休んだら:やすんだら:休む]、/[だいぶ:だいぶ][楽:らく]になったので、/[救急車:きゅうきゅうしゃ]は[呼ば:よば:呼ぶ]{ずに済んだ:ずにすんだ:g261201015703}。', c: ['Nghỉ khoảng ba mươi phút', 'thì đỡ hơn nhiều', 'nên không cần phải gọi xe cấp cứu'], t: 'Nghỉ khoảng ba mươi phút thì tôi đỡ hơn nhiều, nên không cần phải gọi xe cấp cứu.' },
+      { m: '[30分:さんじゅっぷん][ぐらい:ぐらい][休んだら:やすんだら:休む]、/[だいぶ:だいぶ][楽:らく]になったので、/[救急車:きゅうきゅうしゃ]は[呼ば:よば:呼ぶ]{ずに済んだ:ずにすんだ:g261201015703}。', c: ['Nghỉ khoảng ba mươi phút', 'thì đỡ hơn nhiều', 'nên không cần phải gọi xe cấp cứu'], t: 'Nghỉ khoảng ba mươi phút thì tôi đỡ hơn nhiều, nên không cần phải gọi xe cấp cứu.' },
       { m: '[会社:かいしゃ]に[電話:でんわ]して、/[遅れる:おくれる]と[伝えて:つたえて:伝える]から、/[ゆっくり:ゆっくり][歩いて:あるいて:歩く][出社:しゅっしゃ]した。', c: ['Tôi gọi điện cho công ty', 'báo là sẽ đến trễ rồi', 'thong thả đi bộ đến chỗ làm'], t: 'Tôi gọi điện cho công ty báo sẽ đến trễ, rồi thong thả đi bộ đến chỗ làm.' },
       { m: 'これからは、/どんなに[忙しく:いそがしく:忙しい]ても、/[朝ごはん:あさごはん]を[食べる:たべる]{ようにしよう:g261201025702}と[思う:おもう]。', c: ['Từ nay về sau', 'dù bận đến đâu', 'tôi cũng sẽ cố gắng ăn sáng'], t: 'Từ nay về sau, dù bận đến đâu tôi cũng sẽ cố gắng ăn sáng.' },
     ]],

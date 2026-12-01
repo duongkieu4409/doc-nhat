@@ -4,7 +4,7 @@ export default {
   passage: {
     id: 'p26120102371', lv: 'N1', diff: 'Dễ', title: '退去の立ち会い', vt: 'Buổi kiểm tra khi trả nhà', genre: 'Nhà ở',
     paras: [[
-      { m: '[先週:せんしゅう]の[日曜日:にちようび]、/[五年間:ごねんかん][住んだ:すんだ:住む]アパートを[引き払う:ひきはらう]ので、/[管理会社:かんりがいしゃ]の[担当者:たんとうしゃ]に[立ち会い:たちあい]に[来て:きて:来る]もらった。', c: ['Chủ nhật tuần trước', 'vì sắp dọn khỏi căn hộ đã ở năm năm', 'tôi nhờ nhân viên công ty quản lý đến kiểm tra bàn giao'], t: 'Chủ nhật tuần trước, vì sắp dọn khỏi căn hộ đã ở năm năm, tôi nhờ nhân viên công ty quản lý đến kiểm tra bàn giao.' },
+      { m: '[先週:せんしゅう]の[日曜日:にちようび]、/[5年間:ごねんかん][住んだ:すんだ:住む]アパートを[引き払う:ひきはらう]ので、/[管理会社:かんりがいしゃ]の[担当者:たんとうしゃ]に[立ち会い:たちあい]に[来て:きて:来る]もらった。', c: ['Chủ nhật tuần trước', 'vì sắp dọn khỏi căn hộ đã ở năm năm', 'tôi nhờ nhân viên công ty quản lý đến kiểm tra bàn giao'], t: 'Chủ nhật tuần trước, vì sắp dọn khỏi căn hộ đã ở năm năm, tôi nhờ nhân viên công ty quản lý đến kiểm tra bàn giao.' },
       { m: '[担当者:たんとうしゃ]は[部屋:へや]を[隅々:すみずみ]まで[見て回り:みてまわり:見て回る]、/[壁:かべ]の[傷:きず]や[床:ゆか]の[汚れ:よごれ]を[一つ:ひとつ]ずつ[確認:かくにん]していった。', c: ['Nhân viên đi xem khắp phòng đến từng ngóc ngách', 'kiểm tra từng vết xước trên tường và vết bẩn trên sàn'], t: 'Nhân viên đi xem khắp phòng đến từng ngóc ngách, kiểm tra từng vết xước trên tường và vết bẩn trên sàn.' },
       { m: '[心配:しんぱい]していたのは、/[壁紙:かべがみ]の[黄ばみ:きばみ]だった。', c: ['Điều tôi lo', 'là giấy dán tường bị ngả vàng'], t: 'Điều tôi lo là giấy dán tường bị ngả vàng.' },
       { m: 'タバコは[吸わない:すわない:吸う]のに、/[長年:ながねん]の[湿気:しっけ]で[変色:へんしょく]してしまったのだ。', c: ['Tôi không hút thuốc mà', 'vì hơi ẩm bao năm nên nó vẫn đổi màu mất'], t: 'Tôi không hút thuốc mà giấy vẫn đổi màu vì hơi ẩm bao năm.' },
@@ -15,11 +15,11 @@ export default {
     ], [
       { m: '[引っ越し:ひっこし]の[準備:じゅんび]で[忙しくて:いそがしくて:忙しい]、/[近所:きんじょ]への[挨拶:あいさつ]は[結局:けっきょく]{せずじまい:g261201023702}だった。', c: ['Bận chuẩn bị chuyển nhà', 'nên rốt cuộc tôi chẳng chào hàng xóm được lần nào'], t: 'Bận chuẩn bị chuyển nhà nên rốt cuộc tôi chẳng chào hàng xóm được lần nào.' },
       { m: 'この[部屋:へや]で、/[友達:ともだち]と[夜:よる][遅く:おそく:遅い]まで[語り合った:かたりあった:語り合う]{ものだ:g261201023703}。', c: ['Trong căn phòng này', 'tôi từng cùng bạn bè nói chuyện đến tận khuya'], t: 'Trong căn phòng này, tôi từng cùng bạn bè nói chuyện đến tận khuya.' },
-      { m: '[最後:さいご]に[鍵:かぎ]を[返して:かえして:返す]、/[五年間:ごねんかん]お[世話:せわ]になった[部屋:へや]に/[心の中:こころのなか]で[お礼:おれい]を[言った:いった:言う]。', c: ['Cuối cùng tôi trả chìa khóa', 'rồi thầm cảm ơn căn phòng', 'đã chăm sóc mình suốt năm năm'], t: 'Cuối cùng tôi trả chìa khóa, rồi thầm cảm ơn căn phòng đã chăm sóc mình suốt năm năm.' },
+      { m: '[最後:さいご]に[鍵:かぎ]を[返して:かえして:返す]、/[5年間:ごねんかん]お[世話:せわ]になった[部屋:へや]に/[心の中:こころのなか]で[お礼:おれい]を[言った:いった:言う]。', c: ['Cuối cùng tôi trả chìa khóa', 'rồi thầm cảm ơn căn phòng', 'đã chăm sóc mình suốt năm năm'], t: 'Cuối cùng tôi trả chìa khóa, rồi thầm cảm ơn căn phòng đã chăm sóc mình suốt năm năm.' },
     ]],
   },
   vocab: {
-    '五年間': ['ごねんかん', 'NGŨ NIÊN GIAN', 'năm năm, suốt năm năm'],
+    '5年間': ['ごねんかん', 'NGŨ NIÊN GIAN', 'năm năm, suốt năm năm'],
     '引き払う': ['ひきはらう', 'DẪN PHẤT', 'dọn đi, rời khỏi (nhà trọ, căn hộ)', [['来月、今の部屋を引き払うつもりです。', 'Tháng sau tôi định dọn khỏi căn phòng hiện tại.'], ['引き払う前に、大家さんに連絡した。', 'Trước khi dọn đi, tôi đã báo chủ nhà.']]],
     '立ち会い': ['たちあい', 'LẬP HỘI', 'việc có mặt chứng kiến, kiểm tra cùng', [['退去の立ち会いは、いつがいいですか。', 'Buổi kiểm tra khi trả nhà thì khi nào thuận tiện?'], ['立ち会いのとき、傷の写真を撮っておいた。', 'Lúc kiểm tra, tôi đã chụp sẵn ảnh các vết xước.']]],
     '隅々': ['すみずみ', 'NGUNG NGUNG', 'từng ngóc ngách, khắp nơi', [['部屋の隅々まで掃除した。', 'Tôi đã dọn đến từng ngóc ngách trong phòng.'], ['会場の隅々まで探したが、見つからなかった。', 'Tìm khắp mọi ngóc ngách hội trường mà không thấy.']]],

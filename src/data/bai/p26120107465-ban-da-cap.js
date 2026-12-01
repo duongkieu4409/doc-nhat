@@ -21,7 +21,7 @@ export default {
   },
   vocab: {
     'ねずみ講': ['ねずみこう', 'GIẢNG', 'mô hình kim tự tháp (lừa đảo, bất hợp pháp)', [['ねずみ講は法律で禁止されている。', 'Mô hình kim tự tháp bị pháp luật cấm.'], ['友達にねずみ講に誘われた。', 'Tôi bị bạn rủ vào mô hình kim tự tháp.']]],
-    'ぶり': ['ぶり', K, 'sau (khoảng thời gian) mới…, lâu rồi mới', [['三年ぶりに故郷へ帰った。', 'Sau ba năm tôi mới về quê.'], ['久しぶりに雨が降った。', 'Lâu rồi mới có mưa.']]],
+    'ぶり': ['ぶり', K, 'sau (khoảng thời gian) mới…, lâu rồi mới', [['3年ぶりに故郷へ帰った。', 'Sau ba năm tôi mới về quê.'], ['久しぶりに雨が降った。', 'Lâu rồi mới có mưa.']]],
     'やけに': ['やけに', K, 'lạ thường, quá chừng', [['今日はやけに静かだね。', 'Hôm nay yên tĩnh lạ thường nhỉ.'], ['やけに親切だと思ったら、頼み事があったのか。', 'Thấy tử tế lạ thường, hóa ra là có chuyện nhờ vả.']]],
     'やはり': ['やはり', K, 'quả nhiên, rốt cuộc vẫn', [['やはり、あの話は断ることにした。', 'Rốt cuộc tôi quyết định từ chối chuyện đó.'], ['やはり思った通りだった。', 'Quả nhiên đúng như tôi nghĩ.']]],
     'やるせない': ['やるせない', K, 'buồn bã, bất lực không biết làm sao', [['何もできなくて、やるせない気持ちになった。', 'Không làm được gì nên tôi thấy bất lực, buồn bã.'], ['やるせない思いで空を見上げた。', 'Tôi ngước nhìn trời với nỗi lòng khó tả.']]],

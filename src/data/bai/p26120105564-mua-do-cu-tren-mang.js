@@ -6,7 +6,7 @@ export default {
     paras: [[
       { m: '[先週:せんしゅう]、/インターネットのフリマアプリで、/[中古:ちゅうこ]の[自転車:じてんしゃ]を[買いました:かいました:買う]。', c: ['Tuần trước', 'trên ứng dụng chợ đồ cũ', 'tôi đã mua một chiếc xe đạp cũ'], t: 'Tuần trước, tôi đã mua một chiếc xe đạp cũ trên ứng dụng chợ đồ cũ.' },
       { m: '[写真:しゃしん]では、/きれいでしたし、/[値段:ねだん]も[安かった:やすかった:安い]です。', c: ['Trong ảnh', 'xe trông đẹp', 'mà giá cũng rẻ'], t: 'Trong ảnh xe trông đẹp, mà giá cũng rẻ.' },
-      { m: 'でも、/お[金:かね]を[払って:はらって:払う][三日:みっか]たっても、/[荷物:にもつ]が[届きませんでした:とどきませんでした:届く]。', c: ['Nhưng', 'dù đã trả tiền được ba ngày', 'hàng vẫn không tới'], t: 'Nhưng dù đã trả tiền được ba ngày, hàng vẫn không tới.' },
+      { m: 'でも、/お[金:かね]を[払って:はらって:払う][3日:みっか]たっても、/[荷物:にもつ]が[届きませんでした:とどきませんでした:届く]。', c: ['Nhưng', 'dù đã trả tiền được ba ngày', 'hàng vẫn không tới'], t: 'Nhưng dù đã trả tiền được ba ngày, hàng vẫn không tới.' },
     ], [
       { m: '[売った:うった:売る][人:ひと]に/「いつ[送りますか:おくりますか:送る]」とメッセージを[送って:おくって:送る]{みました:g261201005614}が、/[返事:へんじ]がありませんでした。', c: ['Tôi thử nhắn cho người bán', 'hỏi "Khi nào anh gửi hàng ạ?", nhưng', 'không có trả lời'], t: 'Tôi thử nhắn cho người bán hỏi "Khi nào anh gửi hàng ạ?", nhưng không có trả lời.' },
       { m: '[不安:ふあん]になって[友達:ともだち]に[相談:そうだん]したら、/「アプリのサポートに[連絡:れんらく]した{ほうがいい:g261201011703}よ」と[言われました:いわれました:言う]。', c: ['Tôi thấy bất an nên nhờ bạn tư vấn', 'thì bạn bảo "Cậu nên liên lạc với bộ phận hỗ trợ của ứng dụng đi"'], t: 'Tôi thấy bất an nên hỏi bạn, thì bạn bảo: "Cậu nên liên lạc với bộ phận hỗ trợ của ứng dụng đi."' },

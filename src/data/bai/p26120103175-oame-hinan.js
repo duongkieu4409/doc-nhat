@@ -15,7 +15,7 @@ export default {
     ], [
       { m: '[夜中:よなか]になって[雨:あめ]が[弱まり:よわまり:弱まる]、/[朝:あさ]には[警報:けいほう]も[解除:かいじょ]されたので、/[家:いえ]に[戻る:もどる]ことができた。', c: ['Đến nửa đêm mưa yếu dần', 'sáng ra cảnh báo cũng được dỡ bỏ nên', 'tôi đã có thể trở về nhà'], t: 'Đến nửa đêm mưa yếu dần, sáng ra cảnh báo cũng được dỡ bỏ nên tôi đã có thể trở về nhà.' },
       { m: '[母国:ぼこく]の[家族:かぞく]には、/[無事:ぶじ]だとすぐにメッセージで[知らせた:しらせた:知らせる]。', c: ['Với gia đình ở quê nhà', 'tôi báo ngay bằng tin nhắn rằng mình bình an'], t: 'Với gia đình ở quê nhà, tôi báo ngay bằng tin nhắn rằng mình bình an.' },
-      { m: 'アパートは[無事:ぶじ]だったが、/[一階:いっかい]の[駐車場:ちゅうしゃじょう]は[水:みず]に[浸かって:つかって:浸かる]いて、/[近所:きんじょ]の[人:ひと]たちと[一緒:いっしょ]に[泥:どろ]を[かき出した:かきだした:かき出す]。', c: ['Chung cư vẫn bình yên nhưng', 'bãi đậu xe tầng một ngập trong nước', 'nên tôi cùng mọi người trong xóm xúc bùn ra'], t: 'Chung cư vẫn bình yên, nhưng bãi đậu xe tầng một ngập trong nước nên tôi cùng mọi người trong xóm xúc bùn ra.' },
+      { m: 'アパートは[無事:ぶじ]だったが、/[1階:いっかい]の[駐車場:ちゅうしゃじょう]は[水:みず]に[浸かって:つかって:浸かる]いて、/[近所:きんじょ]の[人:ひと]たちと[一緒:いっしょ]に[泥:どろ]を[かき出した:かきだした:かき出す]。', c: ['Chung cư vẫn bình yên nhưng', 'bãi đậu xe tầng một ngập trong nước', 'nên tôi cùng mọi người trong xóm xúc bùn ra'], t: 'Chung cư vẫn bình yên, nhưng bãi đậu xe tầng một ngập trong nước nên tôi cùng mọi người trong xóm xúc bùn ra.' },
       { m: '[避難所:ひなんじょ]の[場所:ばしょ]や[持ち出す:もちだす][物:もの]を[前もって:まえもって][確認:かくにん]して{おいて:g261201005611}[本当:ほんとう]によかったと[思う:おもう]。', c: ['Tôi thấy thật may vì đã kiểm tra trước vị trí nơi lánh nạn và những thứ cần mang theo'], t: 'Tôi thấy thật may vì đã kiểm tra trước vị trí nơi lánh nạn và những thứ cần mang theo.' },
     ]],
   },

@@ -5,7 +5,7 @@ export default {
     id: 'p26120107362', lv: 'N2', diff: 'Trung bình', title: '大家さんからの立ち退きの話', vt: 'Chuyện chủ nhà đề nghị dọn đi', genre: 'Nhà ở',
     paras: [[
       { m: '[先月:せんげつ]、/[大家:おおや]さんから「[建物:たてもの]が[古く:ふるく:古い]なったので[建て替え:たてかえ]たい」と、/[立ち退き:たちのき]を[頼まれた:たのまれた:頼む]。', c: ['Tháng trước', 'chủ nhà bảo "Tòa nhà cũ rồi nên tôi muốn xây lại"', 'và đề nghị tôi dọn đi'], t: 'Tháng trước, chủ nhà bảo "Tòa nhà cũ rồi nên tôi muốn xây lại" và đề nghị tôi dọn đi.' },
-      { m: '[住み始めて:すみはじめて:住み始める]から[八年:はちねん]、/この[部屋:へや]に[愛着:あいちゃく]もあったので、/[突然:とつぜん][言われて:いわれて:言う]、/[頭:あたま]が[真っ白:まっしろ]になった。', c: ['Tôi đã ở đây tám năm', 'và cũng gắn bó với căn phòng này', 'nên bị nói đột ngột như vậy', 'đầu óc tôi trống rỗng'], t: 'Tôi đã ở đây tám năm và cũng gắn bó với căn phòng này, nên bị nói đột ngột như vậy, đầu óc tôi trống rỗng.' },
+      { m: '[住み始めて:すみはじめて:住み始める]から[8年:はちねん]、/この[部屋:へや]に[愛着:あいちゃく]もあったので、/[突然:とつぜん][言われて:いわれて:言う]、/[頭:あたま]が[真っ白:まっしろ]になった。', c: ['Tôi đã ở đây tám năm', 'và cũng gắn bó với căn phòng này', 'nên bị nói đột ngột như vậy', 'đầu óc tôi trống rỗng'], t: 'Tôi đã ở đây tám năm và cũng gắn bó với căn phòng này, nên bị nói đột ngột như vậy, đầu óc tôi trống rỗng.' },
       { m: 'その[場:ば]では[返事:へんじ]をせずに、/「[書面:しょめん]で{いただけませんか:g261201045602}」と[頼んで:たのんで:頼む]、/[持ち帰る:もちかえる]ことにした。', c: ['Tôi không trả lời ngay tại chỗ', 'mà xin "Anh có thể đưa cho tôi bằng văn bản được không ạ?"', 'rồi mang về xem xét'], t: 'Tôi không trả lời ngay tại chỗ, mà xin "Anh có thể đưa cho tôi bằng văn bản được không ạ?" rồi mang về xem xét.' },
     ], [
       { m: '[調べて:しらべて:調べる]みると、/[大家:おおや]さんが[一方的:いっぽうてき]に[更新:こうしん]を[断る:ことわる]ことはできず、/[正当事由:せいとうじゆう]が[必要:ひつよう]だと[分かった:わかった:分かる]。', c: ['Tìm hiểu thì thấy', 'chủ nhà không thể đơn phương từ chối gia hạn', 'mà cần có lý do chính đáng'], t: 'Tìm hiểu thì thấy chủ nhà không thể đơn phương từ chối gia hạn mà cần có lý do chính đáng.' },
@@ -22,8 +22,8 @@ export default {
     '一方的': ['いっぽうてき', 'NHẤT PHƯƠNG ĐÍCH', 'đơn phương, một chiều', [['一方的に決められて困る。', 'Bị quyết định đơn phương nên khó xử.'], ['一方的な話し方はよくない。', 'Cách nói áp đặt một chiều thì không hay.']]],
     '一理': ['いちり', 'NHẤT LÝ', 'có phần có lý', [['君の意見にも一理ある。', 'Ý kiến của cậu cũng có phần có lý.'], ['一理あるけど、賛成はできない。', 'Có phần đúng, nhưng tôi không đồng ý.']]],
     '事実': ['じじつ', 'SỰ THỰC', 'sự thật', [['それは事実ですか。', 'Đó có phải sự thật không?'], ['事実を確かめてから話す。', 'Xác nhận sự thật rồi mới nói.']]],
-    '住み始める': ['すみはじめる', 'TRÚ THỦY', 'bắt đầu sống ở (nơi nào đó)', [['この町に住み始めて三年になる。', 'Tôi sống ở thị trấn này được ba năm rồi.'], ['住み始めたばかりで、まだ慣れない。', 'Mới chuyển đến ở nên chưa quen.']]],
-    '八年': ['はちねん', 'BÁT NIÊN', 'tám năm'],
+    '住み始める': ['すみはじめる', 'TRÚ THỦY', 'bắt đầu sống ở (nơi nào đó)', [['この町に住み始めて3年になる。', 'Tôi sống ở thị trấn này được ba năm rồi.'], ['住み始めたばかりで、まだ慣れない。', 'Mới chuyển đến ở nên chưa quen.']]],
+    '8年': ['はちねん', 'BÁT NIÊN', 'tám năm'],
     '初期費用': ['しょきひよう', 'SƠ KỲ PHÍ DỤNG', 'chi phí ban đầu (tiền cọc, lễ... khi thuê nhà)', [['初期費用が高くて引っ越せない。', 'Chi phí ban đầu cao quá nên không chuyển nhà được.'], ['初期費用を分けて払いたい。', 'Tôi muốn trả chi phí ban đầu chia làm nhiều lần.']]],
     '建て替え': ['たてかえ', 'KIẾN THẾ', 'việc xây lại (công trình)', [['古いマンションが建て替えになる。', 'Chung cư cũ sắp được xây lại.'], ['建て替えの話が出ている。', 'Đang có chuyện xây lại.']]],
     '愛着': ['あいちゃく', 'ÁI TRƯỚC', 'sự gắn bó, quyến luyến', [['古い自転車に愛着がある。', 'Tôi gắn bó với chiếc xe đạp cũ.'], ['愛着のある街を離れたくない。', 'Tôi không muốn rời xa thành phố mình gắn bó.']]],

@@ -6,7 +6,7 @@ export default {
     paras: [[
       { m: '[司会:しかい]：「[続いて:つづいて:続く]は、/[休日:きゅうじつ]をすべてマンホールの[蓋:ふた]の[撮影:さつえい]に[費やす:ついやす]/[男性:だんせい]です。」', c: ['Người dẫn chương trình: "Tiếp theo là', 'một người đàn ông dành trọn ngày nghỉ', 'cho việc chụp ảnh nắp cống."'], t: 'Người dẫn chương trình: "Tiếp theo là một người đàn ông dành trọn ngày nghỉ cho việc chụp ảnh nắp cống."' },
       { m: '[記者:きしゃ]：「いつ[頃:ごろ]から、/この[趣味:しゅみ]を[始め:はじめ:始める]られたんですか。」', c: ['Phóng viên: "Anh bắt đầu', 'sở thích này từ khoảng khi nào vậy?"'], t: 'Phóng viên: "Anh bắt đầu sở thích này từ khoảng khi nào vậy?"' },
-      { m: '[会社員:かいしゃいん]：「[五年:ごねん][前:まえ]に[出張先:しゅっちょうさき]で、/[たまたま:たまたま][珍しい:めずらしい]/[模様:もよう]の[蓋:ふた]を[見つけた:みつけた:見つける]のが/きっかけっすね。/そこからもう、/[ガチで:ガチで]ハマっちゃって。」', c: ['Nhân viên công ty: "Năm năm trước, ở nơi đi công tác', 'tình cờ thấy một cái nắp lạ', 'có hoa văn', 'là cái duyên khởi đầu đấy.', 'Từ đó', 'là mê thật sự luôn."'], t: 'Nhân viên công ty: "Năm năm trước, ở nơi đi công tác, tình cờ thấy một cái nắp có hoa văn lạ, đó là cái duyên khởi đầu đấy. Từ đó là mê thật sự luôn."' },
+      { m: '[会社員:かいしゃいん]：「[5年:ごねん][前:まえ]に[出張先:しゅっちょうさき]で、/[たまたま:たまたま][珍しい:めずらしい]/[模様:もよう]の[蓋:ふた]を[見つけた:みつけた:見つける]のが/きっかけっすね。/そこからもう、/[ガチで:ガチで]ハマっちゃって。」', c: ['Nhân viên công ty: "Năm năm trước, ở nơi đi công tác', 'tình cờ thấy một cái nắp lạ', 'có hoa văn', 'là cái duyên khởi đầu đấy.', 'Từ đó', 'là mê thật sự luôn."'], t: 'Nhân viên công ty: "Năm năm trước, ở nơi đi công tác, tình cờ thấy một cái nắp có hoa văn lạ, đó là cái duyên khởi đầu đấy. Từ đó là mê thật sự luôn."' },
       { m: '[記者:きしゃ]：「[今:いま]、/[何枚:なんまい]ぐらい[撮られた:とられた:撮る]んですか。」', c: ['Phóng viên: "Hiện giờ', 'anh đã chụp được khoảng bao nhiêu tấm rồi?"'], t: 'Phóng viên: "Hiện giờ anh đã chụp được khoảng bao nhiêu tấm rồi?"' },
       { m: '[会社員:かいしゃいん]：「[千:せん][枚:まい]は[軽く:かるく][超えて:こえて:超える]ますね。/{てか:g261201132804}、/[妻:つま]には[完全:かんぜん]に[呆れられて:あきれられて:呆れる]ます。」', c: ['Nhân viên công ty: "Vượt quá một nghìn tấm một cách dễ dàng.', 'Mà này,', 'vợ tôi thì hoàn toàn ngán ngẩm với tôi rồi."'], t: 'Nhân viên công ty: "Vượt quá một nghìn tấm một cách dễ dàng. Mà này, vợ tôi thì hoàn toàn ngán ngẩm với tôi rồi."' },
     ], [
@@ -22,7 +22,7 @@ export default {
   vocab: {
     '蓋': ['ふた', 'CÁI', 'nắp, vung', [['鍋の蓋を取って味見した。', 'Tôi mở vung nồi ra nếm thử.'], ['ペットボトルの蓋が開かない。', 'Nắp chai nhựa không mở được.']]],
     '撮影': ['さつえい', 'TOÁT ẢNH', 'chụp ảnh, quay phim', [['ここは撮影禁止です。', 'Ở đây cấm chụp ảnh.'], ['休みの日は写真の撮影に出かける。', 'Ngày nghỉ tôi đi chụp ảnh.']]],
-    '費やす': ['ついやす', 'PHÍ', 'dành (thời gian, tiền) vào, tiêu tốn', [['趣味に給料を費やしてしまう。', 'Tôi lỡ dồn cả lương vào sở thích.'], ['レポートに三日も費やした。', 'Tôi mất tới ba ngày cho bài báo cáo.']]],
+    '費やす': ['ついやす', 'PHÍ', 'dành (thời gian, tiền) vào, tiêu tốn', [['趣味に給料を費やしてしまう。', 'Tôi lỡ dồn cả lương vào sở thích.'], ['レポートに3日も費やした。', 'Tôi mất tới ba ngày cho bài báo cáo.']]],
     '出張先': ['しゅっちょうさき', 'XUẤT TRƯƠNG TIÊN', 'nơi đi công tác', [['出張先でおいしいラーメンを食べた。', 'Ở nơi đi công tác tôi ăn được tô ramen ngon.'], ['出張先からメールします。', 'Tôi sẽ gửi mail từ nơi đi công tác.']]],
     'たまたま': ['たまたま', K, 'tình cờ, ngẫu nhiên', [['駅でたまたま友達に会った。', 'Tôi tình cờ gặp bạn ở ga.'], ['たまたま近くを通ったので寄りました。', 'Tình cờ đi ngang qua nên tôi ghé vào.']]],
     '模様': ['もよう', 'MÔ DẠNG', 'hoa văn, họa tiết', [['この皿の模様がかわいい。', 'Hoa văn trên cái đĩa này dễ thương.'], ['水玉模様のシャツを買った。', 'Tôi mua cái áo sơ mi chấm bi.']]],

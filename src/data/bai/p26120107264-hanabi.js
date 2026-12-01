@@ -21,7 +21,7 @@ export default {
     '花火大会': ['はなびたいかい', 'HOA HỎA ĐẠI HỘI', 'lễ hội pháo hoa', [['川の近くで花火大会がある。', 'Gần sông có lễ hội pháo hoa.'], ['花火大会は雨でも行う。', 'Lễ hội pháo hoa vẫn tổ chức dù mưa.']]],
     '浴衣': ['ゆかた', 'DỤC Y', 'yukata (áo kimono mỏng mặc mùa hè)', [['夏祭りに浴衣を着ていった。', 'Tôi mặc yukata đi lễ hội mùa hè.'], ['浴衣は一人で着るのが難しい。', 'Yukata khó tự mặc một mình.']]],
     '似合う': ['にあう', 'TỰ HỢP', 'hợp, vừa với', [['その服、よく似合うね。', 'Bộ đó hợp với cậu lắm.'], ['赤い色は私には似合わない。', 'Màu đỏ không hợp với tôi.']]],
-    '会場': ['かいじょう', 'HỘI TRƯỜNG', 'địa điểm tổ chức, hội trường', [['会場まで歩いて十分だ。', 'Đi bộ đến địa điểm mất mười phút.'], ['会場には人がたくさんいた。', 'Ở hội trường có rất đông người.']]],
+    '会場': ['かいじょう', 'HỘI TRƯỜNG', 'địa điểm tổ chức, hội trường', [['会場まで歩いて10分だ。', 'Đi bộ đến địa điểm mất mười phút.'], ['会場には人がたくさんいた。', 'Ở hội trường có rất đông người.']]],
     '屋台': ['やたい', 'ỐC ĐÀI', 'quầy hàng ăn lưu động', [['祭りの屋台でたこ焼きを買った。', 'Tôi mua takoyaki ở quầy hàng trong lễ hội.'], ['屋台はいつも混んでいる。', 'Quầy hàng lúc nào cũng đông.']]],
     '焼きそば': ['やきそば', 'THIÊU (焼); そば là từ thuần Nhật', 'mì xào kiểu Nhật', [['お祭りで焼きそばを食べた。', 'Tôi ăn mì xào ở lễ hội.'], ['焼きそばにはソースが合う。', 'Mì xào ăn với sốt rất hợp.']]],
     '夜空': ['よぞら', 'DẠ KHÔNG', 'bầu trời đêm', [['夜空に星がきれいに見える。', 'Sao trên bầu trời đêm nhìn thật đẹp.'], ['夜空を見上げて歩いた。', 'Tôi vừa đi vừa ngước nhìn bầu trời đêm.']]],

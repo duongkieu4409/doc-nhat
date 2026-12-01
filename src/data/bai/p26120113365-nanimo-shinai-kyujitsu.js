@@ -21,7 +21,7 @@ export default {
   },
   vocab: {
     'ぐうたら': ['ぐうたら', K, 'lười nhác, ì ạch (văn nói)', [['日曜はぐうたらして過ごした。', 'Chủ nhật tôi lười nhác cả ngày.'], ['うちの夫はぐうたらで困る。', 'Chồng tôi lười nhác nên khổ lắm.']]],
-    '惰眠': ['だみん', 'ĐỌA MIÊN', 'giấc ngủ lười nhác, ngủ nướng', [['休みの日は惰眠をむさぼる。', 'Ngày nghỉ tôi ngủ nướng thỏa thích.'], ['惰眠を貪って一日が終わった。', 'Mải ngủ nướng, một ngày đã hết.']]],
+    '惰眠': ['だみん', 'ĐỌA MIÊN', 'giấc ngủ lười nhác, ngủ nướng', [['休みの日は惰眠をむさぼる。', 'Ngày nghỉ tôi ngủ nướng thỏa thích.'], ['惰眠を貪って1日が終わった。', 'Mải ngủ nướng, một ngày đã hết.']]],
     '貪る': ['むさぼる', 'THAM', 'ham hố, say sưa (ngủ, ăn…), tham lam', [['昼まで惰眠を貪った。', 'Tôi ngủ say sưa tới trưa.'], ['利益を貪る会社は信用できない。', 'Công ty tham lợi thì không tin được.']]],
     '一気見': ['いっきみ', 'từ khẩu ngữ, không có Hán Việt', 'xem một mạch hết cả loạt (phim, video; văn nói)', [['週末にドラマを一気見した。', 'Cuối tuần tôi xem một mạch cả bộ phim.'], ['寝不足なのはアニメを一気見したからだ。', 'Thiếu ngủ là vì tôi xem một mạch cả bộ anime.']]],
     '贅沢': ['ぜいたく', 'TRÁI TRẠCH', 'xa xỉ, sang chảnh, đáng giá hưởng thụ', [['たまには贅沢な食事もいい。', 'Thỉnh thoảng một bữa ăn sang chảnh cũng hay.'], ['何もしない時間が一番の贅沢だ。', 'Thời gian chẳng làm gì là thứ xa xỉ nhất.']]],

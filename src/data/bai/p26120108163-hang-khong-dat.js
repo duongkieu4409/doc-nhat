@@ -5,7 +5,7 @@ export default {
     id: 'p26120108163', lv: 'N3', diff: 'Dễ', title: '頼んでいない荷物', vt: 'Kiện hàng tôi không hề đặt', genre: 'Lừa đảo, hàng thu tiền khi nhận',
     paras: [[
       { m: '[先週:せんしゅう]の[夕方:ゆうがた]、/[宅配便:たくはいびん]の[人:ひと]が/[荷物:にもつ]を[届け:とどけ:届ける]に[来た:きた:来る]。', c: ['Chiều tuần trước', 'có người của công ty chuyển phát', 'đến giao một kiện hàng'], t: 'Chiều tuần trước, nhân viên chuyển phát đến giao một kiện hàng.' },
-      { m: '[配達員:はいたついん]：「[代金引換:だいきんひきかえ]の[お荷物:おにもつ]です。/[三千円:さんぜんえん]になります。」', c: ['Nhân viên giao hàng: "Đây là kiện hàng thu tiền khi nhận', 'tổng cộng 3.000 yên ạ."'], t: 'Nhân viên giao hàng: "Đây là kiện hàng thu tiền khi nhận. Tổng cộng 3.000 yên ạ."' },
+      { m: '[配達員:はいたついん]：「[代金引換:だいきんひきかえ]の[お荷物:おにもつ]です。/[3000円:さんぜんえん]になります。」', c: ['Nhân viên giao hàng: "Đây là kiện hàng thu tiền khi nhận', 'tổng cộng 3.000 yên ạ."'], t: 'Nhân viên giao hàng: "Đây là kiện hàng thu tiền khi nhận. Tổng cộng 3.000 yên ạ."' },
       { m: '[私:わたし]：「あれ？/[何:なに]も[頼んで:たのんで:頼む]いない{はずです:g261201005603}が。」', c: ['Tôi: "Ơ', 'tôi nhớ là mình có đặt gì đâu mà."'], t: 'Tôi: "Ơ, tôi nhớ là mình có đặt gì đâu mà."' },
       { m: '[配達員:はいたついん]：「[宛名:あてな]は[確かに:たしかに][お名前:おなまえ]ですね。/[送り主:おくりぬし]は[会社:かいしゃ]の[名前:なまえ]になっています。」', c: ['Nhân viên giao hàng: "Tên người nhận đúng là tên anh chị', 'còn người gửi thì ghi tên một công ty."'], t: 'Nhân viên giao hàng: "Tên người nhận đúng là tên anh chị, còn người gửi thì ghi tên một công ty."' },
     ], [

@@ -3,7 +3,7 @@ export default {
   passage: {
     id: 'p26120112263', lv: 'N3', diff: 'Khó', title: '給料から「罰金」を引かれた', vt: 'Bị trừ "tiền phạt" vào lương', genre: 'Công việc',
     paras: [[
-      { m: '[先月:せんげつ]の[給料:きゅうりょう]が、/[予定:よてい]より[五千円:ごせんえん][少なかった:すくなかった:少ない]。', c: ['Lương tháng trước', 'ít hơn dự tính năm nghìn yên'], t: 'Lương tháng trước ít hơn dự tính năm nghìn yên.' },
+      { m: '[先月:せんげつ]の[給料:きゅうりょう]が、/[予定:よてい]より[5000円:ごせんえん][少なかった:すくなかった:少ない]。', c: ['Lương tháng trước', 'ít hơn dự tính năm nghìn yên'], t: 'Lương tháng trước ít hơn dự tính năm nghìn yên.' },
       { m: '[給料明細:きゅうりょうめいさい]を[見る:みる:見る]と、/「[罰金:ばっきん]」という[項目:こうもく]で[引かれて:ひかれて:引く]いた。', c: ['Xem phiếu lương thì', 'thấy bị trừ ở mục "tiền phạt"'], t: 'Xem phiếu lương thì thấy bị trừ ở mục "tiền phạt".' },
       { m: '[先週:せんしゅう][お皿:おさら]を[割って:わって:割る]{しまった:g261201005606}のは[私:わたし]だが、/[罰金:ばっきん]まで[払わ:はらわ:払う]されるのは/おかしいと[思った:おもった:思う]。', c: ['Người làm vỡ đĩa hôm tuần trước đúng là tôi, nhưng', 'bị bắt nộp cả tiền phạt', 'thì tôi thấy vô lý'], t: 'Tuần trước làm vỡ đĩa đúng là tôi, nhưng bị bắt nộp cả tiền phạt thì tôi thấy vô lý.' },
     ], [

@@ -31,7 +31,7 @@ export default {
     '遠隔': ['えんかく', 'VIỄN CÁCH', 'từ xa', [['遠隔操作で修理してもらった。', 'Tôi nhờ sửa bằng điều khiển từ xa.'], ['遠隔授業に切り替わった。', 'Lớp học chuyển sang học từ xa.']]],
     '長押し': ['ながおし', 'TRƯỜNG ÁP', 'nhấn giữ', [['電源ボタンを長押ししてください。', 'Hãy nhấn giữ nút nguồn.'], ['アイコンを長押しすると消せます。', 'Nhấn giữ biểu tượng là xóa được.']]],
     '強制': ['きょうせい', 'CƯỠNG CHẾ', 'cưỡng chế, bắt buộc', [['アプリが固まって強制終了した。', 'Ứng dụng bị treo nên bị buộc đóng.'], ['参加は強制ではありません。', 'Việc tham gia không bắt buộc.']]],
-    '終了': ['しゅうりょう', 'CHUNG LIỄU', 'kết thúc, tắt', [['受付は五時で終了します。', 'Quầy tiếp nhận kết thúc lúc năm giờ.'], ['プログラムを終了した。', 'Tôi đã thoát chương trình.']]],
+    '終了': ['しゅうりょう', 'CHUNG LIỄU', 'kết thúc, tắt', [['受付は5時で終了します。', 'Quầy tiếp nhận kết thúc lúc năm giờ.'], ['プログラムを終了した。', 'Tôi đã thoát chương trình.']]],
     '再起動': ['さいきどう', 'TÁI KHỞI ĐỘNG', 'khởi động lại', [['動かないときは再起動してみて。', 'Khi không chạy thì thử khởi động lại.'], ['更新のあと、自動で再起動された。', 'Sau khi cập nhật, máy tự khởi động lại.']]],
     '正解': ['せいかい', 'CHÁNH GIẢI', 'đáp án đúng, quyết định đúng', [['電話に出なくて正解だった。', 'Không nghe máy là quyết định đúng.'], ['どれが正解か分からない。', 'Tôi không biết cái nào mới đúng.']]],
     '鉄則': ['てっそく', 'THIẾT TẮC', 'nguyên tắc sắt, quy tắc bất di bất dịch', [['怪しい電話は切るのが鉄則だ。', 'Gặp cuộc gọi đáng ngờ thì cúp máy là nguyên tắc sắt.'], ['安全第一が現場の鉄則だ。', 'An toàn là trên hết là quy tắc bất di bất dịch ở công trường.']]],

@@ -6,9 +6,9 @@ export default {
     paras: [[
       { m: '[司会:しかい]：「[今日:きょう]は[駅前:えきまえ]で、/[ポイ活:ポイかつ]を[頑張って:がんばって:頑張る]いる[人:ひと]を[探しました:さがしました:探す]。」', c: ['Người dẫn chương trình: "Hôm nay trước ga', 'chúng tôi đi tìm người đang chăm săn điểm thưởng."'], t: 'Người dẫn chương trình: "Hôm nay trước ga, chúng tôi đi tìm người đang chăm săn điểm thưởng."' },
       { m: '[記者:きしゃ]：「[毎月:まいつき]、/どのくらい[ポイント:ポイント]が[貯まる:たまる]んですか。」', c: ['Phóng viên: "Mỗi tháng', 'anh tích được khoảng bao nhiêu điểm?"'], t: 'Phóng viên: "Mỗi tháng anh tích được khoảng bao nhiêu điểm?"' },
-      { m: '[会社員:かいしゃいん]：「[多い:おおい]ときで、/[五千円:ごせんえん][分:ぶん]くらいですね。/[食費:しょくひ]がだいぶ[浮く:うく]んですよ。」', c: ['Nhân viên công ty: "Tháng nhiều thì', 'khoảng năm nghìn yên', 'tiền ăn dư ra được kha khá đấy."'], t: 'Nhân viên công ty: "Tháng nhiều thì khoảng năm nghìn yên. Tiền ăn dư ra được kha khá đấy."' },
+      { m: '[会社員:かいしゃいん]：「[多い:おおい]ときで、/[5000円:ごせんえん][分:ぶん]くらいですね。/[食費:しょくひ]がだいぶ[浮く:うく]んですよ。」', c: ['Nhân viên công ty: "Tháng nhiều thì', 'khoảng năm nghìn yên', 'tiền ăn dư ra được kha khá đấy."'], t: 'Nhân viên công ty: "Tháng nhiều thì khoảng năm nghìn yên. Tiền ăn dư ra được kha khá đấy."' },
     ], [
-      { m: '[記者:きしゃ]：「[五千円:ごせんえん]も！/それはすごいですね。」', c: ['Phóng viên: "Tận năm nghìn yên cơ à', 'giỏi thật đấy."'], t: 'Phóng viên: "Tận năm nghìn yên cơ à! Giỏi thật đấy."' },
+      { m: '[記者:きしゃ]：「[5000円:ごせんえん]も！/それはすごいですね。」', c: ['Phóng viên: "Tận năm nghìn yên cơ à', 'giỏi thật đấy."'], t: 'Phóng viên: "Tận năm nghìn yên cơ à! Giỏi thật đấy."' },
       { m: '[会社員:かいしゃいん]：「でも[最初:さいしょ]は、/[ポイント:ポイント]のために[余計:よけい]な[物:もの]まで[買:か:買う]{っちゃって:g261201132601}、/[結局:けっきょく][赤字:あかじ]{みたいな:g13}[感じ:かんじ]でした。」', c: ['Nhân viên công ty: "Nhưng lúc đầu', 'vì điểm mà tôi lỡ mua cả đồ thừa', 'rốt cuộc cứ như là lỗ vốn vậy."'], t: 'Nhân viên công ty: "Nhưng lúc đầu, vì điểm mà tôi lỡ mua cả đồ thừa, rốt cuộc cứ như là lỗ vốn vậy."' },
       { m: '[記者:きしゃ]：「[今:いま]はどうですか。」', c: ['Phóng viên: "Bây giờ thì sao?"'], t: 'Phóng viên: "Bây giờ thì sao?"' },
       { m: '[会社員:かいしゃいん]：「[買う:かう][物:もの]は[先:さき]に[決め:きめ:決める]{とく:g261201132605}{ようにしてます:g261201005601}。」', c: ['Nhân viên công ty: "Món cần mua thì tôi cố gắng quyết định trước."'], t: 'Nhân viên công ty: "Món cần mua thì tôi cố gắng quyết định trước."' },

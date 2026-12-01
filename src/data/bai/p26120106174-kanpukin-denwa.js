@@ -6,7 +6,7 @@ export default {
     paras: [[
       { m: '[男:おとこ]：「[市役所:しやくしょ]の[保険課:ほけんか]の[者:もの]です。/[医療費:いりょうひ]の[払い戻し:はらいもどし]の[手続き:てつづき]が、/まだ[済んで:すんで:済む]いないんです。」', c: ['Người đàn ông: "Tôi là nhân viên phòng bảo hiểm của phòng hành chính thành phố.', 'Thủ tục hoàn lại tiền y tế', 'vẫn chưa hoàn tất ạ."'], t: 'Người đàn ông: "Tôi là nhân viên phòng bảo hiểm của phòng hành chính thành phố. Thủ tục hoàn lại tiền y tế vẫn chưa hoàn tất ạ."' },
       { m: '[私:わたし]：「そうですか。/[払い戻し:はらいもどし]は、いくらぐらいなんでしょうか。」', c: ['Tôi: "Vậy ạ.', 'Khoản hoàn lại khoảng bao nhiêu thế?"'], t: 'Tôi: "Vậy ạ. Khoản hoàn lại khoảng bao nhiêu thế?"' },
-      { m: '[男:おとこ]：「[三万二千円:さんまんにせんえん]です。/[今日中:きょうじゅう]に[手続き:てつづき]しないと、/[期限:きげん]が[切れて:きれて:切れる]{しまいます:g261201005606}よ。」', c: ['Người đàn ông: "Ba mươi hai nghìn yên.', 'Nếu hôm nay không làm thủ tục', 'thì sẽ hết hạn mất đấy."'], t: 'Người đàn ông: "Ba mươi hai nghìn yên. Nếu hôm nay không làm thủ tục thì sẽ hết hạn mất đấy."' },
+      { m: '[男:おとこ]：「[3万2000円:さんまんにせんえん]です。/[今日中:きょうじゅう]に[手続き:てつづき]しないと、/[期限:きげん]が[切れて:きれて:切れる]{しまいます:g261201005606}よ。」', c: ['Người đàn ông: "Ba mươi hai nghìn yên.', 'Nếu hôm nay không làm thủ tục', 'thì sẽ hết hạn mất đấy."'], t: 'Người đàn ông: "Ba mươi hai nghìn yên. Nếu hôm nay không làm thủ tục thì sẽ hết hạn mất đấy."' },
       { m: '[男:おとこ]：「[近く:ちかく]のATMへ[行って:いって:行く]、/[私:わたし]の[言う:いう:言う]{とおり:g261201041605}に[操作:そうさ]してください。」', c: ['Người đàn ông: "Anh hãy đến máy ATM gần nhà', 'và thao tác đúng như tôi nói."'], t: 'Người đàn ông: "Anh hãy đến máy ATM gần nhà và thao tác đúng như tôi nói."' },
     ], [
       { m: '[私:わたし]：「ATMで[還付金:かんぷきん]を[受け取る:うけとる]{なんて:g15}、/[聞いた:きいた:聞く]ことがありません。」', c: ['Tôi: "Nhận tiền hoàn lại ở máy ATM ấy à', 'tôi chưa từng nghe bao giờ."'], t: 'Tôi: "Nhận tiền hoàn lại ở máy ATM ấy à, tôi chưa từng nghe bao giờ."' },
@@ -19,9 +19,9 @@ export default {
     ]],
   },
   vocab: {
-    '保険課': ['ほけんか', 'BẢO HIỂM KHÓA', 'phòng bảo hiểm', [['保険課で国民健康保険の相談をした。', 'Tôi hỏi về bảo hiểm y tế quốc dân ở phòng bảo hiểm.'], ['保険課は二階にあります。', 'Phòng bảo hiểm ở tầng hai.']]],
-    '払い戻し': ['はらいもどし', 'PHẤT LỆ', 'hoàn lại tiền', [['キャンセルすると払い戻しができる。', 'Hủy thì có thể được hoàn tiền.'], ['払い戻しには一週間ほどかかる。', 'Hoàn tiền mất khoảng một tuần.']]],
-    '三万二千円': ['さんまんにせんえん', 'TAM VẠN NHỊ THIÊN VIÊN', 'ba mươi hai nghìn yên'],
+    '保険課': ['ほけんか', 'BẢO HIỂM KHÓA', 'phòng bảo hiểm', [['保険課で国民健康保険の相談をした。', 'Tôi hỏi về bảo hiểm y tế quốc dân ở phòng bảo hiểm.'], ['保険課は2階にあります。', 'Phòng bảo hiểm ở tầng hai.']]],
+    '払い戻し': ['はらいもどし', 'PHẤT LỆ', 'hoàn lại tiền', [['キャンセルすると払い戻しができる。', 'Hủy thì có thể được hoàn tiền.'], ['払い戻しには1週間ほどかかる。', 'Hoàn tiền mất khoảng một tuần.']]],
+    '3万2000円': ['さんまんにせんえん', 'TAM VẠN NHỊ THIÊN VIÊN', 'ba mươi hai nghìn yên'],
     '代表': ['だいひょう', 'ĐẠI BIỂU', 'đại diện, tổng đài', [['代表番号に電話してください。', 'Hãy gọi số tổng đài.'], ['クラスの代表に選ばれた。', 'Tôi được chọn làm đại diện lớp.']]],
     'かけ直す': ['かけなおす', 'TRỰC', 'gọi lại', [['後でかけ直します。', 'Lát nữa tôi gọi lại.'], ['もう一度かけ直してみて。', 'Gọi lại thử xem.']]],
     '席': ['せき', 'TỊCH', 'chỗ ngồi, chỗ làm', [['鈴木は今、席を外しております。', 'Anh Suzuki hiện không có ở chỗ.'], ['席を譲ってもらった。', 'Tôi được nhường chỗ ngồi.']]],

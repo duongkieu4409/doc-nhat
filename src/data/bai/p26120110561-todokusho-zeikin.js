@@ -24,7 +24,7 @@ export default {
     '最悪': ['さいあく', 'TỐI ÁC', 'tồi tệ nhất', [['最悪の場合、会社を辞めるしかない。', 'Tệ nhất thì chỉ còn cách nghỉ việc.'], ['今日は雨に降られて最悪だった。', 'Hôm nay bị mưa ướt, tệ hết sức.']]],
     '加算': ['かさん', 'GIA TOÁN', 'cộng thêm', [['遅れると延滞金が加算される。', 'Trễ hạn thì bị cộng thêm tiền phạt.'], ['夜間は料金が加算されます。', 'Ban đêm phí được cộng thêm.']]],
     '差し押さえ': ['さしおさえ', 'SAI ÁP', 'kê biên, tịch thu tài sản', [['滞納が続くと、給料が差し押さえられることがある。', 'Nợ kéo dài thì lương có thể bị kê biên.'], ['差し押さえの通知が来て、頭が真っ白になった。', 'Nhận thông báo kê biên, đầu óc tôi trống rỗng.']]],
-    '納税課': ['のうぜいか', 'NẠP THUẾ KHÓA', 'phòng thuế, phòng thu thuế', [['納税課に電話して相談した。', 'Tôi gọi điện hỏi phòng thuế.'], ['納税課は二階の奥にあります。', 'Phòng thuế ở trong cùng tầng hai.']]],
+    '納税課': ['のうぜいか', 'NẠP THUẾ KHÓA', 'phòng thuế, phòng thu thuế', [['納税課に電話して相談した。', 'Tôi gọi điện hỏi phòng thuế.'], ['納税課は2階の奥にあります。', 'Phòng thuế ở trong cùng tầng hai.']]],
     'お越し': ['おこし', 'VIỆT', 'sự đến (kính ngữ)', [['明日、窓口にお越しください。', 'Ngày mai xin hãy đến quầy.'], ['遠いところをお越しいただき、ありがとうございます。', 'Cảm ơn quý vị đã đến từ nơi xa.']]],
     '猶予': ['ゆうよ', 'DO DỰ', 'gia hạn, hoãn lại', [['支払いの猶予をお願いした。', 'Tôi xin gia hạn thanh toán.'], ['もう猶予はありません。', 'Không còn thời gian gia hạn nữa.']]],
     '不利': ['ふり', 'BẤT LỢI', 'bất lợi', [['日本語ができないと、仕事探しで不利になる。', 'Không giỏi tiếng Nhật thì tìm việc bất lợi.'], ['この条件は私に不利だ。', 'Điều kiện này bất lợi cho tôi.']]],

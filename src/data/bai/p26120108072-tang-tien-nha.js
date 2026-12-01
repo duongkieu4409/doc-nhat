@@ -5,7 +5,7 @@ export default {
     id: 'p26120108072', lv: 'N2', diff: 'Trung bình', title: '家賃の値上げ通知', vt: 'Thông báo tăng tiền nhà', genre: 'Nhà ở',
     paras: [[
       { m: '[先週:せんしゅう]、/[管理会社:かんりがいしゃ]から「[来月:らいげつ]から[家賃:やちん]を[値上げ:ねあげ]します」{という:g261201023707}[通知:つうち]が[届いた:とどいた:届く]。', c: ['Tuần trước', 'công ty quản lý gửi đến thông báo "từ tháng sau sẽ tăng tiền nhà"'], t: 'Tuần trước, công ty quản lý gửi đến thông báo "từ tháng sau sẽ tăng tiền nhà".' },
-      { m: '[金額:きんがく]は[月:つき]に[六千円:ろくせんえん]の[アップ:あっぷ]で、/[今:いま]の[給料:きゅうりょう]では/[正直:しょうじき][痛い:いたい]。', c: ['Số tiền là tăng sáu nghìn yên mỗi tháng', 'với mức lương hiện giờ', 'nói thật là khá đau'], t: 'Số tiền là tăng sáu nghìn yên mỗi tháng, với mức lương hiện giờ thì nói thật là khá đau.' },
+      { m: '[金額:きんがく]は[月:つき]に[6000円:ろくせんえん]の[アップ:あっぷ]で、/[今:いま]の[給料:きゅうりょう]では/[正直:しょうじき][痛い:いたい]。', c: ['Số tiền là tăng sáu nghìn yên mỗi tháng', 'với mức lương hiện giờ', 'nói thật là khá đau'], t: 'Số tiền là tăng sáu nghìn yên mỗi tháng, với mức lương hiện giờ thì nói thật là khá đau.' },
       { m: '[理由:りゆう]は「[物価:ぶっか][上昇:じょうしょう]のため」とだけ[書かれて:かかれて:書く]いて、/[納得:なっとく]できる[説明:せつめい]はなかった。', c: ['Lý do chỉ ghi vỏn vẹn "do vật giá tăng"', 'và không có lời giải thích nào thuyết phục'], t: 'Lý do chỉ ghi vỏn vẹn "do vật giá tăng", không có lời giải thích nào thuyết phục.' },
       { m: '[契約書:けいやくしょ]を[読み返して:よみかえして:読み返す]みると、/[更新:こうしん]のときに[家賃:やちん]を[見直す:みなおす]{ことがある:g261201005615}と[書いて:かいて:書く]あった。', c: ['Đọc lại hợp đồng thì', 'thấy có ghi là khi gia hạn thì đôi khi tiền nhà được xem xét lại'], t: 'Đọc lại hợp đồng thì thấy có ghi là khi gia hạn, đôi khi tiền nhà sẽ được xem xét lại.' },
     ], [
@@ -30,7 +30,7 @@ export default {
     '上昇': ['じょうしょう', 'THƯỢNG THĂNG', 'tăng lên, leo thang', [['物価が上昇している。', 'Vật giá đang tăng.'], ['気温が急に上昇した。', 'Nhiệt độ bỗng tăng vọt.']]],
     '争い': ['あらそい', 'TRANH', 'sự tranh cãi, tranh chấp', [['家賃のことで争いになった。', 'Đã xảy ra tranh cãi về tiền nhà.'], ['争いは避けたい。', 'Tôi muốn tránh tranh chấp.']]],
     '値上げ': ['ねあげ', 'TRỊ THƯỢNG', 'tăng giá', [['来月からバスが値上げされる。', 'Từ tháng sau xe buýt tăng giá.'], ['電気代の値上げは痛い。', 'Tăng giá điện thật đau ví.']]],
-    '六千円': ['ろくせんえん', 'LỤC THIÊN VIÊN', 'sáu nghìn yên'],
+    '6000円': ['ろくせんえん', 'LỤC THIÊN VIÊN', 'sáu nghìn yên'],
     '勝手': ['かって', 'THẮNG THỦ', 'tùy tiện, tự ý', [['勝手に決めないでください。', 'Xin đừng tự ý quyết định.'], ['人の荷物を勝手に開けるな。', 'Đừng tự ý mở đồ của người khác.']]],
     '口約束': ['くちやくそく', 'KHẨU ƯỚC THÚC', 'lời hứa miệng', [['口約束だけでは不安だ。', 'Chỉ hứa miệng thì không yên tâm.'], ['口約束でも約束は約束だ。', 'Hứa miệng cũng là hứa.']]],
     '合意': ['ごうい', 'HỢP Ý', 'đồng thuận, thỏa thuận', [['双方が合意して契約した。', 'Hai bên đồng thuận rồi ký hợp đồng.'], ['合意の内容を紙に残す。', 'Ghi nội dung thỏa thuận ra giấy.']]],

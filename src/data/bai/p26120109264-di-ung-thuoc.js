@@ -3,7 +3,7 @@ export default {
   passage: {
     id: 'p26120109264', lv: 'N4', diff: 'Khó', title: '薬のアレルギーを伝える', vt: 'Nói với bác sĩ về chuyện dị ứng thuốc', genre: 'Bệnh viện',
     paras: [[
-      { m: '[風邪:かぜ]をひいて、/[三日:みっか]たっても[熱:ねつ]が[下がらない:さがらない:下がる]ので、/[近く:ちかく]の[内科:ないか]に[行った:いった:行く]。', c: ['Bị cảm', 'ba ngày rồi mà vẫn không hạ sốt nên', 'tôi đến phòng khám nội gần nhà'], t: 'Tôi bị cảm, ba ngày rồi mà vẫn không hạ sốt nên đến phòng khám nội gần nhà.' },
+      { m: '[風邪:かぜ]をひいて、/[3日:みっか]たっても[熱:ねつ]が[下がらない:さがらない:下がる]ので、/[近く:ちかく]の[内科:ないか]に[行った:いった:行く]。', c: ['Bị cảm', 'ba ngày rồi mà vẫn không hạ sốt nên', 'tôi đến phòng khám nội gần nhà'], t: 'Tôi bị cảm, ba ngày rồi mà vẫn không hạ sốt nên đến phòng khám nội gần nhà.' },
       { m: '[受付:うけつけ]で[保険証:ほけんしょう]を[出す:だす]と、/[問診票:もんしんひょう]を[渡されて:わたされて:渡す]、/[名前:なまえ]や[症状:しょうじょう]を[書いた:かいた:書く]。', c: ['Ở quầy tiếp nhận, khi đưa thẻ bảo hiểm thì', 'tôi được đưa cho phiếu hỏi bệnh', 'và ghi tên cùng triệu chứng vào'], t: 'Ở quầy tiếp nhận, khi đưa thẻ bảo hiểm thì tôi được đưa cho phiếu hỏi bệnh, và ghi tên cùng triệu chứng vào.' },
       { m: '「[薬:くすり]や[食べ物:たべもの]のアレルギーはありますか」{という:g261201023707}[質問:しつもん]があって、/[私:わたし]は[少し:すこし][迷った:まよった:迷う]。', c: ['Có câu hỏi "Bạn có dị ứng thuốc hay thức ăn không?" nên', 'tôi hơi phân vân'], t: 'Có câu hỏi "Bạn có dị ứng thuốc hay thức ăn không?" nên tôi hơi phân vân.' },
     ], [

@@ -6,7 +6,7 @@ export default {
     paras: [[
       { m: '[最近:さいきん]、/[駅前:えきまえ]で[電動:でんどう]キックボードを[借りて:かりて:借りる][走って:はしって:走る]いる[人:ひと]を、/よく[見かける:みかける]ようになった。', c: ['Dạo này', 'trước ga', 'tôi hay bắt gặp người thuê xe trượt điện rồi chạy'], t: 'Dạo này, trước ga tôi hay bắt gặp người thuê xe trượt điện rồi chạy.' },
       { m: '[便利:べんり]そうなので、/[先週末:せんしゅうまつ]、/[同僚:どうりょう]に[誘われて:さそわれて:誘う][初めて:はじめて][乗って:のって:乗る]{みた:g261201005614}。', c: ['Trông có vẻ tiện nên', 'cuối tuần trước', 'tôi được đồng nghiệp rủ và lần đầu thử đi'], t: 'Trông có vẻ tiện nên cuối tuần trước tôi được đồng nghiệp rủ và lần đầu thử đi.' },
-      { m: '[十六歳:じゅうろくさい][以上:いじょう]なら[免許:めんきょ]は[要らない:いらない:要る]と[聞いて:きいて:聞く]、/[驚いた:おどろいた:驚く]。', c: ['Nghe nói từ mười sáu tuổi trở lên thì không cần bằng lái', 'tôi rất ngạc nhiên'], t: 'Nghe nói từ mười sáu tuổi trở lên thì không cần bằng lái, tôi rất ngạc nhiên.' },
+      { m: '[16歳:じゅうろくさい][以上:いじょう]なら[免許:めんきょ]は[要らない:いらない:要る]と[聞いて:きいて:聞く]、/[驚いた:おどろいた:驚く]。', c: ['Nghe nói từ mười sáu tuổi trở lên thì không cần bằng lái', 'tôi rất ngạc nhiên'], t: 'Nghe nói từ mười sáu tuổi trở lên thì không cần bằng lái, tôi rất ngạc nhiên.' },
       { m: 'ヘルメットは[努力:どりょく][義務:ぎむ]で、/[最高:さいこう][速度:そくど]は[時速:じそく][二十:にじゅう]キロまでと[決まって:きまって:決まる]いる。', c: ['Mũ bảo hiểm chỉ là nghĩa vụ phải cố gắng đội', 'còn tốc độ tối đa thì được quy định là hai mươi cây số một giờ'], t: 'Mũ bảo hiểm chỉ là nghĩa vụ "cố gắng đội", còn tốc độ tối đa được quy định là hai mươi cây số một giờ.' },
     ], [
       { m: 'ところが、/[歩道:ほどう]が[空いて:すいて:空く]いたので、/つい[歩道:ほどう]を[走って:はしって:走る]{しまった:g261201005606}。', c: ['Thế nhưng', 'vì vỉa hè đang vắng nên', 'tôi lỡ chạy trên vỉa hè mất'], t: 'Thế nhưng vì vỉa hè đang vắng nên tôi lỡ chạy lên vỉa hè mất.' },
@@ -23,11 +23,11 @@ export default {
     '二十': ['にじゅう', 'NHỊ THẬP', 'hai mươi'],
     '先週末': ['せんしゅうまつ', 'TIÊN CHU MẠT', 'cuối tuần trước', [['先週末は友達と山に行った。', 'Cuối tuần trước tôi đi leo núi với bạn.'], ['先週末から風邪気味だ。', 'Từ cuối tuần trước tôi hơi cảm.']]],
     '努力': ['どりょく', 'NỖ LỰC', 'nỗ lực, cố gắng', [['毎日努力すれば日本語は上達する。', 'Cố gắng mỗi ngày thì tiếng Nhật sẽ tiến bộ.'], ['努力が実って合格した。', 'Nỗ lực đơm hoa kết trái, tôi đã đậu.']]],
-    '十六歳': ['じゅうろくさい', 'THẬP LỤC TUẾ', 'mười sáu tuổi', [['姉は十六歳で日本に来た。', 'Chị tôi sang Nhật năm mười sáu tuổi.'], ['十六歳からアルバイトができる。', 'Từ mười sáu tuổi là có thể đi làm thêm.']]],
+    '16歳': ['じゅうろくさい', 'THẬP LỤC TUẾ', 'mười sáu tuổi', [['姉は16歳で日本に来た。', 'Chị tôi sang Nhật năm mười sáu tuổi.'], ['16歳からアルバイトができる。', 'Từ mười sáu tuổi là có thể đi làm thêm.']]],
     '呼び止める': ['よびとめる', 'HÔ CHỈ', 'gọi giật lại, gọi dừng lại', [['駅前で知らない人に呼び止められた。', 'Trước ga tôi bị người lạ gọi giật lại.'], ['店員さんが呼び止めてくれた。', 'Nhân viên đã gọi tôi lại giúp.']]],
     '左側': ['ひだりがわ', 'TẢ TRẮC', 'phía bên trái', [['トイレは廊下の左側にあります。', 'Nhà vệ sinh ở bên trái hành lang.'], ['日本では車は道の左側を走る。', 'Ở Nhật xe chạy bên trái đường.']]],
     '時速': ['じそく', 'THỜI TỐC', 'tốc độ mỗi giờ', [['時速六十キロで走っている。', 'Đang chạy với tốc độ 60 cây số một giờ.'], ['台風は時速二十キロで北へ進んでいる。', 'Bão đang tiến về phía bắc với tốc độ 20 cây số một giờ.']]],
-    '最高': ['さいこう', 'TỐI CAO', 'tối đa, cao nhất, tuyệt nhất', [['今日の最高気温は三十五度だ。', 'Nhiệt độ cao nhất hôm nay là 35 độ.'], ['最高の天気だね！', 'Thời tiết tuyệt nhất luôn!']]],
+    '最高': ['さいこう', 'TỐI CAO', 'tối đa, cao nhất, tuyệt nhất', [['今日の最高気温は35度だ。', 'Nhiệt độ cao nhất hôm nay là 35 độ.'], ['最高の天気だね！', 'Thời tiết tuyệt nhất luôn!']]],
     '歩道': ['ほどう', 'BỘ ĐẠO', 'vỉa hè', [['雨で歩道が滑りやすい。', 'Mưa nên vỉa hè trơn.'], ['歩道が狭くて歩きにくい。', 'Vỉa hè hẹp nên khó đi.']]],
     '車道': ['しゃどう', 'XA ĐẠO', 'lòng đường', [['車道に飛び出すと危ない。', 'Lao ra lòng đường rất nguy hiểm.'], ['車道の端を歩かないでください。', 'Xin đừng đi ở rìa lòng đường.']]],
     '電動': ['でんどう', 'ĐIỆN ĐỘNG', 'chạy điện, điện động', [['電動自転車は坂道が楽だ。', 'Xe đạp điện leo dốc nhàn.'], ['電動の歯ブラシを使っている。', 'Tôi dùng bàn chải đánh răng điện.']]],

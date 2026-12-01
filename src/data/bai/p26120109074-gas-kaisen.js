@@ -11,14 +11,14 @@ export default {
     ], [
       { m: 'ガス[会社:かいしゃ]に[電話:でんわ]して、/あさっての[午後:ごご]に[来て:きて:来る]{もらう:g261201021706}{ことにしました:g18}。', c: ['Tôi gọi cho công ty gas', 'và quyết định nhờ họ đến vào chiều ngày kia'], t: 'Tôi gọi cho công ty gas và quyết định nhờ họ đến vào chiều ngày kia.' },
       { m: '[当日:とうじつ]は[家:いえ]にいて、/[作業:さぎょう]を[見:み:見る]{ながら:g261201013702}、/[使い方:つかいかた]の[説明:せつめい]を[聞きました:ききました:聞く]。', c: ['Hôm đó tôi ở nhà', 'vừa xem họ làm việc', 'vừa nghe giải thích cách dùng'], t: 'Hôm đó tôi ở nhà, vừa xem họ làm việc vừa nghe giải thích cách dùng.' },
-      { m: '[作業:さぎょう]は[三十分:さんじゅっぷん]ぐらいで[終わって:おわって:終わる]、/[お湯:おゆ]が[出る:でる]{ようになりました:g261201005610}。', c: ['Công việc xong trong khoảng 30 phút', 'và nước nóng đã ra được'], t: 'Công việc xong trong khoảng 30 phút và nước nóng đã ra được.' },
+      { m: '[作業:さぎょう]は[30分:さんじゅっぷん]ぐらいで[終わって:おわって:終わる]、/[お湯:おゆ]が[出る:でる]{ようになりました:g261201005610}。', c: ['Công việc xong trong khoảng 30 phút', 'và nước nóng đã ra được'], t: 'Công việc xong trong khoảng 30 phút và nước nóng đã ra được.' },
     ], [
       { m: 'その[夜:よる]は、/ずっと[お湯:おゆ]につかり{たかった:g261201005609}ので、/ゆっくり[お風呂:おふろ]に[入りました:はいりました:入る]。', c: ['Tối hôm đó', 'vì muốn ngâm mình thật lâu trong nước nóng', 'nên tôi tắm bồn thong thả'], t: 'Tối hôm đó, vì muốn ngâm mình thật lâu trong nước nóng nên tôi tắm bồn thong thả.' },
       { m: '[電気:でんき]、/[水道:すいどう]、/ガスの[手続き:てつづき]は、/[引っ越す:ひっこす][前:まえ]に[済ませ:すませ:済ませる]{たほうがいい:g261201011703}と[思います:おもいます:思う]。', c: ['Điện', 'nước', 'thủ tục gas thì', 'tôi nghĩ nên làm xong trước khi chuyển nhà'], t: 'Về thủ tục điện, nước, gas, tôi nghĩ nên làm xong trước khi chuyển nhà.' },
     ]],
   },
   vocab: {
-    '運ぶ': ['はこぶ', 'VẬN', 'chuyển, khuân, mang', [['重い荷物を二階まで運んだ。', 'Tôi khuân hành lý nặng lên tầng hai.'], ['料理をテーブルに運ぶ。', 'Bưng món ăn ra bàn.']]],
+    '運ぶ': ['はこぶ', 'VẬN', 'chuyển, khuân, mang', [['重い荷物を2階まで運んだ。', 'Tôi khuân hành lý nặng lên tầng hai.'], ['料理をテーブルに運ぶ。', 'Bưng món ăn ra bàn.']]],
     '浴びる': ['あびる', 'DỤC', 'tắm (vòi sen), hứng, dầm', [['朝シャワーを浴びてから会社に行く。', 'Sáng tôi tắm vòi sen rồi mới đi làm.'], ['日光を浴びると気持ちがいい。', 'Tắm nắng thấy dễ chịu.']]],
     '開栓': ['かいせん', 'KHAI THUYÊN', 'mở van gas (khi bắt đầu dùng gas ở nhà mới)', [['ガスの開栓には立ち会いが必要だ。', 'Mở van gas cần có người ở nhà chứng kiến.'], ['引っ越しの前に開栓の予約をした。', 'Tôi đã đặt lịch mở van gas trước khi chuyển nhà.']]],
   },

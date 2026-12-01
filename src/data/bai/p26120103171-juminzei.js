@@ -4,7 +4,7 @@ export default {
     id: 'p26120103171', lv: 'N1', diff: 'Trung bình', title: '住民税の通知が届いた', vt: 'Thông báo thuế cư trú gửi tới', genre: 'Thuế',
     paras: [[
       { m: '[先月:せんげつ]、/[区役所:くやくしょ]から「[住民税:じゅうみんぜい]の[納税通知書:のうぜいつうちしょ]」という[封筒:ふうとう]が[届いて:とどいて:届く]、/[中:なか]を[見て:みて:見る][目を疑った:めをうたがった:目を疑う]。', c: ['Tháng trước', 'một phong bì "thông báo nộp thuế cư trú" từ phòng hành chính quận gửi tới', 'mở ra xem mà tôi không tin vào mắt mình'], t: 'Tháng trước, một phong bì "thông báo nộp thuế cư trú" từ phòng hành chính quận gửi tới, mở ra xem mà tôi không tin vào mắt mình.' },
-      { m: '[住民税:じゅうみんぜい]は[前年:ぜんねん]の[収入:しゅうにゅう]{に対して:にたいして:g261201031701}かかる[税金:ぜいきん]で、/[毎年:まいとし][六月:ろくがつ]ごろから[請求:せいきゅう]が[来る:くる][仕組み:しくみ]だという。', c: ['Thuế cư trú là loại thuế đánh trên thu nhập của năm trước', 'nghe nói cơ chế là từ khoảng tháng 6 hằng năm sẽ có giấy đòi nộp'], t: 'Thuế cư trú là loại thuế đánh trên thu nhập của năm trước, nghe nói cơ chế là từ khoảng tháng 6 hằng năm sẽ có giấy đòi nộp.' },
+      { m: '[住民税:じゅうみんぜい]は[前年:ぜんねん]の[収入:しゅうにゅう]{に対して:にたいして:g261201031701}かかる[税金:ぜいきん]で、/[毎年:まいとし][6月:ろくがつ]ごろから[請求:せいきゅう]が[来る:くる][仕組み:しくみ]だという。', c: ['Thuế cư trú là loại thuế đánh trên thu nhập của năm trước', 'nghe nói cơ chế là từ khoảng tháng 6 hằng năm sẽ có giấy đòi nộp'], t: 'Thuế cư trú là loại thuế đánh trên thu nhập của năm trước, nghe nói cơ chế là từ khoảng tháng 6 hằng năm sẽ có giấy đòi nộp.' },
       { m: '[私:わたし]は[年内:ねんない]に[仕事:しごと]を[辞めて:やめて:辞める]、/[母国:ぼこく]に[帰る:かえる]{ことにしている:g261201021709}ので、/このまま[放っておく:ほうっておく]{わけにはいかない:g30}。', c: ['Tôi định trong năm nay sẽ nghỉ việc', 'và về nước nên', 'không thể cứ để mặc như vậy được'], t: 'Tôi định trong năm nay sẽ nghỉ việc và về nước, nên không thể cứ để mặc như vậy được.' },
     ], [
       { m: '[窓口:まどぐち]で[相談:そうだん]すると、/[職員:しょくいん]は「[出国:しゅっこく]する[前:まえ]に[全額:ぜんがく][払う:はらう]か、/[代わり:かわり]に[納めて:おさめて:納める]くれる[納税管理人:のうぜいかんりにん]を[決めて:きめて:決める]ください」と[説明:せつめい]{してくれた:g261201005612}。', c: ['Khi hỏi ở quầy', 'nhân viên giải thích: "Trước khi xuất cảnh, anh hãy nộp hết một lần', 'hoặc chọn một người quản lý nộp thuế để nộp thay cho anh"'], t: 'Khi hỏi ở quầy, nhân viên giải thích: "Trước khi xuất cảnh, anh hãy nộp hết một lần, hoặc chọn một người quản lý nộp thuế để nộp thay cho anh."' },
@@ -24,7 +24,7 @@ export default {
     '前年': ['ぜんねん', 'TIỀN NIÊN', 'năm trước', [['前年より売り上げが増えた。', 'Doanh thu tăng so với năm trước.'], ['前年の収入で税金が決まる。', 'Thuế được tính theo thu nhập của năm trước.']]],
     '収入': ['しゅうにゅう', 'THU NHẬP', 'thu nhập', [['収入が少なくて貯金できない。', 'Thu nhập ít nên không để dành được.'], ['アルバイトの収入を申告した。', 'Tôi khai thu nhập từ việc làm thêm.']]],
     '毎年': ['まいとし', 'MỖI NIÊN', 'hằng năm'],
-    '六月': ['ろくがつ', 'LỤC NGUYỆT', 'tháng 6'],
+    '6月': ['ろくがつ', 'LỤC NGUYỆT', 'tháng 6'],
     '仕組み': ['しくみ', 'SĨ TỔ', 'cơ chế, cách vận hành', [['この制度の仕組みがよく分からない。', 'Tôi không hiểu rõ cơ chế của chế độ này.'], ['ICカードの仕組みを調べてみた。', 'Tôi thử tìm hiểu cơ chế của thẻ IC.']]],
     '年内': ['ねんない', 'NIÊN NỘI', 'trong năm nay', [['年内に引っ越すつもりだ。', 'Tôi định chuyển nhà trong năm nay.'], ['年内の営業は今日までです。', 'Hôm nay là ngày làm việc cuối cùng trong năm.']]],
     '代わり': ['かわり', 'ĐẠI', 'thay thế, thay cho', [['私の代わりに行ってくれない？', 'Cậu đi thay tớ được không?'], ['ご飯の代わりにパンを食べた。', 'Tôi ăn bánh mì thay cơm.']]],

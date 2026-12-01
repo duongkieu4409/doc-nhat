@@ -5,7 +5,7 @@ export default {
     paras: [[
       { m: '[先週:せんしゅう]、/[初めて:はじめて][日本:にほん]の[携帯:けいたい]ショップで[契約:けいやく]をした。', c: ['Tuần trước', 'lần đầu tiên tôi ký hợp đồng ở cửa hàng điện thoại Nhật'], t: 'Tuần trước, lần đầu tiên tôi ký hợp đồng ở một cửa hàng điện thoại tại Nhật.' },
       { m: '[店員:てんいん]さんは[親切:しんせつ]で、/[安い:やすい]プランを[教えて:おしえて:教える]{もらった:g261201021706}。', c: ['Nhân viên rất tử tế', 'và chỉ cho tôi gói cước rẻ'], t: 'Nhân viên rất tử tế và chỉ cho tôi một gói cước rẻ.' },
-      { m: '[料金:りょうきん]は[毎月:まいつき][三千円:さんぜんえん]ぐらいで、/[思った:おもった:思う]より[安かった:やすかった:安い]。', c: ['Cước mỗi tháng khoảng ba nghìn yên', 'rẻ hơn tôi nghĩ'], t: 'Cước mỗi tháng khoảng ba nghìn yên, rẻ hơn tôi nghĩ.' },
+      { m: '[料金:りょうきん]は[毎月:まいつき][3000円:さんぜんえん]ぐらいで、/[思った:おもった:思う]より[安かった:やすかった:安い]。', c: ['Cước mỗi tháng khoảng ba nghìn yên', 'rẻ hơn tôi nghĩ'], t: 'Cước mỗi tháng khoảng ba nghìn yên, rẻ hơn tôi nghĩ.' },
     ], [
       { m: '[契約:けいやく]するとき、/[在留:ざいりゅう]カードと[銀行:ぎんこう]の[口座:こうざ]が[必要:ひつよう]だった。', c: ['Khi ký hợp đồng', 'cần có thẻ cư trú và tài khoản ngân hàng'], t: 'Khi ký hợp đồng, cần có thẻ cư trú và tài khoản ngân hàng.' },
       { m: '[私:わたし]は[口座:こうざ]を[作った:つくった:作る]{ばかり:g261201005602}だったので、/[少し:すこし][心配:しんぱい]だった。', c: ['Vì tôi vừa mới mở tài khoản', 'nên cũng hơi lo'], t: 'Vì tôi vừa mới mở tài khoản nên cũng hơi lo.' },
@@ -18,7 +18,7 @@ export default {
   },
   vocab: {
     '契約': ['けいやく', 'KHẾ ƯỚC', 'hợp đồng; ký hợp đồng', [['アパートの契約は来週です。', 'Tuần sau là ký hợp đồng nhà.'], ['ネットの契約を変えたい。', 'Tôi muốn đổi hợp đồng internet.']]],
-    '三千円': ['さんぜんえん', 'TAM THIÊN VIÊN', 'ba nghìn yên'],
+    '3000円': ['さんぜんえん', 'TAM THIÊN VIÊN', 'ba nghìn yên'],
     '動画': ['どうが', 'ĐỘNG HOẠ', 'video, clip', [['電車で動画を見ます。', 'Tôi xem video trên tàu.'], ['料理の動画を見て作った。', 'Tôi xem video nấu ăn rồi làm theo.']]],
     '地図': ['ちず', 'ĐỊA ĐỒ', 'bản đồ', [['スマホの地図で店を探した。', 'Tôi tìm quán bằng bản đồ trên điện thoại.'], ['地図を見ても道が分からない。', 'Xem bản đồ rồi mà vẫn không biết đường.']]],
   },

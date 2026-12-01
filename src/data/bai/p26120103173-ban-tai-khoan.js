@@ -4,7 +4,7 @@ export default {
   passage: {
     id: 'p26120103173', lv: 'N2', diff: 'Khó', title: '口座を貸さないかという誘い', vt: 'Lời rủ cho thuê tài khoản ngân hàng', genre: 'Lừa đảo qua mạng',
     paras: [[
-      { m: 'SNSで[知り合った:しりあった:知り合う][人:ひと]から、/「[銀行:ぎんこう][口座:こうざ]を[貸して:かして:貸す]くれたら、[毎月:まいつき][五万円:ごまんえん][払う:はらう]」というメッセージが[届いた:とどいた:届く]。', c: ['Một người quen qua mạng xã hội', 'nhắn cho tôi: "Nếu cho mượn tài khoản ngân hàng, mỗi tháng tôi trả 50.000 yên"'], t: 'Một người quen qua mạng xã hội nhắn cho tôi: "Nếu cho mượn tài khoản ngân hàng, mỗi tháng tôi trả 50.000 yên."' },
+      { m: 'SNSで[知り合った:しりあった:知り合う][人:ひと]から、/「[銀行:ぎんこう][口座:こうざ]を[貸して:かして:貸す]くれたら、[毎月:まいつき][5万円:ごまんえん][払う:はらう]」というメッセージが[届いた:とどいた:届く]。', c: ['Một người quen qua mạng xã hội', 'nhắn cho tôi: "Nếu cho mượn tài khoản ngân hàng, mỗi tháng tôi trả 50.000 yên"'], t: 'Một người quen qua mạng xã hội nhắn cho tôi: "Nếu cho mượn tài khoản ngân hàng, mỗi tháng tôi trả 50.000 yên."' },
       { m: '[作業:さぎょう]は[何:なに]もなく、/[通帳:つうちょう]とキャッシュカードを[送る:おくる]だけでいいという。', c: ['Không có việc gì phải làm', 'chỉ cần gửi sổ ngân hàng và thẻ rút tiền là được, họ nói vậy'], t: 'Không có việc gì phải làm, chỉ cần gửi sổ ngân hàng và thẻ rút tiền là được, họ nói vậy.' },
       { m: '[生活費:せいかつひ]が[足りず:たりず:足りる]、/ちょうど[お金:おかね]に[困って:こまって:困る]いた[私:わたし]は、/[一瞬:いっしゅん]「[楽:らく]な[話:はなし]だな」と[思って:おもって:思う]{しまった:g261201005606}。', c: ['Tiền sinh hoạt không đủ', 'tôi lúc đó đang túng tiền', 'nên thoáng chốc đã nghĩ "chuyện nhẹ nhàng thật"'], t: 'Tiền sinh hoạt không đủ, đúng lúc tôi đang túng tiền nên thoáng chốc đã nghĩ "chuyện nhẹ nhàng thật".' },
     ], [
@@ -20,7 +20,7 @@ export default {
   },
   vocab: {
     '知り合う': ['しりあう', 'TRI HỢP', 'quen biết, làm quen', [['ネットで知り合った人と会うのは危ない。', 'Gặp người quen qua mạng thì nguy hiểm.'], ['留学中に知り合った友達だ。', 'Đó là người bạn quen lúc đi du học.']]],
-    '作業': ['さぎょう', 'TÁC NGHIỆP', 'công việc, thao tác', [['作業は一時間で終わった。', 'Công việc xong trong một tiếng.'], ['パソコンで作業をしている。', 'Tôi đang làm việc trên máy tính.']]],
+    '作業': ['さぎょう', 'TÁC NGHIỆP', 'công việc, thao tác', [['作業は1時間で終わった。', 'Công việc xong trong một tiếng.'], ['パソコンで作業をしている。', 'Tôi đang làm việc trên máy tính.']]],
     '通帳': ['つうちょう', 'THÔNG TRƯỚNG', 'sổ ngân hàng', [['通帳に給料が入っているか確認した。', 'Tôi kiểm tra xem lương đã vào sổ chưa.'], ['通帳をなくしたら銀行に連絡する。', 'Mất sổ ngân hàng thì liên lạc với ngân hàng.']]],
     '一瞬': ['いっしゅん', 'NHẤT THUẤN', 'một thoáng, khoảnh khắc', [['一瞬の出来事だった。', 'Đó là chuyện trong một thoáng.'], ['一瞬、迷ってしまった。', 'Tôi do dự trong một thoáng.']]],
     '楽': ['らく', 'LẠC', 'nhàn, dễ, thoải mái'],

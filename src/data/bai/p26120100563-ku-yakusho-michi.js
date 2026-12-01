@@ -10,7 +10,7 @@ export default {
     ], [
       { m: '[男の人:おとこのひと]：「はい、/[白い:しろい][大きい:おおきい][建物:たてもの]です。」', c: ['Người đàn ông: "Vâng', 'là tòa nhà lớn màu trắng."'], t: 'Người đàn ông: "Vâng, là tòa nhà lớn màu trắng."' },
       { m: '[私:わたし]：「[引っ越し:ひっこし]の[手続き:てつづき]を{したいです:g261201005609}。」', c: ['Tôi: "Tôi muốn làm thủ tục chuyển nhà."'], t: 'Tôi: "Tôi muốn làm thủ tục chuyển nhà."' },
-      { m: '[男の人:おとこのひと]：「それなら、/[一階:いっかい]の[窓口:まどぐち]へ[行って:いって:行く]{ください:g261201005608}。」', c: ['Người đàn ông: "Nếu vậy', 'bạn hãy đến quầy ở tầng một."'], t: 'Người đàn ông: "Nếu vậy thì bạn hãy đến quầy ở tầng một."' },
+      { m: '[男の人:おとこのひと]：「それなら、/[1階:いっかい]の[窓口:まどぐち]へ[行って:いって:行く]{ください:g261201005608}。」', c: ['Người đàn ông: "Nếu vậy', 'bạn hãy đến quầy ở tầng một."'], t: 'Người đàn ông: "Nếu vậy thì bạn hãy đến quầy ở tầng một."' },
       { m: '[私:わたし]：「ありがとうございました。」', c: ['Tôi: "Cảm ơn anh nhiều."'], t: 'Tôi: "Cảm ơn anh nhiều."' },
     ]],
   },
@@ -26,7 +26,7 @@ export default {
     '大きい': ['おおきい', 'ĐẠI', 'lớn'],
     '建物': ['たてもの', 'KIẾN VẬT', 'tòa nhà', [['古い建物がたくさんある町だ。', 'Đó là thị trấn có nhiều tòa nhà cũ.'], ['あの高い建物は何ですか。', 'Tòa nhà cao kia là gì vậy?']]],
     '引っ越し': ['ひっこし', 'DẪN VIỆT', 'chuyển nhà', [['来月、引っ越しをする。', 'Tháng sau tôi chuyển nhà.'], ['引っ越しの手伝いを頼んだ。', 'Tôi nhờ người giúp chuyển nhà.']]],
-    '一階': ['いっかい', 'NHẤT GIAI', 'tầng một'],
+    '1階': ['いっかい', 'NHẤT GIAI', 'tầng một'],
   },
   grammar: {
     g261201005609: { p: '〜たいです', m: 'muốn…', n: 'Nói điều mình muốn làm. Bỏ ます của động từ rồi thêm たいです. Phủ định: 〜たくないです.', ex: [['日本の料理を作りたいです。', 'Tôi muốn nấu món Nhật.'], ['今日はどこにも行きたくないです。', 'Hôm nay tôi không muốn đi đâu cả.']] },

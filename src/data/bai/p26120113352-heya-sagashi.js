@@ -10,7 +10,7 @@ export default {
       { m: '[大学生:だいがくせい]：「[駅:えき]から[近い:ちかい]ところがいいっすね。/[朝:あさ]は[ギリギリ:ぎりぎり]まで[寝:ね:寝る]{ていたい:g261201005609}んで。」', c: ['Sinh viên: "Chỗ gần ga là tốt nhất', 'vì buổi sáng em muốn ngủ đến sát giờ."'], t: 'Sinh viên: "Chỗ gần ga là tốt nhất ạ, vì buổi sáng em muốn ngủ đến sát giờ."' },
     ], [
       { m: '[記者:きしゃ]：「[家賃:やちん]は、/いくらぐらいまでですか。」', c: ['Phóng viên: "Tiền nhà', 'tối đa khoảng bao nhiêu?"'], t: 'Phóng viên: "Tiền nhà tối đa khoảng bao nhiêu?"' },
-      { m: '[大学生:だいがくせい]：「[月:つき]に[六万円:ろくまんえん]ぐらいですね。/ぶっちゃけ、/それ[以上:いじょう]は[払えません:はらえません:払う]。」', c: ['Sinh viên: "Khoảng sáu vạn yên một tháng', 'nói thẳng ra', 'trên mức đó em không trả nổi."'], t: 'Sinh viên: "Khoảng sáu vạn yên một tháng ạ. Nói thẳng ra, trên mức đó em không trả nổi."' },
+      { m: '[大学生:だいがくせい]：「[月:つき]に[6万円:ろくまんえん]ぐらいですね。/ぶっちゃけ、/それ[以上:いじょう]は[払えません:はらえません:払う]。」', c: ['Sinh viên: "Khoảng sáu vạn yên một tháng', 'nói thẳng ra', 'trên mức đó em không trả nổi."'], t: 'Sinh viên: "Khoảng sáu vạn yên một tháng ạ. Nói thẳng ra, trên mức đó em không trả nổi."' },
       { m: '[記者:きしゃ]：「[お風呂:おふろ]とトイレは、/[別:べつ]がいいですか。」', c: ['Phóng viên: "Bồn tắm và nhà vệ sinh', 'có cần tách riêng không?"'], t: 'Phóng viên: "Bồn tắm và nhà vệ sinh có cần tách riêng không?"' },
       { m: '[大学生:だいがくせい]：「[別:べつ]の[方:ほう]が、/なんかいいですよね。/[友達:ともだち]が[来た:きた:来る]{とき:g261201025701}も[安心:あんしん]だし。」', c: ['Sinh viên: "Tách riêng thì', 'cảm giác là tốt hơn', 'cả lúc bạn bè đến chơi cũng yên tâm nữa."'], t: 'Sinh viên: "Tách riêng thì cảm giác tốt hơn ạ, cả lúc bạn bè đến chơi cũng yên tâm nữa."' },
     ], [

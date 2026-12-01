@@ -4,7 +4,7 @@ export default {
   passage: {
     id: 'p26120106462', lv: 'N4', diff: 'Dễ', title: '家の前の知らない人', vt: 'Người lạ trước nhà', genre: 'Gọi cảnh sát',
     paras: [[
-      { m: '[三日:みっか][前:まえ]から、/[毎晩:まいばん]/[同じ:おなじ][男:おとこ]の[人:ひと]が/[家:いえ]の[前:まえ]に[立って:たって:立つ]います。', c: ['Từ ba ngày trước', 'mỗi tối', 'có một người đàn ông', 'đứng trước nhà tôi'], t: 'Từ ba ngày trước, tối nào cũng có một người đàn ông đứng trước nhà tôi.' },
+      { m: '[3日:みっか][前:まえ]から、/[毎晩:まいばん]/[同じ:おなじ][男:おとこ]の[人:ひと]が/[家:いえ]の[前:まえ]に[立って:たって:立つ]います。', c: ['Từ ba ngày trước', 'mỗi tối', 'có một người đàn ông', 'đứng trước nhà tôi'], t: 'Từ ba ngày trước, tối nào cũng có một người đàn ông đứng trước nhà tôi.' },
       { m: '[男:おとこ]の[人:ひと]は[じっと:じっと]/[私:わたし]の[家:いえ]を[見て:みて:見る]いるようでした。', c: ['Người đó cứ chăm chú', 'nhìn vào nhà tôi'], t: 'Người đó dường như cứ chăm chú nhìn vào nhà tôi.' },
       { m: '[一人:ひとり]で[住んで:すんで:住む]いるので、/とても[怖く:こわく:怖い]なりました。', c: ['Vì sống một mình nên', 'tôi thấy rất sợ'], t: 'Vì sống một mình nên tôi thấy rất sợ.' },
     ], [

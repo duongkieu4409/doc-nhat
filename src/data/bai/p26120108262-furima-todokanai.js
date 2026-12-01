@@ -4,9 +4,9 @@ export default {
     id: 'p26120108262', lv: 'N2', diff: 'Khó', title: 'フリマアプリで届かない', vt: 'Mua trên app chợ đồ cũ mà hàng không đến', genre: 'Lừa đảo mạng',
     paras: [[
       { m: 'フリマアプリで、/ずっと[探して:さがして:探す]いた[限定品:げんていひん]のスニーカーを[見つけた:みつけた:見つける]。', c: ['Trên app chợ đồ cũ', 'tôi tìm thấy đôi giày thể thao bản giới hạn mình tìm bấy lâu'], t: 'Trên app chợ đồ cũ, tôi tìm thấy đôi giày thể thao bản giới hạn mà mình tìm bấy lâu.' },
-      { m: '[相場:そうば]より[三割:さんわり]ほど[安かった:やすかった:安い]ので、/[怪しい:あやしい]と[思い:おもい:思う]{ながらも:g261201015701}、/つい[買って:かって:買う]しまった。', c: ['Vì rẻ hơn giá thị trường khoảng ba phần mười', 'dù nghĩ là đáng ngờ', 'tôi vẫn lỡ mua mất'], t: 'Vì rẻ hơn giá thị trường khoảng ba phần mười, tôi dù thấy đáng ngờ vẫn lỡ mua mất.' },
+      { m: '[相場:そうば]より[3割:さんわり]ほど[安かった:やすかった:安い]ので、/[怪しい:あやしい]と[思い:おもい:思う]{ながらも:g261201015701}、/つい[買って:かって:買う]しまった。', c: ['Vì rẻ hơn giá thị trường khoảng ba phần mười', 'dù nghĩ là đáng ngờ', 'tôi vẫn lỡ mua mất'], t: 'Vì rẻ hơn giá thị trường khoảng ba phần mười, tôi dù thấy đáng ngờ vẫn lỡ mua mất.' },
       { m: '[実は:じつは]、/[出品者:しゅっぴんしゃ]から「[手数料:てすうりょう]がかかるから、/LINEで[直接:ちょくせつ][やり取り:やりとり]しましょう」と[持ちかけられて:もちかけられて:持ちかける]いた。', c: ['Thực ra', 'người bán đã gạ tôi rằng mất phí nên', 'hãy trao đổi trực tiếp qua LINE'], t: 'Thực ra người bán đã gạ tôi: "Mất phí nên mình trao đổi trực tiếp qua LINE đi."' },
-      { m: 'ところが、/[一週間:いっしゅうかん][経って:たって:経つ]も[商品:しょうひん]は[届かず:とどかず:届く]、/[問い合わせて:といあわせて:問い合わせる]も[返事:へんじ]がない。', c: ['Vậy mà', 'một tuần trôi qua hàng vẫn không đến', 'hỏi cũng không có hồi âm'], t: 'Vậy mà một tuần trôi qua hàng vẫn không đến, hỏi cũng không có hồi âm.' },
+      { m: 'ところが、/[1週間:いっしゅうかん][経って:たって:経つ]も[商品:しょうひん]は[届かず:とどかず:届く]、/[問い合わせて:といあわせて:問い合わせる]も[返事:へんじ]がない。', c: ['Vậy mà', 'một tuần trôi qua hàng vẫn không đến', 'hỏi cũng không có hồi âm'], t: 'Vậy mà một tuần trôi qua hàng vẫn không đến, hỏi cũng không có hồi âm.' },
       { m: 'しばらくすると、/[出品者:しゅっぴんしゃ]のアカウント{ごと:g261201082602}[消えて:きえて:消える]いた。', c: ['Một lúc sau', 'cả tài khoản của người bán đã biến mất'], t: 'Một lúc sau, cả tài khoản của người bán đã biến mất.' },
     ], [
       { m: '[慌てて:あわてて:慌てる]、/アプリの[運営:うんえい]に[事情:じじょう]を[説明:せつめい]し、/[取引:とりひき]の[記録:きろく]を[送った:おくった:送る]。', c: ['Hoảng hốt', 'tôi giải thích sự việc cho bên vận hành app', 'và gửi lịch sử giao dịch'], t: 'Tôi hoảng hốt giải thích sự việc cho bên vận hành app và gửi lịch sử giao dịch.' },
@@ -21,7 +21,7 @@ export default {
   vocab: {
     '限定品': ['げんていひん', 'HẠN ĐỊNH PHẨM', 'hàng giới hạn', [['この限定品はもう売り切れです。', 'Món hàng giới hạn này đã bán hết rồi.'], ['限定品に弱くて、つい買ってしまう。', 'Tôi yếu lòng trước hàng giới hạn nên hay lỡ mua.']]],
     '相場': ['そうば', 'TƯƠNG TRƯỜNG', 'giá thị trường, mức giá thông thường', [['家賃の相場を調べてから部屋を探す。', 'Tôi tìm hiểu giá thuê thông thường rồi mới tìm phòng.'], ['この値段は相場より安い。', 'Giá này rẻ hơn giá thị trường.']]],
-    '返金': ['へんきん', 'PHẢN KIM', 'hoàn tiền', [['商品が壊れていたので返金してもらった。', 'Hàng bị hỏng nên tôi được hoàn tiền.'], ['返金には一週間ぐらいかかります。', 'Hoàn tiền mất khoảng một tuần.']]],
+    '返金': ['へんきん', 'PHẢN KIM', 'hoàn tiền', [['商品が壊れていたので返金してもらった。', 'Hàng bị hỏng nên tôi được hoàn tiền.'], ['返金には1週間ぐらいかかります。', 'Hoàn tiền mất khoảng một tuần.']]],
     '経つ': ['たつ', 'KINH', 'trôi qua (thời gian)', [['日本に来て、もう三年が経った。', 'Tôi đến Nhật đã ba năm trôi qua.'], ['時間が経つのは早い。', 'Thời gian trôi nhanh thật.']]],
     '時点': ['じてん', 'THỜI ĐIỂM', 'thời điểm, lúc', [['今の時点では、まだわからない。', 'Ở thời điểm hiện tại thì vẫn chưa biết.'], ['申し込みの時点で、お金を払う。', 'Lúc đăng ký thì trả tiền.']]],
     'かけ離れる': ['かけはなれる', 'LY', 'cách xa, chênh lệch lớn', [['理想とかけ離れた現実に驚いた。', 'Tôi ngạc nhiên trước thực tế khác xa lý tưởng.'], ['値段が相場とかけ離れている。', 'Giá chênh xa so với thị trường.']]],

@@ -6,7 +6,7 @@ export default {
       { m: '[私:わたし]：「もしもし、/[出入国在留管理局:しゅつにゅうこくざいりゅうかんりきょく]ですか。」', c: ['Tôi: "A lô', 'có phải cục quản lý xuất nhập cảnh và lưu trú không ạ?"'], t: 'Tôi: "A lô, có phải cục quản lý xuất nhập cảnh và lưu trú không ạ?"' },
       { m: '[職員:しょくいん]：「はい、そうです。/どんな[質問:しつもん]ですか。」', c: ['Nhân viên: "Vâng, đúng rồi.', 'Chị muốn hỏi gì ạ?"'], t: 'Nhân viên: "Vâng, đúng rồi. Chị muốn hỏi gì ạ?"' },
       { m: '[私:わたし]：「[在留:ざいりゅう]カードの[期限:きげん]が、/[来月:らいげつ]までです。/どう{すればいい:g261201005613}ですか。」', c: ['Tôi: "Thẻ cư trú của em', 'chỉ còn đến tháng sau.', 'Em nên làm thế nào ạ?"'], t: 'Tôi: "Thẻ cư trú của em chỉ còn đến tháng sau. Em nên làm thế nào ạ?"' },
-      { m: '[職員:しょくいん]：「[期限:きげん]の[三か月前:さんかげつまえ]から、/[手続き:てつづき]ができます。」', c: ['Nhân viên: "Từ ba tháng trước thời hạn', 'là có thể làm thủ tục."'], t: 'Nhân viên: "Từ ba tháng trước thời hạn là có thể làm thủ tục."' },
+      { m: '[職員:しょくいん]：「[期限:きげん]の[3か月前:さんかげつまえ]から、/[手続き:てつづき]ができます。」', c: ['Nhân viên: "Từ ba tháng trước thời hạn', 'là có thể làm thủ tục."'], t: 'Nhân viên: "Từ ba tháng trước thời hạn là có thể làm thủ tục."' },
     ], [
       { m: '[私:わたし]：「[何:なに]を[持って:もって:持つ]いきますか。」', c: ['Tôi: "Em mang theo những gì ạ?"'], t: 'Tôi: "Em mang theo những gì ạ?"' },
       { m: '[職員:しょくいん]：「パスポートと[在留:ざいりゅう]カードを[持って:もって:持つ]、/[窓口:まどぐち]に[来て:きて:来る]{ください:g261201005608}。」', c: ['Nhân viên: "Chị mang hộ chiếu và thẻ cư trú', 'rồi đến quầy giúp tôi."'], t: 'Nhân viên: "Chị mang hộ chiếu và thẻ cư trú rồi đến quầy giúp tôi."' },

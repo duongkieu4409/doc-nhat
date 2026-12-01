@@ -6,7 +6,7 @@ export default {
     paras: [[
       { m: '[男:おとこ]：「もしもし、[母さん:かあさん]？/[俺:おれ]だよ。[風邪:かぜ]で[声:こえ]が[変な:へんな]んだ。」', c: ['Người đàn ông: "A lô, mẹ à?', 'Con đây. Con bị cảm nên giọng nghe lạ lắm."'], t: 'Người đàn ông: "A lô, mẹ à? Con đây. Con bị cảm nên giọng nghe lạ lắm."' },
       { m: '[私:わたし]：「あら、[大丈夫:だいじょうぶ]？/いつもと[声:こえ]が[違う:ちがう]わね。」', c: ['Tôi: "Ôi, con có sao không?', 'Giọng khác mọi khi nhỉ."'], t: 'Tôi: "Ôi, con có sao không? Giọng khác mọi khi nhỉ."' },
-      { m: '[男:おとこ]：「[会社:かいしゃ]のお[金:かね]を[なくして:なくして:なくす]しまったんだ。/[今日中:きょうじゅう]に[百万円:ひゃくまんえん]{いるんだ:g261201021707}。」', c: ['Người đàn ông: "Con lỡ làm mất tiền của công ty rồi.', 'Trong hôm nay con cần 1 triệu yên."'], t: 'Người đàn ông: "Con lỡ làm mất tiền của công ty rồi. Trong hôm nay con cần 1 triệu yên."' },
+      { m: '[男:おとこ]：「[会社:かいしゃ]のお[金:かね]を[なくして:なくして:なくす]しまったんだ。/[今日中:きょうじゅう]に[100万円:ひゃくまんえん]{いるんだ:g261201021707}。」', c: ['Người đàn ông: "Con lỡ làm mất tiền của công ty rồi.', 'Trong hôm nay con cần 1 triệu yên."'], t: 'Người đàn ông: "Con lỡ làm mất tiền của công ty rồi. Trong hôm nay con cần 1 triệu yên."' },
     ], [
       { m: '[私:わたし]：「ちょっと[待って:まって:待つ]。/[お母さん:おかあさん:母さん]、[怖い:こわい]わ。/[家族:かぞく]に[電話:でんわ]して{みる:g261201005614}わね。」', c: ['Tôi: "Khoan đã.', 'Mẹ sợ quá.', 'Để mẹ thử gọi điện cho người nhà nhé."'], t: 'Tôi: "Khoan đã. Mẹ sợ quá. Để mẹ thử gọi điện cho người nhà nhé."' },
       { m: '[男:おとこ]：「だめだよ。/[誰:だれ]にも[言わない:いわない:言う]で、/[早く:はやく]お[金:かね]を[用意:ようい]して{ほしい:g261201021708}んだ。」', c: ['Người đàn ông: "Không được!', 'Đừng nói với ai hết,', 'con muốn mẹ chuẩn bị tiền nhanh lên."'], t: 'Người đàn ông: "Không được! Đừng nói với ai hết, con muốn mẹ chuẩn bị tiền nhanh lên."' },
@@ -26,7 +26,7 @@ export default {
     '必ず': ['かならず', 'TẤT', 'nhất định, chắc chắn', [['必ず連絡します。', 'Tôi nhất định sẽ liên lạc.'], ['明日は必ず来てね。', 'Ngày mai nhớ nhất định đến nhé.']]],
   },
   grammar: {
-    g261201021707: { p: '〜がいる', m: 'cần (tiền, thời gian, giấy tờ)', n: 'Dùng động từ 要る (いる) để nói điều gì đó cần thiết. Nói thân mật.', ex: [['パスポートがいりますか。', 'Có cần hộ chiếu không?'], ['明日までに千円いるんだ。', 'Đến mai tớ cần 1.000 yên.']] },
+    g261201021707: { p: '〜がいる', m: 'cần (tiền, thời gian, giấy tờ)', n: 'Dùng động từ 要る (いる) để nói điều gì đó cần thiết. Nói thân mật.', ex: [['パスポートがいりますか。', 'Có cần hộ chiếu không?'], ['明日までに1000円いるんだ。', 'Đến mai tớ cần 1.000 yên.']] },
     g261201021708: { p: '〜てほしい', m: 'muốn (ai) làm gì cho mình', n: 'Nói điều mình mong người khác làm. Dùng thể て của động từ trước ほしい.', ex: [['もっとゆっくり話してほしいです。', 'Tôi muốn bạn nói chậm hơn.'], ['手伝ってほしいんだけど。', 'Tớ muốn cậu giúp một tay.']] },
     g261201021709: { p: '〜ことにしている', m: 'có thói quen quyết định là…', n: 'Mình tự đặt ra quy tắc và giữ thường xuyên.', ex: [['毎朝ジョギングすることにしている。', 'Mỗi sáng tôi đều chạy bộ.'], ['夜は食べないことにしている。', 'Tôi tự quy định là buổi tối không ăn.']] },
   },

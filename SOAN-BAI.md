@@ -55,6 +55,7 @@ Người dùng muốn học từ ngữ người Nhật nói thật ngoài đời
 - Chủ đề đời thường: món ăn địa phương lạ, thói quen kỳ cục, chuyện đi làm, tiền lương, chuyện yêu đương, ở trọ, đi nhậu, quê nhà.
 - Mỗi từ lóng hay văn nói phải có trong `vocab` với nghĩa tiếng Việt kèm mức độ suồng sã (ví dụ "rất, cực kỳ (văn nói, thân mật)").
 - Ở N5, N4 cũng viết được nhưng dùng ít từ lóng hơn.
+- Nguồn do người dùng thêm nằm trong thư mục `nguon/` (mỗi file: dòng 1 là link, sau đó là ghi chú; bỏ qua file tên bắt đầu bằng `_`). Mỗi bài kiểu truyền hình chọn một nguồn chưa dùng nhiều, thử đọc tiêu đề và mô tả của link bằng `curl`. Không đọc được thì dựa vào ghi chú. Chỉ lấy chủ đề, tình huống và kiểu nói, không chép câu nào trong nguồn. Ghi link nguồn đã dùng vào trường `src: 'link'` của passage.
 
 Bài kiểu gọi điện thoại thì viết thành hội thoại. Mỗi lượt lời là một câu, tên người nói viết trước bằng dấu hai chấm toàn khổ, ví dụ `[職員:しょくいん]：「...」` hoặc `[私:わたし]：「...」`. Không dùng dấu `:` thường vì dấu này dùng trong cú pháp từ.
 
@@ -72,6 +73,8 @@ Số điện thoại, tên cơ quan và thủ tục phải đúng với thực t
 ```
 
 Mỗi câu là `{ m: '...', c: ['nghĩa cụm 1', 'nghĩa cụm 2'], t: 'bản dịch cả câu' }`. Số phần tử trong `c` bằng số dấu `/` cộng một. Nghĩa các cụm ghép liền nhau đọc vẫn phải xuôi.
+
+Số đi với đơn vị đếm viết bằng chữ số, không viết bằng chữ Hán: `[300円:さんびゃくえん]`, `[3時:さんじ]`, `[38度:さんじゅうはちど]`, `[2万円:にまんえん]`. Giữ chữ Hán khi chữ số là một phần của nghĩa: 一番, 一緒, 一人, 二人, 一度, 一つ, 一時的, 十分 (đủ), 第三者. Lệnh kiểm tra sẽ báo chỗ nào cần đổi.
 
 Mọi kanji trong câu phải nằm trong `[...]` hoặc `{...}`. Chữ kana, dấu câu và chữ katakana vay mượn (アパート, カラオケ) được để trơn.
 

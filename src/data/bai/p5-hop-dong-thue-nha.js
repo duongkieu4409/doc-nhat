@@ -4,7 +4,7 @@ export default {
   passage: {
     id: 'p5', lv: 'N1', diff: 'Trung bình', title: '賃貸契約でもめた話', vt: 'Chuyện lời qua tiếng lại vì nhà thuê', genre: 'Nhà ở',
     paras: [[
-      { m: '[先月:せんげつ]、[五年:ごねん][住んだ:すんだ:住む]アパートを[退去:たいきょ]したんだけど、/[敷金:しききん]がほとんど[戻って:もどって:戻る]こなくて/[揉めた:もめた:揉める]んだよね。', c: ['Tháng trước tôi trả căn hộ đã ở năm năm', 'tiền cọc gần như chẳng được hoàn lại', 'thế là lời qua tiếng lại một trận'], t: 'Tháng trước tôi trả căn hộ đã ở năm năm, tiền cọc gần như chẳng được hoàn lại, thế là lời qua tiếng lại một trận.' },
+      { m: '[先月:せんげつ]、[5年:ごねん][住んだ:すんだ:住む]アパートを[退去:たいきょ]したんだけど、/[敷金:しききん]がほとんど[戻って:もどって:戻る]こなくて/[揉めた:もめた:揉める]んだよね。', c: ['Tháng trước tôi trả căn hộ đã ở năm năm', 'tiền cọc gần như chẳng được hoàn lại', 'thế là lời qua tiếng lại một trận'], t: 'Tháng trước tôi trả căn hộ đã ở năm năm, tiền cọc gần như chẳng được hoàn lại, thế là lời qua tiếng lại một trận.' },
       { m: '[管理会社:かんりがいしゃ]の[言い分:いいぶん]だと、/[壁紙:かべがみ]の[張り替え:はりかえ]とハウスクリーニングの[費用:ひよう]を/[全額:ぜんがく]こっち[持ち:もち]にする{って:g19}。', c: ['Theo lý lẽ của công ty quản lý', 'tiền thay giấy dán tường và dọn vệ sinh', 'bắt tôi chịu toàn bộ'], t: 'Theo lý lẽ của công ty quản lý thì toàn bộ tiền thay giấy dán tường và dọn vệ sinh đều bắt tôi chịu hết.' },
     ], [
       { m: 'でも、/[普通:ふつう]に[暮らしていて:くらしていて:暮らす]できた[汚れ:よごれ]や[日焼け:ひやけ]は/「[経年劣化:けいねんれっか]」で、/[本来:ほんらい]は[大家:おおや]さん[側:がわ]が[負担:ふたん]するものなんだよ。', c: ['Nhưng mà', 'vết bẩn hay chỗ bạc màu do sinh hoạt bình thường', 'là "hao mòn theo thời gian"', 'lẽ ra phía chủ nhà phải chịu'], t: 'Nhưng vết bẩn hay chỗ bạc màu do sinh hoạt bình thường là "hao mòn theo thời gian", lẽ ra phía chủ nhà phải chịu mới đúng.' },
@@ -18,9 +18,9 @@ export default {
   },
   vocab: {
     '先月': ['せんげつ', 'TIÊN NGUYỆT', 'tháng trước'],
-    '五年': ['ごねん', 'NGŨ NIÊN', 'năm năm'],
+    '5年': ['ごねん', 'NGŨ NIÊN', 'năm năm'],
     '住む': ['すむ', 'TRÚ', 'sống, ở'],
-    '退去': ['たいきょ', 'THOÁI KHỨ', 'dọn đi, trả nhà thuê', [['退去の一か月前までに連絡してください。', 'Vui lòng báo trước một tháng khi dọn đi.'], ['退去の立ち会いは土曜日になった。', 'Buổi kiểm tra trả nhà chốt vào thứ bảy.']]],
+    '退去': ['たいきょ', 'THOÁI KHỨ', 'dọn đi, trả nhà thuê', [['退去の1か月前までに連絡してください。', 'Vui lòng báo trước một tháng khi dọn đi.'], ['退去の立ち会いは土曜日になった。', 'Buổi kiểm tra trả nhà chốt vào thứ bảy.']]],
     '敷金': ['しききん', 'PHU KIM', 'tiền đặt cọc (thuê nhà)', [['敷金は退去のときに返ってくるはずだ。', 'Tiền cọc lẽ ra được trả lại khi dọn đi.'], ['敷金なしの物件を探してる。', 'Đang tìm nhà không cần cọc.']]],
     '揉める': ['もめる', 'NHU', 'cãi cọ, xích mích', [['遺産のことで親戚と揉めた。', 'Cãi nhau với họ hàng vì chuyện thừa kế.'], ['揉めるのが嫌で、黙ってた。', 'Ngại xích mích nên tôi im lặng.']]],
     '管理会社': ['かんりがいしゃ', 'QUẢN LÝ HỘI XÃ', 'công ty quản lý (nhà cho thuê)', [['エアコンが壊れたら、管理会社に連絡してね。', 'Điều hòa hỏng thì gọi công ty quản lý nhé.'], ['管理会社の対応が遅すぎる。', 'Công ty quản lý xử lý chậm quá.']]],

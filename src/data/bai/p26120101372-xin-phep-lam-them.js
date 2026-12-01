@@ -11,7 +11,7 @@ export default {
     ], [
       { m: '[職員:しょくいん]：「[申請書:しんせいしょ]を[書いて:かいて:書く]、/[在留:ざいりゅう]カードと[学生証:がくせいしょう]と[一緒:いっしょ]に[出して:だして:出す]{ください:g261201005608}。」', c: ['Nhân viên: "Anh/chị hãy điền đơn đăng ký', 'rồi nộp cùng với thẻ lưu trú và thẻ sinh viên nhé."'], t: 'Nhân viên: "Anh/chị hãy điền đơn đăng ký, rồi nộp cùng với thẻ lưu trú và thẻ sinh viên nhé."' },
       { m: '[私:わたし]：「[申請書:しんせいしょ]は、/[郵送:ゆうそう]し{てもいいですか:g261201013704}。」', c: ['Tôi: "Đơn đăng ký', 'gửi qua bưu điện có được không ạ?"'], t: 'Tôi: "Đơn đăng ký gửi qua bưu điện có được không ạ?"' },
-      { m: '[職員:しょくいん]：「はい、/[郵送:ゆうそう]で[大丈夫:だいじょうぶ]です。/[許可:きょか]が[出る:でる]まで、/[二週間:にしゅうかん]ぐらいかかります。」', c: ['Nhân viên: "Vâng', 'gửi bưu điện cũng được', 'Cho đến khi giấy phép được cấp', 'mất khoảng hai tuần."'], t: 'Nhân viên: "Vâng, gửi bưu điện cũng được. Từ lúc nộp đến khi có giấy phép mất khoảng hai tuần."' },
+      { m: '[職員:しょくいん]：「はい、/[郵送:ゆうそう]で[大丈夫:だいじょうぶ]です。/[許可:きょか]が[出る:でる]まで、/[2週間:にしゅうかん]ぐらいかかります。」', c: ['Nhân viên: "Vâng', 'gửi bưu điện cũng được', 'Cho đến khi giấy phép được cấp', 'mất khoảng hai tuần."'], t: 'Nhân viên: "Vâng, gửi bưu điện cũng được. Từ lúc nộp đến khi có giấy phép mất khoảng hai tuần."' },
     ], [
       { m: '[私:わたし]：「[許可:きょか]が[出る:でる][前:まえ]に、/アルバイトを[始め:はじめ:始める]{てもいいですか:g261201013704}。」', c: ['Tôi: "Trước khi giấy phép được cấp', 'tôi bắt đầu đi làm thêm có được không ạ?"'], t: 'Tôi: "Trước khi giấy phép được cấp, tôi bắt đầu đi làm thêm có được không ạ?"' },
       { m: '[職員:しょくいん]：「いいえ、/[許可:きょか]をもらうまで、/[働い:はたらい:働く]{てはいけません:g261201013705}。」', c: ['Nhân viên: "Không được', 'cho đến khi nhận được giấy phép', 'thì anh/chị không được làm việc."'], t: 'Nhân viên: "Không được. Cho đến khi nhận được giấy phép, anh/chị không được làm việc."' },

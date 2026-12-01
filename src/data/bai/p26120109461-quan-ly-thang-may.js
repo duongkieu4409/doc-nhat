@@ -5,7 +5,7 @@ export default {
     id: 'p26120109461', lv: 'N5', diff: 'Dễ', title: 'エレベーターが動かない', vt: 'Thang máy không chạy', genre: 'Nhật ký',
     paras: [[
       { m: '[今朝:けさ]、/エレベーターが/[動きませんでした:うごきませんでした:動く]。', c: ['Sáng nay,', 'thang máy', 'không chạy'], t: 'Sáng nay thang máy không chạy.' },
-      { m: '[私:わたし]の[部屋:へや]は/[八階:はちかい]です。', c: ['Phòng của tôi', 'ở tầng 8'], t: 'Phòng của tôi ở tầng 8.' },
+      { m: '[私:わたし]の[部屋:へや]は/[8階:はちかい]です。', c: ['Phòng của tôi', 'ở tầng 8'], t: 'Phòng của tôi ở tầng 8.' },
       { m: 'それで、/[階段:かいだん]で/[下りました:おりました:下りる]。', c: ['Vì thế,', 'bằng cầu thang', 'tôi đi xuống'], t: 'Vì thế tôi đi xuống bằng cầu thang.' },
       { m: '[夜:よる]、[会社:かいしゃ]から[帰って:かえって:帰る]、/[階段:かいだん]で[上がって:あがって:上がる]、/とても[疲れました:つかれました:疲れる]。', c: ['Buổi tối, đi làm về,', 'tôi leo cầu thang lên,', 'mệt lắm'], t: 'Buổi tối, đi làm về, tôi leo cầu thang lên và mệt lắm.' },
     ], [
@@ -16,7 +16,7 @@ export default {
     ]],
   },
   vocab: {
-    '八階': ['はちかい', 'BÁT GIAI', 'tầng 8', [['ここは八階です。', 'Đây là tầng 8.'], ['八階まで階段で上がりました。', 'Tôi leo cầu thang lên tầng 8.']]],
+    '8階': ['はちかい', 'BÁT GIAI', 'tầng 8', [['ここは8階です。', 'Đây là tầng 8.'], ['8階まで階段で上がりました。', 'Tôi leo cầu thang lên tầng 8.']]],
   },
   grammar: {},
 };

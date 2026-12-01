@@ -3,7 +3,7 @@ export default {
   passage: {
     id: 'p26120110461', lv: 'N2', diff: 'Dễ', title: '美容院での失敗', vt: 'Chuyện ở tiệm làm tóc', genre: 'Nhật ký',
     paras: [[
-      { m: '[先週:せんしゅう]、/[三か月:さんかげつ]ぶりに/[美容院:びよういん]へ[行った:いった:行く]。', c: ['Tuần trước', 'lần đầu sau ba tháng', 'tôi đến tiệm làm tóc'], t: 'Tuần trước, lần đầu sau ba tháng tôi đến tiệm làm tóc.' },
+      { m: '[先週:せんしゅう]、/[3か月:さんかげつ]ぶりに/[美容院:びよういん]へ[行った:いった:行く]。', c: ['Tuần trước', 'lần đầu sau ba tháng', 'tôi đến tiệm làm tóc'], t: 'Tuần trước, lần đầu sau ba tháng tôi đến tiệm làm tóc.' },
       { m: '[髪:かみ]が[伸びて:のびて:伸びる]、/[前髪:まえがみ]が[目:め]にかかって/[邪魔:じゃま]だったのだ。', c: ['Tóc dài ra', 'mái cứ rủ xuống mắt', 'nên rất vướng'], t: 'Tóc đã dài ra, mái cứ rủ xuống mắt nên rất vướng.' },
       { m: '[予約:よやく]の[時:とき]に/「[少し:すこし]だけ[切って:きって:切る]ください」と[頼んだ:たのんだ:頼む]のに、/[美容師:びようし]さんは/「[思い切って:おもいきって:思い切る][短く:みじかく:短い]しましょうよ」と[勧めて:すすめて:勧める]きた。', c: ['Lúc đặt lịch', 'tôi đã nhờ "cắt một chút thôi" vậy mà', 'anh thợ làm tóc', 'cứ khuyên "mạnh dạn cắt ngắn đi chị"'], t: 'Lúc đặt lịch tôi đã nhờ "cắt một chút thôi", vậy mà anh thợ làm tóc cứ khuyên "mạnh dạn cắt ngắn đi chị".' },
     ], [

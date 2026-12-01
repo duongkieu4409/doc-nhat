@@ -10,7 +10,7 @@ export default {
       { m: '[記者:きしゃ]：「[電車:でんしゃ]は、/いつも[人:ひと]が[多い:おおい]ですか。」', c: ['Phóng viên: "Tàu', 'lúc nào cũng nhiều người à?"'], t: 'Phóng viên: "Tàu lúc nào cũng nhiều người à?"' },
     ], [
       { m: '[会社員:かいしゃいん]：「はい、/めっちゃ[多い:おおい]です。/ぎゅうぎゅうですよ。」', c: ['Nhân viên công ty: "Vâng', 'đông cực kỳ', 'chật cứng luôn đấy."'], t: 'Nhân viên công ty: "Vâng, đông cực kỳ. Chật cứng luôn đấy."' },
-      { m: '[女性:じょせい]：「[私:わたし]は、/[毎日:まいにち]、/[四十分:よんじゅっぷん]、/[立って:たって:立つ]{います:g261201045601}。」', c: ['Người phụ nữ: "Tôi', 'mỗi ngày', 'bốn mươi phút', 'đều phải đứng."'], t: 'Người phụ nữ: "Mỗi ngày tôi đều phải đứng bốn mươi phút."' },
+      { m: '[女性:じょせい]：「[私:わたし]は、/[毎日:まいにち]、/[40分:よんじゅっぷん]、/[立って:たって:立つ]{います:g261201045601}。」', c: ['Người phụ nữ: "Tôi', 'mỗi ngày', 'bốn mươi phút', 'đều phải đứng."'], t: 'Người phụ nữ: "Mỗi ngày tôi đều phải đứng bốn mươi phút."' },
       { m: '[記者:きしゃ]：「[大変:たいへん]ですね。/[電車:でんしゃ]の[中:なか]で、/[何:なに]をしますか。」', c: ['Phóng viên: "Vất vả quá nhỉ', 'trong tàu', 'chị làm gì ạ?"'], t: 'Phóng viên: "Vất vả quá nhỉ. Trong tàu chị làm gì ạ?"' },
       { m: '[女性:じょせい]：「スマホで、/[音楽:おんがく]を[聞きます:ききます:聞く]。/マジで、/それだけが[楽しみ:たのしみ]です。」', c: ['Người phụ nữ: "Tôi nghe nhạc', 'bằng điện thoại', 'thật đấy', 'chỉ có thế là niềm vui thôi."'], t: 'Người phụ nữ: "Tôi nghe nhạc bằng điện thoại. Thật đấy, chỉ có thế là niềm vui thôi."' },
     ], [

@@ -4,7 +4,7 @@ export default {
   passage: {
     id: 'p26120106073', lv: 'N3', diff: 'Trung bình', title: 'シフトを変えてもらう', vt: 'Nhờ đổi ca làm', genre: 'Công việc',
     paras: [[
-      { m: '[私:わたし]は[週:しゅう]に[三日:みっか]、/[駅前:えきまえ]のコンビニでアルバイトをしている。', c: ['Mỗi tuần ba ngày', 'tôi làm thêm ở cửa hàng tiện lợi trước ga'], t: 'Mỗi tuần ba ngày, tôi làm thêm ở cửa hàng tiện lợi trước ga.' },
+      { m: '[私:わたし]は[週:しゅう]に[3日:みっか]、/[駅前:えきまえ]のコンビニでアルバイトをしている。', c: ['Mỗi tuần ba ngày', 'tôi làm thêm ở cửa hàng tiện lợi trước ga'], t: 'Mỗi tuần ba ngày, tôi làm thêm ở cửa hàng tiện lợi trước ga.' },
       { m: '[来週:らいしゅう]の[木曜日:もくようび]は[学校:がっこう]で[試験:しけん]があるので、/シフトを[変えて:かえて:変える]{ほしい:g261201021708}と[思って:おもって:思う]いた。', c: ['Thứ năm tuần sau ở trường có kỳ thi nên', 'tôi đã nghĩ muốn đổi ca làm'], t: 'Thứ năm tuần sau ở trường có kỳ thi nên tôi đã nghĩ là muốn đổi ca làm.' },
       { m: 'でも[人:ひと]が[足りない:たりない:足りる]ときに[休み:やすみ]を[頼む:たのむ]のは、/ちょっと[言いにくい:いいにくい]。', c: ['Nhưng xin nghỉ vào lúc đang thiếu người', 'thì hơi khó mở lời'], t: 'Nhưng xin nghỉ vào lúc đang thiếu người thì hơi khó mở lời.' },
     ], [

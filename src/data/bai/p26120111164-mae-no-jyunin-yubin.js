@@ -3,7 +3,7 @@ export default {
   passage: {
     id: 'p26120111164', lv: 'N2', diff: 'Dễ', title: '前の住人宛ての郵便物', vt: 'Thư gửi cho người ở trước', genre: 'Nhật ký',
     paras: [[
-      { m: '[引っ越して:ひっこして:引っ越す][二か月:にかげつ]になるが、/[前:まえ]の[住人:じゅうにん][宛て:あて]の[郵便物:ゆうびんぶつ]が/[相変わらず:あいかわらず][届く:とどく]。', c: ['Dọn đến đã được hai tháng', 'nhưng thư từ gửi cho người ở trước', 'vẫn cứ đến đều đều'], t: 'Dọn đến đã được hai tháng nhưng thư từ gửi cho người ở trước vẫn cứ đến đều đều.' },
+      { m: '[引っ越して:ひっこして:引っ越す][2か月:にかげつ]になるが、/[前:まえ]の[住人:じゅうにん][宛て:あて]の[郵便物:ゆうびんぶつ]が/[相変わらず:あいかわらず][届く:とどく]。', c: ['Dọn đến đã được hai tháng', 'nhưng thư từ gửi cho người ở trước', 'vẫn cứ đến đều đều'], t: 'Dọn đến đã được hai tháng nhưng thư từ gửi cho người ở trước vẫn cứ đến đều đều.' },
       { m: '[ほとんど:ほとんど]はチラシやダイレクトメールだが、/[先日:せんじつ]はクレジットカードの[明細:めいさい]らしい[封筒:ふうとう]も[混ざって:まざって:混ざる]いた。', c: ['Phần lớn là tờ rơi và thư quảng cáo', 'hôm trước còn lẫn một phong bì có vẻ là sao kê thẻ tín dụng'], t: 'Phần lớn là tờ rơi và thư quảng cáo, hôm trước còn lẫn một phong bì có vẻ là sao kê thẻ tín dụng.' },
       { m: '[他人:たにん][宛て:あて]の[手紙:てがみ]を[勝手に:かってに][開ける:あける]{わけにはいかない:g30}ので、/どうしたらいいのか[迷って:まよって:迷う]しまった。', c: ['Không thể tự ý mở thư của người khác', 'nên tôi lúng túng không biết làm thế nào'], t: 'Không thể tự ý mở thư của người khác nên tôi lúng túng không biết làm thế nào.' },
     ], [

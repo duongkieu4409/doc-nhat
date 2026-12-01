@@ -9,7 +9,7 @@ export default {
       { m: '[理由:りゆう]を[尋ねて:たずねて:尋ねる]も、/[捜査:そうさ]に[関わる:かかわる]ことなので/[詳しく:くわしく:詳しい]はお[答え:こたえ:答える]できないと、/[突っぱねられた:つっぱねられた:突っぱねる]。', c: ['Dù tôi hỏi lý do', 'họ vẫn bảo đây là việc liên quan đến điều tra nên', 'không thể trả lời chi tiết', 'và gạt phăng đi'], t: 'Dù tôi hỏi lý do, họ vẫn bảo đây là việc liên quan đến điều tra nên không thể trả lời chi tiết, rồi gạt phăng đi.' },
     ], [
       { m: '[思い当たる節:おもいあたるふし]は/[一つ:ひとつ]しかない。', c: ['Điều tôi có thể nghĩ tới', 'chỉ có một'], t: 'Điều tôi có thể nghĩ tới chỉ có một.' },
-      { m: '[二か月:にかげつ][前:まえ]にSNSで[見つけた:みつけた:見つける]、/「[振り込まれた:ふりこまれた:振り込む][お金:おかね]を/[別:べつ]の[口座:こうざ]に[移す:うつす]だけで/[月:つき]に[十万円:じゅうまんえん]」という[副業:ふくぎょう]に、/[応募:おうぼ]してしまったのだ。', c: ['Hai tháng trước', 'trên mạng xã hội tôi thấy một việc tay trái "Chỉ cần chuyển tiền được gửi vào', 'sang một tài khoản khác', 'là được mười vạn yên một tháng"', 'và tôi đã lỡ ứng tuyển'], t: 'Hai tháng trước, trên mạng xã hội tôi thấy một việc tay trái "chỉ cần chuyển tiền được gửi vào sang một tài khoản khác là được mười vạn yên một tháng", và tôi đã lỡ ứng tuyển.' },
+      { m: '[2か月:にかげつ][前:まえ]にSNSで[見つけた:みつけた:見つける]、/「[振り込まれた:ふりこまれた:振り込む][お金:おかね]を/[別:べつ]の[口座:こうざ]に[移す:うつす]だけで/[月:つき]に[10万円:じゅうまんえん]」という[副業:ふくぎょう]に、/[応募:おうぼ]してしまったのだ。', c: ['Hai tháng trước', 'trên mạng xã hội tôi thấy một việc tay trái "Chỉ cần chuyển tiền được gửi vào', 'sang một tài khoản khác', 'là được mười vạn yên một tháng"', 'và tôi đã lỡ ứng tuyển'], t: 'Hai tháng trước, trên mạng xã hội tôi thấy một việc tay trái "chỉ cần chuyển tiền được gửi vào sang một tài khoản khác là được mười vạn yên một tháng", và tôi đã lỡ ứng tuyển.' },
       { m: '[怪しい:あやしい]とは[思い:おもい:思う]{ながらも:g261201015701}、/「[誰:だれ]にも[迷惑:めいわく]はかからない」と/[自分:じぶん]に[言い聞かせて:いいきかせて:言い聞かせる]いた。', c: ['Dù thấy đáng ngờ', '"Chẳng làm phiền ai cả"', 'tôi vẫn tự nhủ với bản thân như thế'], t: 'Dù thấy đáng ngờ, tôi vẫn tự nhủ rằng "chẳng làm phiền ai cả".' },
       { m: '[今:いま]になって[思えば:おもえば:思う]、/あれは[犯罪:はんざい]グループに[口座:こうざ]を[貸した:かした:貸す]{も同然:もどうぜん:g261201015702}で、/[凍結:とうけつ]は[当然:とうぜん]の[報い:むくい]だった。', c: ['Giờ nghĩ lại', 'đó chẳng khác nào cho nhóm tội phạm mượn tài khoản', 'nên bị đóng băng là quả báo đương nhiên'], t: 'Giờ nghĩ lại, đó chẳng khác nào cho nhóm tội phạm mượn tài khoản, nên bị đóng băng là quả báo đương nhiên.' },
     ], [
@@ -35,8 +35,8 @@ export default {
     '思い当たる節': ['おもいあたるふし', 'TƯ ĐƯƠNG TIẾT', 'điều có thể nghĩ tới, manh mối', [['思い当たる節はありますか。', 'Bạn có nghĩ ra điều gì không?'], ['原因に思い当たる節がない。', 'Tôi không nghĩ ra nguyên nhân nào.']]],
     '一つ': ['ひとつ', 'NHẤT', 'một cái, một'],
     'SNS': ['エスエヌエス', 'từ vay mượn (SNS), không có Hán Việt', 'mạng xã hội', [['SNSで知り合った人に会った。', 'Tôi đã gặp người quen qua mạng xã hội.'], ['SNSの副業には気をつけたほうがいい。', 'Nên cẩn thận với việc tay trái trên mạng xã hội.']]],
-    '移す': ['うつす', 'DI', 'chuyển sang', [['お金を別の口座に移す。', 'Chuyển tiền sang tài khoản khác.'], ['荷物を二階に移した。', 'Tôi chuyển hành lý lên tầng hai.']]],
-    '十万円': ['じゅうまんえん', 'THẬP VẠN VIÊN', 'mười vạn yên (100.000 yên)', [['月十万円は無理だ。', 'Mười vạn yên một tháng là không thể.'], ['家賃は十万円もする。', 'Tiền nhà tận mười vạn yên.']]],
+    '移す': ['うつす', 'DI', 'chuyển sang', [['お金を別の口座に移す。', 'Chuyển tiền sang tài khoản khác.'], ['荷物を2階に移した。', 'Tôi chuyển hành lý lên tầng hai.']]],
+    '10万円': ['じゅうまんえん', 'THẬP VẠN VIÊN', 'mười vạn yên (100.000 yên)', [['月十万円は無理だ。', 'Mười vạn yên một tháng là không thể.'], ['家賃は10万円もする。', 'Tiền nhà tận mười vạn yên.']]],
     '副業': ['ふくぎょう', 'PHÓ NGHIỆP', 'việc tay trái, nghề phụ', [['副業を始めようと思っている。', 'Tôi đang định làm thêm nghề phụ.'], ['簡単な副業には裏がある。', 'Việc tay trái dễ dàng thường có mờ ám.']]],
     '応募': ['おうぼ', 'ỨNG MỘ', 'ứng tuyển, đăng ký tham gia', [['求人に応募した。', 'Tôi đã ứng tuyển vào tin tuyển dụng.'], ['応募の締め切りは今週末だ。', 'Hạn ứng tuyển là cuối tuần này.']]],
     '理由': ['りゆう', 'LÝ DO', 'lý do', [['理由を教えてください。', 'Xin cho biết lý do.'], ['理由もなく電話を切られた。', 'Họ cúp máy mà không có lý do.']]],
@@ -57,7 +57,7 @@ export default {
     '告げる': ['つげる', 'CÁO', 'thông báo, nói cho biết', [['別れを告げて部屋を出た。', 'Tôi nói lời chia tay rồi ra khỏi phòng.'], ['担当者は結果を告げた。', 'Người phụ trách thông báo kết quả.']]],
     '警察署': ['けいさつしょ', 'CẢNH SÁT THỰ', 'đồn cảnh sát', [['警察署に相談に行った。', 'Tôi đến đồn cảnh sát để xin tư vấn.'], ['最寄りの警察署はどこですか。', 'Đồn cảnh sát gần nhất ở đâu?']]],
     '長時間': ['ちょうじかん', 'TRƯỜNG THỜI GIAN', 'nhiều giờ liền', [['長時間待たされた。', 'Tôi bị bắt chờ nhiều giờ liền.'], ['長時間の運転で疲れた。', 'Lái xe nhiều giờ nên mệt.']]],
-    '事情聴取': ['じじょうちょうしゅ', 'SỰ TÌNH THÍNH THỦ', 'lấy lời khai', [['警察で事情聴取を受けた。', 'Tôi bị cảnh sát lấy lời khai.'], ['事情聴取は二時間に及んだ。', 'Việc lấy lời khai kéo dài hai tiếng.']]],
+    '事情聴取': ['じじょうちょうしゅ', 'SỰ TÌNH THÍNH THỦ', 'lấy lời khai', [['警察で事情聴取を受けた。', 'Tôi bị cảnh sát lấy lời khai.'], ['事情聴取は2時間に及んだ。', 'Việc lấy lời khai kéo dài hai tiếng.']]],
     '認める': ['みとめる', 'NHẬN', 'công nhận, thừa nhận', [['間違いを認める。', 'Thừa nhận sai lầm.'], ['被害者だと認められた。', 'Tôi được công nhận là nạn nhân.']]],
     '罪': ['つみ', 'TỘI', 'tội, tội lỗi', [['罪に問われる。', 'Bị truy cứu tội.'], ['罪を認めて謝った。', 'Tôi nhận tội và xin lỗi.']]],
     '問う': ['とう', 'VẤN', 'truy cứu, hỏi (văn viết)', [['責任を問われた。', 'Tôi bị truy cứu trách nhiệm.'], ['年齢は問いません。', 'Không phân biệt tuổi tác.']]],

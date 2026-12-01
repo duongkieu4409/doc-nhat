@@ -9,14 +9,14 @@ export default {
       { m: '[私:わたし]は、/[近く:ちかく]のコンビニへ[行きました:いきました:行く]。', c: ['Tôi', 'đi đến cửa hàng tiện lợi gần nhà'], t: 'Tôi đi đến cửa hàng tiện lợi gần nhà.' },
     ], [
       { m: '[店員:てんいん]さんに/「これをお[願い:ねがい]します」と[言って:いって:言う]、/[紙:かみ]を[見せました:みせました:見せる]。', c: ['Tôi nói với nhân viên', '"Nhờ anh giúp cái này"', 'rồi đưa tờ giấy ra'], t: 'Tôi nói với nhân viên "Nhờ anh giúp cái này" rồi đưa tờ giấy ra.' },
-      { m: '[店員:てんいん]さんは/「[四千五百円:よんせんごひゃくえん]です」と[言いました:いいました:言う]。', c: ['Nhân viên', 'nói "Là bốn nghìn năm trăm yên ạ"'], t: 'Nhân viên nói: "Là bốn nghìn năm trăm yên ạ."' },
+      { m: '[店員:てんいん]さんは/「[4500円:よんせんごひゃくえん]です」と[言いました:いいました:言う]。', c: ['Nhân viên', 'nói "Là bốn nghìn năm trăm yên ạ"'], t: 'Nhân viên nói: "Là bốn nghìn năm trăm yên ạ."' },
       { m: '[私:わたし]は[現金:げんきん]で[払って:はらって:払う]、/[領収書:りょうしゅうしょ]をもらいました。', c: ['Tôi trả bằng tiền mặt', 'và nhận hóa đơn'], t: 'Tôi trả bằng tiền mặt và nhận hóa đơn.' },
       { m: '[領収書:りょうしゅうしょ]は[大切:たいせつ]だから、/[家:いえ]の[箱:はこ]に[入れました:いれました:入れる]。', c: ['Vì hóa đơn quan trọng', 'nên tôi bỏ vào hộp ở nhà'], t: 'Vì hóa đơn quan trọng nên tôi bỏ vào hộp ở nhà.' },
       { m: 'これで、/[安心:あんしん]です。', c: ['Thế là', 'yên tâm rồi'], t: 'Thế là yên tâm rồi.' },
     ]],
   },
   vocab: {
-    '四千五百円': ['よんせんごひゃくえん', 'TỨ THIÊN NGŨ BÁCH VIÊN', 'bốn nghìn năm trăm yên'],
+    '4500円': ['よんせんごひゃくえん', 'TỨ THIÊN NGŨ BÁCH VIÊN', 'bốn nghìn năm trăm yên'],
     '電気代': ['でんきだい', 'ĐIỆN KHÍ ĐẠI', 'tiền điện', [['冬は電気代が高い。', 'Mùa đông tiền điện đắt.'], ['電気代は毎月、口座から引かれる。', 'Tiền điện tháng nào cũng bị trừ từ tài khoản.']]],
   },
   grammar: {

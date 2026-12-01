@@ -14,7 +14,7 @@ export default {
       { m: '[職員:しょくいん]：「カードを[止めました:とめました:止める]。/[新しい:あたらしい]カードは[申し込み:もうしこみ]が[必要:ひつよう]です。」', c: ['Nhân viên: "Tôi đã khóa thẻ rồi', 'thẻ mới thì cần phải đăng ký."'], t: 'Nhân viên: "Tôi đã khóa thẻ rồi. Còn thẻ mới thì cần phải đăng ký."' },
     ], [
       { m: '[私:わたし]：「[新しい:あたらしい]カードが[届く:とどく]まで、/[何日:なんにち]ぐらいかかりますか。」', c: ['Tôi: "Cho đến khi thẻ mới được gửi tới', 'mất khoảng mấy ngày ạ?"'], t: 'Tôi: "Thẻ mới gửi tới mất khoảng mấy ngày ạ?"' },
-      { m: '[職員:しょくいん]：「[一週間:いっしゅうかん]ぐらいです。/[財布:さいふ]を[落とした:おとした:落とす][時:とき]は、/[警察:けいさつ]にも[被害届:ひがいとどけ]を[出して:だして:出す]{ください:g261201005608}。」', c: ['Nhân viên: "Khoảng một tuần', 'khi làm rơi ví', 'xin quý khách cũng nộp đơn trình báo cho cảnh sát nữa."'], t: 'Nhân viên: "Khoảng một tuần. Khi làm rơi ví, xin quý khách cũng nộp đơn trình báo cho cảnh sát nữa."' },
+      { m: '[職員:しょくいん]：「[1週間:いっしゅうかん]ぐらいです。/[財布:さいふ]を[落とした:おとした:落とす][時:とき]は、/[警察:けいさつ]にも[被害届:ひがいとどけ]を[出して:だして:出す]{ください:g261201005608}。」', c: ['Nhân viên: "Khoảng một tuần', 'khi làm rơi ví', 'xin quý khách cũng nộp đơn trình báo cho cảnh sát nữa."'], t: 'Nhân viên: "Khoảng một tuần. Khi làm rơi ví, xin quý khách cũng nộp đơn trình báo cho cảnh sát nữa."' },
     ]],
   },
   vocab: {
@@ -25,7 +25,7 @@ export default {
     '電話番号': ['でんわばんごう', 'ĐIỆN THOẠI PHIÊN HIỆU', 'số điện thoại', [['電話番号を教えてください。', 'Xin cho tôi biết số điện thoại.'], ['電話番号が変わりました。', 'Số điện thoại của tôi đã đổi.']]],
     '申し込み': ['もうしこみ', 'THÂN NHẬP', 'đăng ký, đơn xin', [['申し込みは今日までです。', 'Hạn đăng ký là đến hôm nay.'], ['申し込みの紙に名前を書いた。', 'Tôi viết tên vào tờ đơn đăng ký.']]],
     '何日': ['なんにち', 'HÀ NHẬT', 'mấy ngày; ngày mấy', [['何日ぐらいかかりますか。', 'Mất khoảng mấy ngày ạ?'], ['今日は何日ですか。', 'Hôm nay là ngày mấy?']]],
-    '一週間': ['いっしゅうかん', 'NHẤT CHU GIAN', 'một tuần', [['一週間ぐらい日本にいる。', 'Tôi ở Nhật khoảng một tuần.'], ['一週間前に注文した。', 'Tôi đã đặt hàng một tuần trước.']]],
+    '1週間': ['いっしゅうかん', 'NHẤT CHU GIAN', 'một tuần', [['1週間ぐらい日本にいる。', 'Tôi ở Nhật khoảng một tuần.'], ['1週間前に注文した。', 'Tôi đã đặt hàng một tuần trước.']]],
     '被害届': ['ひがいとどけ', 'BỊ HẠI GIỚI', 'đơn trình báo bị hại (nộp cho cảnh sát)', [['警察に被害届を出した。', 'Tôi đã nộp đơn trình báo cho cảnh sát.'], ['盗まれたので、被害届を出したい。', 'Vì bị trộm nên tôi muốn nộp đơn trình báo.']]],
   },
   grammar: {

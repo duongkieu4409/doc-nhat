@@ -6,7 +6,7 @@ export default {
     paras: [[
       { m: '[先週:せんしゅう]の[夜:よる]、/[知らない:しらない:知る][番号:ばんごう]から[着信:ちゃくしん]があった。', c: ['Tối tuần trước', 'có một cuộc gọi đến từ số lạ'], t: 'Tối tuần trước, có một cuộc gọi đến từ số lạ.' },
       { m: '[番号:ばんごう]は「+」で[始まって:はじまって:始まる]いて、/[外国:がいこく]の[番号:ばんごう]のようだった。', c: ['Số bắt đầu bằng dấu "+"', 'có vẻ là số của nước ngoài'], t: 'Số đó bắt đầu bằng dấu "+", có vẻ là số của nước ngoài.' },
-      { m: '[出なかった:でなかった:出る]けれど、/[一分:いっぷん]ほどでまた[かかってきた:かかってきた:かかってくる]。', c: ['Tôi không bắt máy, nhưng', 'khoảng một phút sau nó lại gọi tiếp'], t: 'Tôi không bắt máy, nhưng khoảng một phút sau nó lại gọi tiếp.' },
+      { m: '[出なかった:でなかった:出る]けれど、/[1分:いっぷん]ほどでまた[かかってきた:かかってきた:かかってくる]。', c: ['Tôi không bắt máy, nhưng', 'khoảng một phút sau nó lại gọi tiếp'], t: 'Tôi không bắt máy, nhưng khoảng một phút sau nó lại gọi tiếp.' },
     ], [
       { m: '[気味:きみ]が[悪かった:わるかった:悪い]ので、/[同僚:どうりょう]に[相談:そうだん]した。', c: ['Vì thấy rờn rợn', 'tôi hỏi ý kiến đồng nghiệp'], t: 'Thấy rờn rợn nên tôi hỏi ý kiến đồng nghiệp.' },
       { m: '[同僚:どうりょう]は/「それ、[折り返し:おりかえし]の[電話:でんわ]を[かけさせる:かけさせる:かけさせる][手口:てぐち]かもしれないよ」と/[教えて:おしえて:教える]{くれた:g261201005612}。', c: ['Đồng nghiệp', '"Đó có thể là chiêu dụ mình gọi lại đấy"', 'và chỉ cho tôi biết'], t: 'Đồng nghiệp chỉ cho tôi biết: "Đó có thể là chiêu dụ mình gọi lại đấy."' },
@@ -21,7 +21,7 @@ export default {
   vocab: {
     '着信': ['ちゃくしん', 'TRƯỚC TÍN', 'cuộc gọi đến', [['知らない人から着信があった。', 'Có cuộc gọi đến từ người lạ.'], ['着信履歴を確認する。', 'Tôi xem lại lịch sử cuộc gọi đến.']]],
     '外国': ['がいこく', 'NGOẠI QUỐC', 'nước ngoài', [['外国から荷物が届いた。', 'Có gói hàng từ nước ngoài gửi đến.'], ['外国で働いてみたい。', 'Tôi muốn thử làm việc ở nước ngoài.']]],
-    '一分': ['いっぷん', 'NHẤT PHÂN', 'một phút'],
+    '1分': ['いっぷん', 'NHẤT PHÂN', 'một phút'],
     'かかってくる': ['かかってくる', K, 'gọi đến (điện thoại)', [['夜中に電話がかかってきた。', 'Nửa đêm có điện thoại gọi tới.'], ['知らない番号からかかってきた。', 'Có cuộc gọi đến từ số lạ.']]],
     '気味': ['きみ', 'KHÍ VỊ', 'cảm giác (rờn rợn, khó chịu)', [['気味が悪い声が聞こえた。', 'Tôi nghe thấy một giọng nói rờn rợn.'], ['あの家は気味が悪いと言われている。', 'Căn nhà đó bị đồn là rờn rợn.']]],
     '折り返し': ['おりかえし', 'CHIẾT PHẢN', 'gọi lại, phản hồi ngay', [['折り返しお電話します。', 'Tôi sẽ gọi lại ngay.'], ['折り返しの連絡をお待ちしています。', 'Tôi chờ liên lạc phản hồi.']]],
@@ -29,7 +29,7 @@ export default {
     '通話料': ['つうわりょう', 'THÔNG THOẠI LIỆU', 'cước gọi điện', [['海外への通話料は高い。', 'Cước gọi ra nước ngoài rất đắt.'], ['通話料がかからない無料通話アプリを使う。', 'Tôi dùng ứng dụng gọi miễn phí không mất cước.']]],
     '電話会社': ['でんわがいしゃ', 'ĐIỆN THOẠI HỘI XÃ', 'nhà mạng, công ty điện thoại', [['電話会社に問い合わせた。', 'Tôi hỏi nhà mạng.'], ['電話会社を変えると安くなる。', 'Đổi nhà mạng thì sẽ rẻ hơn.']]],
     '着信拒否': ['ちゃくしんきょひ', 'TRƯỚC TÍN CỰ PHỦ', 'chặn cuộc gọi đến', [['しつこい番号を着信拒否にした。', 'Tôi chặn cái số cứ gọi dai dẳng.'], ['着信拒否の設定のしかたを教えて。', 'Chỉ tôi cách cài chặn cuộc gọi đến với.']]],
-    '相談電話': ['そうだんでんわ', 'TƯƠNG ĐÀM ĐIỆN THOẠI', 'đường dây tư vấn', [['悩んだら相談電話にかけてみよう。', 'Lo lắng thì cứ thử gọi đường dây tư vấn.'], ['相談電話は二十四時間つながる。', 'Đường dây tư vấn nghe máy suốt 24 giờ.']]],
+    '相談電話': ['そうだんでんわ', 'TƯƠNG ĐÀM ĐIỆN THOẠI', 'đường dây tư vấn', [['悩んだら相談電話にかけてみよう。', 'Lo lắng thì cứ thử gọi đường dây tư vấn.'], ['相談電話は24時間つながる。', 'Đường dây tư vấn nghe máy suốt 24 giờ.']]],
     'かける': ['かける', K, 'gọi (điện thoại), treo', [['友達に電話をかけた。', 'Tôi gọi điện cho bạn.'], ['何度もかけたが、つながらない。', 'Gọi mấy lần mà không được.']]],
   },
   grammar: {},

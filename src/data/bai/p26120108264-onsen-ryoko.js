@@ -4,7 +4,7 @@ export default {
     id: 'p26120108264', lv: 'N4', diff: 'Khó', title: '箱根の温泉旅行', vt: 'Chuyến du lịch suối nước nóng Hakone', genre: 'Du lịch',
     paras: [[
       { m: '[先週:せんしゅう]の[土曜日:どようび]、/[友達:ともだち]と[二人:ふたり]で[箱根:はこね]の[温泉:おんせん]に[行って:いって:行く]きました。', c: ['Thứ bảy tuần trước', 'tôi đã đi suối nước nóng Hakone với một người bạn'], t: 'Thứ bảy tuần trước, tôi đã đi suối nước nóng Hakone với một người bạn.' },
-      { m: '[朝:あさ][早く:はやく][新宿:しんじゅく]から[電車:でんしゃ]に[乗って:のって:乗る]、/[二時間:にじかん]ぐらいで[着きました:つきました:着く]。', c: ['Sáng sớm tôi lên tàu từ Shinjuku', 'và khoảng hai tiếng thì đến nơi'], t: 'Sáng sớm tôi lên tàu từ Shinjuku, khoảng hai tiếng thì đến nơi.' },
+      { m: '[朝:あさ][早く:はやく][新宿:しんじゅく]から[電車:でんしゃ]に[乗って:のって:乗る]、/[2時間:にじかん]ぐらいで[着きました:つきました:着く]。', c: ['Sáng sớm tôi lên tàu từ Shinjuku', 'và khoảng hai tiếng thì đến nơi'], t: 'Sáng sớm tôi lên tàu từ Shinjuku, khoảng hai tiếng thì đến nơi.' },
       { m: '[旅館:りょかん]に[荷物:にもつ]を[預けて:あずけて:預ける]{から:g261201064601}、/[山:やま]の[中:なか]を{散歩したり:さんぽしたり:g261201005605}、/おみやげ[屋:や]さんを[見たり:みたり:見る]しました。', c: ['Sau khi gửi hành lý ở nhà trọ', 'tôi lúc thì đi dạo trong núi', 'lúc thì xem các cửa hàng quà lưu niệm'], t: 'Sau khi gửi hành lý ở nhà trọ, tôi lúc thì đi dạo trong núi, lúc thì xem các cửa hàng quà lưu niệm.' },
       { m: '[夕方:ゆうがた]、/[大きい:おおきい]お[風呂:ふろ]に[入りました:はいりました:入る]。', c: ['Buổi chiều tối', 'tôi vào bồn tắm lớn'], t: 'Buổi chiều tối, tôi vào bồn tắm lớn.' },
       { m: '[外:そと]の[景色:けしき]を[見ながら:みながら:見る]お[湯:ゆ]に[入る:はいる]のは、/[初めて:はじめて]でした。', c: ['Vừa ngắm cảnh bên ngoài vừa ngâm nước nóng', 'là lần đầu tiên với tôi'], t: 'Vừa ngắm cảnh bên ngoài vừa ngâm nước nóng là lần đầu tiên của tôi.' },
@@ -20,7 +20,7 @@ export default {
   vocab: {
     '箱根': ['はこね', 'TƯƠNG CĂN', 'Hakone (vùng suối nước nóng nổi tiếng ở Kanagawa)'],
     '温泉': ['おんせん', 'ÔN TUYỀN', 'suối nước nóng, onsen', [['冬は温泉に入りたくなる。', 'Mùa đông tôi lại muốn đi tắm onsen.'], ['この近くに温泉はありますか。', 'Gần đây có suối nước nóng không?']]],
-    '旅館': ['りょかん', 'LỮ QUÁN', 'nhà trọ kiểu Nhật, ryokan', [['旅館の夕食は部屋で食べた。', 'Tôi ăn tối ở nhà trọ ngay trong phòng.'], ['旅館に二泊する予定だ。', 'Tôi định ở nhà trọ hai đêm.']]],
+    '旅館': ['りょかん', 'LỮ QUÁN', 'nhà trọ kiểu Nhật, ryokan', [['旅館の夕食は部屋で食べた。', 'Tôi ăn tối ở nhà trọ ngay trong phòng.'], ['旅館に2泊する予定だ。', 'Tôi định ở nhà trọ hai đêm.']]],
     '風呂': ['ふろ', 'PHONG LỮ', 'bồn tắm, việc tắm bồn', [['お風呂に入ってから寝る。', 'Tắm bồn xong rồi đi ngủ.'], ['お風呂が沸きましたよ。', 'Nước tắm nóng rồi đấy.']]],
     '湯': ['ゆ', 'THANG', 'nước nóng', [['お湯が熱すぎる。', 'Nước nóng quá.'], ['お湯を沸かしてお茶を入れた。', 'Tôi đun nước rồi pha trà.']]],
     '晩ご飯': ['ばんごはん', 'VÃN PHẠN', 'bữa tối', [['今日の晩ご飯は何がいい？', 'Bữa tối nay ăn gì nhỉ?'], ['晩ご飯は家族と食べる。', 'Bữa tối tôi ăn cùng gia đình.']]],

@@ -9,7 +9,7 @@ export default {
       { m: '[私:わたし]：「[基準:きじゅん]を[超えて:こえて:超える]いたら、/[相談:そうだん]は[断られる:ことわられる:断る]んでしょうか。」', c: ['Nếu vượt tiêu chuẩn', 'thì tôi sẽ bị từ chối tư vấn sao ạ?'], t: 'Nếu vượt tiêu chuẩn thì tôi sẽ bị từ chối tư vấn sao ạ?' },
     ], [
       { m: '[職員:しょくいん]：「いえ、/[相談:そうだん]はできますが、/[無料:むりょう]ではなく[有料:ゆうりょう]になります。」', c: ['Không ạ', 'vẫn tư vấn được', 'nhưng sẽ mất phí chứ không miễn phí'], t: 'Không ạ, vẫn tư vấn được, nhưng sẽ mất phí chứ không miễn phí.' },
-      { m: '[職員:しょくいん]：「[無料:むりょう]の[場合:ばあい]は、/[同じ:おなじ][問題:もんだい]について/[三回:さんかい]まで[相談:そうだん]できます。」', c: ['Trường hợp miễn phí', 'với cùng một vấn đề', 'anh/chị có thể tư vấn tối đa ba lần'], t: 'Trường hợp miễn phí thì với cùng một vấn đề, anh/chị có thể tư vấn tối đa ba lần.' },
+      { m: '[職員:しょくいん]：「[無料:むりょう]の[場合:ばあい]は、/[同じ:おなじ][問題:もんだい]について/[3回:さんかい]まで[相談:そうだん]できます。」', c: ['Trường hợp miễn phí', 'với cùng một vấn đề', 'anh/chị có thể tư vấn tối đa ba lần'], t: 'Trường hợp miễn phí thì với cùng một vấn đề, anh/chị có thể tư vấn tối đa ba lần.' },
       { m: '[私:わたし]：「[弁護士:べんごし]さんに[正式:せいしき]に[頼む:たのむ]と、/やっぱりお[金:かね]がかかりますよね。」', c: ['Nhờ luật sư chính thức đại diện thì', 'chắc chắn là tốn tiền nhỉ'], t: 'Nhờ luật sư chính thức đại diện thì chắc chắn là tốn tiền nhỉ.' },
       { m: '[職員:しょくいん]：「[条件:じょうけん]を[満たせば:みたせば:満たす]、/[法テラス:ほうテラス]が[弁護士:べんごし][費用:ひよう]を[立て替えます:たてかえます:立て替える]。/[後:あと]で[少しずつ:すこしずつ][返して:かえして:返す]いただく[形:かたち]になります。」', c: ['Nếu đáp ứng điều kiện', 'Houterasu sẽ ứng trước chi phí luật sư', 'sau đó anh/chị trả dần dần cho chúng tôi'], t: 'Nếu đáp ứng điều kiện, Houterasu sẽ ứng trước chi phí luật sư, sau đó anh/chị trả dần dần cho chúng tôi.' },
     ], [

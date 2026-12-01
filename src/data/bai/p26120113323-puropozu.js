@@ -10,7 +10,7 @@ export default {
     ], [
       { m: '[会社員:かいしゃいん]：「[大笑い:おおわらい]されたけど、/「いいよ」って[言って:いって:言う]くれました。」', c: ['Nhân viên công ty: "Cô ấy cười phá lên', 'nhưng vẫn nói "đồng ý" với tôi."'], t: 'Nhân viên công ty: "Cô ấy cười phá lên, nhưng vẫn nói "đồng ý" với tôi."' },
       { m: '[司会:しかい]：「[指輪:ゆびわ]は/どうしたんですか。」', c: ['Người dẫn chương trình: "Còn nhẫn', 'thì anh làm sao?"'], t: 'Người dẫn chương trình: "Còn nhẫn thì anh làm sao?"' },
-      { m: '[会社員:かいしゃいん]：「[給料:きゅうりょう]の[二か月分:にかげつぶん]、/[てか:てか]、[貯金:ちょきん]がほとんどなくなっ{ちゃって:g261201132601}…。」', c: ['Nhân viên công ty: "Hai tháng lương', 'à không, nói đúng hơn là tiền tiết kiệm gần như hết sạch…"'], t: 'Nhân viên công ty: "Hai tháng lương, mà nói đúng hơn là tiền tiết kiệm gần như hết sạch…"' },
+      { m: '[会社員:かいしゃいん]：「[給料:きゅうりょう]の[2か月分:にかげつぶん]、/[てか:てか]、[貯金:ちょきん]がほとんどなくなっ{ちゃって:g261201132601}…。」', c: ['Nhân viên công ty: "Hai tháng lương', 'à không, nói đúng hơn là tiền tiết kiệm gần như hết sạch…"'], t: 'Nhân viên công ty: "Hai tháng lương, mà nói đúng hơn là tiền tiết kiệm gần như hết sạch…"' },
       { m: '[司会:しかい]：「それは[ヤバい:ヤバい]ですね！」', c: ['Người dẫn chương trình: "Vậy thì nguy thật đấy!"'], t: 'Người dẫn chương trình: "Vậy thì nguy thật đấy!"' },
       { m: '[会社員:かいしゃいん]：「でも、/[嫁:よめ]が[めっちゃ:めっちゃ][喜んで:よろこんで:喜ぶ]くれたから、/[安い:やすい]もん{っす:g261201132604}よ。」', c: ['Nhân viên công ty: "Nhưng', 'vợ tôi mừng cực kỳ', 'nên coi như rẻ chán ấy chứ."'], t: 'Nhân viên công ty: "Nhưng vợ tôi mừng cực kỳ nên coi như rẻ chán ấy chứ."' },
     ]],

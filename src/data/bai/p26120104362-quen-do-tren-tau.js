@@ -23,7 +23,7 @@ export default {
     '終点': ['しゅうてん', 'CHUNG ĐIỂM', 'ga cuối, điểm cuối', [['この電車は終点まで行きます。', 'Chuyến tàu này chạy đến ga cuối.'], ['寝ていて終点まで行ってしまった。', 'Ngủ quên nên đi tuốt đến ga cuối.']]],
     '落とし物': ['おとしもの', 'LẠC VẬT', 'đồ đánh rơi', [['落とし物は駅員に渡してください。', 'Đồ nhặt được hãy đưa cho nhân viên ga.'], ['落とし物センターに電話した。', 'Tôi gọi đến trung tâm đồ thất lạc.']]],
     '保管': ['ほかん', 'BẢO QUẢN', 'cất giữ, bảo quản', [['荷物を一日預かって保管します。', 'Chúng tôi giữ hành lý một ngày.'], ['書類は金庫に保管している。', 'Giấy tờ được cất trong két.']]],
-    '事務所': ['じむしょ', 'SỰ VỤ SỞ', 'văn phòng', [['事務所は二階にあります。', 'Văn phòng ở tầng hai.'], ['駅の事務所で聞いてみて。', 'Hỏi thử ở văn phòng nhà ga xem.']]],
+    '事務所': ['じむしょ', 'SỰ VỤ SỞ', 'văn phòng', [['事務所は2階にあります。', 'Văn phòng ở tầng hai.'], ['駅の事務所で聞いてみて。', 'Hỏi thử ở văn phòng nhà ga xem.']]],
     '降りる': ['おりる', 'GIÁNG', 'xuống (tàu, xe, thang)', [['次の駅で降ります。', 'Tôi xuống ở ga tiếp theo.'], ['降りる人が先です。', 'Người xuống đi trước.']]],
   },
   grammar: {},

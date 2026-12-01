@@ -5,8 +5,8 @@ export default {
     id: 'p26120105261', lv: 'N1', diff: 'Trung bình', title: '更新料の請求書', vt: 'Giấy đòi phí gia hạn hợp đồng thuê', genre: 'Nhà ở',
     paras: [[
       { m: '[先月:せんげつ]、/[不動産屋:ふどうさんや]から[更新:こうしん]の[案内:あんない]が[届いた:とどいた:届く]。', c: ['Tháng trước', 'tôi nhận được thông báo gia hạn hợp đồng từ công ty bất động sản'], t: 'Tháng trước, tôi nhận được thông báo gia hạn hợp đồng từ công ty bất động sản.' },
-      { m: '[家賃:やちん]の[一か月分:いっかげつぶん]にあたる[更新料:こうしんりょう]を[払う:はらう]ようにと[書いて:かいて:書く]あり、/[正直:しょうじき][納得:なっとく]{しかねた:g261201052601}。', c: ['Trong đó ghi phải trả phí gia hạn bằng một tháng tiền nhà', 'nói thật là tôi khó mà chấp nhận'], t: 'Trong đó ghi phải trả phí gia hạn bằng một tháng tiền nhà, nói thật là tôi khó mà chấp nhận.' },
-      { m: '[二年:にねん][住んだ:すんだ:住む]だけで、/[何:なに]のためのお[金:かね]なのかさっぱり[分からなかった:わからなかった:分かる]からだ。', c: ['Chỉ ở thêm hai năm thôi mà', 'tôi hoàn toàn không hiểu đó là khoản tiền để làm gì'], t: 'Tôi chỉ ở thêm hai năm thôi mà, hoàn toàn không hiểu đó là khoản tiền để làm gì.' },
+      { m: '[家賃:やちん]の[1か月分:いっかげつぶん]にあたる[更新料:こうしんりょう]を[払う:はらう]ようにと[書いて:かいて:書く]あり、/[正直:しょうじき][納得:なっとく]{しかねた:g261201052601}。', c: ['Trong đó ghi phải trả phí gia hạn bằng một tháng tiền nhà', 'nói thật là tôi khó mà chấp nhận'], t: 'Trong đó ghi phải trả phí gia hạn bằng một tháng tiền nhà, nói thật là tôi khó mà chấp nhận.' },
+      { m: '[2年:にねん][住んだ:すんだ:住む]だけで、/[何:なに]のためのお[金:かね]なのかさっぱり[分からなかった:わからなかった:分かる]からだ。', c: ['Chỉ ở thêm hai năm thôi mà', 'tôi hoàn toàn không hiểu đó là khoản tiền để làm gì'], t: 'Tôi chỉ ở thêm hai năm thôi mà, hoàn toàn không hiểu đó là khoản tiền để làm gì.' },
     ], [
       { m: '[気になって:きになって:気になる][調べて:しらべて:調べる]みると、/[契約書:けいやくしょ]にはっきり[書かれて:かかれて:書く]いれば、/[支払い:しはらい]を[求められる:もとめられる:求める]ことが[多い:おおい]らしい。', c: ['Tò mò tra thử thì', 'nếu hợp đồng ghi rõ ràng', 'có vẻ là họ thường được quyền đòi khoản này'], t: 'Tò mò tra thử thì thấy nếu hợp đồng đã ghi rõ ràng thì họ thường được quyền đòi khoản này.' },
       { m: '[引き出し:ひきだし]から[契約書:けいやくしょ]を[引っ張り出して:ひっぱりだして:引っ張り出す][確かめる:たしかめる]と、/[確かに:たしかに][小さな:ちいさな][字:じ]で[書いて:かいて:書く]あった。', c: ['Lôi hợp đồng từ ngăn kéo ra xem lại thì', 'đúng là có ghi bằng chữ nhỏ xíu'], t: 'Lôi hợp đồng từ ngăn kéo ra xem lại thì đúng là có ghi bằng chữ nhỏ xíu.' },
@@ -20,8 +20,8 @@ export default {
   vocab: {
     '不動産屋': ['ふどうさんや', 'BẤT ĐỘNG SẢN ỐC', 'công ty môi giới bất động sản', [['不動産屋で部屋を探した。', 'Tôi đi tìm phòng ở công ty môi giới.'], ['不動産屋さんに条件を伝えた。', 'Tôi nói điều kiện với bên môi giới.']]],
     '案内': ['あんない', 'ÁN NỘI', 'thông báo, hướng dẫn', [['駅まで案内しますよ。', 'Để tôi dẫn bạn ra ga.'], ['説明会の案内が届いた。', 'Thông báo buổi giải thích đã gửi đến.']]],
-    '一か月分': ['いっかげつぶん', 'NHẤT NGUYỆT PHÂN', 'phần của một tháng', [['家賃一か月分を敷金として払った。', 'Tôi đã đặt cọc một tháng tiền nhà.'], ['一か月分の食費は三万円くらいだ。', 'Tiền ăn một tháng khoảng ba vạn yên.']]],
-    '更新料': ['こうしんりょう', 'CANH TÂN LIỆU', 'phí gia hạn hợp đồng thuê nhà', [['二年ごとに更新料がかかる。', 'Cứ hai năm lại mất phí gia hạn.'], ['更新料のない物件を探している。', 'Tôi đang tìm nhà không có phí gia hạn.']]],
+    '1か月分': ['いっかげつぶん', 'NHẤT NGUYỆT PHÂN', 'phần của một tháng', [['家賃一か月分を敷金として払った。', 'Tôi đã đặt cọc một tháng tiền nhà.'], ['一か月分の食費は三万円くらいだ。', 'Tiền ăn một tháng khoảng ba vạn yên.']]],
+    '更新料': ['こうしんりょう', 'CANH TÂN LIỆU', 'phí gia hạn hợp đồng thuê nhà', [['2年ごとに更新料がかかる。', 'Cứ hai năm lại mất phí gia hạn.'], ['更新料のない物件を探している。', 'Tôi đang tìm nhà không có phí gia hạn.']]],
     '引き出し': ['ひきだし', 'DẪN XUẤT', 'ngăn kéo', [['引き出しの奥に判子があった。', 'Con dấu nằm sâu trong ngăn kéo.'], ['机の引き出しに鍵をしまった。', 'Tôi cất chìa khóa vào ngăn kéo bàn.']]],
     '引っ張り出す': ['ひっぱりだす', 'DẪN TRƯƠNG XUẤT', 'lôi ra, kéo ra', [['押し入れから古い服を引っ張り出した。', 'Tôi lôi quần áo cũ từ tủ âm tường ra.'], ['昔の写真を引っ張り出して見ていた。', 'Tôi lôi ảnh cũ ra xem.']]],
     '確かに': ['たしかに', 'XÁC', 'đúng là, quả thật', [['確かにそう言いました。', 'Đúng là tôi đã nói vậy.'], ['確かに受け取りました。', 'Tôi đã nhận đúng rồi.']]],

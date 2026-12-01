@@ -13,7 +13,7 @@ export default {
       { m: '[友達:ともだち]：「その[道:みち]をまっすぐ[行って:いって:行く]、/[二つ目:ふたつめ]の[角:かど]を[左:ひだり]に[曲がって:まがって:曲がる]{ください:g261201005608}。」', c: ['Bạn: "Cậu đi thẳng con đường đó', 'rồi rẽ trái ở góc thứ hai nhé."'], t: 'Bạn: "Cậu đi thẳng con đường đó, rồi rẽ trái ở góc thứ hai nhé."' },
     ], [
       { m: '[私:わたし]：「[分かりました:わかりました:分かる]。/ありがとう。」', c: ['Tôi: "Tôi hiểu rồi.', 'Cảm ơn bạn."'], t: 'Tôi: "Tôi hiểu rồi. Cảm ơn bạn."' },
-      { m: '[五分:ごふん]ぐらい[歩く:あるく]{と:g261201053602}、/[友達:ともだち]の[白い:しろい][家:いえ]が[見えました:みえました:見える]。', c: ['Đi bộ khoảng năm phút', 'thì thấy ngôi nhà màu trắng của bạn'], t: 'Đi bộ khoảng năm phút thì thấy ngôi nhà màu trắng của bạn.' },
+      { m: '[5分:ごふん]ぐらい[歩く:あるく]{と:g261201053602}、/[友達:ともだち]の[白い:しろい][家:いえ]が[見えました:みえました:見える]。', c: ['Đi bộ khoảng năm phút', 'thì thấy ngôi nhà màu trắng của bạn'], t: 'Đi bộ khoảng năm phút thì thấy ngôi nhà màu trắng của bạn.' },
     ]],
   },
   vocab: {

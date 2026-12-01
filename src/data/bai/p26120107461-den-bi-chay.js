@@ -11,7 +11,7 @@ export default {
     ], [
       { m: '[店員:てんいん]さんに/「[電球:でんきゅう]はどこですか」と[聞きました:ききました:聞く]。', c: ['Tôi hỏi nhân viên', '"Bóng đèn ở đâu vậy ạ?"'], t: 'Tôi hỏi nhân viên: "Bóng đèn ở đâu vậy ạ?"' },
       { m: '「あそこです」と/[教えて:おしえて:教える]{くれました:g261201005612}。', c: ['Anh ấy nói "Ở đằng kia ạ"', 'và chỉ cho tôi'], t: 'Anh ấy chỉ cho tôi và nói: "Ở đằng kia ạ."' },
-      { m: '[電球:でんきゅう]は[二百円:にひゃくえん]でした。', c: ['Bóng đèn giá hai trăm yên'], t: 'Bóng đèn giá hai trăm yên.' },
+      { m: '[電球:でんきゅう]は[200円:にひゃくえん]でした。', c: ['Bóng đèn giá hai trăm yên'], t: 'Bóng đèn giá hai trăm yên.' },
       { m: '[家:いえ]に[帰って:かえって:帰る]、/[新しい:あたらしい][電球:でんきゅう]を[付けました:つけました:付ける]。', c: ['Về nhà', 'tôi lắp bóng đèn mới'], t: 'Về đến nhà, tôi lắp bóng đèn mới.' },
       { m: '[部屋:へや]が[明るく:あかるく:明るい]なって、/[うれしかった:うれしかった:うれしい]です。', c: ['Căn phòng sáng lên', 'tôi rất vui'], t: 'Căn phòng sáng lên, tôi rất vui.' },
     ]],

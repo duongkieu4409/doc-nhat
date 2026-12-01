@@ -6,7 +6,7 @@ export default {
     paras: [[
       { m: '[司会:しかい]：「[夕方:ゆうがた]のスーパーに[来ています:きています:来る]。/[値引き:ねびき]シールを[待って:まって:待つ]いる[人:ひと]が、/たくさんいますね。」', c: ['Người dẫn chương trình: "Chúng tôi đang ở siêu thị lúc chiều tối', 'Có rất nhiều người', 'đang chờ tem giảm giá nhỉ."'], t: 'Người dẫn chương trình: "Chúng tôi đang ở siêu thị lúc chiều tối. Có rất nhiều người đang chờ tem giảm giá nhỉ."' },
       { m: '[記者:きしゃ]：「[毎日:まいにち]ここで[買い物:かいもの]をするんですか。」', c: ['Phóng viên: "Hằng ngày chị đều mua sắm ở đây ạ?"'], t: 'Phóng viên: "Hằng ngày chị đều mua sắm ở đây ạ?"' },
-      { m: '[主婦:しゅふ]：「そうなんです。/[六時:ろくじ]を[過ぎる:すぎる]と[半額:はんがく]になるから、/わざと[遅く:おそく][来:き:来る]{ちゃう:g261201132601}んですよ。」', c: ['Bà nội trợ: "Đúng vậy đó', 'quá sáu giờ là còn nửa giá', 'nên tôi cố tình đến muộn đấy."'], t: 'Bà nội trợ: "Đúng vậy đó. Quá sáu giờ là còn nửa giá, nên tôi cố tình đến muộn đấy."' },
+      { m: '[主婦:しゅふ]：「そうなんです。/[6時:ろくじ]を[過ぎる:すぎる]と[半額:はんがく]になるから、/わざと[遅く:おそく][来:き:来る]{ちゃう:g261201132601}んですよ。」', c: ['Bà nội trợ: "Đúng vậy đó', 'quá sáu giờ là còn nửa giá', 'nên tôi cố tình đến muộn đấy."'], t: 'Bà nội trợ: "Đúng vậy đó. Quá sáu giờ là còn nửa giá, nên tôi cố tình đến muộn đấy."' },
     ], [
       { m: '[記者:きしゃ]：「[安い:やすい]と、/つい[買いすぎて:かいすぎて:買いすぎる]しまいませんか。」', c: ['Phóng viên: "Rẻ thế này', 'chị có lỡ mua quá tay không?"'], t: 'Phóng viên: "Rẻ thế này, chị có lỡ mua quá tay không?"' },
       { m: '[主婦:しゅふ]：「ありますあります。/[先週:せんしゅう]は[肉:にく]を[買いすぎて:かいすぎて:買いすぎる]、/[冷凍:れいとう]して{おきました:g261201005611}。」', c: ['Bà nội trợ: "Có chứ có chứ', 'tuần trước tôi mua thịt quá nhiều', 'nên đã cấp đông để sẵn."'], t: 'Bà nội trợ: "Có chứ có chứ. Tuần trước tôi mua thịt quá nhiều nên đã cấp đông để sẵn."' },

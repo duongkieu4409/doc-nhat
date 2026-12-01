@@ -10,7 +10,7 @@ export default {
     ], [
       { m: '[元栓:もとせん]を[閉めて:しめて:閉める]から、/ガス[会社:かいしゃ]の[緊急:きんきゅう][連絡先:れんらくさき]に[電話:でんわ]した。', c: ['Sau khi khóa van tổng', 'tôi gọi số liên lạc khẩn cấp của công ty gas'], t: 'Sau khi khóa van tổng, tôi gọi số liên lạc khẩn cấp của công ty gas.' },
       { m: '[担当者:たんとうしゃ]は「[窓:まど]を[開けた:あけた:開ける]まま、/[電気:でんき]のスイッチは[入れず:いれず:入れる]に[待って:まって:待つ]ください」と/[落ち着いた:おちついた:落ち着く][声:こえ]で[言った:いった:言う]。', c: ['Nhân viên bảo "Cứ để cửa sổ mở"', '"đừng bật công tắc điện và xin chờ"', 'bằng giọng bình tĩnh'], t: 'Nhân viên nói bằng giọng bình tĩnh: "Xin cứ để cửa sổ mở, đừng bật công tắc điện và chờ ở đó."' },
-      { m: '[三十分:さんじゅっぷん][後:ご]に[作業員:さぎょういん]が[来て:きて:来る]、/[原因:げんいん]を[調べて:しらべて:調べる]くれた。', c: ['Ba mươi phút sau nhân viên kỹ thuật đến', 'kiểm tra nguyên nhân giúp tôi'], t: 'Ba mươi phút sau nhân viên kỹ thuật đến kiểm tra nguyên nhân giúp tôi.' },
+      { m: '[30分:さんじゅっぷん][後:ご]に[作業員:さぎょういん]が[来て:きて:来る]、/[原因:げんいん]を[調べて:しらべて:調べる]くれた。', c: ['Ba mươi phút sau nhân viên kỹ thuật đến', 'kiểm tra nguyên nhân giúp tôi'], t: 'Ba mươi phút sau nhân viên kỹ thuật đến kiểm tra nguyên nhân giúp tôi.' },
       { m: '[古い:ふるい]ゴムホースが[劣化:れっか]していたそうで、/[もう少し:もうすこし][遅かったら:おそかったら:遅い][大事故:だいじこ]になる{ところだった:g24}と[言われて:いわれて:言う]、/ぞっとした。', c: ['Nghe nói ống cao su cũ đã hỏng', 'bị bảo chỉ cần muộn thêm chút nữa là thành tai nạn lớn', 'tôi lạnh cả người'], t: 'Nghe nói ống cao su cũ đã bị hỏng, và bị bảo chỉ cần muộn thêm chút nữa là thành tai nạn lớn, tôi lạnh cả người.' },
     ], [
       { m: 'それ[以来:いらい]、/[寝る:ねる][前:まえ]と[出かける:でかける][前:まえ]には、/[必ず:かならず]コンロを[確認:かくにん]する{ようにしている:g261201005601}。', c: ['Từ đó', 'trước khi đi ngủ và trước khi ra ngoài', 'tôi luôn cố kiểm tra bếp'], t: 'Từ đó, trước khi đi ngủ và trước khi ra ngoài, tôi luôn cố kiểm tra bếp.' },

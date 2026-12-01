@@ -5,7 +5,7 @@ export default {
     id: 'p26120112362', lv: 'N2', diff: 'Trung bình', title: '「携帯を契約して渡すだけで」', vt: '"Chỉ cần ký hợp đồng điện thoại rồi đưa lại"', genre: 'Lừa đảo',
     paras: [[
       { m: '[友達:ともだち]の[紹介:しょうかい]で[知り合った:しりあった:知り合う][先輩:せんぱい]から、/「[簡単:かんたん]に[稼げる:かせげる:稼ぐ][話:はなし]がある」と[連絡:れんらく]が[来た:きた:来る]。', c: ['Từ một đàn anh quen qua bạn bè', 'tôi nhận được tin nhắn "Có việc kiếm tiền dễ lắm"'], t: 'Một đàn anh quen qua bạn bè nhắn tin cho tôi: "Có việc kiếm tiền dễ lắm."' },
-      { m: '[会って:あって:会う]みると、/[自分:じぶん]の[名前:なまえ]で[携帯:けいたい]を[契約:けいやく]して、/[渡す:わたす]だけで[五万円:ごまんえん]もらえるという。', c: ['Gặp thử thì', 'chỉ cần dùng tên mình ký hợp đồng điện thoại', 'rồi đưa lại là được năm vạn yên'], t: 'Gặp thử thì anh ta nói chỉ cần dùng tên mình ký hợp đồng điện thoại rồi đưa lại là được năm vạn yên.' },
+      { m: '[会って:あって:会う]みると、/[自分:じぶん]の[名前:なまえ]で[携帯:けいたい]を[契約:けいやく]して、/[渡す:わたす]だけで[5万円:ごまんえん]もらえるという。', c: ['Gặp thử thì', 'chỉ cần dùng tên mình ký hợp đồng điện thoại', 'rồi đưa lại là được năm vạn yên'], t: 'Gặp thử thì anh ta nói chỉ cần dùng tên mình ký hợp đồng điện thoại rồi đưa lại là được năm vạn yên.' },
       { m: '[使い道:つかいみち]を[聞く:きく]と、/「[海外:かいがい]の[友人:ゆうじん]が[使う:つかう]だけだから、/[心配:しんぱい]はいらない」と[笑って:わらって:笑う]いた。', c: ['Tôi hỏi dùng vào việc gì thì', 'anh ta cười bảo "Chỉ là bạn ở nước ngoài dùng thôi', 'nên không phải lo"'], t: 'Tôi hỏi dùng vào việc gì thì anh ta cười bảo: "Chỉ là bạn ở nước ngoài dùng thôi nên không phải lo."' },
     ], [
       { m: '[正直:しょうじき]、/[お金:おかね]に[困って:こまって:困る]いた[私:わたし]は、/[心:こころ]が[揺れた:ゆれた:揺れる]。', c: ['Thú thật', 'lúc đó tôi đang túng tiền', 'nên lòng đã dao động'], t: 'Thú thật, lúc đó tôi đang túng tiền nên lòng đã dao động.' },

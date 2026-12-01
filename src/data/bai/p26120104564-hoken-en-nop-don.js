@@ -3,7 +3,7 @@ export default {
   passage: {
     id: 'p26120104564', lv: 'N2', diff: 'Khó', title: '保育園の申し込み', vt: 'Đăng ký nhà trẻ cho con', genre: 'Nuôi con',
     paras: [[
-      { m: '[来年:らいねん]の[四月:しがつ]から[娘:むすめ]を[保育園:ほいくえん]に[預けて:あずけて:預ける]、/[職場:しょくば]に[復帰:ふっき]する[予定:よてい]なので、/[区役所:くやくしょ]の[保育課:ほいくか]へ[相談:そうだん]に[行ってきた:いってきた:行く]。', c: ['Từ tháng tư năm sau tôi định gửi con gái vào nhà trẻ', 'rồi quay lại đi làm nên', 'tôi đã đến phòng nhà trẻ ở văn phòng quận để hỏi'], t: 'Từ tháng tư năm sau tôi định gửi con gái vào nhà trẻ rồi đi làm lại, nên đã đến phòng nhà trẻ ở văn phòng quận để hỏi.' },
+      { m: '[来年:らいねん]の[4月:しがつ]から[娘:むすめ]を[保育園:ほいくえん]に[預けて:あずけて:預ける]、/[職場:しょくば]に[復帰:ふっき]する[予定:よてい]なので、/[区役所:くやくしょ]の[保育課:ほいくか]へ[相談:そうだん]に[行ってきた:いってきた:行く]。', c: ['Từ tháng tư năm sau tôi định gửi con gái vào nhà trẻ', 'rồi quay lại đi làm nên', 'tôi đã đến phòng nhà trẻ ở văn phòng quận để hỏi'], t: 'Từ tháng tư năm sau tôi định gửi con gái vào nhà trẻ rồi đi làm lại, nên đã đến phòng nhà trẻ ở văn phòng quận để hỏi.' },
       { m: '[担当:たんとう]の[職員:しょくいん]さんの[話:はなし]では、/[定員:ていいん]を[上回る:うわまわる][希望者:きぼうしゃ]がいる[園:えん]が[多く:おおく:多い]、/[入れる:はいれる:入る]かどうかは「[指数:しすう]」{という:g261201023707}[点数:てんすう]で[決まる:きまる]{そうだ:g261201013710}。', c: ['Theo lời nhân viên phụ trách', 'có nhiều trường số người muốn vào vượt quá chỉ tiêu', 'nên vào được hay không nghe nói là do điểm gọi là "chỉ số" quyết định'], t: 'Theo lời nhân viên phụ trách, nhiều trường có số người muốn vào vượt quá chỉ tiêu, nên vào được hay không nghe nói là do một thứ điểm gọi là "chỉ số" quyết định.' },
       { m: '[指数:しすう]は[両親:りょうしん]の[勤務:きんむ][時間:じかん]や[家族:かぞく]の[状況:じょうきょう]を{もとに:g261201045607}[計算:けいさん]される{らしく:g12}、/[私:わたし]たちのようにフルタイムで[働く:はたらく][共働き:ともばたらき]の[場合:ばあい]は、/[かなり:かなり][高く:たかく:高い]なるとのことだ。', c: ['Chỉ số được tính dựa trên giờ làm của hai vợ chồng và hoàn cảnh gia đình', 'nên với cặp vợ chồng cùng đi làm toàn thời gian như chúng tôi', 'nghe nói sẽ khá cao'], t: 'Chỉ số được tính dựa trên giờ làm của hai vợ chồng và hoàn cảnh gia đình, nên với cặp vợ chồng cùng đi làm toàn thời gian như chúng tôi, nghe nói chỉ số sẽ khá cao.' },
     ], [
@@ -13,16 +13,16 @@ export default {
       { m: '[職員:しょくいん]さんは「[落ちた:おちた:落ちる][場合:ばあい]に{備えて:そなえて:g261201045609}、/[認可外:にんかがい]の[保育:ほいく][施設:しせつ]も[見学:けんがく]{しておいた:g261201005611}ほうがいいですよ」と/[助言:じょげん]してくれた。', c: ['Nhân viên bảo "để phòng khi bị trượt', 'các cơ sở giữ trẻ ngoài diện được cấp phép cũng nên đi tham quan trước"', 'và khuyên tôi như vậy'], t: 'Nhân viên khuyên: "Để phòng khi bị trượt, chị cũng nên đi tham quan trước các cơ sở giữ trẻ ngoài diện được cấp phép."' },
     ], [
       { m: '[夫:おっと]と[相談:そうだん]して、/[通える:かよえる:通う][範囲:はんい]にある[園:えん]を[第三:だいさん][希望:きぼう]まで[書く:かく]ことにした。', c: ['Bàn với chồng xong', 'chúng tôi quyết định ghi các trường trong phạm vi đi lại được đến nguyện vọng thứ ba'], t: 'Bàn với chồng xong, chúng tôi quyết định ghi các trường trong phạm vi đi lại được đến nguyện vọng thứ ba.' },
-      { m: '[結果:けっか]が[出る:でる]のは[来年:らいねん]の[二月:にがつ][頃:ごろ]{らしく:g12}、/それまではどきどきしながら[待つ:まつ]{ほかない:g261201025705}。', c: ['Kết quả có vẻ sẽ có vào khoảng tháng hai năm sau', 'nên đến lúc đó chỉ còn cách hồi hộp chờ đợi'], t: 'Kết quả có vẻ sẽ có vào khoảng tháng hai năm sau, nên đến lúc đó chỉ còn cách hồi hộp chờ đợi.' },
+      { m: '[結果:けっか]が[出る:でる]のは[来年:らいねん]の[2月:にがつ][頃:ごろ]{らしく:g12}、/それまではどきどきしながら[待つ:まつ]{ほかない:g261201025705}。', c: ['Kết quả có vẻ sẽ có vào khoảng tháng hai năm sau', 'nên đến lúc đó chỉ còn cách hồi hộp chờ đợi'], t: 'Kết quả có vẻ sẽ có vào khoảng tháng hai năm sau, nên đến lúc đó chỉ còn cách hồi hộp chờ đợi.' },
       { m: '[子ども:こども]を[預けて:あずけて:預ける][働く:はたらく]ことに、/[少し:すこし][後ろめたさ:うしろめたさ]がないと{言えば嘘になる:いえばうそになる:g261201045610}が、/[娘:むすめ]にとっても[友達:ともだち]ができる[いい:いい][機会:きかい]になればと[願って:ねがって:願う]いる。', c: ['Về việc gửi con để đi làm', 'nếu nói không hề thấy áy náy thì là nói dối, nhưng', 'tôi mong đó cũng là cơ hội tốt để con gái có bạn bè'], t: 'Nếu nói đi làm mà gửi con thì không hề thấy áy náy thì là nói dối, nhưng tôi mong đó cũng là cơ hội tốt để con gái có bạn bè.' },
     ]],
   },
   vocab: {
-    '四月': ['しがつ', 'TỨ NGUYỆT', 'tháng tư'],
+    '4月': ['しがつ', 'TỨ NGUYỆT', 'tháng tư'],
     '職場': ['しょくば', 'CHỨC TRƯỜNG', 'nơi làm việc'],
     '復帰': ['ふっき', 'PHỤC QUY', 'quay lại (công việc)', [['来月、職場に復帰する。', 'Tháng sau tôi quay lại làm việc.'], ['けがから復帰した。', 'Tôi đã trở lại sau chấn thương.']]],
-    '保育課': ['ほいくか', 'BẢO DỤC KHÓA', 'phòng nhà trẻ (ở văn phòng quận)', [['保育課で申込書をもらった。', 'Tôi lấy đơn đăng ký ở phòng nhà trẻ.'], ['保育課は二階です。', 'Phòng nhà trẻ ở tầng hai.']]],
-    '定員': ['ていいん', 'ĐỊNH VIÊN', 'chỉ tiêu, số chỗ', [['定員は二十人です。', 'Chỉ tiêu là hai mươi người.'], ['定員になり次第、締め切ります。', 'Đủ chỉ tiêu là sẽ ngừng nhận.']]],
+    '保育課': ['ほいくか', 'BẢO DỤC KHÓA', 'phòng nhà trẻ (ở văn phòng quận)', [['保育課で申込書をもらった。', 'Tôi lấy đơn đăng ký ở phòng nhà trẻ.'], ['保育課は2階です。', 'Phòng nhà trẻ ở tầng hai.']]],
+    '定員': ['ていいん', 'ĐỊNH VIÊN', 'chỉ tiêu, số chỗ', [['定員は20人です。', 'Chỉ tiêu là hai mươi người.'], ['定員になり次第、締め切ります。', 'Đủ chỉ tiêu là sẽ ngừng nhận.']]],
     '上回る': ['うわまわる', 'THƯỢNG HỒI', 'vượt quá', [['予想を上回る人が来た。', 'Số người đến vượt quá dự đoán.'], ['去年を上回る売り上げだ。', 'Doanh thu vượt năm ngoái.']]],
     '希望者': ['きぼうしゃ', 'HY VỌNG GIẢ', 'người có nguyện vọng', [['希望者は手を挙げてください。', 'Ai muốn thì giơ tay.'], ['希望者が多くて抽選になった。', 'Nhiều người đăng ký nên phải bốc thăm.']]],
     '園': ['えん', 'VIÊN', 'nhà trẻ, trường mầm non (nói tắt)', [['この園は駅から近い。', 'Trường này gần ga.'], ['園の見学に行ってきた。', 'Tôi đã đi tham quan trường.']]],
@@ -35,7 +35,7 @@ export default {
     '順位': ['じゅんい', 'THUẬN VỊ', 'thứ hạng', [['順位が一つ上がった。', 'Thứ hạng tăng một bậc.'], ['順位は来週発表されます。', 'Thứ hạng sẽ công bố tuần sau.']]],
     '就労': ['しゅうろう', 'TỰU LAO', 'đi làm, lao động', [['就労ビザが必要だ。', 'Cần visa lao động.'], ['就労中は連絡できません。', 'Đang làm việc nên không liên lạc được.']]],
     '何枚': ['なんまい', 'HÀ MAI', 'bao nhiêu tờ, bao nhiêu tấm', [['コピーは何枚いりますか。', 'Cần bao nhiêu bản photo?'], ['写真を何枚も撮った。', 'Tôi chụp rất nhiều tấm ảnh.']]],
-    '含める': ['ふくめる', 'HÀM', 'bao gồm', [['税金を含めて千円です。', 'Tính cả thuế là một nghìn yên.'], ['私も含めて五人で行く。', 'Tính cả tôi, năm người đi.']]],
+    '含める': ['ふくめる', 'HÀM', 'bao gồm', [['税金を含めて1000円です。', 'Tính cả thuế là một nghìn yên.'], ['私も含めて5人で行く。', 'Tính cả tôi, năm người đi.']]],
     '結構': ['けっこう', 'KẾT CẤU', 'khá, tương đối', [['この店、結構おいしいよ。', 'Quán này khá ngon đấy.'], ['結構時間がかかった。', 'Mất khá nhiều thời gian.']]],
     '手間': ['てま', 'THỦ GIAN', 'công sức, thời gian', [['手間がかかる作業だ。', 'Đây là việc tốn công.'], ['手間を省くために機械を買った。', 'Tôi mua máy để đỡ tốn công.']]],
     '落ちる': ['おちる', 'LẠC', 'rơi; trượt (thi, xét tuyển)'],
@@ -46,7 +46,7 @@ export default {
     '夫': ['おっと', 'PHU', 'chồng'],
     '範囲': ['はんい', 'PHẠM VI', 'phạm vi'],
     '第三': ['だいさん', 'ĐỆ TAM', 'thứ ba', [['第三希望まで書いてください。', 'Hãy ghi đến nguyện vọng thứ ba.'], ['第三者に相談した。', 'Tôi đã bàn với bên thứ ba.']]],
-    '二月': ['にがつ', 'NHỊ NGUYỆT', 'tháng hai'],
+    '2月': ['にがつ', 'NHỊ NGUYỆT', 'tháng hai'],
     '後ろめたさ': ['うしろめたさ', 'HẬU', 'cảm giác áy náy, có lỗi', [['後ろめたさを感じている。', 'Tôi thấy áy náy.'], ['何となく後ろめたさが残った。', 'Trong lòng vẫn còn chút áy náy.']]],
     'いい': ['いい', 'từ thuần Nhật, không có Hán Việt', 'tốt'],
     '機会': ['きかい', 'CƠ HỘI', 'cơ hội', [['いい機会だから行ってみよう。', 'Là cơ hội tốt nên đi thử đi.'], ['また会う機会があるといい。', 'Mong có dịp gặp lại.']]],

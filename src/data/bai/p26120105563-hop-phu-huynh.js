@@ -27,7 +27,7 @@ export default {
     '読める': ['よめる', 'ĐỘC', 'đọc được', [['ひらがなは読めるが、漢字は読めない。', 'Hiragana thì đọc được nhưng kanji thì không.'], ['この字、読める？', 'Chữ này cậu đọc được không?']]],
     '連絡帳': ['れんらくちょう', 'LIÊN LẠC TRƯƠNG', 'sổ liên lạc (giữa trường và phụ huynh)', [['連絡帳に先生のコメントが書いてあった。', 'Trong sổ liên lạc có lời nhận xét của cô.'], ['連絡帳にはんこを押して出す。', 'Tôi đóng dấu vào sổ liên lạc rồi nộp.']]],
     '遊ぶ': ['あそぶ', 'DU', 'chơi'],
-    '運動会': ['うんどうかい', 'VẬN ĐỘNG HỘI', 'hội thao (của trường)', [['運動会は十月にある。', 'Hội thao diễn ra vào tháng mười.'], ['運動会でお弁当を食べた。', 'Chúng tôi ăn cơm hộp trong ngày hội thao.']]],
+    '運動会': ['うんどうかい', 'VẬN ĐỘNG HỘI', 'hội thao (của trường)', [['運動会は10月にある。', 'Hội thao diễn ra vào tháng mười.'], ['運動会でお弁当を食べた。', 'Chúng tôi ăn cơm hộp trong ngày hội thao.']]],
     '面談': ['めんだん', 'DIỆN ĐÀM', 'buổi gặp mặt trao đổi (giữa giáo viên và phụ huynh, v.v.)', [['来週、先生と面談がある。', 'Tuần sau tôi có buổi gặp cô giáo.'], ['面談の時間を決めてください。', 'Xin hãy chọn giờ gặp.']]],
   },
   grammar: {},

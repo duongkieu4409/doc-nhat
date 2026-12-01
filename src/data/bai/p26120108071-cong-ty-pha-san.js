@@ -26,7 +26,7 @@ export default {
     '並行': ['へいこう', 'TỊNH HÀNH', 'song song, tiến hành đồng thời', [['仕事と勉強を並行して進める。', 'Vừa làm vừa học song song.'], ['二つの手続きを並行して行う。', 'Làm hai thủ tục cùng lúc.']]],
     '倒産': ['とうさん', 'ĐẢO SẢN', 'phá sản (doanh nghiệp)', [['取引先が倒産してしまった。', 'Công ty đối tác đã phá sản mất rồi.'], ['倒産のニュースに驚いた。', 'Tôi giật mình vì tin phá sản.']]],
     '出向く': ['でむく', 'XUẤT HƯỚNG', 'đích thân đến, đi đến nơi', [['直接窓口に出向いて相談した。', 'Tôi đích thân đến quầy để bàn bạc.'], ['こちらから出向きます。', 'Để chúng tôi đến chỗ anh.']]],
-    '出社': ['しゅっしゃ', 'XUẤT XÃ', 'đến công ty làm việc', [['今日は九時に出社した。', 'Hôm nay tôi đến công ty lúc chín giờ.'], ['出社が遅れるので連絡した。', 'Vì đến công ty muộn nên tôi đã liên lạc.']]],
+    '出社': ['しゅっしゃ', 'XUẤT XÃ', 'đến công ty làm việc', [['今日は9時に出社した。', 'Hôm nay tôi đến công ty lúc chín giờ.'], ['出社が遅れるので連絡した。', 'Vì đến công ty muộn nên tôi đã liên lạc.']]],
     '勤める': ['つとめる', 'CẦN', 'làm việc (ở công ty), công tác', [['銀行に勤めている。', 'Tôi làm việc ở ngân hàng.'], ['この会社に十年勤めた。', 'Tôi đã làm ở công ty này mười năm.']]],
     '向ける': ['むける', 'HƯỚNG', 'hướng tới', [['試験に向けて勉強している。', 'Tôi đang học hướng tới kỳ thi.'], ['カメラを窓に向けた。', 'Tôi hướng máy ảnh về phía cửa sổ.']]],
     '呆然': ['ぼうぜん', 'NGAI NHIÊN', 'ngẩn người, chết lặng', [['突然のニュースに呆然とした。', 'Tôi chết lặng trước tin bất ngờ.'], ['呆然として言葉が出なかった。', 'Tôi ngẩn người không nói nên lời.']]],

@@ -6,7 +6,7 @@ export default {
     paras: [[
       { m: '[去年:きょねん]は[歯:は]の[治療:ちりょう]と[子供:こども]の[入院:にゅういん]が[重なって:かさなって:重なる]、/[医療費:いりょうひ]が[予想以上:よそういじょう]に[かさんだ:かさんだ:かさむ]。', c: ['Năm ngoái việc chữa răng và con nhập viện dồn vào cùng lúc', 'khiến chi phí y tế phình ra hơn dự tính'], t: 'Năm ngoái việc chữa răng và con nhập viện dồn vào cùng lúc, khiến chi phí y tế phình ra hơn dự tính.' },
       { m: '[同僚:どうりょう]に[話したら:はなしたら:話す]、/「[確定申告:かくていしんこく]をすれば、/[払った:はらった:払う][医療費:いりょうひ]の[一部:いちぶ]が[戻って:もどって:戻る]くる{かもしれないよ:g261201013708}」と[教えて:おしえて:教える]{もらった:g261201021706}。', c: ['Kể với đồng nghiệp thì', 'được chỉ cho là "nếu khai quyết toán thuế', 'thì có thể lấy lại một phần chi phí y tế đã trả đấy"'], t: 'Kể với đồng nghiệp thì tôi được chỉ cho: "Nếu khai quyết toán thuế thì có thể lấy lại một phần chi phí y tế đã trả đấy."' },
-      { m: '[年間:ねんかん]の[医療費:いりょうひ]が[十万円:じゅうまんえん]を[超えた:こえた:超える][場合:ばあい]は、/[超えた:こえた:超える][分:ぶん]が[所得:しょとく]から[差し引かれる:さしひかれる:差し引く]{という:g261201023707}/[仕組み:しくみ]だそうだ。', c: ['Nếu chi phí y tế trong năm vượt quá mười vạn yên', 'thì phần vượt sẽ được trừ khỏi thu nhập', 'nghe nói cơ chế là như vậy'], t: 'Nghe nói cơ chế là nếu chi phí y tế trong năm vượt quá mười vạn yên thì phần vượt sẽ được trừ khỏi thu nhập.' },
+      { m: '[年間:ねんかん]の[医療費:いりょうひ]が[10万円:じゅうまんえん]を[超えた:こえた:超える][場合:ばあい]は、/[超えた:こえた:超える][分:ぶん]が[所得:しょとく]から[差し引かれる:さしひかれる:差し引く]{という:g261201023707}/[仕組み:しくみ]だそうだ。', c: ['Nếu chi phí y tế trong năm vượt quá mười vạn yên', 'thì phần vượt sẽ được trừ khỏi thu nhập', 'nghe nói cơ chế là như vậy'], t: 'Nghe nói cơ chế là nếu chi phí y tế trong năm vượt quá mười vạn yên thì phần vượt sẽ được trừ khỏi thu nhập.' },
     ], [
       { m: '[まず:まず]、/[病院:びょういん]や[薬局:やっきょく]の[領収書:りょうしゅうしょ]を[集める:あつめる]{ことにした:g18}。', c: ['Trước hết', 'tôi quyết định gom hóa đơn của bệnh viện và hiệu thuốc'], t: 'Trước hết, tôi quyết định gom hóa đơn của bệnh viện và hiệu thuốc.' },
       { m: 'ところが、/[何枚:なんまい]かはとうに[捨てて:すてて:捨てる]しまっていて、/[病院:びょういん]に[問い合わせる:といあわせる]{羽目になった:はめになった:g9}。', c: ['Thế nhưng', 'có mấy tờ tôi đã vứt từ lâu', 'nên rốt cuộc phải gọi hỏi bệnh viện'], t: 'Thế nhưng có mấy tờ tôi đã vứt từ lâu, nên rốt cuộc phải gọi hỏi bệnh viện.' },
@@ -14,7 +14,7 @@ export default {
     ], [
       { m: '[書類:しょるい]は[国税庁:こくぜいちょう]のサイトで[作れる:つくれる:作る]ので、/[金額:きんがく]を[入力:にゅうりょく]するだけで[済んだ:すんだ:済む]。', c: ['Giấy tờ làm được trên trang của Cục Thuế quốc gia nên', 'chỉ cần nhập số tiền là xong'], t: 'Giấy tờ làm được trên trang của Cục Thuế quốc gia nên chỉ cần nhập số tiền là xong.' },
       { m: '[提出:ていしゅつ]もマイナンバーカードを[使って:つかって:使う]、/スマホからできた。', c: ['Việc nộp cũng dùng thẻ My Number', 'làm ngay trên điện thoại được'], t: 'Việc nộp cũng dùng thẻ My Number, làm ngay trên điện thoại được.' },
-      { m: '[一か月:いっかげつ]{ほど:g31}で、/[口座:こうざ]に[還付金:かんぷきん]が[振り込まれた:ふりこまれた:振り込む]。', c: ['Khoảng một tháng sau', 'tiền hoàn thuế đã được chuyển vào tài khoản'], t: 'Khoảng một tháng sau, tiền hoàn thuế đã được chuyển vào tài khoản.' },
+      { m: '[1か月:いっかげつ]{ほど:g31}で、/[口座:こうざ]に[還付金:かんぷきん]が[振り込まれた:ふりこまれた:振り込む]。', c: ['Khoảng một tháng sau', 'tiền hoàn thuế đã được chuyển vào tài khoản'], t: 'Khoảng một tháng sau, tiền hoàn thuế đã được chuyển vào tài khoản.' },
       { m: '[本物:ほんもの]の[還付金:かんぷきん]は[自分:じぶん]で[手続き:てつづき]した[人:ひと]にだけ[入る:はいる]ので、/ATMの[操作:そうさ]を[頼まれる:たのまれる:頼む]ことは[絶対:ぜったい]にない。', c: ['Tiền hoàn thuế thật chỉ vào tay người tự làm thủ tục nên', 'tuyệt đối không có chuyện bị nhờ thao tác ở máy ATM'], t: 'Tiền hoàn thuế thật chỉ vào tay người tự làm thủ tục, nên tuyệt đối không có chuyện bị nhờ thao tác ở máy ATM.' },
     ]],
   },

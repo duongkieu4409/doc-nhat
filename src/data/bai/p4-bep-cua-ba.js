@@ -19,7 +19,7 @@ export default {
     ]],
   },
   vocab: {
-    '祖母': ['そぼ', 'TỔ MẪU', 'bà (của mình)', [['祖母は今年で九十歳になる。', 'Bà tôi năm nay tròn chín mươi.'], ['夏休みは祖母の家で過ごした。', 'Nghỉ hè tôi ở nhà bà.']]],
+    '祖母': ['そぼ', 'TỔ MẪU', 'bà (của mình)', [['祖母は今年で90歳になる。', 'Bà tôi năm nay tròn chín mươi.'], ['夏休みは祖母の家で過ごした。', 'Nghỉ hè tôi ở nhà bà.']]],
     '台所': ['だいどころ', 'ĐÀI SỞ', 'gian bếp', [['台所、ちょっと借りてもいい？', 'Cho mượn bếp chút được không?'], ['台所が狭くて料理しにくい。', 'Bếp chật nên khó nấu.']]],
     'ぬか漬け': ['ぬかづけ', 'TÍ (chữ 漬)', 'rau củ muối trong cám gạo', [['毎朝ぬか漬けをかき混ぜるのが日課だ。', 'Sáng nào cũng trộn vại cám muối, thành thói quen rồi.'], ['きゅうりのぬか漬けが一番好き。', 'Thích nhất dưa chuột muối cám.']]],
     '匂い': ['におい', KOKUJI, 'mùi (thường là mùi dễ chịu)', [['いい匂いがする。何作ってるの？', 'Thơm quá. Đang nấu gì vậy?'], ['雨の匂いが好きだ。', 'Tôi thích mùi mưa.']]],

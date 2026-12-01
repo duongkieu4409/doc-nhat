@@ -5,7 +5,7 @@ export default {
     id: 'p26120109361', lv: 'N1', diff: 'Dễ', title: 'ご祝儀の相場', vt: 'Mức tiền mừng đám cưới', genre: 'Chuyện công ty',
     paras: [[
       { m: '[同僚:どうりょう]の[結婚式:けっこんしき]に/[招待:しょうたい]されたのはいいけど、/[ご祝儀:ごしゅうぎ]の[相場:そうば]が[分からなくて:わからなくて:分かる]/[頭を抱えた:あたまをかかえた:頭を抱える]。', c: ['Đồng nghiệp mời dự đám cưới', 'thì vui đấy, nhưng', 'tôi không biết mức tiền mừng thông thường là bao nhiêu', 'nên đau cả đầu'], t: 'Được đồng nghiệp mời dự đám cưới thì vui đấy, nhưng tôi không biết mức tiền mừng thông thường là bao nhiêu nên đau cả đầu.' },
-      { m: '[先輩:せんぱい]に[聞いたら:きいたら:聞く]、/「[友人:ゆうじん]なら[三万円:さんまんえん]が[無難:ぶなん]だけど、/[上司:じょうし]の[場合:ばあい]はもう[少し:すこし][包む:つつむ]{ものだよ:g261201093601}」と[言われた:いわれた:言う]。', c: ['Hỏi đàn anh thì', '"Bạn bè thì 30.000 yên là ổn thỏa, nhưng', 'với sếp thì người ta thường bỏ thêm chút nữa" tôi được bảo vậy'], t: 'Hỏi đàn anh thì được bảo: "Bạn bè thì 30.000 yên là ổn thỏa, nhưng với sếp thì người ta thường bỏ thêm chút nữa."' },
+      { m: '[先輩:せんぱい]に[聞いたら:きいたら:聞く]、/「[友人:ゆうじん]なら[3万円:さんまんえん]が[無難:ぶなん]だけど、/[上司:じょうし]の[場合:ばあい]はもう[少し:すこし][包む:つつむ]{ものだよ:g261201093601}」と[言われた:いわれた:言う]。', c: ['Hỏi đàn anh thì', '"Bạn bè thì 30.000 yên là ổn thỏa, nhưng', 'với sếp thì người ta thường bỏ thêm chút nữa" tôi được bảo vậy'], t: 'Hỏi đàn anh thì được bảo: "Bạn bè thì 30.000 yên là ổn thỏa, nhưng với sếp thì người ta thường bỏ thêm chút nữa."' },
       { m: 'しかも[四:し]や[九:く]は[縁起:えんぎ]が[悪い:わるい]とされていて、/[金額:きんがく]にも[気を使う:きをつかう]{らしい:g12}。', c: ['Hơn nữa số bốn và số chín bị coi là xui nên', 'hình như phải để ý cả đến số tiền'], t: 'Hơn nữa số bốn và số chín bị coi là xui nên hình như phải để ý cả đến con số tiền mừng.' },
     ], [
       { m: '[新札:しんさつ]を[用意:ようい]するのもマナーだと[聞いて:きいて:聞く]、/[銀行:ぎんこう]の[窓口:まどぐち]で[両替:りょうがえ]してもらった。', c: ['Nghe nói chuẩn bị tiền mới cũng là phép lịch sự nên', 'tôi nhờ đổi ở quầy ngân hàng'], t: 'Nghe nói chuẩn bị tiền mới cũng là phép lịch sự nên tôi nhờ đổi ở quầy ngân hàng.' },
@@ -28,7 +28,7 @@ export default {
     '縁起': ['えんぎ', 'DUYÊN KHỞI', 'điềm, vận (tốt hay xấu)', [['縁起が悪いから、その話はやめよう。', 'Xui lắm, đừng nói chuyện đó nữa.'], ['お正月に縁起物を飾る。', 'Dịp Tết tôi trang trí vật phẩm may mắn.']]],
     '気を使う': ['きをつかう', 'KHÍ SỬ', 'để ý, quan tâm, giữ ý', [['年上の人には気を使う。', 'Với người lớn tuổi hơn thì tôi phải giữ ý.'], ['そんなに気を使わなくていいよ。', 'Không cần giữ ý như vậy đâu.']]],
     '新札': ['しんさつ', 'TÂN TRÁT', 'tiền giấy mới (chưa nhăn)', [['お祝いには新札を用意する。', 'Dịp mừng thì chuẩn bị tiền mới.'], ['銀行で新札に替えてもらった。', 'Tôi nhờ ngân hàng đổi sang tiền mới.']]],
-    '両替': ['りょうがえ', 'LƯỠNG THẾ', 'đổi tiền', [['空港で円に両替した。', 'Tôi đã đổi sang yên ở sân bay.'], ['千円札を小銭に両替してください。', 'Xin đổi tờ 1.000 yên ra tiền lẻ.']]],
+    '両替': ['りょうがえ', 'LƯỠNG THẾ', 'đổi tiền', [['空港で円に両替した。', 'Tôi đã đổi sang yên ở sân bay.'], ['1000円札を小銭に両替してください。', 'Xin đổi tờ 1.000 yên ra tiền lẻ.']]],
     'ご祝儀袋': ['ごしゅうぎぶくろ', 'CHÚC NGHI ĐẠI', 'phong bì tiền mừng', [['ご祝儀袋はコンビニでも買える。', 'Phong bì mừng có thể mua ở cửa hàng tiện lợi.'], ['ご祝儀袋に名前を書く。', 'Viết tên lên phong bì mừng.']]],
     '水引': ['みずひき', 'THỦY DẪN', 'dây trang trí buộc phong bì', [['水引は赤と白のものを選ぶ。', 'Dây trang trí chọn loại đỏ trắng.'], ['この水引、きれいに結んであるね。', 'Dây này thắt đẹp ghê.']]],
     '結婚': ['けっこん', 'KẾT HÔN', 'kết hôn'],

@@ -4,6 +4,7 @@ import { cloudOn, logout } from '../lib/firebase.js';
 import { Seg } from '../components/ui.jsx';
 import { PASSAGES } from '../lib/text.js';
 import { speak, VOICES, voiceOf } from '../lib/speech.js';
+import Nguon from '../components/Nguon.jsx';
 
 // Câu nghe thử: câu đầu của bài đầu tiên
 const SAMPLE = PASSAGES[0] ? PASSAGES[0].toks.slice(PASSAGES[0].sents[0].start, PASSAGES[0].sents[0].end).map((t) => t.s).join('') : 'こんにちは。';
@@ -50,6 +51,11 @@ export default function Settings() {
           ))}
         </div>
         <p className="muted" style={{ margin: '8px 0 0', fontSize: '.85rem' }}>Bấm một giọng để chọn và nghe thử. Tốc độ và âm lượng chỉnh ở thanh Nghe cả bài trong mỗi bài đọc.</p>
+      </section>
+
+      <section className="set-sec">
+        <h2>Nguồn bài truyền hình</h2>
+        <Nguon />
       </section>
 
       <section className="set-sec">

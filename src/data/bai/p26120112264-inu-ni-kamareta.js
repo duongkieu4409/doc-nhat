@@ -24,7 +24,7 @@ export default {
     '飼い主': ['かいぬし', 'TỰ CHỦ', 'chủ nuôi (thú cưng)', [['飼い主はリードをしっかり持ってください。', 'Chủ nuôi hãy giữ chặt dây xích.'], ['飼い主が見つからない。', 'Không tìm được chủ của nó.']]],
     '動揺': ['どうよう', 'ĐỘNG DAO', 'hoảng hốt, bối rối', [['急な電話で動揺した。', 'Cuộc gọi bất ngờ làm tôi hoảng.'], ['動揺しないで、落ち着いて話して。', 'Đừng hoảng, cứ bình tĩnh nói.']]],
     '夜間': ['やかん', 'DẠ GIAN', 'ban đêm', [['夜間は救急外来だけです。', 'Ban đêm chỉ có phòng cấp cứu.'], ['夜間の受付は裏口です。', 'Ban đêm tiếp nhận ở cửa sau.']]],
-    '診療': ['しんりょう', 'CHẨN LIỆU', 'khám và điều trị', [['この病院は夜も診療している。', 'Bệnh viện này khám cả buổi tối.'], ['診療時間は九時からです。', 'Giờ khám bắt đầu từ 9 giờ.']]],
+    '診療': ['しんりょう', 'CHẨN LIỆU', 'khám và điều trị', [['この病院は夜も診療している。', 'Bệnh viện này khám cả buổi tối.'], ['診療時間は9時からです。', 'Giờ khám bắt đầu từ 9 giờ.']]],
     '洗浄': ['せんじょう', 'TẨY TỊNH', 'rửa sạch (vết thương, dụng cụ)', [['傷口を水で洗浄する。', 'Rửa sạch vết thương bằng nước.'], ['器具を洗浄して消毒した。', 'Rửa sạch dụng cụ rồi khử trùng.']]],
     '破傷風': ['はしょうふう', 'PHÁ THƯƠNG PHONG', 'bệnh uốn ván', [['破傷風の予防注射を打った。', 'Tôi đã tiêm phòng uốn ván.'], ['深い傷は破傷風に注意が必要だ。', 'Vết thương sâu cần chú ý uốn ván.']]],
     '予防': ['よぼう', 'DỰ PHÒNG', 'phòng ngừa', [['風邪の予防にうがいをする。', 'Súc miệng để phòng cảm.'], ['予防が一番大事だ。', 'Phòng ngừa là quan trọng nhất.']]],

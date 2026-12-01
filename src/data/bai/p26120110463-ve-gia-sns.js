@@ -7,7 +7,7 @@ export default {
       { m: 'すると、/「[定価:ていか]で[譲ります:ゆずります:譲る]」{という:g261201023707}[書き込み:かきこみ]を[見つけた:みつけた:見つける]。', c: ['Thế rồi', 'tôi thấy một bài đăng ghi "nhượng lại đúng giá gốc"'], t: 'Thế rồi tôi thấy một bài đăng ghi "nhượng lại đúng giá gốc".' },
       { m: '[相手:あいて]は/「[先に:さきに][代金:だいきん]を[振り込んで:ふりこんで:振り込む]くれたら、/チケットを[送ります:おくります:送る]」と[言った:いった:言う]。', c: ['Người đó nói', '"nếu chuyển tiền trước', 'tôi sẽ gửi vé"'], t: 'Người đó nói: "Nếu chuyển tiền trước, tôi sẽ gửi vé."' },
     ], [
-      { m: '[少し:すこし][怪しい:あやしい]と[思った:おもった:思う]けど、/どうしても[行き:いき:行く]たかった{ので:g261201070401}、/[二万円:にまんえん]を[振り込んで:ふりこんで:振り込む]{しまった:g261201005606}。', c: ['Tuy thấy hơi đáng ngờ', 'nhưng vì tôi rất muốn đi', 'nên tôi lỡ chuyển hai vạn yên'], t: 'Tuy thấy hơi đáng ngờ nhưng vì rất muốn đi nên tôi lỡ chuyển hai vạn yên.' },
+      { m: '[少し:すこし][怪しい:あやしい]と[思った:おもった:思う]けど、/どうしても[行き:いき:行く]たかった{ので:g261201070401}、/[2万円:にまんえん]を[振り込んで:ふりこんで:振り込む]{しまった:g261201005606}。', c: ['Tuy thấy hơi đáng ngờ', 'nhưng vì tôi rất muốn đi', 'nên tôi lỡ chuyển hai vạn yên'], t: 'Tuy thấy hơi đáng ngờ nhưng vì rất muốn đi nên tôi lỡ chuyển hai vạn yên.' },
       { m: 'ところが、/[お金:おかね]を[払った:はらった:払う][後:あと]、/[相手:あいて]から[連絡:れんらく]が[来なく:こなく:来る]なった。', c: ['Thế nhưng', 'sau khi tôi trả tiền', 'người đó không còn liên lạc nữa'], t: 'Thế nhưng, sau khi tôi trả tiền thì người đó không còn liên lạc nữa.' },
       { m: 'メッセージを[送って:おくって:送る]も[既読:きどく]にならず、/アカウントも[消えて:きえて:消える]いた。', c: ['Tôi nhắn tin cũng không thấy hiện đã đọc', 'và tài khoản cũng biến mất'], t: 'Tôi nhắn tin cũng không thấy hiện đã đọc, tài khoản cũng biến mất.' },
     ], [

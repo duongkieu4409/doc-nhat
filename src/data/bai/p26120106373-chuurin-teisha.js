@@ -10,7 +10,7 @@ export default {
     ], [
       { m: '[近く:ちかく]の[保管所:ほかんじょ]に[行く:いく]と、/[職員:しょくいん]に[在留:ざいりゅう]カードを[見せる:みせる]{ように言われた:ようにいわれた:g261201025703}。', c: ['Đến bãi giữ xe gần đó', 'nhân viên bảo tôi phải xuất trình thẻ lưu trú'], t: 'Đến bãi giữ xe gần đó, nhân viên bảo tôi phải xuất trình thẻ lưu trú.' },
       { m: '[防犯:ぼうはん][登録:とうろく]のシールがなかっ{たら:g26120104470201}、/[自分:じぶん]の[自転車:じてんしゃ]だと[証明:しょうめい]するのが[大変:たいへん]だっただろう。', c: ['Nếu không có tem đăng ký phòng chống trộm', 'chắc việc chứng minh đó là xe của mình đã rất vất vả'], t: 'Nếu không có tem đăng ký phòng chống trộm, chắc việc chứng minh đó là xe của mình đã rất vất vả.' },
-      { m: '[返す:かえす]のに[手数料:てすうりょう]が[三千円:さんぜんえん]かかると[言われて:いわれて:言う]、/[思わず:おもわず][ため息:ためいき]が[出た:でた:出る]。', c: ['Nghe nói lấy lại xe phải trả phí ba nghìn yên', 'tôi bất giác thở dài'], t: 'Nghe nói lấy lại xe phải trả phí ba nghìn yên, tôi bất giác thở dài.' },
+      { m: '[返す:かえす]のに[手数料:てすうりょう]が[3000円:さんぜんえん]かかると[言われて:いわれて:言う]、/[思わず:おもわず][ため息:ためいき]が[出た:でた:出る]。', c: ['Nghe nói lấy lại xe phải trả phí ba nghìn yên', 'tôi bất giác thở dài'], t: 'Nghe nói lấy lại xe phải trả phí ba nghìn yên, tôi bất giác thở dài.' },
       { m: '[払わなければ:はらわなければ:払う]、/[自転車:じてんしゃ]は[返して:かえして:返す]もらえない。', c: ['Nếu không trả', 'thì họ sẽ không trả xe cho tôi'], t: 'Nếu không trả thì họ sẽ không trả xe cho tôi.' },
     ], [
       { m: 'その[自転車:じてんしゃ]は[毎日:まいにち][通勤:つうきん]に[使って:つかって:使う]いるので、/[払う:はらう]{ほかなかった:g261201025705}。', c: ['Vì xe đó ngày nào tôi cũng dùng để đi làm', 'nên tôi chẳng còn cách nào khác ngoài trả tiền'], t: 'Vì ngày nào tôi cũng dùng xe đó để đi làm nên chẳng còn cách nào khác ngoài trả tiền.' },
@@ -21,7 +21,7 @@ export default {
   vocab: {
     '看板': ['かんばん', 'KHÁN BẢN', 'biển hiệu, biển báo', [['駐輪禁止の看板が立っている。', 'Có biển cấm để xe đạp.'], ['店の看板が大きくて目立つ。', 'Biển hiệu của quán lớn nên rất nổi.']]],
     '撤去': ['てっきょ', 'TRIỆT KHỨ', 'dời đi, dỡ bỏ', [['放置された自転車は撤去される。', 'Xe đạp bỏ bừa bãi sẽ bị dời đi.'], ['古い看板が撤去された。', 'Biển hiệu cũ đã bị dỡ.']]],
-    '保管所': ['ほかんじょ', 'BẢO QUẢN SỞ', 'bãi giữ, nơi lưu giữ', [['撤去された自転車は保管所にある。', 'Xe đạp bị dời đang nằm ở bãi giữ.'], ['保管所は駅から歩いて十分だ。', 'Bãi giữ cách ga mười phút đi bộ.']]],
+    '保管所': ['ほかんじょ', 'BẢO QUẢN SỞ', 'bãi giữ, nơi lưu giữ', [['撤去された自転車は保管所にある。', 'Xe đạp bị dời đang nằm ở bãi giữ.'], ['保管所は駅から歩いて10分だ。', 'Bãi giữ cách ga mười phút đi bộ.']]],
     '防犯': ['ぼうはん', 'PHÒNG PHẠM', 'phòng chống tội phạm', [['防犯登録は自転車屋でできる。', 'Có thể đăng ký phòng chống trộm ở tiệm xe đạp.'], ['家の前に防犯カメラをつけた。', 'Tôi gắn camera an ninh trước nhà.']]],
     'ため息': ['ためいき', 'ため (từ thuần Nhật) TỨC', 'tiếng thở dài', [['請求書を見てため息が出た。', 'Nhìn hóa đơn tôi thở dài.'], ['ため息ばかりついていると運が逃げるよ。', 'Cứ thở dài hoài là vận may chạy mất đấy.']]],
     '遠く': ['とおく', 'VIỄN', 'nơi xa', [['遠くに富士山が見える。', 'Xa xa nhìn thấy núi Phú Sĩ.'], ['遠くから来た友達を迎えた。', 'Tôi đón người bạn từ phương xa đến.']]],

@@ -14,7 +14,7 @@ export default {
     ], [
       { m: 'そこで[私:わたし]は、/[感情的:かんじょうてき]にならない{ようにして:g261201025702}、/[管理会社:かんりがいしゃ]にメールを[送った:おくった:送る]。', c: ['Vì vậy tôi', 'cố gắng không để cảm xúc lấn át', 'rồi gửi email cho công ty quản lý'], t: 'Vì vậy tôi cố gắng không để cảm xúc lấn át, rồi gửi email cho công ty quản lý.' },
       { m: '「[今後:こんご]は[必ず:かならず][事前:じぜん]に/ご[連絡:れんらく]をいただけますでしょうか」と[書いた:かいた:書く]。', c: ['Tôi viết: "Từ nay về sau, xin hãy luôn báo trước', 'cho tôi được không ạ?"'], t: 'Tôi viết: "Từ nay về sau, xin hãy luôn báo trước cho tôi được không ạ?"' },
-      { m: '[翌日:よくじつ]、/[丁寧:ていねい]な[お詫び:おわび]の[電話:でんわ]があり、/[今後:こんご]は[二日前:ふつかまえ]までに[知らせる:しらせる]と[約束:やくそく]してくれた。', c: ['Hôm sau', 'họ gọi điện xin lỗi rất lịch sự', 'và hứa từ nay sẽ báo trước ít nhất hai ngày'], t: 'Hôm sau họ gọi điện xin lỗi rất lịch sự, và hứa từ nay sẽ báo trước ít nhất hai ngày.' },
+      { m: '[翌日:よくじつ]、/[丁寧:ていねい]な[お詫び:おわび]の[電話:でんわ]があり、/[今後:こんご]は[2日前:ふつかまえ]までに[知らせる:しらせる]と[約束:やくそく]してくれた。', c: ['Hôm sau', 'họ gọi điện xin lỗi rất lịch sự', 'và hứa từ nay sẽ báo trước ít nhất hai ngày'], t: 'Hôm sau họ gọi điện xin lỗi rất lịch sự, và hứa từ nay sẽ báo trước ít nhất hai ngày.' },
       { m: '[黙って:だまって:黙る][我慢:がまん]していたら、/[同じ:おなじ]ことを[繰り返され:くりかえされ:繰り返す]{かねなかった:g261201035601}と[思う:おもう]。', c: ['Nếu cứ im lặng chịu đựng', 'thì chuyện tương tự rất có thể đã lặp lại, tôi nghĩ vậy'], t: 'Nếu cứ im lặng chịu đựng thì chuyện tương tự rất có thể đã lặp lại, tôi nghĩ vậy.' },
     ]],
   },
@@ -23,7 +23,7 @@ export default {
     '形跡': ['けいせき', 'HÌNH TÍCH', 'dấu vết', [['誰かが入った形跡がある。', 'Có dấu vết ai đó đã vào.'], ['争った形跡は見当たらない。', 'Không thấy dấu vết đánh nhau.']]],
     '急ぎ': ['いそぎ', 'CẤP', 'sự gấp, việc gấp', [['急ぎの用事ができた。', 'Tôi có việc gấp.'], ['急ぎじゃないので、あとで大丈夫です。', 'Không gấp nên để sau cũng được.']]],
     '軽く': ['かるく', 'KHINH', 'nhẹ nhàng, qua loa', [['軽く言わないでください。', 'Xin đừng nói nhẹ tênh như vậy.'], ['軽く食べてから出かけた。', 'Ăn qua loa rồi mới ra ngoài.']]],
-    '賃貸契約': ['ちんたいけいやく', 'NHẪM THẢI KHẾ ƯỚC', 'hợp đồng thuê nhà', [['賃貸契約を結ぶときは、内容をよく読む。', 'Khi ký hợp đồng thuê nhà phải đọc kỹ nội dung.'], ['賃貸契約の更新は二年ごとだ。', 'Hợp đồng thuê nhà gia hạn hai năm một lần.']]],
+    '賃貸契約': ['ちんたいけいやく', 'NHẪM THẢI KHẾ ƯỚC', 'hợp đồng thuê nhà', [['賃貸契約を結ぶときは、内容をよく読む。', 'Khi ký hợp đồng thuê nhà phải đọc kỹ nội dung.'], ['賃貸契約の更新は2年ごとだ。', 'Hợp đồng thuê nhà gia hạn hai năm một lần.']]],
     '承諾': ['しょうだく', 'THỪA NẶC', 'sự đồng ý, chấp thuận', [['親の承諾が必要です。', 'Cần sự đồng ý của bố mẹ.'], ['本人の承諾なしに写真は載せられない。', 'Không được đăng ảnh khi chưa có sự đồng ý của người đó.']]],
     '水漏れ': ['みずもれ', 'THỦY LẬU', 'rò nước', [['天井から水漏れしている。', 'Trần nhà đang rò nước.'], ['水漏れは早めに管理会社に連絡して。', 'Rò nước thì báo sớm cho công ty quản lý.']]],
     '例外': ['れいがい', 'LỆ NGOẠI', 'ngoại lệ', [['今回だけは例外にします。', 'Lần này thôi tôi coi là ngoại lệ.'], ['例外は認められません。', 'Không chấp nhận ngoại lệ.']]],

@@ -4,8 +4,8 @@ export default {
     id: 'p26120112563', lv: 'N3', diff: 'Khó', title: 'QR決済の不正利用', vt: 'Ứng dụng thanh toán bị dùng trái phép', genre: 'Tài khoản, lừa đảo qua mạng',
     paras: [[
       { m: '[先週:せんしゅう]、/スマホの[決済:けっさい]アプリに/[知らない:しらない:知る][お店:おみせ]での[支払い:しはらい]の[通知:つうち]が[届いた:とどいた:届く]。', c: ['Tuần trước', 'ứng dụng thanh toán trên điện thoại', 'báo có khoản thanh toán ở một cửa hàng lạ'], t: 'Tuần trước, ứng dụng thanh toán trên điện thoại báo có khoản thanh toán ở một cửa hàng lạ.' },
-      { m: '[金額:きんがく]は[五万円:ごまんえん]で、/[私:わたし]はそんな[店:みせ]に[行った:いった:行く]ことがない。', c: ['Số tiền là năm vạn yên', 'mà tôi chưa từng đến cửa hàng đó'], t: 'Số tiền là năm vạn yên, mà tôi chưa từng đến cửa hàng đó.' },
-      { m: 'あわててアプリを[開く:ひらく]と、/[履歴:りれき]に[同じ:おなじ]ような[支払い:しはらい]が/[三件:さんけん][並んで:ならんで:並ぶ]いた。', c: ['Tôi cuống cuồng mở ứng dụng ra', 'thì trong lịch sử có những khoản thanh toán giống nhau', 'xếp thành ba dòng'], t: 'Tôi cuống cuồng mở ứng dụng ra thì thấy trong lịch sử có ba khoản thanh toán giống nhau xếp liền nhau.' },
+      { m: '[金額:きんがく]は[5万円:ごまんえん]で、/[私:わたし]はそんな[店:みせ]に[行った:いった:行く]ことがない。', c: ['Số tiền là năm vạn yên', 'mà tôi chưa từng đến cửa hàng đó'], t: 'Số tiền là năm vạn yên, mà tôi chưa từng đến cửa hàng đó.' },
+      { m: 'あわててアプリを[開く:ひらく]と、/[履歴:りれき]に[同じ:おなじ]ような[支払い:しはらい]が/[3件:さんけん][並んで:ならんで:並ぶ]いた。', c: ['Tôi cuống cuồng mở ứng dụng ra', 'thì trong lịch sử có những khoản thanh toán giống nhau', 'xếp thành ba dòng'], t: 'Tôi cuống cuồng mở ứng dụng ra thì thấy trong lịch sử có ba khoản thanh toán giống nhau xếp liền nhau.' },
     ], [
       { m: 'すぐにアプリの[窓口:まどぐち]に[電話:でんわ]して、/[利用:りよう]を[止めて:とめて:止める]{もらった:g261201021706}。', c: ['Tôi gọi ngay cho quầy hỗ trợ của ứng dụng', 'nhờ họ khóa việc sử dụng'], t: 'Tôi gọi ngay cho quầy hỗ trợ của ứng dụng và nhờ họ khóa việc sử dụng.' },
       { m: '[担当者:たんとうしゃ]に、/「パスワードをほかのサイトと[同じ:おなじ]にしていませんでしたか」と[聞かれた:きかれた:聞く]。', c: ['Nhân viên phụ trách', '"Anh có đặt mật khẩu giống với trang web khác không?" đã hỏi tôi'], t: 'Nhân viên phụ trách hỏi tôi: "Anh có đặt mật khẩu giống với trang web khác không?"' },

@@ -4,7 +4,7 @@ export default {
   passage: {
     id: 'p6', lv: 'N1', diff: 'Khó', title: '転職を決めるまで', vt: 'Cho đến khi quyết định đổi việc', genre: 'Tâm sự',
     paras: [[
-      { m: '[新卒:しんそつ]で[入った:はいった:入る][会社:かいしゃ]に、/[気づけば:きづけば:気づく][十年:じゅうねん]も[居座っていた:いすわっていた:居座る]。', c: ['Công ty vào từ lúc mới ra trường', 'ngoảnh đi ngoảnh lại tôi đã bám trụ ở đó tròn mười năm'], t: 'Công ty vào từ lúc mới ra trường, ngoảnh đi ngoảnh lại tôi đã bám trụ ở đó tròn mười năm.' },
+      { m: '[新卒:しんそつ]で[入った:はいった:入る][会社:かいしゃ]に、/[気づけば:きづけば:気づく][10年:じゅうねん]も[居座っていた:いすわっていた:居座る]。', c: ['Công ty vào từ lúc mới ra trường', 'ngoảnh đi ngoảnh lại tôi đã bám trụ ở đó tròn mười năm'], t: 'Công ty vào từ lúc mới ra trường, ngoảnh đi ngoảnh lại tôi đã bám trụ ở đó tròn mười năm.' },
       { m: '[仕事:しごと]に[これといった:これといった][不満:ふまん]がある{わけじゃない:g22}し、/[人間関係:にんげんかんけい]にも[恵まれている:めぐまれている:恵まれる]。', c: ['Không phải tôi có bất mãn gì đáng kể với công việc', 'các mối quan hệ ở chỗ làm cũng tốt'], t: 'Không phải tôi có bất mãn gì đáng kể với công việc, các mối quan hệ ở chỗ làm cũng tốt.' },
       { m: 'ただ、/このまま[定年:ていねん]まで[同じ:おなじ][景色:けしき]を[眺め続ける:ながめつづける]のかと[思う:おもう]と、/[なんとも言えない:なんともいえない][焦り:あせり]が[込み上げてくる:こみあげてくる:込み上げる]のだ。', c: ['Có điều', 'cứ nghĩ đến cảnh mình sẽ ngắm mãi một khung cảnh ấy cho tới ngày về hưu', 'là trong lòng lại trào lên một nỗi bồn chồn khó tả'], t: 'Có điều, cứ nghĩ đến cảnh mình sẽ ngắm mãi một khung cảnh ấy cho tới ngày về hưu là trong lòng lại trào lên một nỗi bồn chồn khó tả.' },
     ], [
@@ -18,7 +18,7 @@ export default {
     ]],
   },
   vocab: {
-    '新卒': ['しんそつ', 'TÂN TỐT', 'người mới tốt nghiệp', [['新卒の採用が始まった。', 'Đợt tuyển người mới ra trường bắt đầu rồi.'], ['新卒で入った会社を三年で辞めた。', 'Tôi nghỉ công ty vào từ lúc mới ra trường sau ba năm.']]],
+    '新卒': ['しんそつ', 'TÂN TỐT', 'người mới tốt nghiệp', [['新卒の採用が始まった。', 'Đợt tuyển người mới ra trường bắt đầu rồi.'], ['新卒で入った会社を3年で辞めた。', 'Tôi nghỉ công ty vào từ lúc mới ra trường sau ba năm.']]],
     '会社': ['かいしゃ', 'HỘI XÃ', 'công ty'],
     '居座る': ['いすわる', 'CƯ TỌA', 'ngồi lì, bám trụ mãi một chỗ', [['客が閉店時間まで居座っていた。', 'Khách ngồi lì đến giờ đóng cửa.'], ['台風が日本付近に居座っている。', 'Cơn bão cứ quanh quẩn gần Nhật.']]],
     'これといった': ['これといった', K, 'đáng kể, đặc biệt (đi với phủ định)', [['これといった趣味はない。', 'Tôi chẳng có sở thích gì đặc biệt.'], ['今日はこれといった予定もない。', 'Hôm nay chẳng có kế hoạch gì đáng kể.']]],

@@ -3,11 +3,11 @@ export default {
   passage: {
     id: 'p26120106261', lv: 'N1', diff: 'Trung bình', title: 'マッチングアプリの恋人', vt: 'Người yêu quen qua ứng dụng hẹn hò', genre: 'Lừa đảo qua mạng',
     paras: [[
-      { m: '[三か月前:さんかげつまえ]にマッチングアプリで[知り合った:しりあった:知り合う][男性:だんせい]は、/[海外:かいがい]で[働いている:はたらいている:働く]という[触れ込み:ふれこみ]だった。', c: ['Người đàn ông tôi quen trên ứng dụng hẹn hò ba tháng trước', 'tự giới thiệu là đang làm việc ở nước ngoài'], t: 'Người đàn ông tôi quen trên ứng dụng hẹn hò ba tháng trước tự giới thiệu là đang làm việc ở nước ngoài.' },
+      { m: '[3か月前:さんかげつまえ]にマッチングアプリで[知り合った:しりあった:知り合う][男性:だんせい]は、/[海外:かいがい]で[働いている:はたらいている:働く]という[触れ込み:ふれこみ]だった。', c: ['Người đàn ông tôi quen trên ứng dụng hẹn hò ba tháng trước', 'tự giới thiệu là đang làm việc ở nước ngoài'], t: 'Người đàn ông tôi quen trên ứng dụng hẹn hò ba tháng trước tự giới thiệu là đang làm việc ở nước ngoài.' },
       { m: '[毎日:まいにち][優しい:やさしい]メッセージが[届いて:とどいて:届く]、/[気がつけば:きがつけば:気がつく][彼:かれ]のこと{ばかり:g261201011702}[考えて:かんがえて:考える]いた。', c: ['Ngày nào cũng có tin nhắn dịu dàng gửi đến', 'đến khi nhận ra thì tôi chỉ toàn nghĩ về anh ấy'], t: 'Ngày nào cũng có tin nhắn dịu dàng gửi đến, đến khi nhận ra thì tôi chỉ toàn nghĩ về anh ấy.' },
       { m: 'ところがある[日:ひ]、/「[日本:にほん]に[帰る:かえる][前:まえ]に[荷物:にもつ]を[送った:おくった:送る]けど[税関:ぜいかん]で[手数料:てすうりょう]がかかるから、/[立て替えて:たてかえて:立て替える]{ほしい:g261201021708}」と[頼まれた:たのまれた:頼む]。', c: ['Thế rồi một hôm, anh nhắn', '"Trước khi về Nhật anh đã gửi hành lý, nhưng ở hải quan mất phí xử lý nên', 'em ứng trước giúp anh nhé" tôi bị nhờ như vậy'], t: 'Thế rồi một hôm, anh nhắn: "Trước khi về Nhật anh đã gửi hành lý, nhưng ở hải quan mất phí xử lý nên em ứng trước giúp anh nhé."' },
     ], [
-      { m: '[金額:きんがく]は[三十万円:さんじゅうまんえん]で、/[相手:あいて]は「[必ず:かならず][返す:かえす]」と[繰り返した:くりかえした:繰り返す]。', c: ['Số tiền là ba mươi vạn yên', 'và anh ta lặp đi lặp lại "nhất định sẽ trả"'], t: 'Số tiền là ba mươi vạn yên, và anh ta cứ lặp đi lặp lại "nhất định sẽ trả".' },
+      { m: '[金額:きんがく]は[30万円:さんじゅうまんえん]で、/[相手:あいて]は「[必ず:かならず][返す:かえす]」と[繰り返した:くりかえした:繰り返す]。', c: ['Số tiền là ba mươi vạn yên', 'và anh ta lặp đi lặp lại "nhất định sẽ trả"'], t: 'Số tiền là ba mươi vạn yên, và anh ta cứ lặp đi lặp lại "nhất định sẽ trả".' },
       { m: '[一瞬:いっしゅん][心が揺れた:こころがゆれた:心が揺れる]が、/[一度:いちど]も[会った:あった:会う]ことのない[人:ひと]に[大金:たいきん]を[渡す:わたす]{なんて:g15}、/[冷静:れいせい]に[考えれば:かんがえれば:考える]おかしな[話:はなし]だ。', c: ['Trong thoáng chốc lòng tôi dao động', 'nhưng đưa một khoản tiền lớn cho người chưa từng gặp mặt một lần nào', 'nghĩ bình tĩnh lại thì thật là chuyện vô lý'], t: 'Trong thoáng chốc lòng tôi dao động, nhưng nghĩ bình tĩnh lại thì đưa một khoản tiền lớn cho người chưa từng gặp mặt một lần nào thật là chuyện vô lý.' },
       { m: '[会社:かいしゃ]の[先輩:せんぱい]に[相談:そうだん]すると、/「それは[典型的:てんけいてき]な[ロマンス詐欺:ろまんすさぎ]だよ」と[即座に:そくざに][言われた:いわれた:言う]。', c: ['Hỏi ý kiến đàn anh ở công ty', 'thì lập tức bị bảo "đó là lừa đảo tình cảm điển hình đấy"'], t: 'Tôi hỏi ý kiến đàn anh ở công ty thì anh lập tức bảo: "Đó là lừa đảo tình cảm điển hình đấy."' },
     ], [
@@ -21,7 +21,7 @@ export default {
   vocab: {
     '触れ込み': ['ふれこみ', 'XÚC (込み: thuần Nhật)', 'lời tự giới thiệu, lời quảng cáo (thường chưa kiểm chứng)', [['医者という触れ込みだったが、嘘だった。', 'Hắn tự xưng là bác sĩ nhưng hóa ra nói dối.'], ['人気店という触れ込みで行ってみた。', 'Nghe quảng cáo là quán nổi tiếng nên tôi thử đến.']]],
     '税関': ['ぜいかん', 'THUẾ QUAN', 'hải quan', [['荷物が税関で止まっている。', 'Hàng đang bị giữ ở hải quan.'], ['税関で書類を見せるように言われた。', 'Ở hải quan tôi được yêu cầu xuất trình giấy tờ.']]],
-    '三十万円': ['さんじゅうまんえん', 'TAM THẬP VẠN VIÊN', 'ba mươi vạn yên (300.000 yên)', [['敷金と礼金で三十万円かかった。', 'Tiền cọc và tiền lễ hết ba mươi vạn yên.'], ['三十万円も貸すのは無理だよ。', 'Cho vay tận ba mươi vạn yên thì không nổi đâu.']]],
+    '30万円': ['さんじゅうまんえん', 'TAM THẬP VẠN VIÊN', 'ba mươi vạn yên (300.000 yên)', [['敷金と礼金で30万円かかった。', 'Tiền cọc và tiền lễ hết ba mươi vạn yên.'], ['30万円も貸すのは無理だよ。', 'Cho vay tận ba mươi vạn yên thì không nổi đâu.']]],
     '心が揺れる': ['こころがゆれる', 'TÂM DAO', 'lòng dao động, phân vân', [['いい条件を出されて心が揺れた。', 'Được đưa ra điều kiện tốt nên lòng tôi dao động.'], ['彼の言葉に心が揺れる。', 'Lời anh ấy làm lòng tôi xao động.']]],
     'ロマンス詐欺': ['ろまんすさぎ', 'TRÁ KHI (ロマンス là từ mượn)', 'lừa đảo tình cảm (giả vờ yêu để lấy tiền)', [['ロマンス詐欺の被害が増えている。', 'Các vụ lừa đảo tình cảm đang tăng lên.'], ['会ったことのない人に送金したらロマンス詐欺かも。', 'Chuyển tiền cho người chưa từng gặp thì có thể là lừa đảo tình cảm.']]],
     '即座に': ['そくざに', 'TỨC TỌA', 'ngay lập tức', [['即座に断った。', 'Tôi từ chối ngay lập tức.'], ['先生は即座に答えてくれた。', 'Thầy trả lời ngay tắp lự.']]],

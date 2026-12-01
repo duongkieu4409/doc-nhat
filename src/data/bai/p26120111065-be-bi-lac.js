@@ -10,7 +10,7 @@ export default {
     ], [
       { m: '[交番:こうばん]の[おまわりさん:おまわりさん]に/「[迷子:まいご]です」と[話しました:はなしました:話す]。', c: ['Tôi nói với chú cảnh sát ở đồn', '"Có em bé bị lạc"'], t: 'Tôi nói với chú cảnh sát ở đồn: "Có em bé bị lạc."' },
       { m: '[おまわりさん:おまわりさん]は[男の子:おとこのこ]に/「[大丈夫:だいじょうぶ]だよ。すぐ[お母さん:おかあさん]が[来る:くる]{から:g261201013707}」と[言いました:いいました:言う]。', c: ['Chú cảnh sát nói với cậu bé', '"Không sao đâu. Mẹ sẽ đến ngay thôi"'], t: 'Chú cảnh sát nói với cậu bé: "Không sao đâu. Mẹ sẽ đến ngay thôi."' },
-      { m: '[五分:ごふん][後:ご]、/[お母さん:おかあさん]が[走って:はしって:走る]{来ました:きました:g261201110604}。', c: ['Năm phút sau', 'mẹ cậu bé chạy đến'], t: 'Năm phút sau, mẹ cậu bé chạy đến.' },
+      { m: '[5分:ごふん][後:ご]、/[お母さん:おかあさん]が[走って:はしって:走る]{来ました:きました:g261201110604}。', c: ['Năm phút sau', 'mẹ cậu bé chạy đến'], t: 'Năm phút sau, mẹ cậu bé chạy đến.' },
     ], [
       { m: '[お母さん:おかあさん]は[何度:なんど]も[お礼:おれい]を[言って:いって:言う]、/[二人:ふたり]で[帰りました:かえりました:帰る]。', c: ['Người mẹ cảm ơn nhiều lần rồi', 'hai mẹ con cùng về nhà'], t: 'Người mẹ cảm ơn nhiều lần rồi hai mẹ con cùng về nhà.' },
       { m: '[私:わたし]も[少し:すこし]うれしくなりました。', c: ['Tôi cũng thấy hơi vui'], t: 'Tôi cũng thấy hơi vui.' },

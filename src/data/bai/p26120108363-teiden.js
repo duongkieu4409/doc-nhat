@@ -13,12 +13,12 @@ export default {
       { m: 'しばらくして、/[隣:となり]の[部屋:へや]の[人:ひと]が/「[停電:ていでん]、[大丈夫:だいじょうぶ]ですか」と[声:こえ]をかけて{くれた:g261201005612}。', c: ['Một lúc sau', 'người ở phòng bên cạnh', 'hỏi thăm "Mất điện, anh có sao không?"'], t: 'Một lúc sau, người ở phòng bên cạnh hỏi thăm: "Mất điện, anh có sao không?"' },
     ], [
       { m: '[一人:ひとり]で[不安:ふあん]だったから、/[本当:ほんとう]に[助かった:たすかった:助かる]。', c: ['Đang một mình lo lắng', 'nên thật sự đỡ quá'], t: 'Đang một mình lo lắng nên thật sự đỡ quá.' },
-      { m: '[二時間後:にじかんご]に[電気:でんき]が[戻った:もどった:戻る]ときは、/ほっとして[力:ちから]が[抜けた:ぬけた:抜ける]。', c: ['Lúc hai tiếng sau điện có lại', 'tôi nhẹ nhõm đến mức rã cả người'], t: 'Lúc hai tiếng sau điện có lại, tôi nhẹ nhõm đến mức rã cả người.' },
+      { m: '[2時間後:にじかんご]に[電気:でんき]が[戻った:もどった:戻る]ときは、/ほっとして[力:ちから]が[抜けた:ぬけた:抜ける]。', c: ['Lúc hai tiếng sau điện có lại', 'tôi nhẹ nhõm đến mức rã cả người'], t: 'Lúc hai tiếng sau điện có lại, tôi nhẹ nhõm đến mức rã cả người.' },
       { m: 'この[経験:けいけん]から、/[非常用:ひじょうよう]のライトとモバイルバッテリーを[用意:ようい]して{おけばよかった:g37}と[反省:はんせい]した。', c: ['Qua lần này', 'tôi tự nhủ giá mà chuẩn bị sẵn đèn khẩn cấp và pin dự phòng'], t: 'Qua lần này, tôi tự nhủ giá mà chuẩn bị sẵn đèn khẩn cấp và pin dự phòng thì tốt.' },
     ]],
   },
   vocab: {
-    '二時間後': ['にじかんご', 'NHỊ THỜI GIAN HẬU', 'hai tiếng sau'],
+    '2時間後': ['にじかんご', 'NHỊ THỜI GIAN HẬU', 'hai tiếng sau'],
     '停電': ['ていでん', 'ĐÌNH ĐIỆN', 'mất điện', [['台風で、夜に三時間停電した。', 'Vì bão mà tối đó mất điện ba tiếng.'], ['停電になって、エアコンもテレビも使えない。', 'Mất điện nên điều hòa lẫn tivi đều không dùng được.']]],
     '充電': ['じゅうでん', 'SUNG ĐIỆN', 'sạc pin', [['スマホの充電がもうない。', 'Điện thoại sắp hết pin rồi.'], ['寝る前に充電しておく。', 'Tôi sạc pin sẵn trước khi đi ngủ.']]],
     '冷蔵庫': ['れいぞうこ', 'LÃNH TÀNG KHỐ', 'tủ lạnh', [['牛乳を冷蔵庫に入れておいて。', 'Cất sữa vào tủ lạnh giúp tôi nhé.'], ['冷蔵庫の中が空っぽだ。', 'Trong tủ lạnh trống trơn.']]],

@@ -19,7 +19,7 @@ export default {
     ]],
   },
   vocab: {
-    '一般': ['いっぱん', 'NHẤT BÁN', 'thông thường, phổ thông', [['一般の人は入れません。', 'Người bình thường không vào được.'], ['一般席は二階です。', 'Chỗ ngồi thông thường ở tầng hai.']]],
+    '一般': ['いっぱん', 'NHẤT BÁN', 'thông thường, phổ thông', [['一般の人は入れません。', 'Người bình thường không vào được.'], ['一般席は2階です。', 'Chỗ ngồi thông thường ở tầng hai.']]],
     '事故': ['じこ', 'SỰ CỐ', 'tai nạn, sự cố', [['駅前で事故があった。', 'Có tai nạn ở trước ga.'], ['事故に遭わないように気をつける。', 'Tôi cẩn thận để không bị tai nạn.']]],
     '居眠り': ['いねむり', 'CƯ MIÊN', 'ngủ gật', [['電車で居眠りして、乗り過ごした。', 'Ngủ gật trên tàu nên đi quá ga.'], ['運転中の居眠りは危ない。', 'Ngủ gật khi lái xe rất nguy hiểm.']]],
     '心がける': ['こころがける', 'TÂM', 'luôn chú ý, để tâm', [['早寝早起きを心がけている。', 'Tôi luôn cố ngủ sớm dậy sớm.'], ['丁寧な言葉を心がける。', 'Tôi chú ý dùng lời lẽ lịch sự.']]],

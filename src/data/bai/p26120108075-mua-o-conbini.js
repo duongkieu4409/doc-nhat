@@ -10,7 +10,7 @@ export default {
     ], [
       { m: '[店員:てんいん]さんに「[袋:ふくろ]はいりますか」と[聞かれました:きかれました:聞く]。', c: ['Nhân viên hỏi tôi "Chị có cần túi không?"'], t: 'Nhân viên hỏi tôi: "Chị có cần túi không?"' },
       { m: '「いいえ、/[大丈夫:だいじょうぶ]です」と[答えました:こたえました:答える]。', c: ['Tôi trả lời "Không ạ', 'không cần đâu"'], t: 'Tôi trả lời: "Không ạ, không cần đâu."' },
-      { m: '[傘:かさ]は[五百円:ごひゃくえん]で、/[少し:すこし][高い:たかい]ですが、/[濡れる:ぬれる]よりいいです。', c: ['Cái ô giá năm trăm yên', 'hơi đắt một chút', 'nhưng còn hơn bị ướt'], t: 'Cái ô giá năm trăm yên, hơi đắt một chút, nhưng còn hơn bị ướt.' },
+      { m: '[傘:かさ]は[500円:ごひゃくえん]で、/[少し:すこし][高い:たかい]ですが、/[濡れる:ぬれる]よりいいです。', c: ['Cái ô giá năm trăm yên', 'hơi đắt một chút', 'nhưng còn hơn bị ướt'], t: 'Cái ô giá năm trăm yên, hơi đắt một chút, nhưng còn hơn bị ướt.' },
     ], [
       { m: '[明日:あした]も[雨:あめ]のようです。', c: ['Ngày mai hình như cũng mưa'], t: 'Ngày mai hình như cũng mưa.' },
       { m: '[この:この][傘:かさ]を[忘れない:わすれない:忘れる]ようにします。', c: ['Tôi sẽ cố gắng đừng quên cái ô này'], t: 'Tôi sẽ cố gắng đừng quên cái ô này.' },

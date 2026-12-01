@@ -11,13 +11,13 @@ export default {
     ], [
       { m: '[私:わたし]は「はい、/[お願いします:おねがいします:お願い]」と[言いました:いいました:言う]。', c: ['Tôi nói "Vâng', 'nhờ chị giúp"'], t: 'Tôi nói: "Vâng, nhờ chị giúp."' },
       { m: '[名前:なまえ]と[電話番号:でんわばんごう]を[紙:かみ]に[書きました:かきました:書く]。', c: ['Tôi viết tên và số điện thoại lên tờ giấy'], t: 'Tôi viết tên và số điện thoại lên tờ giấy.' },
-      { m: 'カードは[五分:ごふん]でできました。/[百円:ひゃくえん]で[一:いち]ポイント[貯まります:たまります:貯まる]。', c: ['Thẻ làm xong trong năm phút', 'Cứ một trăm yên thì tích được một điểm'], t: 'Thẻ làm xong trong năm phút. Cứ một trăm yên thì tích được một điểm.' },
+      { m: 'カードは[5分:ごふん]でできました。/[100円:ひゃくえん]で[一:いち]ポイント[貯まります:たまります:貯まる]。', c: ['Thẻ làm xong trong năm phút', 'Cứ một trăm yên thì tích được một điểm'], t: 'Thẻ làm xong trong năm phút. Cứ một trăm yên thì tích được một điểm.' },
       { m: '[次:つぎ]に[来る:くる]とき、/カードを[忘れない:わすれない:忘れる]ようにします。', c: ['Lần sau khi đến', 'tôi sẽ cố gắng đừng quên mang thẻ'], t: 'Lần sau khi đến, tôi sẽ cố gắng đừng quên mang thẻ.' },
     ]],
   },
   vocab: {
     '一': ['いち', 'NHẤT', 'một'],
-    '百円': ['ひゃくえん', 'BÁCH VIÊN', 'một trăm yên'],
+    '100円': ['ひゃくえん', 'BÁCH VIÊN', 'một trăm yên'],
     '貯まる': ['たまる', 'TRỮ', 'dồn lại, tích lại (tiền, điểm)', [['ポイントがだいぶ貯まった。', 'Điểm đã tích được kha khá.'], ['毎月一万円ずつ貯まる。', 'Mỗi tháng tích được một vạn yên.']]],
   },
   grammar: {},

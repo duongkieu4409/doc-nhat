@@ -17,7 +17,7 @@ export default {
   },
   vocab: {
     '入口': ['いりぐち', 'NHẬP KHẨU', 'lối vào, cửa vào', [['入口はこちらです。', 'Lối vào ở đây ạ.'], ['駅の入口で待っています。', 'Tôi đợi ở lối vào nhà ga.']]],
-    '券売機': ['けんばいき', 'KHOÁN MẠI CƠ', 'máy bán vé', [['券売機で先に券を買ってください。', 'Hãy mua vé ở máy bán vé trước.'], ['この券売機は千円札が使えません。', 'Máy bán vé này không nhận tờ một nghìn yên.']]],
+    '券売機': ['けんばいき', 'KHOÁN MẠI CƠ', 'máy bán vé', [['券売機で先に券を買ってください。', 'Hãy mua vé ở máy bán vé trước.'], ['この券売機は1000円札が使えません。', 'Máy bán vé này không nhận tờ một nghìn yên.']]],
     '醤油': ['しょうゆ', 'TƯƠNG DU', 'nước tương, xì dầu', [['醤油を取ってください。', 'Làm ơn đưa giúp tôi chai nước tương.'], ['醤油ラーメンが好きです。', 'Tôi thích ramen nước tương.']]],
     '券': ['けん', 'KHOÁN', 'vé, phiếu', [['食券を店員さんに渡す。', 'Đưa phiếu ăn cho nhân viên.'], ['券をなくさないでください。', 'Xin đừng làm mất vé.']]],
     '熱い': ['あつい', 'NHIỆT', 'nóng (đồ vật, đồ ăn)', [['このお茶は熱いです。', 'Trà này nóng.'], ['熱いので、気をつけてください。', 'Nóng đấy nên xin hãy cẩn thận.']]],

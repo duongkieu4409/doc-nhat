@@ -15,7 +15,7 @@ export default {
       { m: '[深呼吸:しんこきゅう]して、/リンクは[開か:ひらか:開く]{ずに:g261201063703}、/[公式:こうしき]サイトを[自分:じぶん]で[検索:けんさく]した。', c: ['Tôi hít thở sâu', 'không mở đường link', 'mà tự tìm trang web chính thức'], t: 'Tôi hít thở sâu, không mở đường link mà tự tìm trang web chính thức.' },
       { m: '[少しでも:すこしでも][怪しい:あやしい]と[思ったら:おもったら:思う]、/[電話:でんわ]で[確認:かくにん]する{に越したことはない:g261201125601}。', c: ['Hễ thấy nghi ngờ dù chỉ một chút', 'thì tốt nhất là xác nhận qua điện thoại'], t: 'Hễ thấy nghi ngờ dù chỉ một chút thì tốt nhất là xác nhận qua điện thoại.' },
       { m: '[念のため:ねんのため]、/188に[電話:でんわ]して[相談:そうだん]した。', c: ['Cho chắc ăn', 'tôi gọi 188 để hỏi'], t: 'Cho chắc ăn, tôi gọi số 188 để hỏi.' },
-      { m: '[結局:けっきょく]、/[一円:いちえん]も[取られ:とられ:取る]{ずに済んだ:ずにすんだ:g261201015703}けれど、/[送り主:おくりぬし]には[腹が立って:はらがたって:腹が立つ]{ならない:g261201052602}。', c: ['Rốt cuộc', 'tôi không bị mất một đồng nào, nhưng', 'tôi tức người gửi không chịu được'], t: 'Rốt cuộc tôi không bị mất một đồng nào, nhưng tôi tức người gửi tin không chịu được.' },
+      { m: '[結局:けっきょく]、/[1円:いちえん]も[取られ:とられ:取る]{ずに済んだ:ずにすんだ:g261201015703}けれど、/[送り主:おくりぬし]には[腹が立って:はらがたって:腹が立つ]{ならない:g261201052602}。', c: ['Rốt cuộc', 'tôi không bị mất một đồng nào, nhưng', 'tôi tức người gửi không chịu được'], t: 'Rốt cuộc tôi không bị mất một đồng nào, nhưng tôi tức người gửi tin không chịu được.' },
     ]],
   },
   vocab: {

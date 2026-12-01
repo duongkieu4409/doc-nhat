@@ -4,8 +4,8 @@ export default {
   passage: {
     id: 'p26120111464', lv: 'N2', diff: 'Dễ', title: '火災保険の更新', vt: 'Gia hạn bảo hiểm hỏa hoạn', genre: 'Nhà ở',
     paras: [[
-      { m: '[来月:らいげつ]で[賃貸:ちんたい][契約:けいやく]が[二年:にねん][経つ:たつ]ので、/[不動産屋:ふどうさんや]から[更新:こうしん]の[案内:あんない]が[届いた:とどいた:届く]。', c: ['Sang tháng sau là hợp đồng thuê nhà tròn hai năm nên', 'bên môi giới gửi thông báo gia hạn đến'], t: 'Sang tháng sau là hợp đồng thuê nhà tròn hai năm, nên bên môi giới gửi thông báo gia hạn đến.' },
-      { m: '[更新料:こうしんりょう]のほかに、/[火災保険:かさいほけん]の[保険料:ほけんりょう]も/[二万円:にまんえん]ほどかかる{らしい:g12}。', c: ['Ngoài phí gia hạn', 'nghe nói cả phí bảo hiểm hỏa hoạn cũng', 'mất khoảng hai vạn yên'], t: 'Ngoài phí gia hạn, nghe nói phí bảo hiểm hỏa hoạn cũng mất khoảng hai vạn yên.' },
+      { m: '[来月:らいげつ]で[賃貸:ちんたい][契約:けいやく]が[2年:にねん][経つ:たつ]ので、/[不動産屋:ふどうさんや]から[更新:こうしん]の[案内:あんない]が[届いた:とどいた:届く]。', c: ['Sang tháng sau là hợp đồng thuê nhà tròn hai năm nên', 'bên môi giới gửi thông báo gia hạn đến'], t: 'Sang tháng sau là hợp đồng thuê nhà tròn hai năm, nên bên môi giới gửi thông báo gia hạn đến.' },
+      { m: '[更新料:こうしんりょう]のほかに、/[火災保険:かさいほけん]の[保険料:ほけんりょう]も/[2万円:にまんえん]ほどかかる{らしい:g12}。', c: ['Ngoài phí gia hạn', 'nghe nói cả phí bảo hiểm hỏa hoạn cũng', 'mất khoảng hai vạn yên'], t: 'Ngoài phí gia hạn, nghe nói phí bảo hiểm hỏa hoạn cũng mất khoảng hai vạn yên.' },
       { m: '[正直:しょうじき]、/[火事:かじ]{なんて:g15}[起こす:おこす]わけがないのに、/どうして[入らなければ:はいらなければ:入る]ならないのかと[疑問:ぎもん]に[思った:おもった:思う]。', c: ['Nói thật', 'chuyện cháy nhà thì tôi làm sao gây ra được vậy mà', 'sao lại bắt buộc phải tham gia, tôi thấy thắc mắc'], t: 'Nói thật, chuyện cháy nhà thì tôi làm sao mà gây ra được, vậy mà sao lại bắt buộc phải tham gia, tôi cứ thắc mắc.' },
     ], [
       { m: 'ところが[調べて:しらべて:調べる]みると、/この[保険:ほけん]は[自分:じぶん]の[家財:かざい]{だけでなく:g26120104470401}、/[部屋:へや]を[壊して:こわして:壊す]しまったときの[修理費:しゅうりひ]も[補償:ほしょう]してくれると[分かった:わかった:分かる]。', c: ['Thế nhưng khi tra cứu thử', 'thì thấy bảo hiểm này không chỉ bảo vệ đồ đạc của mình', 'mà còn bồi thường chi phí sửa chữa khi lỡ làm hỏng phòng'], t: 'Thế nhưng khi tra cứu thử thì thấy bảo hiểm này không chỉ bảo vệ đồ đạc của mình mà còn bồi thường chi phí sửa chữa khi lỡ làm hỏng phòng.' },
@@ -14,7 +14,7 @@ export default {
     ], [
       { m: '[他人事:ひとごと]ではないと[思い:おもい:思う]、/[保険:ほけん]の[内容:ないよう]を[確認:かくにん]した{うえで:g261201070201}/[更新:こうしん]することにした。', c: ['Nghĩ rằng đây không phải chuyện của người khác', 'tôi xác nhận nội dung bảo hiểm xong rồi', 'mới quyết định gia hạn'], t: 'Nghĩ rằng đây không phải chuyện của người khác, tôi xác nhận kỹ nội dung bảo hiểm rồi mới quyết định gia hạn.' },
       { m: '[管理会社:かんりがいしゃ]に[聞いたら:きいたら:聞く]、/[指定:してい]の[保険:ほけん]に[入る:はいる]{ことになっている:g261201041601}が、/[条件:じょうけん]が[同じ:おなじ]なら[自分:じぶん]で[選んで:えらんで:選ぶ]もいいと[言われた:いわれた:言う]。', c: ['Hỏi công ty quản lý thì được biết', 'về nguyên tắc phải tham gia loại bảo hiểm chỉ định', 'nhưng nếu điều kiện giống nhau thì được tự chọn'], t: 'Hỏi công ty quản lý thì được biết về nguyên tắc phải tham gia loại bảo hiểm do họ chỉ định, nhưng nếu điều kiện giống nhau thì được tự chọn.' },
-      { m: '[ネット:ねっと]で[比較:ひかく]してみたら、/[同じ:おなじ][補償:ほしょう]でも[千円:せんえん]ほど[割安:わりやす]な[商品:しょうひん]があった。', c: ['So sánh thử trên mạng', 'thì có sản phẩm cùng mức bồi thường mà rẻ hơn khoảng một nghìn yên'], t: 'So sánh thử trên mạng thì có sản phẩm cùng mức bồi thường mà rẻ hơn khoảng một nghìn yên.' },
+      { m: '[ネット:ねっと]で[比較:ひかく]してみたら、/[同じ:おなじ][補償:ほしょう]でも[1000円:せんえん]ほど[割安:わりやす]な[商品:しょうひん]があった。', c: ['So sánh thử trên mạng', 'thì có sản phẩm cùng mức bồi thường mà rẻ hơn khoảng một nghìn yên'], t: 'So sánh thử trên mạng thì có sản phẩm cùng mức bồi thường mà rẻ hơn khoảng một nghìn yên.' },
       { m: '[満期:まんき]の[前:まえ]にコンビニで[払える:はらえる:払う]ので、/[忘れない:わすれない:忘れる]ようにカレンダーに[書いて:かいて:書く]おいた。', c: ['Vì có thể trả ở cửa hàng tiện lợi trước ngày đáo hạn', 'nên tôi ghi sẵn vào lịch để khỏi quên'], t: 'Vì có thể trả ở cửa hàng tiện lợi trước ngày đáo hạn, tôi ghi sẵn vào lịch để khỏi quên.' },
     ]],
   },

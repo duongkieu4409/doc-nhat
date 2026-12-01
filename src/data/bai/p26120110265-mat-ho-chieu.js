@@ -12,11 +12,11 @@ export default {
       { m: '[職員:しょくいん]：「まず、/[交番:こうばん]で[紙:かみ]をもらって{ください:g261201005608}。」', c: ['Trước hết', 'anh hãy xin một tờ giấy ở đồn cảnh sát'], t: 'Nhân viên: "Trước hết, anh hãy xin một tờ giấy ở đồn cảnh sát."' },
       { m: '[職員:しょくいん]：「それから、/[写真:しゃしん]を[持って:もって:持つ]、/[大使館:たいしかん]に[来て:きて:来る]{ください:g261201005608}。」', c: ['Sau đó', 'anh mang theo ảnh', 'và đến đại sứ quán'], t: 'Nhân viên: "Sau đó, anh mang theo ảnh và đến đại sứ quán."' },
       { m: '[私:わたし]：「[何時:なんじ]に[行けば:いけば:行く]{いい:g261201005613}ですか。」', c: ['Tôi nên đi lúc mấy giờ ạ?'], t: 'Tôi: "Tôi nên đi lúc mấy giờ ạ?"' },
-      { m: '[職員:しょくいん]：「[月曜日:げつようび]の[九時:くじ]から[四時:よじ]までです。」', c: ['Từ chín giờ đến bốn giờ ngày thứ hai'], t: 'Nhân viên: "Từ chín giờ đến bốn giờ ngày thứ hai."' },
+      { m: '[職員:しょくいん]：「[月曜日:げつようび]の[9時:くじ]から[4時:よじ]までです。」', c: ['Từ chín giờ đến bốn giờ ngày thứ hai'], t: 'Nhân viên: "Từ chín giờ đến bốn giờ ngày thứ hai."' },
     ]],
   },
   vocab: {
-    '四時': ['よじ', 'TỨ THỜI', 'bốn giờ'],
+    '4時': ['よじ', 'TỨ THỜI', 'bốn giờ'],
   },
   grammar: {},
 };

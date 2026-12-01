@@ -3,7 +3,7 @@ export default {
   passage: {
     id: 'p26120109465', lv: 'N1', diff: 'Khó', title: '賃金カットの同意書', vt: 'Văn bản đồng ý cắt giảm lương', genre: 'Chuyện công ty',
     paras: [[
-      { m: '[先月:せんげつ]の[終わり:おわり]、/[突然:とつぜん][人事部:じんじぶ]に[呼び出されて:よびだされて:呼び出す]、/[来月:らいげつ]から[基本給:きほんきゅう]を[一割:いちわり][引き下げる:ひきさげる]という[書類:しょるい]に[署名:しょめい]するよう[求められた:もとめられた:求める]。', c: ['Cuối tháng trước,', 'đột nhiên tôi bị phòng nhân sự gọi lên,', 'và bị yêu cầu ký vào văn bản giảm 10% lương cơ bản từ tháng sau'], t: 'Cuối tháng trước, đột nhiên tôi bị phòng nhân sự gọi lên và bị yêu cầu ký vào văn bản giảm 10% lương cơ bản từ tháng sau.' },
+      { m: '[先月:せんげつ]の[終わり:おわり]、/[突然:とつぜん][人事部:じんじぶ]に[呼び出されて:よびだされて:呼び出す]、/[来月:らいげつ]から[基本給:きほんきゅう]を[1割:いちわり][引き下げる:ひきさげる]という[書類:しょるい]に[署名:しょめい]するよう[求められた:もとめられた:求める]。', c: ['Cuối tháng trước,', 'đột nhiên tôi bị phòng nhân sự gọi lên,', 'và bị yêu cầu ký vào văn bản giảm 10% lương cơ bản từ tháng sau'], t: 'Cuối tháng trước, đột nhiên tôi bị phòng nhân sự gọi lên và bị yêu cầu ký vào văn bản giảm 10% lương cơ bản từ tháng sau.' },
       { m: '[業績:ぎょうせき]が[悪化:あっか]している{とはいえ:g261201045608}、/[私:わたし]{にとって:g261201064603}はまさに[寝耳に水:ねみみにみず]で、/[呆然:ぼうぜん]と[立ち尽くす:たちつくす]{ほかなかった:g261201025705}。', c: ['Dù tình hình kinh doanh đang xấu đi,', 'với tôi thì chẳng khác gì sét đánh ngang tai,', 'chỉ biết đứng chết lặng'], t: 'Dù tình hình kinh doanh đang xấu đi, với tôi thì chẳng khác gì sét đánh ngang tai, chỉ biết đứng chết lặng.' },
       { m: '[担当者:たんとうしゃ]は「[全員:ぜんいん]にお[願い:ねがい]していることなので」と[繰り返す:くりかえす]ばかりで、/[減額:げんがく]の[根拠:こんきょ]については[何も:なにも][説明:せつめい]してくれなかった。', c: ['Người phụ trách chỉ lặp đi lặp lại "vì chúng tôi nhờ tất cả mọi người như vậy",', 'chứ không giải thích gì về căn cứ của việc cắt giảm'], t: 'Người phụ trách chỉ lặp đi lặp lại "vì chúng tôi nhờ tất cả mọi người như vậy", chứ không giải thích gì về căn cứ của việc cắt giảm.' },
     ], [
@@ -21,8 +21,8 @@ export default {
   },
   vocab: {
     '呼び出す': ['よびだす', 'HÔ XUẤT', 'gọi ra, triệu tập', [['上司に呼び出された。', 'Tôi bị sếp gọi lên.'], ['生徒を職員室に呼び出す。', 'Gọi học sinh lên phòng giáo viên.']]],
-    '基本給': ['きほんきゅう', 'CƠ BẢN CẤP', 'lương cơ bản', [['基本給は二十万円だ。', 'Lương cơ bản là 200 nghìn yên.'], ['残業代は基本給をもとに計算される。', 'Tiền tăng ca được tính dựa trên lương cơ bản.']]],
-    '一割': ['いちわり', 'NHẤT CÁT', 'một phần mười, 10%', [['給料が一割減った。', 'Lương giảm 10%.'], ['一割引きになります。', 'Sẽ được giảm 10%.']]],
+    '基本給': ['きほんきゅう', 'CƠ BẢN CẤP', 'lương cơ bản', [['基本給は20万円だ。', 'Lương cơ bản là 200 nghìn yên.'], ['残業代は基本給をもとに計算される。', 'Tiền tăng ca được tính dựa trên lương cơ bản.']]],
+    '1割': ['いちわり', 'NHẤT CÁT', 'một phần mười, 10%', [['給料が一割減った。', 'Lương giảm 10%.'], ['一割引きになります。', 'Sẽ được giảm 10%.']]],
     '引き下げる': ['ひきさげる', 'DẪN HẠ', 'hạ xuống, cắt giảm', [['給料を引き下げられた。', 'Lương tôi bị cắt giảm.'], ['料金を引き下げる予定だ。', 'Dự định hạ giá.']]],
     '署名': ['しょめい', 'THƯ DANH', 'ký tên', [['ここに署名をお願いします。', 'Xin ký tên vào đây.'], ['内容をよく読んでから署名した。', 'Tôi đọc kỹ nội dung rồi mới ký.']]],
     '寝耳に水': ['ねみみにみず', 'TẨM NHĨ THỦY', 'chuyện bất ngờ như sét đánh ngang tai', [['解雇の話は寝耳に水だった。', 'Chuyện bị sa thải đúng là sét đánh ngang tai.'], ['寝耳に水のニュースで、言葉が出なかった。', 'Tin bất ngờ quá khiến tôi không nói nên lời.']]],

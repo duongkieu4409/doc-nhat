@@ -10,7 +10,7 @@ export default {
       { m: 'それで、/[駅前:えきまえ]の[銀行:ぎんこう]で[聞いて:きいて:聞く]{みる:g261201005614}{ことにしました:g18}。', c: ['Vì thế', 'tôi quyết định thử hỏi ở ngân hàng trước ga'], t: 'Vì thế tôi quyết định thử hỏi ở ngân hàng trước ga.' },
     ], [
       { m: '[窓口:まどぐち]で「ドルから[円:えん]に[両替:りょうがえ]できますか」と[聞く:きく]と、/「パスポートを[見せて:みせて:見せる]{ください:g261201005608}」と[言われました:いわれました:言う]。', c: ['Khi hỏi ở quầy "Đổi từ đô la sang yên được không ạ?"', 'nhân viên bảo "Xin cho tôi xem hộ chiếu"'], t: 'Khi tôi hỏi ở quầy "Đổi từ đô la sang yên được không ạ?", nhân viên bảo "Xin cho tôi xem hộ chiếu".' },
-      { m: '[手数料:てすうりょう]は[千円:せんえん]ぐらいかかる{そうです:g261201013710}。', c: ['Phí dịch vụ nghe nói mất khoảng một nghìn yên'], t: 'Phí dịch vụ nghe nói mất khoảng một nghìn yên.' },
+      { m: '[手数料:てすうりょう]は[1000円:せんえん]ぐらいかかる{そうです:g261201013710}。', c: ['Phí dịch vụ nghe nói mất khoảng một nghìn yên'], t: 'Phí dịch vụ nghe nói mất khoảng một nghìn yên.' },
       { m: '[銀行:ぎんこう]の[人:ひと]は、/「お[母:かあ]さんが[自分:じぶん]で[来た:きた:来る]{ほうがいい:g261201011703}ですよ」と[教えて:おしえて:教える]{くれました:g261201005612}。', c: ['Nhân viên ngân hàng', 'đã chỉ cho tôi rằng "Tốt nhất là mẹ chị tự đến ạ"'], t: 'Nhân viên ngân hàng chỉ cho tôi rằng: "Tốt nhất là mẹ chị tự đến ạ".' },
       { m: '[母:はは]が[日本:にほん]に[着いたら:ついたら:着く]、/まず[一緒:いっしょ]に[銀行:ぎんこう]へ[行く:いく]{つもりです:g261201045605}。', c: ['Khi mẹ đến Nhật', 'việc đầu tiên tôi định làm là cùng mẹ đến ngân hàng'], t: 'Khi mẹ đến Nhật, việc đầu tiên tôi định làm là cùng mẹ đến ngân hàng.' },
     ]],

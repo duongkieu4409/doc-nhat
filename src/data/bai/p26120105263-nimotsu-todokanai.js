@@ -4,11 +4,11 @@ export default {
   passage: {
     id: 'p26120105263', lv: 'N3', diff: 'Khó', title: '届かない荷物', vt: 'Gói hàng mãi không đến', genre: 'Mua sắm',
     paras: [[
-      { m: '[二週間前:にしゅうかんまえ]、/ネットで[冬:ふゆ]のコートを[注文:ちゅうもん]した。', c: ['Hai tuần trước', 'tôi đặt một chiếc áo khoác mùa đông trên mạng'], t: 'Hai tuần trước, tôi đặt một chiếc áo khoác mùa đông trên mạng.' },
-      { m: '[三日:みっか]で[届く:とどく]はずだったのに、/[一週間:いっしゅうかん]たっても[荷物:にもつ]は[来なかった:こなかった:来る]。', c: ['Đáng lẽ ba ngày là đến', 'vậy mà qua một tuần hàng vẫn chưa tới'], t: 'Đáng lẽ ba ngày là hàng đến, vậy mà qua một tuần vẫn chưa thấy đâu.' },
+      { m: '[2週間前:にしゅうかんまえ]、/ネットで[冬:ふゆ]のコートを[注文:ちゅうもん]した。', c: ['Hai tuần trước', 'tôi đặt một chiếc áo khoác mùa đông trên mạng'], t: 'Hai tuần trước, tôi đặt một chiếc áo khoác mùa đông trên mạng.' },
+      { m: '[3日:みっか]で[届く:とどく]はずだったのに、/[1週間:いっしゅうかん]たっても[荷物:にもつ]は[来なかった:こなかった:来る]。', c: ['Đáng lẽ ba ngày là đến', 'vậy mà qua một tuần hàng vẫn chưa tới'], t: 'Đáng lẽ ba ngày là hàng đến, vậy mà qua một tuần vẫn chưa thấy đâu.' },
       { m: '[追跡番号:ついせきばんごう]で[調べる:しらべる]と、/ずっと「[配送中:はいそうちゅう]」の{まま:g261201052605}だった。', c: ['Tra bằng mã theo dõi thì', 'trạng thái cứ để nguyên là "đang giao"'], t: 'Tra bằng mã theo dõi thì trạng thái cứ để nguyên là "đang giao".' },
     ], [
-      { m: 'お[店:みせ]にメールで[問い合わせた:といあわせた:問い合わせる]が、/[三日:みっか]たっても[返事:へんじ]が[来なかった:こなかった:来る]。', c: ['Tôi gửi mail hỏi cửa hàng', 'nhưng ba ngày sau vẫn không có hồi âm'], t: 'Tôi gửi mail hỏi cửa hàng, nhưng ba ngày sau vẫn không có hồi âm.' },
+      { m: 'お[店:みせ]にメールで[問い合わせた:といあわせた:問い合わせる]が、/[3日:みっか]たっても[返事:へんじ]が[来なかった:こなかった:来る]。', c: ['Tôi gửi mail hỏi cửa hàng', 'nhưng ba ngày sau vẫn không có hồi âm'], t: 'Tôi gửi mail hỏi cửa hàng, nhưng ba ngày sau vẫn không có hồi âm.' },
       { m: '[電話番号:でんわばんごう]が[載って:のって:載る]いなかったので、/[会社概要:かいしゃがいよう]のページを[見て:みて:見る]みたが、/[住所:じゅうしょ]も[はっきり:はっきり]しなかった。', c: ['Vì không có số điện thoại', 'nên tôi thử xem trang giới thiệu công ty', 'nhưng địa chỉ cũng không rõ ràng'], t: 'Vì không có số điện thoại nên tôi thử xem trang giới thiệu công ty, nhưng địa chỉ cũng không rõ ràng.' },
       { m: '[嫌な:いやな:嫌][予感:よかん]がして、/[支払い:しはらい]の[記録:きろく]を[確認:かくにん]した。', c: ['Có linh cảm không lành', 'nên tôi kiểm tra lịch sử thanh toán'], t: 'Có linh cảm không lành, nên tôi kiểm tra lịch sử thanh toán.' },
     ], [
@@ -19,7 +19,7 @@ export default {
     ]],
   },
   vocab: {
-    '二週間前': ['にしゅうかんまえ', 'NHỊ CHU GIAN TIỀN', 'hai tuần trước'],
+    '2週間前': ['にしゅうかんまえ', 'NHỊ CHU GIAN TIỀN', 'hai tuần trước'],
     '追跡番号': ['ついせきばんごう', 'TRUY TÍCH PHIÊN HIỆU', 'mã theo dõi vận đơn', [['追跡番号を入力してください。', 'Xin hãy nhập mã theo dõi.'], ['追跡番号で荷物の場所が分かる。', 'Có mã theo dõi là biết hàng đang ở đâu.']]],
     '配送中': ['はいそうちゅう', 'PHỐI TỐNG TRUNG', 'đang giao hàng', [['今、配送中です。', 'Hiện đang trên đường giao.'], ['配送中のまま動かない。', 'Trạng thái đang giao mãi không đổi.']]],
     '載る': ['のる', 'TẢI', 'được đăng, được ghi', [['新聞に名前が載った。', 'Tên tôi được đăng lên báo.'], ['ホームページに連絡先が載っている。', 'Thông tin liên lạc có trên trang web.']]],

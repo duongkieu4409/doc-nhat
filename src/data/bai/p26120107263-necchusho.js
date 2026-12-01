@@ -10,7 +10,7 @@ export default {
     ], [
       { m: '[先輩:せんぱい]は[私:わたし]の[首:くび]や[脇:わき]の[下:した]を[冷やして:ひやして:冷やす]、/スポーツドリンクを[少し:すこし]ずつ[飲ませて:のませて:飲ませる]くれた。', c: ['Anh/chị chườm mát cổ và nách cho tôi', 'rồi cho tôi uống nước thể thao từng chút một'], t: 'Anh/chị chườm mát cổ và nách cho tôi, rồi cho tôi uống nước thể thao từng chút một.' },
       { m: '「[水:みず]が[飲めない:のめない:飲む]ときは、/[迷わず:まよわず:迷う]119[番:ばん]に[電話:でんわ]するんだよ」と/[教えて:おしえて:教える]くれた。', c: ['"Khi không uống nổi nước', 'thì đừng do dự, gọi ngay 119 nhé"', 'anh/chị đã dặn tôi như vậy'], t: '"Khi không uống nổi nước thì đừng do dự, gọi ngay 119 nhé", anh/chị đã dặn tôi như vậy.' },
-      { m: '[三十分:さんじゅっぷん]{ほど:g31}[休んだら:やすんだら:休む]、/だいぶ[楽:らく]になったけど、/[念のため:ねんのため][その日:そのひ]は[早退:そうたい]した。', c: ['Nghỉ khoảng ba mươi phút thì', 'đỡ hơn nhiều, nhưng', 'để cho chắc, hôm đó tôi xin về sớm'], t: 'Nghỉ khoảng ba mươi phút thì đỡ hơn nhiều, nhưng để cho chắc, hôm đó tôi xin về sớm.' },
+      { m: '[30分:さんじゅっぷん]{ほど:g31}[休んだら:やすんだら:休む]、/だいぶ[楽:らく]になったけど、/[念のため:ねんのため][その日:そのひ]は[早退:そうたい]した。', c: ['Nghỉ khoảng ba mươi phút thì', 'đỡ hơn nhiều, nhưng', 'để cho chắc, hôm đó tôi xin về sớm'], t: 'Nghỉ khoảng ba mươi phút thì đỡ hơn nhiều, nhưng để cho chắc, hôm đó tôi xin về sớm.' },
     ], [
       { m: 'それからは[出勤:しゅっきん]する[前:まえ]に[朝ごはん:あさごはん]を[食べる:たべる]{ようにしている:g261201005601}し、/[水筒:すいとう]も[毎日:まいにち][持って:もって:持つ]いく。', c: ['Từ đó, trước khi đi làm tôi luôn cố ăn sáng', 'và ngày nào cũng mang theo bình nước'], t: 'Từ đó, trước khi đi làm tôi luôn cố ăn sáng và ngày nào cũng mang theo bình nước.' },
       { m: '[冷たい:つめたい]ジュース{ばかり:g261201011702}[飲んで:のんで:飲む]いた[去年:きょねん]とは[違って:ちがって:違う]、/[今:いま]は[お茶:おちゃ]か[水:みず]にしている。', c: ['Khác với năm ngoái toàn uống nước ngọt lạnh', 'bây giờ tôi chọn trà hoặc nước lọc'], t: 'Khác với năm ngoái toàn uống nước ngọt lạnh, bây giờ tôi chọn trà hoặc nước lọc.' },
@@ -21,7 +21,7 @@ export default {
     '暑い': ['あつい', 'THỬ', 'nóng (thời tiết)'],
     '吐き気': ['はきけ', 'THỔ KHÍ', 'buồn nôn', [['朝から吐き気がする。', 'Từ sáng tôi đã thấy buồn nôn.'], ['薬を飲んだら吐き気が治まった。', 'Uống thuốc xong thì hết buồn nôn.']]],
     '冷やす': ['ひやす', 'LÃNH', 'làm lạnh, chườm mát', [['頭をタオルで冷やした。', 'Tôi chườm khăn lạnh lên đầu.'], ['ビールを冷やしておいて。', 'Làm lạnh bia sẵn giúp nhé.']]],
-    '出勤': ['しゅっきん', 'XUẤT CẦN', 'đi làm (đến chỗ làm)', [['明日は八時に出勤します。', 'Ngày mai tôi đi làm lúc tám giờ.'], ['電車が止まって出勤できなかった。', 'Tàu dừng nên tôi không đến chỗ làm được.']]],
+    '出勤': ['しゅっきん', 'XUẤT CẦN', 'đi làm (đến chỗ làm)', [['明日は8時に出勤します。', 'Ngày mai tôi đi làm lúc tám giờ.'], ['電車が止まって出勤できなかった。', 'Tàu dừng nên tôi không đến chỗ làm được.']]],
     '早退': ['そうたい', 'TẢO THOÁI', 'về sớm (khỏi chỗ làm, trường)', [['熱があって、早退した。', 'Tôi bị sốt nên xin về sớm.'], ['今日は早退させてください。', 'Hôm nay cho tôi về sớm nhé.']]],
     '朝ごはん': ['あさごはん', 'TRIỀU (朝)', 'bữa sáng', [['朝ごはんを食べないと力が出ない。', 'Không ăn sáng thì không có sức.'], ['朝ごはんはパンとコーヒーだ。', 'Bữa sáng của tôi là bánh mì và cà phê.']]],
     '水筒': ['すいとう', 'THỦY ĐỒNG', 'bình nước mang theo', [['毎日、水筒にお茶を入れて持っていく。', 'Ngày nào tôi cũng đổ trà vào bình mang theo.'], ['水筒を忘れて、飲み物を買った。', 'Quên bình nước nên tôi phải mua đồ uống.']]],

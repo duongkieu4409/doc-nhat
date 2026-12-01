@@ -71,6 +71,12 @@ export default function Reader({ p, onBack, onNext, focusG }) {
 
   const close = () => setSheet(null);
   const read = !!S.read[p.id];
+  // Câu bắt đầu bằng "tên người nói：": vị trí dấu ： (để tô tên và xuống dòng), -1 nếu không phải hội thoại
+  const spk = p.sents.map((se) => {
+    const ts = p.toks.slice(se.start, Math.min(se.end, se.start + 8));
+    const i = ts.findIndex((t) => t.s === '：');
+    return i > 0 && ts[i + 1]?.s === '「' ? ts[i].g : -1;
+  });
   // Bài tiếp: bài chưa đọc kế tiếp cùng cấp, hết thì sang cấp khác
   const idx = PASSAGES.indexOf(p);
   const after = [...PASSAGES.slice(idx + 1), ...PASSAGES.slice(0, idx)];
@@ -85,12 +91,15 @@ export default function Reader({ p, onBack, onNext, focusG }) {
       <ReadAloud p={p} onSentence={onSentence} />
       <div className="reader" lang="ja" ref={box}>
         {p.paras.map((_, pi) => (
-          <p key={pi}>
+          <p key={pi} className={spk[p.sents.findIndex((x) => x.pi === pi)] >= 0 ? 'dlg' : undefined}>
             {p.toks.filter((t) => t.pi === pi).map((t) => {
               const cls = [t.v ? 'w' : '', t.gr ? 'gr' : '', lv[t.g] === 2 ? 'hl' : lv[t.g] === 1 ? 'hl-done' : '',
                 t.v && S.words[t.v]?.st === 'learn' ? 'starred' : '', say === t.si ? 'say' : ''].filter(Boolean).join(' ');
               const first = p.sents[t.si].start === t.g;
-              return <span key={t.g} data-g={t.g} data-si={first ? t.si : undefined} className={cls || undefined} onClick={() => tap(t)}>{t.s}</span>;
+              const sp = spk[t.si];
+              const span = <span key={t.g} data-g={t.g} data-si={first ? t.si : undefined} className={[cls, sp >= 0 && t.g <= sp ? 'spk' : ''].filter(Boolean).join(' ') || undefined} onClick={() => tap(t)}>{t.s}</span>;
+              // Hội thoại: mỗi lượt lời xuống dòng riêng
+              return first && sp >= 0 && p.sents[t.si - 1]?.pi === pi ? [<br key={'b' + t.g} />, span] : span;
             })}
           </p>
         ))}

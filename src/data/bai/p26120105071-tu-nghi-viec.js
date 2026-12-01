@@ -18,7 +18,7 @@ export default {
     ]],
   },
   vocab: {
-    '会議室': ['かいぎしつ', 'HỘI NGHỊ THẤT', 'phòng họp', [['会議室を二時から予約してある。', 'Tôi đã đặt phòng họp từ hai giờ.'], ['会議室が空いてなくて、廊下で話した。', 'Không có phòng họp trống nên nói chuyện ngoài hành lang.']]],
+    '会議室': ['かいぎしつ', 'HỘI NGHỊ THẤT', 'phòng họp', [['会議室を2時から予約してある。', 'Tôi đã đặt phòng họp từ hai giờ.'], ['会議室が空いてなくて、廊下で話した。', 'Không có phòng họp trống nên nói chuyện ngoài hành lang.']]],
     '業績': ['ぎょうせき', 'NGHIỆP TÍCH', 'thành tích kinh doanh, kết quả hoạt động', [['今年は会社の業績が悪くて、ボーナスが出なかった。', 'Năm nay kinh doanh của công ty kém nên không có thưởng.'], ['業績が上がって、給料も増えた。', 'Kết quả kinh doanh khá lên, lương cũng tăng.']]],
     '切り出す': ['きりだす', 'THIẾT XUẤT', 'mở lời, bắt đầu nói (chuyện khó nói)', [['なかなか別れ話を切り出せない。', 'Mãi không mở lời nói chuyện chia tay được.'], ['給料の話を切り出すタイミングがない。', 'Chẳng có dịp nào để mở lời chuyện lương.']]],
     'あまりに': ['あまりに', 'từ thuần Nhật, không có Hán Việt', 'quá (đến mức)', [['あまりに忙しくて、食事を忘れた。', 'Bận quá nên quên cả ăn.'], ['あまりに高いから、買うのをやめた。', 'Đắt quá nên tôi thôi không mua.']]],
@@ -29,7 +29,7 @@ export default {
     '人事部': ['じんじぶ', 'NHÂN SỰ BỘ', 'phòng nhân sự', [['人事部に書類を出してください。', 'Hãy nộp giấy tờ cho phòng nhân sự.'], ['人事部から連絡があった。', 'Phòng nhân sự có liên lạc.']]],
     '配置転換': ['はいちてんかん', 'PHỐI TRÍ CHUYỂN HOÁN', 'điều chuyển vị trí công tác', [['配置転換で営業から経理に移った。', 'Tôi được điều chuyển từ kinh doanh sang kế toán.'], ['配置転換の話が出ている。', 'Đang có tin về chuyện điều chuyển.']]],
     '遠い': ['とおい', 'VIỄN', 'xa'],
-    '異動': ['いどう', 'DỊ ĐỘNG', 'thuyên chuyển (công tác)', [['四月に東京へ異動することになった。', 'Tháng Tư tôi bị chuyển lên Tokyo.'], ['異動の内示が出た。', 'Đã có thông báo ngầm về việc thuyên chuyển.']]],
+    '異動': ['いどう', 'DỊ ĐỘNG', 'thuyên chuyển (công tác)', [['4月に東京へ異動することになった。', 'Tháng Tư tôi bị chuyển lên Tokyo.'], ['異動の内示が出た。', 'Đã có thông báo ngầm về việc thuyên chuyển.']]],
     'ほのめかす': ['ほのめかす', 'từ thuần Nhật, không có Hán Việt', 'úp mở, ám chỉ', [['社長は辞めることをほのめかした。', 'Giám đốc ám chỉ chuyện sẽ nghỉ.'], ['それとなくほのめかしても、気づいてくれない。', 'Ám chỉ nhẹ nhàng mà họ cũng không nhận ra.']]],
     '明らか': ['あきらか', 'MINH', 'rõ ràng', [['明らかに彼のミスだ。', 'Rõ ràng là lỗi của anh ấy.'], ['原因はまだ明らかではない。', 'Nguyên nhân vẫn chưa rõ.']]],
     '辞めさせる': ['やめさせる', 'TỪ', 'bắt (ai đó) nghỉ việc, cho nghỉ', [['社員を突然辞めさせるのは違法になることがある。', 'Cho nhân viên nghỉ đột ngột có thể là phạm pháp.'], ['部長は彼を辞めさせたがっている。', 'Trưởng phòng muốn cho anh ta nghỉ.']]],

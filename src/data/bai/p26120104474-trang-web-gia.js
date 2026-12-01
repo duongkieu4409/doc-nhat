@@ -19,9 +19,9 @@ export default {
   },
   vocab: {
     '欲しい': ['ほしい', 'DỤC', 'muốn có', [['新しいパソコンが欲しい。', 'Tôi muốn có một cái máy tính mới.'], ['欲しいものは特にない。', 'Tôi chẳng có món nào đặc biệt muốn cả.']]],
-    '定価': ['ていか', 'ĐỊNH GIÁ', 'giá niêm yết', [['定価の三割引で買えた。', 'Tôi mua được với giá giảm ba mươi phần trăm so với niêm yết.'], ['定価は五千円です。', 'Giá niêm yết là năm nghìn yên.']]],
+    '定価': ['ていか', 'ĐỊNH GIÁ', 'giá niêm yết', [['定価の三割引で買えた。', 'Tôi mua được với giá giảm ba mươi phần trăm so với niêm yết.'], ['定価は5000円です。', 'Giá niêm yết là năm nghìn yên.']]],
     '半額': ['はんがく', 'BÁN NGẠCH', 'nửa giá', [['夜になると半額になる。', 'Đến tối là giảm còn nửa giá.'], ['半額シールの弁当を買った。', 'Tôi mua hộp cơm dán nhãn nửa giá.']]],
-    '以下': ['いか', 'DĨ HẠ', 'từ… trở xuống, dưới mức', [['千円以下で買えます。', 'Mua được với giá không quá một nghìn yên.'], ['十八歳以下は無料です。', 'Từ mười tám tuổi trở xuống được miễn phí.']]],
+    '以下': ['いか', 'DĨ HẠ', 'từ… trở xuống, dưới mức', [['1000円以下で買えます。', 'Mua được với giá không quá một nghìn yên.'], ['18歳以下は無料です。', 'Từ mười tám tuổi trở xuống được miễn phí.']]],
     '格安': ['かくやす', 'CÁCH AN', 'giá rẻ bất ngờ', [['格安の航空券を探している。', 'Tôi đang tìm vé máy bay giá rẻ.'], ['格安すぎて、逆に不安だ。', 'Rẻ quá nên ngược lại thấy bất an.']]],
     '在庫': ['ざいこ', 'TẠI KHỐ', 'hàng tồn kho, hàng còn', [['在庫はありますか。', 'Còn hàng không ạ?'], ['この色は在庫がない。', 'Màu này hết hàng rồi.']]],
     '残りわずか': ['のこりわずか', 'TÀN', 'chỉ còn rất ít', [['チケットは残りわずかです。', 'Vé chỉ còn rất ít.'], ['残りわずかなので、早めにどうぞ。', 'Chỉ còn ít nên mời đến sớm.']]],

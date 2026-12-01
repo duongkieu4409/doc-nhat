@@ -11,7 +11,7 @@ export default {
     ], [
       { m: '[銀行:ぎんこう]の[人:ひと]に、/「すみません、お[金:かね]が[出ません:でません:出る]。[見て:みて:見る]{ください:g261201005608}」と[言いました:いいました:言う]。', c: ['Tôi nói với nhân viên ngân hàng', '"Xin lỗi, tiền không ra. Anh xem giúp tôi"'], t: 'Tôi nói với nhân viên ngân hàng: "Xin lỗi, tiền không ra. Anh xem giúp tôi."' },
       { m: '[人:ひと]は、/「[大丈夫:だいじょうぶ]です。この[機械:きかい]は[古い:ふるい]です」と[言いました:いいました:言う]。', c: ['Anh ấy nói', '"Không sao ạ. Máy này cũ rồi"'], t: 'Anh ấy nói: "Không sao ạ. Máy này cũ rồi."' },
-      { m: 'すぐに/[別:べつ]の[機械:きかい]で、/[三万円:さんまんえん]をおろしました。', c: ['Ngay sau đó', 'ở một máy khác', 'tôi rút ba vạn yên'], t: 'Ngay sau đó, tôi rút ba vạn yên ở một máy khác.' },
+      { m: 'すぐに/[別:べつ]の[機械:きかい]で、/[3万円:さんまんえん]をおろしました。', c: ['Ngay sau đó', 'ở một máy khác', 'tôi rút ba vạn yên'], t: 'Ngay sau đó, tôi rút ba vạn yên ở một máy khác.' },
       { m: '[財布:さいふ]に[入れて:いれて:入れる]、/[家:いえ]へ[帰りました:かえりました:帰る]。', c: ['Tôi bỏ tiền vào ví', 'rồi về nhà'], t: 'Tôi bỏ tiền vào ví rồi về nhà.' },
     ]],
   },
