@@ -108,3 +108,13 @@ export default {
 1. `node scripts/kiem-tra.mjs` phải báo `0 lỗi`.
 2. `npm run build` phải chạy xong không lỗi.
 3. Đọc lại từng câu tiếng Nhật một lần: cách đọc đúng, chia động từ đúng, nghe tự nhiên như người Nhật nói.
+
+## Dịch phụ đề video (tab Xem)
+
+Sau khi xong bài đọc, làm thêm phần này. Mỗi lần dịch tối đa 400 câu.
+
+1. File `src/data/video/*.json` do quy trình GitHub "Lam phu de video" tạo từ link trong `nguon/`. Mỗi câu trong `segs` có `s`, `e` (giây), `m` (cú pháp giống bài đọc: `[chữ:cách đọc:từ gốc]`, cụm chia bằng `/`) và `t` (nghĩa tiếng Việt). Tìm các câu có `t` rỗng.
+2. Điền `t`: nghĩa tiếng Việt tự nhiên của câu, đọc cả câu trước và sau để hiểu đúng. Câu bị cắt giữa chừng thì dịch phần có.
+3. Phụ đề do máy nghe chép lại nên có chữ sai (ví dụ 転倒 thay cho 店頭, 財高値 thay cho 最高値). Thấy chữ sai rõ ràng theo ngữ cảnh và tiêu đề thì sửa luôn trong `m`, giữ đúng cú pháp và cách đọc. Sửa cả cách đọc sai (金 trong tin giá vàng là きん). Không đổi `s`, `e`.
+4. File `video-may/<mã>.json` là phụ đề video trong máy người dùng gửi lên (`id`, `name`, `dur`, `segs` không có `t`). Với mỗi file chưa có `src/data/video/<mã>.json` cùng mã: tạo file đó với `{ "id", "title": name, "dur", "src": "local", "cach": "whisper", "segs" }` và điền `t` như trên. Không xoá file trong `video-may/`.
+5. Giữ file JSON hợp lệ (`node -e "JSON.parse(require('fs').readFileSync(f))"`), commit chung với bài đọc hoặc riêng với lời nhắn "Dich phu de video".
