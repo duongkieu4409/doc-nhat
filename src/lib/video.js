@@ -40,7 +40,7 @@ export function prep(v) {
   const segs = (v.segs || []).map((g, si) => {
     const start = p.toks.length;
     merge(parse(g.m)).forEach((t) => { t.si = si; t.pi = si; t.g = p.toks.length; p.toks.push(t); });
-    p.sents.push({ c: [], t: g.t, pi: si, start, end: p.toks.length });
+    p.sents.push({ c: g.c || [], t: g.t, pi: si, start, end: p.toks.length });
     p.paras.push([g]);
     const ch = [];
     p.toks.slice(start).forEach((t) => { (ch[t.c] ||= { toks: [] }).toks.push(t); });

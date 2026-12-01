@@ -14,31 +14,103 @@
    "s": 1.2,
    "e": 16.6,
    "m": "[逮捕:たいほ]されたのは/[中国:ちゅうごく][籍:せき]の/[孫:まご][書道:しょどう][容疑:ようぎ][者:しゃ]と/[大吉:だいきち][子:し]/[容疑:ようぎ][者:しゃ]ら/3[人:にん]です/[孫:まご][容疑:ようぎ][者:しゃ]は/[今年:ことし]8[月:がつ][千葉:ちば][県:けん][松戸:まつど][市:し]の/[玩具:がんぐ][店:てん]で/[不正:ふせい][入手:にゅうしゅ]した/[他人:たにん]の/ペイペイの/アカウントを/[使い:つかい:使う]",
-   "t": "Những người bị bắt là 3 người quốc tịch Trung Quốc, gồm nghi phạm Son và nghi phạm Dai. Tháng 8 năm nay, nghi phạm Son đã dùng tài khoản PayPay của người khác có được một cách bất chính tại một cửa hàng đồ chơi ở thành phố Matsudo, tỉnh Chiba,"
+   "t": "Những người bị bắt là 3 người quốc tịch Trung Quốc, gồm nghi phạm Son và nghi phạm Dai. Tháng 8 năm nay, nghi phạm Son đã dùng tài khoản PayPay của người khác có được một cách bất chính tại một cửa hàng đồ chơi ở thành phố Matsudo, tỉnh Chiba,",
+   "c": [
+    "những người bị bắt là",
+    "quốc tịch Trung Quốc",
+    "nghi phạm Son và",
+    "Dai",
+    "các nghi phạm",
+    "gồm 3 người",
+    "nghi phạm Son",
+    "ở thành phố Matsudo, tỉnh Chiba, vào tháng 8 năm nay",
+    "tại cửa hàng đồ chơi",
+    "đã lấy một cách bất chính",
+    "của người khác",
+    "PayPay",
+    "tài khoản",
+    "dùng"
+   ]
   },
   {
    "s": 16.6,
    "e": 29.04,
    "m": "ゲーム[機:き]などを/[騙し取っ:だましとっ:騙し取る]た/[疑い:うたがい]が/[持た:もた:持つ]れて/います/また/[大:だい][容疑:ようぎ][者:しゃ]ら/2[人:にん]は/[今年:ことし]6[月:がつ][埼玉:さいたま][県:けん][三郷:みさと][市:し]の/ディスカウントストアで/[不正:ふせい][入手:にゅうしゅ]した/[他人:たにん]の",
-   "t": "và bị nghi đã lừa lấy máy chơi game cùng nhiều thứ khác. Ngoài ra, tháng 6 năm nay, nghi phạm Dai cùng 2 người tại một cửa hàng giảm giá ở thành phố Misato, tỉnh Saitama, đã dùng"
+   "t": "và bị nghi đã lừa lấy máy chơi game cùng nhiều thứ khác. Ngoài ra, tháng 6 năm nay, nghi phạm Dai cùng 2 người tại một cửa hàng giảm giá ở thành phố Misato, tỉnh Saitama, đã dùng",
+   "c": [
+    "máy chơi game và các thứ khác",
+    "đã lừa lấy",
+    "sự nghi ngờ",
+    "bị (mang)",
+    "đang",
+    "ngoài ra",
+    "nghi phạm Dai và đồng bọn",
+    "2 người",
+    "ở thành phố Misato, tỉnh Saitama, vào tháng 6 năm nay",
+    "tại cửa hàng giảm giá",
+    "đã lấy một cách bất chính",
+    "của người khác"
+   ]
   },
   {
    "s": 29.04,
    "e": 35.98,
    "m": "クレジットカード[情報:じょうほう]を/[利用:りよう]した/クイックペイプラスを/[使っ:つかっ:使う]て/ゲーム[機:き]などを/[騙し取っ:だましとっ:騙し取る]た/[疑い:うたがい]が/[持た:もた:持つ]れて/います",
-   "t": "QUICPay+ gắn với thông tin thẻ tín dụng của người khác có được một cách bất chính, và bị nghi đã lừa lấy máy chơi game cùng nhiều thứ khác."
+   "t": "QUICPay+ gắn với thông tin thẻ tín dụng của người khác có được một cách bất chính, và bị nghi đã lừa lấy máy chơi game cùng nhiều thứ khác.",
+   "c": [
+    "thông tin thẻ tín dụng",
+    "đã dùng",
+    "QUICPay+",
+    "dùng",
+    "máy chơi game và các thứ khác",
+    "đã lừa lấy",
+    "sự nghi ngờ",
+    "bị (mang)",
+    "đang"
+   ]
   },
   {
    "s": 35.98,
    "e": 50.46,
    "m": "3[人:にん]は/[調べ:しらべ]に/[対し:たいし:対する]/[容疑:ようぎ]を/[否認:ひにん]して/いますが/[去年:きょねん]11[月:がつ][以降:いこう][全国:ぜんこく][各地:かくち]で/[同様:どうよう]の/[犯行:はんこう]を/150[件:けん][近く:ちかく]/[繰り返し:くりかえし:繰り返す]/600[万:まん][円:えん][相当:そうとう]を/[騙し取っ:だましとっ:騙し取る]たと/みられて/います",
-   "t": "Khi bị thẩm vấn, 3 người phủ nhận cáo buộc, nhưng cảnh sát cho rằng từ tháng 11 năm ngoái họ đã lặp lại gần 150 vụ tương tự khắp cả nước và lừa lấy hàng hoá trị giá khoảng 6 triệu yên."
+   "t": "Khi bị thẩm vấn, 3 người phủ nhận cáo buộc, nhưng cảnh sát cho rằng từ tháng 11 năm ngoái họ đã lặp lại gần 150 vụ tương tự khắp cả nước và lừa lấy hàng hoá trị giá khoảng 6 triệu yên.",
+   "c": [
+    "3 người",
+    "với cuộc thẩm vấn",
+    "đối với",
+    "nghi vấn, cáo buộc",
+    "phủ nhận",
+    "đang, nhưng",
+    "khắp cả nước từ tháng 11 năm ngoái",
+    "tương tự",
+    "hành vi phạm tội",
+    "gần 150 vụ",
+    "lặp lại",
+    "trị giá khoảng 6 triệu yên",
+    "đã lừa lấy",
+    "bị cho là",
+    "đang"
+   ]
   },
   {
    "s": 50.46,
    "e": 59.9,
    "m": "3[人:にん]は/70[人:にん]/[以上:いじょう]の/クレジットカード[情報:じょうほう]など/[不正:ふせい]に/[入手:にゅうしゅ]して/いたと/みられ/[警視:けいし][庁:ちょう]は/[入手:にゅうしゅ][経路:けいろ]を/[調べ:しらべ:調べる]て/います",
-   "t": "Cảnh sát cho rằng 3 người đã có được trái phép thông tin thẻ tín dụng của hơn 70 người, và Sở Cảnh sát Thủ đô Tokyo đang điều tra họ lấy thông tin bằng đường nào."
+   "t": "Cảnh sát cho rằng 3 người đã có được trái phép thông tin thẻ tín dụng của hơn 70 người, và Sở Cảnh sát Thủ đô Tokyo đang điều tra họ lấy thông tin bằng đường nào.",
+   "c": [
+    "3 người",
+    "70 người",
+    "hơn",
+    "thông tin thẻ tín dụng và các thứ khác",
+    "một cách bất chính",
+    "đã lấy được",
+    "(đã) đang",
+    "bị cho là",
+    "Sở Cảnh sát Thủ đô Tokyo",
+    "đường lấy được (thông tin)",
+    "điều tra",
+    "đang"
+   ]
   }
  ],
  "vocab": {

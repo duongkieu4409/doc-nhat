@@ -63,7 +63,10 @@ export function describe(p, a, b) {
   if (sel.length === 1 && sel[0].gr) return { text, reading, meaning: G[sel[0].gr].m, full: s.t };
   const cs = [...new Set(sel.map((t) => t.c))];
   const part = cs.map((c) => s.c[c]).filter(Boolean).join(' ');
-  return part ? { text, reading, meaning: part, full: s.t } : { text, reading, meaning: s.t || 'Câu này chưa có nghĩa, routine 6:00 sáng sẽ dịch.', full: null };
+  if (part) return { text, reading, meaning: part, full: s.t };
+  // Chưa có nghĩa từng cụm (phụ đề video mới): ghép nghĩa các từ có trong kho
+  const ws = [...new Set(sel.filter((t) => t.v && V[t.v]).map((t) => t.v))].map((k) => `${k}: ${V[k].m}`);
+  return { text, reading, meaning: ws.length ? ws.join(' · ') : 'Đoạn này chưa có nghĩa riêng, routine 6:00 sáng sẽ thêm.', full: s.t || null };
 }
 
 export function findRange(p, str) {
