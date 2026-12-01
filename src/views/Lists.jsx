@@ -14,20 +14,28 @@ export function Library({ onOpen }) {
   const pick = (v) => { setLvl(v); try { localStorage.setItem('docnhat-lvl', v); } catch (e) { /* bỏ qua */ } };
   // Bài đã đọc tách sang mục riêng để danh sách chính chỉ còn bài chưa đọc
   const [show, setShow] = useState('new');
-  const inLv = PASSAGES.filter((p) => p.lv === lvl);
+  // Tab Bài đọc và tab Truyền hình (bài văn nói kiểu chương trình TV)
+  const [kind, setKindS] = useState(() => { try { return localStorage.getItem('docnhat-kind') || 'thuong'; } catch (e) { return 'thuong'; } });
+  const setKind = (v) => { setKindS(v); try { localStorage.setItem('docnhat-kind', v); } catch (e) { /* bỏ qua */ } };
+  const isTv = (p) => p.genre === 'Kiểu truyền hình';
+  const ofKind = (p) => (kind === 'tv' ? isTv(p) : !isTv(p));
+  const inLv = PASSAGES.filter((p) => p.lv === lvl && ofKind(p));
   const nRead = inLv.filter((p) => S.read[p.id]).length;
   const want = (p) => (show === 'done' ? !!S.read[p.id] : !S.read[p.id]);
   return (
     <>
-      <Seg label="Cấp độ" compact value={lvl} onChange={pick} options={LEVELS.map((l) => ({ value: l, label: `${l} (${PASSAGES.filter((p) => p.lv === l).length})` }))} />
+      <div style={{ marginBottom: 10 }}>
+        <Seg label="Loại bài" value={kind} onChange={setKind} options={[{ value: 'thuong', label: `Bài đọc (${PASSAGES.filter((p) => !isTv(p)).length})` }, { value: 'tv', label: `Truyền hình (${PASSAGES.filter(isTv).length})` }]} />
+      </div>
+      <Seg label="Cấp độ" compact value={lvl} onChange={pick} options={LEVELS.map((l) => ({ value: l, label: `${l} (${PASSAGES.filter((p) => p.lv === l && ofKind(p)).length})` }))} />
       <div style={{ marginTop: 10 }}>
         <Seg label="Bài" value={show} onChange={setShow} options={[{ value: 'new', label: `Chưa đọc (${inLv.length - nRead})` }, { value: 'done', label: `Đã đọc (${nRead})` }]} />
       </div>
       {show === 'done' && !nRead && <p className="muted empty-note">Chưa có bài {lvl} nào được đánh dấu đọc xong.</p>}
       {show === 'new' && inLv.length > 0 && nRead === inLv.length && <p className="muted empty-note">Bạn đã đọc hết bài {lvl}. Bài mới sẽ hiện ở đây khi có.</p>}
       {DIFFS.map((d) => {
-        const real = PASSAGES.filter((p) => p.lv === lvl && p.diff === d && want(p));
-        const soon = show === 'new' ? SOON[lvl]?.[d] || [] : [];
+        const real = PASSAGES.filter((p) => p.lv === lvl && p.diff === d && ofKind(p) && want(p));
+        const soon = show === 'new' && kind === 'thuong' ? SOON[lvl]?.[d] || [] : [];
         if (!real.length && !soon.length) return null;
         return (
           <section className="grp" key={d}>
