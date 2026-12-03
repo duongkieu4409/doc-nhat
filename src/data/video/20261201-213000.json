@@ -363,6 +363,51 @@
    "クイックペイプラス",
    "",
    "QUICPay+ (thanh toán chạm)"
+  ],
+  "玩具": [
+   "がんぐ",
+   "NGOẠN CỤ",
+   "đồ chơi"
+  ],
+  "機": [
+   "き",
+   "CƠ",
+   "máy, thiết bị"
+  ],
+  "庁": [
+   "ちょう",
+   "SẢNH",
+   "cơ quan, sở (như 警視庁)"
+  ],
+  "警視": [
+   "けいし",
+   "CẢNH THỊ",
+   "cảnh sát (cấp bậc); trong 警視庁 là Sở Cảnh sát Thủ đô"
+  ],
+  "千葉": [
+   "ちば",
+   "THIÊN DIỆP",
+   "Chiba (tên tỉnh)"
+  ],
+  "松戸": [
+   "まつど",
+   "TÙNG HỘ",
+   "Matsudo (tên thành phố ở Chiba)"
+  ],
+  "埼玉": [
+   "さいたま",
+   "KỲ NGỌC",
+   "Saitama (tên tỉnh)"
+  ],
+  "三郷": [
+   "みさと",
+   "TAM HƯƠNG",
+   "Misato (tên thành phố ở Saitama)"
+  ],
+  "万": [
+   "まん",
+   "VẠN",
+   "vạn, mười nghìn"
   ]
  }
 }
