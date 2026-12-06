@@ -1,0 +1,55 @@
+// N2 · Trung bình · Đọc hiểu JLPT (統合理解): bài viết riêng theo dạng đề
+export default {
+  passage: {
+    id: 'p261207014919', lv: 'N2', diff: 'Trung bình', title: '小学生にスマホを', vt: 'Điện thoại thông minh cho học sinh tiểu học', genre: 'Đọc hiểu JLPT', dang: '統合理解',
+    paras: [[
+      { m: '【A】/[私:わたし]は、/[小学生:しょうがくせい]にスマホを[持たせる:もたせる:持つ]のは/まだ[早い:はやい]と[思う:おもう]。', c: ['[A]', 'Tôi cho rằng', 'để học sinh tiểu học cầm điện thoại thông minh', 'vẫn còn sớm.'], t: '[A] Tôi cho rằng để học sinh tiểu học dùng điện thoại thông minh thì vẫn còn sớm.' },
+      { m: 'ネットには、/[子ども:こども]に[見せたく:みせたく:見せる]ない[情報:じょうほう]が/あふれている。', c: ['Trên mạng', 'thông tin không muốn cho trẻ xem', 'đầy rẫy.'], t: 'Trên mạng đầy rẫy những thông tin mà ta không muốn cho trẻ xem.' },
+      { m: 'また、/ゲームや[動画:どうが]に[夢中:むちゅう]になって、/[勉強:べんきょう]や[睡眠:すいみん]の[時間:じかん]が/[減る:へる]{おそれがある:g261201052603}。', c: ['Ngoài ra', 'trẻ mê game và video', 'thời gian học và ngủ', 'có nguy cơ bị giảm.'], t: 'Ngoài ra, trẻ có thể mê game và video đến mức giảm thời gian học và ngủ.' },
+      { m: '[実際:じっさい]、/[夜:よる]おそくまで[画面:がめん]を[見て:みて:見る]/[朝:あさ][起きられない:おきられない:起きる][子:こ]の[話:はなし]を/よく[聞く:きく]。', c: ['Thực tế', 'xem màn hình đến khuya', 'những chuyện về đứa trẻ sáng không dậy nổi', 'thì tôi nghe rất thường.'], t: 'Thực tế, tôi thường nghe chuyện những đứa trẻ xem màn hình đến khuya, sáng không dậy nổi.' },
+      { m: '[子ども:こども]の[頃:ころ]に[身につけた:みにつけた:身につける][習慣:しゅうかん]は、/[大人:おとな]になってからも/[残る:のこる]。', c: ['Thói quen hình thành từ nhỏ', 'kể cả khi đã thành người lớn', 'vẫn còn lại.'], t: 'Thói quen hình thành từ nhỏ vẫn còn lại cả khi đã thành người lớn.' },
+      { m: '[連絡:れんらく]を[取る:とる]だけなら、/[通話:つうわ]ができるだけの[簡単:かんたん]な[携帯:けいたい]で/[十分:じゅうぶん]ではないか。', c: ['Nếu chỉ để liên lạc', 'một chiếc điện thoại đơn giản chỉ gọi được', 'chẳng phải là đủ rồi sao?'], t: 'Nếu chỉ để liên lạc thì một chiếc điện thoại đơn giản chỉ gọi được chẳng phải là đủ rồi sao?' },
+      { m: '[自分:じぶん]で[判断:はんだん]できる[年齢:ねんれい]になるまでは、/[持たせない:もたせない:持つ]ほうがよいと/[考える:かんがえる]。', c: ['Cho đến khi đến tuổi tự mình phán đoán được', 'không cho cầm thì tốt hơn', 'tôi nghĩ vậy.'], t: 'Tôi nghĩ nên chưa cho trẻ cầm cho đến khi đến tuổi tự phán đoán được.' },
+    ], [
+      { m: '【B】/[私:わたし]は、/ルールを[決めた:きめた:決める]{うえで:g261201070201}/[持たせて:もたせて:持つ]もよいと[思う:おもう]。', c: ['[B]', 'Tôi cho rằng', 'sau khi đã đặt ra quy tắc', 'thì cho cầm cũng được.'], t: '[B] Tôi cho rằng sau khi đã đặt ra quy tắc thì cho trẻ cầm cũng được.' },
+      { m: '[今:いま]の[子ども:こども]は、/[習い事:ならいごと]の[行き帰り:ゆきかえり]を/[一人:ひとり]ですることが[多い:おおい]。', c: ['Trẻ em bây giờ', 'đi về các lớp học thêm', 'một mình là chuyện nhiều.'], t: 'Trẻ em bây giờ thường tự đi về các lớp học thêm một mình.' },
+      { m: '[親:おや]とすぐに[連絡:れんらく]が[取れる:とれる:取る]ことは、/[安全:あんぜん]の[面:めん]で/[大きな:おおきな][安心:あんしん]になる。', c: ['Việc liên lạc ngay được với bố mẹ', 'về mặt an toàn', 'là sự yên tâm lớn.'], t: 'Việc liên lạc ngay được với bố mẹ là sự yên tâm lớn về mặt an toàn.' },
+      { m: '[実際:じっさい]、/[災害:さいがい]のときや[道:みち]に[迷った:まよった:迷う]ときにも、/スマホは[役に立つ:やくにたつ]。', c: ['Thực tế', 'cả khi có thiên tai hay bị lạc đường', 'điện thoại cũng hữu ích.'], t: 'Thực tế, cả khi có thiên tai hay bị lạc đường, điện thoại cũng hữu ích.' },
+      { m: '[禁止:きんし]するだけでは、/[使い方:つかいかた]を[学ぶ:まなぶ][機会:きかい]がないまま/[大人:おとな]になってしまう。', c: ['Nếu chỉ cấm', 'mà không có cơ hội học cách sử dụng', 'rồi trẻ lớn lên thành người lớn mất.'], t: 'Nếu chỉ cấm, trẻ sẽ lớn lên mà không có cơ hội học cách sử dụng.' },
+      { m: '[使う:つかう][時間:じかん]や[見て:みて:見る]よいサイトを/[家族:かぞく]で[話し合って:はなしあって:話し合う][決めて:きめて:決める]おけば、/[危険:きけん]は/かなり[減らせる:へらせる:減らす]。', c: ['Thời gian dùng và những trang được phép xem', 'cả nhà bàn bạc quyết định sẵn', 'thì nguy hiểm', 'có thể giảm đi khá nhiều.'], t: 'Nếu cả nhà bàn bạc và quyết định sẵn thời gian dùng cũng như những trang được xem thì nguy hiểm giảm đi khá nhiều.' },
+      { m: 'ただし、/ルールなしで[自由:じゆう]に[使わせる:つかわせる:使う]と、/[使いすぎ:つかいすぎ]や[問題:もんだい]のある[情報:じょうほう]に[触れる:ふれる]ことが/[心配:しんぱい]だ。', c: ['Có điều', 'nếu để dùng tự do không có quy tắc', 'việc dùng quá nhiều hay tiếp xúc thông tin có vấn đề', 'thì đáng lo.'], t: 'Có điều, nếu để dùng tự do không quy tắc thì đáng lo là trẻ dùng quá nhiều hoặc tiếp xúc với thông tin có vấn đề.' },
+      { m: '[大切:たいせつ]なのは/[持たせる:もたせる:持つ]かどうかではなく、/どう[使わせる:つかわせる:使う]かだと/[思う:おもう]。', c: ['Điều quan trọng', 'không phải có cho cầm hay không', 'mà là cho dùng như thế nào', 'tôi nghĩ vậy.'], t: 'Tôi nghĩ điều quan trọng không phải là có cho cầm hay không mà là cho dùng như thế nào.' },
+    ]],
+    qs: [
+      {
+        q: '小学生にスマホを持たせることについて、AとBはどのように述べているか。', qv: 'A và B nói gì về việc cho học sinh tiểu học dùng điện thoại thông minh?',
+        o: [['AもBも、持たせるべきだと述べている。', 'Cả A và B đều nói nên cho cầm.'],
+          ['Aは持たせるべきだと述べ、Bはまだ早いと述べている。', 'A nói nên cho cầm, B nói còn sớm.'],
+          ['AもBも、持たせるかどうかは子どもが決めるべきだと述べている。', 'Cả A và B đều nói trẻ nên tự quyết có cầm hay không.'],
+          ['Aはまだ早いと述べ、Bはルールを決めれば持たせてもよいと述べている。', 'A nói còn sớm, B nói nếu đặt quy tắc thì cho cầm cũng được.']],
+        a: 3, why: 'A: まだ早い, tự phán đoán được rồi mới cầm. B: ルールを決めたうえで持たせてもよい. Phương án 2 đảo ngược A và B. Phương án 1 và 3 không đúng với cả hai.',
+      },
+      {
+        q: 'AとBが共通して心配していることは何か。', qv: 'Điều A và B cùng lo lắng là gì?',
+        o: [['子どもが友達づきあいで悩むこと', 'Trẻ bối rối trong quan hệ bạn bè'],
+          ['子どもが使いすぎたり、よくない情報に触れたりすること', 'Trẻ dùng quá nhiều hoặc tiếp xúc với thông tin không tốt'],
+          ['親が子どもの居場所を知らないこと', 'Bố mẹ không biết trẻ đang ở đâu'],
+          ['スマホの値段が高くて、家計に負担がかかること', 'Giá điện thoại đắt gây gánh nặng cho gia đình']],
+        a: 1, why: 'A lo trẻ xem thông tin không muốn cho xem và giảm thời gian học, ngủ. B lo trẻ dùng quá nhiều hoặc tiếp xúc với thông tin có vấn đề nếu không có quy tắc. Phương án 3 là điểm B thấy cái lợi của việc có điện thoại, không phải điều lo. Phương án 1 và 4 không có trong cả hai bài.',
+      },
+    ],
+  },
+  vocab: {
+    '夢中': ['むちゅう', 'MỘNG TRUNG', 'say mê, mải mê', [['ゲームに夢中になって、時間を忘れた。', 'Mải mê chơi game quên cả thời gian.'], ['子どもは今、恐竜に夢中だ。', 'Đứa trẻ bây giờ đang mê khủng long.']]],
+    '子': ['こ', 'TỬ', 'đứa trẻ, con'],
+    '身につける': ['みにつける', 'THÂN', 'học được, rèn được (kỹ năng, thói quen)', [['語学力を身につける。', 'Rèn được năng lực ngoại ngữ.'], ['よい習慣を身につけてほしい。', 'Mong con tập được thói quen tốt.']]],
+    '大人': ['おとな', 'ĐẠI NHÂN', 'người lớn', [['大人になったら働きたい。', 'Lớn lên tôi muốn đi làm.'], ['大人料金は千円だ。', 'Giá vé người lớn là 1000 yên.']]],
+    '年齢': ['ねんれい', 'NIÊN LINH', 'tuổi tác, độ tuổi', [['年齢に関係なく参加できる。', 'Ai cũng tham gia được, không phân biệt tuổi.'], ['年齢を聞かれて困った。', 'Bị hỏi tuổi nên tôi lúng túng.']]],
+    '習い事': ['ならいごと', 'TẬP SỰ', 'lớp học thêm, việc học năng khiếu (piano, bơi...)', [['娘は週に二回習い事に通う。', 'Con gái tôi đi học năng khiếu hai buổi mỗi tuần.'], ['習い事を増やしすぎて忙しい。', 'Cho học thêm quá nhiều nên bận rộn.']]],
+    '行き帰り': ['ゆきかえり', 'HÀNH QUY', 'đi và về, lúc đi lúc về', [['学校の行き帰りに友達と話す。', 'Tôi nói chuyện với bạn trên đường đi và về trường.'], ['行き帰りの電車は混んでいる。', 'Tàu lúc đi lúc về đều đông.']]],
+    '学ぶ': ['まなぶ', 'HỌC', 'học, học hỏi', [['失敗から学ぶことは多い。', 'Từ thất bại ta học được nhiều điều.'], ['大学で経済を学んでいる。', 'Tôi đang học kinh tế ở đại học.']]],
+    '使いすぎ': ['つかいすぎ', 'SỬ', 'dùng quá mức', [['スマホの使いすぎで目が疲れた。', 'Dùng điện thoại quá nhiều khiến mắt mỏi.'], ['お金の使いすぎに注意する。', 'Chú ý đừng tiêu tiền quá tay.']]],
+    '触れる': ['ふれる', 'XÚC', 'chạm vào, tiếp xúc; đề cập đến', [['外国の文化に触れる。', 'Tiếp xúc với văn hóa nước ngoài.'], ['その話には触れないでほしい。', 'Xin đừng đề cập chuyện đó.']]],
+  },
+  grammar: {},
+};
