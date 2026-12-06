@@ -1,0 +1,65 @@
+// N1 · Trung bình · Đọc hiểu JLPT (内容理解・中文): bài viết riêng theo dạng đề
+export default {
+  passage: {
+    id: 'p261207014943', lv: 'N1', diff: 'Trung bình', title: '撮ることと覚えること', vt: 'Chụp ảnh và ghi nhớ', genre: 'Đọc hiểu JLPT', dang: '内容理解（中文）',
+    paras: [[
+      { m: '[旅先:たびさき]で、/[目:め]の[前:まえ]の[景色:けしき]を[見る:みる][前:まえ]に、/まずスマホを[構える:かまえる]。', c: ['Ở nơi đi du lịch', 'trước khi ngắm cảnh trước mắt', 'trước hết giơ điện thoại lên.'], t: 'Ở nơi đi du lịch, trước khi ngắm cảnh trước mắt, ta giơ điện thoại lên trước đã.' },
+      { m: '[現代:げんだい]では、/すっかりおなじみになった[光景:こうけい]である。', c: ['Ngày nay', 'đây là cảnh tượng đã hoàn toàn quen thuộc.'], t: 'Ngày nay đó là cảnh tượng đã hoàn toàn quen thuộc.' },
+      { m: '[写真:しゃしん]に[残して:のこして:残す]おけば、/いつでも[思い出せる:おもいだせる:思い出す]という[安心感:あんしんかん]が、/[私たち:わたしたち]にシャッターを[切らせる:きらせる:切る]。', c: ['Nếu để lại bằng ảnh', 'cảm giác yên tâm rằng lúc nào cũng nhớ lại được', 'khiến chúng ta bấm máy.'], t: 'Cảm giác yên tâm rằng để lại bằng ảnh thì lúc nào cũng nhớ lại được khiến ta bấm máy.' },
+      { m: 'ところが、/[心理学:しんりがく]の[研究:けんきゅう]によると、/[写真:しゃしん]を[撮る:とる]ことが、/かえって[記憶:きおく]を[弱めて:よわめて:弱める]しまう[場合:ばあい]があるという。', c: ['Thế nhưng', 'theo nghiên cứu tâm lý học', 'việc chụp ảnh', 'ngược lại có trường hợp làm yếu trí nhớ.'], t: 'Thế nhưng theo nghiên cứu tâm lý học, đôi khi việc chụp ảnh lại làm yếu trí nhớ.' },
+    ], [
+      { m: 'ある[実験:じっけん]では、/[美術館:びじゅつかん]で[作品:さくひん]を[見学:けんがく]する[人々:ひとびと]を/[二つ:ふたつ]のグループに[分けた:わけた:分ける]。', c: ['Trong một thí nghiệm nọ', 'chia những người tham quan tác phẩm ở bảo tàng mỹ thuật', 'thành hai nhóm.'], t: 'Trong một thí nghiệm, người ta chia những người tham quan tác phẩm ở bảo tàng mỹ thuật thành hai nhóm.' },
+      { m: '[一方:いっぽう]には[作品:さくひん]を[写真:しゃしん]に[撮らせ:とらせ:撮る]、/[他方:たほう]にはただ[見る:みる]だけにしてもらった。', c: ['Một nhóm được cho chụp ảnh tác phẩm', 'nhóm còn lại chỉ nhìn thôi.'], t: 'Một nhóm được cho chụp ảnh tác phẩm, nhóm còn lại chỉ nhìn thôi.' },
+      { m: '[後日:ごじつ]、/[作品:さくひん]について[尋ね:たずね:尋ねる]{たところ:g33}、/[写真:しゃしん]を[撮った:とった:撮る]グループのほうが、/[作品:さくひん]の[細部:さいぶ]をよく[覚えて:おぼえて:覚える]いなかった。', c: ['Vài hôm sau', 'khi hỏi về tác phẩm', 'nhóm đã chụp ảnh', 'nhớ chi tiết của tác phẩm kém hơn.'], t: 'Vài hôm sau khi hỏi về tác phẩm, nhóm đã chụp ảnh lại nhớ chi tiết kém hơn.' },
+      { m: '[研究者:けんきゅうしゃ]は、/「[写真:しゃしん]があるから[覚えて:おぼえて:覚える]おかなくてもよい」と[脳:のう]が[判断:はんだん]し、/[注意:ちゅうい]を[向けなくなる:むけなくなる:向ける]ためではないかと/[説明:せつめい]している。', c: ['Nhà nghiên cứu', 'não phán đoán "có ảnh nên không cần nhớ"', 'nên không còn dồn chú ý', 'giải thích rằng có lẽ là vì vậy.'], t: 'Nhà nghiên cứu giải thích rằng có lẽ vì não phán đoán "có ảnh nên không cần nhớ" rồi thôi không dồn chú ý nữa.' },
+    ], [
+      { m: 'ただし、/この[結果:けっか]は、/[写真:しゃしん]が[悪い:わるい]という[意味:いみ]ではない。', c: ['Tuy nhiên', 'kết quả này', 'không có nghĩa là chụp ảnh là xấu.'], t: 'Tuy nhiên kết quả này không có nghĩa chụp ảnh là xấu.' },
+      { m: '[同じ:おなじ][実験:じっけん]では、/[作品:さくひん]の[一部分:いちぶぶん]を[拡大:かくだい]して[撮る:とる]など、/[意識的:いしきてき]に[被写体:ひしゃたい]を[選んで:えらんで:選ぶ][撮った:とった:撮る][人:ひと]は、/[記憶:きおく]が[弱まらなかった:よわまらなかった:弱まる]という。', c: ['Trong cùng thí nghiệm', 'như phóng to một phần tác phẩm để chụp', 'người chụp có chủ ý chọn đối tượng', 'trí nhớ không hề yếu đi.'], t: 'Cũng trong thí nghiệm ấy, những người chụp có chủ ý chọn đối tượng, như phóng to một phần tác phẩm, không bị yếu trí nhớ.' },
+      { m: 'つまり、/[問題:もんだい]は[撮る:とる]こと[自体:じたい]ではなく、/[撮る:とる]ことで[見る:みる]ことを[手放して:てばなして:手放す]しまう[点:てん]にある。', c: ['Tóm lại', 'vấn đề không phải bản thân việc chụp', 'mà ở chỗ vì chụp nên buông mất việc nhìn.'], t: 'Tóm lại, vấn đề không phải bản thân việc chụp mà là chụp rồi thì buông mất việc nhìn.' },
+      { m: '[大切:たいせつ]な[場面:ばめん]{ほど:g31}、/[一度:いちど]カメラを[下ろし:おろし:下ろす]、/[自分:じぶん]の[目:め]でゆっくり[眺めて:ながめて:眺める]みてはどうだろう。', c: ['Càng là cảnh quan trọng', 'hãy hạ máy ảnh xuống một lần', 'thử nhìn thong thả bằng mắt mình xem sao?'], t: 'Cảnh càng quan trọng, sao không hạ máy ảnh xuống một lần và thử ngắm thong thả bằng chính mắt mình?' },
+      { m: 'その[後:あと]で[撮る:とる][1枚:いちまい]は、/きっと、/[記録:きろく][以上:いじょう]の[意味:いみ]を[持つ:もつ]はずだ。', c: ['Một tấm chụp sau đó', 'chắc chắn', 'sẽ mang ý nghĩa hơn cả ghi chép.'], t: 'Một tấm ảnh chụp sau đó chắc chắn sẽ mang ý nghĩa hơn cả một bản ghi chép.' },
+    ]],
+    qs: [
+      {
+        q: '筆者によると、問題となるのはどのようなことか。', qv: 'Theo tác giả, điều gây vấn đề là gì?',
+        o: [['写真をたくさん撮りすぎて、整理できなくなること', 'Chụp quá nhiều ảnh nên không sắp xếp được'],
+          ['写真を撮ることで、見ることをやめてしまうこと', 'Vì chụp ảnh mà bỏ mất việc nhìn'],
+          ['写真が、記憶そのものを消してしまうこと', 'Ảnh xóa mất chính trí nhớ'],
+          ['美術館で、写真を撮ってはいけないこと', 'Không được chụp ảnh trong bảo tàng mỹ thuật']],
+        a: 1, why: 'Đoạn 3: 問題は撮ること自体ではなく、撮ることで見ることを手放してしまう点. Phương án 3 quá mức. Phương án 1 và 4 bài không nói.',
+      },
+      {
+        q: '写真を撮ったグループのほうが覚えていなかった理由として、研究者は何を挙げているか。', qv: 'Nhà nghiên cứu nêu lý do gì khiến nhóm chụp ảnh nhớ kém hơn?',
+        o: [['写真を撮るのに忙しくて、作品を見る時間がなかったから', 'Vì bận chụp ảnh nên không có thời gian xem tác phẩm'],
+          ['写真が下手で、作品がよく写らなかったから', 'Vì chụp dở nên tác phẩm không rõ'],
+          ['写真があるので覚えなくてもよいと脳が判断し、注意を向けなくなるから', 'Vì não phán đoán đã có ảnh nên không cần nhớ và không còn dồn chú ý'],
+          ['実験の後で、写真を消してしまったから', 'Vì sau thí nghiệm đã xóa ảnh']],
+        a: 2, why: 'Đoạn 2, câu cuối: 「写真があるから覚えておかなくてもよい」と脳が判断し、注意を向けなくなるためではないか. Các phương án khác bài không nói.',
+      },
+      {
+        q: '筆者の考えに合うものはどれか。', qv: 'Điều nào hợp với suy nghĩ của tác giả?',
+        o: [['大切な場面では、まず自分の目で見てから、写真を撮るのがよい。', 'Ở cảnh quan trọng, nên nhìn bằng mắt mình trước rồi mới chụp ảnh.'],
+          ['記憶に残すために、写真はできるだけ多く撮るべきだ。', 'Để lưu vào trí nhớ nên chụp càng nhiều ảnh càng tốt.'],
+          ['写真は記憶を弱めるので、撮らないほうがよい。', 'Ảnh làm yếu trí nhớ nên không nên chụp.'],
+          ['旅行では、スマホを持っていかないのがいちばんだ。', 'Khi đi du lịch tốt nhất là không mang điện thoại.']],
+        a: 0, why: 'Đoạn cuối: 大切な場面ほど一度カメラを下ろし、自分の目でゆっくり眺める; ảnh chụp sau đó mang ý nghĩa hơn cả ghi chép. Phương án 3 và 4 quá mức. Phương án 2 trái ý.',
+      },
+    ],
+  },
+  vocab: {
+    '旅先': ['たびさき', 'LỮ TIÊN', 'nơi đến trong chuyến đi', [['旅先で友達ができた。', 'Tôi quen bạn ở nơi đi du lịch.'], ['旅先から手紙を送る。', 'Gửi thư từ nơi đang đi du lịch.']]],
+    '構える': ['かまえる', 'CẤU', 'giơ lên, giữ tư thế, dựng', [['カメラを構える。', 'Giơ máy ảnh lên.'], ['店を構えて十年になる。', 'Mở tiệm được mười năm.']]],
+    '光景': ['こうけい', 'QUANG CẢNH', 'cảnh tượng', [['美しい光景に見とれた。', 'Tôi mê mẩn trước cảnh tượng đẹp.'], ['毎朝見かける光景だ。', 'Đó là cảnh tượng thấy mỗi sáng.']]],
+    '弱める': ['よわめる', 'NHƯỢC', 'làm yếu đi, giảm bớt', [['火を弱める。', 'Giảm lửa.'], ['免疫力を弱めてしまう。', 'Làm suy yếu sức đề kháng.']]],
+    '美術館': ['びじゅつかん', 'MỸ THUẬT QUÁN', 'bảo tàng mỹ thuật', [['美術館で絵を見る。', 'Xem tranh ở bảo tàng mỹ thuật.'], ['休日に美術館へ行った。', 'Ngày nghỉ tôi đi bảo tàng mỹ thuật.']]],
+    '作品': ['さくひん', 'TÁC PHẨM', 'tác phẩm', [['彼の作品が展示されている。', 'Tác phẩm của anh ấy đang được trưng bày.'], ['作品を完成させる。', 'Hoàn thành tác phẩm.']]],
+    '他方': ['たほう', 'THA PHƯƠNG', 'phía bên kia, mặt khác', [['一方は賛成で、他方は反対だ。', 'Một bên tán thành, bên kia phản đối.'], ['一方では喜び、他方では不安だ。', 'Một mặt vui mừng, mặt khác lo âu.']]],
+    '細部': ['さいぶ', 'TẾ BỘ', 'chi tiết nhỏ, phần chi tiết', [['細部にまでこだわる。', 'Chú ý cả đến chi tiết nhỏ.'], ['絵の細部をよく見る。', 'Nhìn kỹ các chi tiết của bức tranh.']]],
+    '研究者': ['けんきゅうしゃ', 'NGHIÊN CỨU GIẢ', 'nhà nghiên cứu', [['大学の研究者に話を聞く。', 'Hỏi chuyện nhà nghiên cứu ở đại học.'], ['研究者として働いている。', 'Tôi đang làm nhà nghiên cứu.']]],
+    '一部分': ['いちぶぶん', 'NHẤT BỘ PHÂN', 'một phần', [['写真の一部分を拡大する。', 'Phóng to một phần bức ảnh.'], ['話の一部分しか聞いていない。', 'Tôi chỉ nghe một phần câu chuyện.']]],
+    '拡大': ['かくだい', 'KHUẾCH ĐẠI', 'phóng to, mở rộng', [['画面を拡大して見る。', 'Phóng to màn hình để xem.'], ['事業を拡大する。', 'Mở rộng việc kinh doanh.']]],
+    '意識的': ['いしきてき', 'Ý THỨC ĐÍCH', 'có chủ ý, một cách có ý thức', [['意識的に歩く距離を増やす。', 'Chủ động tăng quãng đường đi bộ.'], ['意識的な努力が必要だ。', 'Cần nỗ lực có ý thức.']]],
+    '被写体': ['ひしゃたい', 'BỊ TẢ THỂ', 'đối tượng được chụp', [['被写体にピントを合わせる。', 'Lấy nét vào đối tượng chụp.'], ['被写体を選ぶのが楽しい。', 'Chọn đối tượng chụp thật vui.']]],
+  },
+  grammar: {},
+};
