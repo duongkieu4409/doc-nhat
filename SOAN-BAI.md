@@ -120,3 +120,21 @@ Sau khi xong bài đọc, làm thêm phần này. Mỗi lần dịch tối đa 4
 5. File `video-may/<mã>.json` là phụ đề video trong máy người dùng gửi lên (`id`, `name`, `dur`, `segs` không có `t`). Với mỗi file chưa có `src/data/video/<mã>.json` cùng mã: tạo file đó với `{ "id", "title": name, "dur", "src": "local", "cach": "whisper", "segs" }` và điền `t` và `c` như trên. Không xoá file trong `video-may/`.
 6. Thêm trường `vocab` vào file video: `{ "từ gốc": ["cách đọc", "HÁN VIỆT", "nghĩa tiếng Việt"] }` cho mọi từ trong phụ đề (chữ Hán, katakana, cả từ ghép như ゲーム機 và từng phần của nó như ゲーム, 機; lấy từ gốc là phần thứ ba trong `[chữ:cách đọc:từ gốc]`, không có thì phần thứ nhất) mà chưa có trong kho từ (src/data/vocab.js và src/data/bai/). Người dùng bôi đen chữ nào thì web tra nghĩa chữ đó trong kho, nên từ càng đủ thì nghĩa càng đúng.
 7. Giữ file JSON hợp lệ (`node -e "JSON.parse(require('fs').readFileSync(f))"`), commit chung với bài đọc hoặc riêng với lời nhắn "Dich phu de video".
+
+## Đọc hiểu kiểu đề JLPT (mục Đọc hiểu)
+
+Bài N2 và N1 viết theo dạng phần 読解 của đề JLPT, có câu hỏi trắc nghiệm. Mẫu: `src/data/bai/p26120707001-matsu.js`. Bài tự viết, không chép đề thật hay sách luyện thi.
+
+- File, mã bài, `vocab`, `grammar`, cú pháp câu và cụm giống bài thường. Thêm `genre: 'Đọc hiểu JLPT'`, `dang` (tên dạng bài tiếng Nhật) và `qs` (câu hỏi) trong `passage`. Có `qs` thì bài tự vào mục Đọc hiểu.
+- Văn viết đuôi だ・である như bài luận, báo, sách. Thông báo, email công việc dùng です・ます.
+- Dạng bài, độ dài, số câu hỏi và mức `diff`:
+  - 内容理解（短文）: 200 đến 250 chữ, 1 câu hỏi, `Dễ`. Bài luận ngắn, email, thông báo.
+  - 情報検索: thông báo, nội quy, hướng dẫn đăng ký có nhiều điều kiện, 2 câu hỏi, `Dễ`. Câu hỏi bắt tìm đúng điều kiện (ngày, phí, đối tượng).
+  - 内容理解（中文）: 450 đến 550 chữ, 3 câu hỏi, `Trung bình`.
+  - 統合理解: hai bài ngắn A và B (mỗi bài khoảng 250 chữ) nói về cùng một chuyện với ý kiến khác nhau, 2 câu hỏi (A và B giống/khác nhau ở đâu). Đoạn đầu mở bằng câu `【A】`, đoạn sau mở bằng `【B】`. `Trung bình`.
+  - 主張理解（長文）: 900 đến 1100 chữ, 3 hoặc 4 câu hỏi, `Khó`.
+- N2 dùng từ, ngữ pháp N2 và chủ đề đời sống, công việc. N1 trừu tượng hơn: xã hội, văn hoá, khoa học, cách nghĩ.
+- Câu hỏi theo kiểu đề thật: 筆者によると…, 「…」とあるが、どういうことか, …とは何か, 筆者の考えに合うものはどれか, この文章で筆者が最も言いたいことは何か. Câu hỏi về một chỗ trong bài thì trích đúng chữ trong bài.
+- Mỗi câu hỏi: `{ q: 'câu hỏi tiếng Nhật', qv: 'dịch', o: [[lựa chọn, dịch] x4], a: số thứ tự đáp án đúng 0 đến 3, why: 'giải thích tiếng Việt' }`. Đáp án đúng nói lại ý trong bài bằng từ khác. Ba lựa chọn sai là bẫy kiểu đề thật: lấy chữ có trong bài nhưng sai ý, nói quá, nói ngược, hoặc đưa ý bài không có. `why` chỉ ra câu nào trong bài cho đáp án và vì sao từng bẫy sai.
+- Đáp án đúng rải đều các vị trí １ đến ４, không dồn vào một số.
+- Câu hỏi, lựa chọn không có cú pháp `[...]`, viết chữ thường.
