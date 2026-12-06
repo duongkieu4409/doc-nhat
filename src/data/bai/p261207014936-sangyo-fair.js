@@ -1,0 +1,53 @@
+// N1 · Dễ · Đọc hiểu JLPT (情報検索): bài viết riêng theo dạng đề
+export default {
+  passage: {
+    id: 'p261207014936', lv: 'N1', diff: 'Dễ', title: '地域産業フェア 出展者募集', vt: 'Tuyển đơn vị tham gia hội chợ công nghiệp địa phương', genre: 'Đọc hiểu JLPT', dang: '情報検索',
+    paras: [[
+      { m: '【[開催日:かいさいび]】/[10月:じゅうがつ][12日:じゅうににち]（[土曜日:どようび]）と[13日:じゅうさんにち]（[日曜日:にちようび]）', c: ['[Ngày tổ chức]', 'Thứ Bảy ngày 12 và Chủ nhật ngày 13 tháng 10'], t: '[Ngày tổ chức] Thứ Bảy ngày 12 và Chủ nhật ngày 13 tháng 10.' },
+      { m: '【[会場:かいじょう]】/[市民:しみん][体育館:たいいくかん]', c: ['[Địa điểm]', 'Nhà thi đấu thành phố'], t: '[Địa điểm] Nhà thi đấu thành phố.' },
+      { m: '【[出展料:しゅってんりょう]】/1ブース{につき:g2612070149012}、/[2日間:ふつかかん]で[3000円:さんぜんえん]です。', c: ['[Phí tham gia]', 'mỗi gian hàng', 'cho hai ngày là 3.000 yên.'], t: '[Phí tham gia] Mỗi gian hàng, hai ngày là 3.000 yên.' },
+      { m: '2ブース[以上:いじょう]を[申し込む:もうしこむ][場合:ばあい]は、/2ブース[目:め]から、/1ブース{につき:g2612070149012}[2000円:にせんえん]になります。', c: ['Nếu đăng ký từ 2 gian trở lên', 'từ gian thứ hai', 'mỗi gian là 2.000 yên.'], t: 'Nếu đăng ký từ 2 gian trở lên, từ gian thứ hai trở đi mỗi gian là 2.000 yên.' },
+      { m: '【[出展:しゅってん][資格:しかく]】/[市内:しない]に[本社:ほんしゃ]または[事業所:じぎょうしょ]を[置く:おく][事業者:じぎょうしゃ]。/[個人:こじん][事業主:じぎょうぬし]も[可:か]{とします:g2612070149011}。', c: ['[Tư cách tham gia]', 'doanh nghiệp có trụ sở chính hoặc cơ sở kinh doanh trong thành phố.', 'Chủ kinh doanh cá nhân cũng được chấp nhận.'], t: '[Tư cách tham gia] Doanh nghiệp có trụ sở chính hoặc cơ sở kinh doanh trong thành phố. Chủ kinh doanh cá nhân cũng được chấp nhận.' },
+      { m: 'ただし、/[宗教:しゅうきょう]や[政治:せいじ]に[関する:かんする][活動:かつどう]、/[販売:はんばい]を[伴わない:ともなわない:伴う][勧誘:かんゆう][目的:もくてき]の[出展:しゅってん]は/できません。', c: ['Tuy nhiên', 'hoạt động liên quan đến tôn giáo hay chính trị', 'tham gia với mục đích chào mời không kèm bán hàng', 'thì không được.'], t: 'Tuy nhiên, hoạt động liên quan đến tôn giáo, chính trị, hay tham gia chỉ để chào mời mà không bán hàng thì không được.' },
+      { m: '【[申し込み:もうしこみ]】/[8月:はちがつ][末日:まつじつ]までに、/[申込書:もうしこみしょ]を[事務局:じむきょく]へ[提出:ていしゅつ]してください（メールも[可:か]）。/[応募:おうぼ]が[多い:おおい][場合:ばあい]は、/[抽選:ちゅうせん]を[行います:おこないます:行う]。', c: ['[Đăng ký]', 'trước cuối tháng 8', 'xin nộp đơn đăng ký cho ban thư ký (email cũng được).', 'Nếu có nhiều người đăng ký', 'sẽ tiến hành bốc thăm.'], t: '[Đăng ký] Trước cuối tháng 8 xin nộp đơn đăng ký cho ban thư ký (email cũng được). Nếu có nhiều người đăng ký sẽ bốc thăm.' },
+      { m: '【[搬入:はんにゅう]・[搬出:はんしゅつ]】/[搬入:はんにゅう]は[開催日:かいさいび]の[前日:ぜんじつ][午後:ごご][3時:さんじ]から[6時:ろくじ]まで、/[搬出:はんしゅつ]は[閉会:へいかい][後:ご]、/[午後:ごご][5時:ごじ]から[行えます:おこなえます:行う]。', c: ['[Mang vào, mang ra]', 'mang vào từ 3 giờ đến 6 giờ chiều hôm trước ngày tổ chức', 'mang ra sau khi bế mạc', 'từ 5 giờ chiều trở đi.'], t: '[Mang vào, mang ra] Mang vào từ 3 giờ đến 6 giờ chiều hôm trước ngày tổ chức, mang ra sau khi bế mạc từ 5 giờ chiều trở đi.' },
+    ]],
+    qs: [
+      {
+        q: '3ブースを申し込む場合、出展料はいくらか。', qv: 'Nếu đăng ký 3 gian thì phí tham gia là bao nhiêu?',
+        o: [['9000円', '9.000 yên'], ['8000円', '8.000 yên'], ['7000円', '7.000 yên'], ['6000円', '6.000 yên']],
+        a: 2, why: 'Gian đầu 3.000 yên, từ gian thứ hai mỗi gian 2.000 yên: 3.000 + 2.000 + 2.000 = 7.000 yên. 9.000 yên là nhân 3 mức 3.000 yên (quên giảm), 8.000 yên và 6.000 yên không có căn cứ.',
+      },
+      {
+        q: 'この産業フェアに出展できるのは、次のうちだれか。', qv: 'Trong các người sau, ai có thể tham gia hội chợ này?',
+        o: [['隣の市に本社があり、食品を販売する会社', 'Công ty có trụ sở ở thành phố bên cạnh, bán thực phẩm'],
+          ['市内に店があり、宗教団体の宣伝をしたい人', 'Người có cửa hàng trong thành phố, muốn quảng bá cho tổ chức tôn giáo'],
+          ['市内に事業所があり、販売はせず勧誘だけをしたい事業者', 'Doanh nghiệp có cơ sở trong thành phố, không bán hàng mà chỉ muốn chào mời'],
+          ['市内に事業所を置く個人事業主で、手作りの品を販売したい人', 'Chủ kinh doanh cá nhân có cơ sở trong thành phố, muốn bán hàng thủ công']],
+        a: 3, why: 'Tư cách: doanh nghiệp có trụ sở hoặc cơ sở trong thành phố, chủ kinh doanh cá nhân cũng được. Phương án 1 là thành phố khác. Phương án 2 là hoạt động tôn giáo bị cấm. Phương án 3 là chào mời không kèm bán hàng bị cấm.',
+      },
+    ],
+  },
+  vocab: {
+    '開催日': ['かいさいび', 'KHAI THÔI NHẬT', 'ngày tổ chức'],
+    '12日': ['じゅうににち', 'THẬP NHỊ NHẬT', 'ngày 12'],
+    '13日': ['じゅうさんにち', 'THẬP TAM NHẬT', 'ngày 13'],
+    '出展料': ['しゅってんりょう', 'XUẤT TRIỂN LIỆU', 'phí tham gia triển lãm, phí thuê gian hàng', [['出展料は一日一万円だ。', 'Phí thuê gian hàng là 10.000 yên mỗi ngày.'], ['出展料を支払って申し込む。', 'Trả phí tham gia rồi đăng ký.']]],
+    '2日間': ['ふつかかん', 'NHỊ NHẬT GIAN', 'trong 2 ngày'],
+    '出展': ['しゅってん', 'XUẤT TRIỂN', 'tham gia triển lãm (đưa sản phẩm ra trưng bày)', [['見本市に出展する。', 'Tham gia hội chợ thương mại.'], ['新商品を出展した。', 'Đã trưng bày sản phẩm mới.']]],
+    '本社': ['ほんしゃ', 'BẢN XÃ', 'trụ sở chính', [['本社は東京にある。', 'Trụ sở chính ở Tokyo.'], ['本社に異動になった。', 'Tôi được điều về trụ sở chính.']]],
+    '事業所': ['じぎょうしょ', 'SỰ NGHIỆP SỞ', 'cơ sở kinh doanh, văn phòng chi nhánh', [['市内に事業所を持っている。', 'Công ty có cơ sở kinh doanh trong thành phố.'], ['事業所の数を増やす。', 'Tăng số cơ sở kinh doanh.']]],
+    '事業者': ['じぎょうしゃ', 'SỰ NGHIỆP GIẢ', 'nhà kinh doanh, doanh nghiệp', [['地元の事業者を応援する。', 'Ủng hộ doanh nghiệp địa phương.'], ['事業者向けの説明会に参加した。', 'Tôi dự buổi giải thích dành cho doanh nghiệp.']]],
+    '宗教': ['しゅうきょう', 'TÔNG GIÁO', 'tôn giáo', [['宗教の自由が認められている。', 'Tự do tôn giáo được công nhận.'], ['彼は宗教に詳しい。', 'Anh ấy am hiểu về tôn giáo.']]],
+    '政治': ['せいじ', 'CHÍNH TRỊ', 'chính trị', [['政治に関心を持つ。', 'Quan tâm đến chính trị.'], ['政治の話は避けたほうがいい。', 'Nên tránh nói chuyện chính trị.']]],
+    '関する': ['かんする', 'QUAN', 'liên quan đến (〜に関する)', [['環境に関する本を読む。', 'Đọc sách liên quan đến môi trường.'], ['それに関する情報はない。', 'Không có thông tin liên quan đến điều đó.']]],
+    '活動': ['かつどう', 'HOẠT ĐỘNG', 'hoạt động', [['ボランティア活動に参加する。', 'Tham gia hoạt động tình nguyện.'], ['就職活動を始めた。', 'Tôi bắt đầu tìm việc.']]],
+    '伴う': ['ともなう', 'BẠN', 'đi kèm, kéo theo', [['危険を伴う作業だ。', 'Đây là công việc đi kèm nguy hiểm.'], ['成長に伴って悩みも増える。', 'Cùng với trưởng thành, nỗi phiền não cũng tăng.']]],
+    '8月': ['はちがつ', 'BÁT NGUYỆT', 'tháng 8'],
+    '末日': ['まつじつ', 'MẠT NHẬT', 'ngày cuối cùng (của tháng)', [['締め切りは月の末日だ。', 'Hạn chót là ngày cuối tháng.'], ['三月末日に退職する。', 'Tôi nghỉ việc vào cuối tháng 3.']]],
+    '事務局': ['じむきょく', 'SỰ VỤ CỤC', 'ban thư ký, văn phòng điều hành', [['事務局に問い合わせる。', 'Liên hệ ban thư ký.'], ['大会の事務局は市役所にある。', 'Ban thư ký đại hội đặt tại tòa thị chính.']]],
+    '搬入': ['はんにゅう', 'BAN NHẬP', 'mang vào, chuyển vào', [['会場に荷物を搬入する。', 'Chuyển hành lý vào hội trường.'], ['搬入は前日に行う。', 'Việc chuyển vào làm vào hôm trước.']]],
+    '搬出': ['はんしゅつ', 'BAN XUẤT', 'mang ra, chuyển ra', [['会が終わったら搬出する。', 'Hết sự kiện thì mang đồ ra.'], ['機械を搬出した。', 'Đã chuyển máy móc ra ngoài.']]],
+  },
+  grammar: {},
+};
