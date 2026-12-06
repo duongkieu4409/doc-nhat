@@ -10,7 +10,7 @@ const DIFFS = ['Dễ', 'Trung bình', 'Khó'];
 /* ---------- Thư viện bài ---------- */
 export function Library({ onOpen }) {
   const { S } = useStore();
-  const [lvl, setLvl] = useState(() => { try { return localStorage.getItem('docnhat-lvl') || 'N2'; } catch (e) { return 'N2'; } });
+  let [lvl, setLvl] = useState(() => { try { return localStorage.getItem('docnhat-lvl') || 'N2'; } catch (e) { return 'N2'; } });
   const pick = (v) => { setLvl(v); try { localStorage.setItem('docnhat-lvl', v); } catch (e) { /* bỏ qua */ } };
   // Bài đã đọc tách sang mục riêng để danh sách chính chỉ còn bài chưa đọc
   const [show, setShow] = useState('new');
@@ -18,19 +18,24 @@ export function Library({ onOpen }) {
   const [kind, setKindS] = useState(() => { try { return localStorage.getItem('docnhat-kind') || 'thuong'; } catch (e) { return 'thuong'; } });
   const setKind = (v) => { setKindS(v); try { localStorage.setItem('docnhat-kind', v); } catch (e) { /* bỏ qua */ } };
   const isTv = (p) => p.genre === 'Kiểu truyền hình';
-  const ofKind = (p) => (kind === 'tv' ? isTv(p) : !isTv(p));
+  const isDh = (p) => !!p.qs; // bài đọc hiểu kiểu đề JLPT, có câu hỏi
+  const kindOf = (p) => (isDh(p) ? 'dh' : isTv(p) ? 'tv' : 'thuong');
+  const ofKind = (p) => kindOf(p) === kind;
+  const lvls = kind === 'dh' ? ['N2', 'N1'] : LEVELS;
+  if (!lvls.includes(lvl)) lvl = 'N1';
   const inLv = PASSAGES.filter((p) => p.lv === lvl && ofKind(p));
   const nRead = inLv.filter((p) => S.read[p.id]).length;
   const want = (p) => (show === 'done' ? !!S.read[p.id] : !S.read[p.id]);
   return (
     <>
       <div style={{ marginBottom: 10 }}>
-        <Seg label="Loại bài" value={kind} onChange={setKind} options={[{ value: 'thuong', label: `Bài đọc (${PASSAGES.filter((p) => !isTv(p)).length})` }, { value: 'tv', label: `Truyền hình (${PASSAGES.filter(isTv).length})` }]} />
+        <Seg label="Loại bài" value={kind} onChange={setKind} options={[['thuong', 'Bài đọc'], ['tv', 'Truyền hình'], ['dh', 'Đọc hiểu']].map(([value, l]) => ({ value, label: `${l} (${PASSAGES.filter((p) => kindOf(p) === value).length})` }))} />
       </div>
-      <Seg label="Cấp độ" compact value={lvl} onChange={pick} options={LEVELS.map((l) => ({ value: l, label: `${l} (${PASSAGES.filter((p) => p.lv === l && ofKind(p)).length})` }))} />
+      <Seg label="Cấp độ" compact value={lvl} onChange={pick} options={lvls.map((l) => ({ value: l, label: `${l} (${PASSAGES.filter((p) => p.lv === l && ofKind(p)).length})` }))} />
       <div style={{ marginTop: 10 }}>
         <Seg label="Bài" value={show} onChange={setShow} options={[{ value: 'new', label: `Chưa đọc (${inLv.length - nRead})` }, { value: 'done', label: `Đã đọc (${nRead})` }]} />
       </div>
+      {!inLv.length && <p className="muted empty-note">Chưa có bài {lvl} ở mục này.</p>}
       {show === 'done' && !nRead && <p className="muted empty-note">Chưa có bài {lvl} nào được đánh dấu đọc xong.</p>}
       {show === 'new' && inLv.length > 0 && nRead === inLv.length && <p className="muted empty-note">Bạn đã đọc hết bài {lvl}. Bài mới sẽ hiện ở đây khi có.</p>}
       {DIFFS.map((d) => {

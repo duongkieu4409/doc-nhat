@@ -88,12 +88,15 @@ export default function Reader({ p, onBack, onNext, focusG }) {
   // Bài tiếp: bài chưa đọc kế tiếp cùng cấp, hết thì sang cấp khác
   const idx = PASSAGES.indexOf(p);
   const after = [...PASSAGES.slice(idx + 1), ...PASSAGES.slice(0, idx)];
-  const next = after.find((q) => q.lv === p.lv && !S.read[q.id]) || after.find((q) => !S.read[q.id]);
+  // Cùng loại (bài đọc, truyền hình, đọc hiểu) trước
+  const kindOf = (q) => (q.qs ? 'dh' : q.genre === 'Kiểu truyền hình' ? 'tv' : '');
+  const same = (q) => kindOf(q) === kindOf(p) && !S.read[q.id];
+  const next = after.find((q) => same(q) && q.lv === p.lv) || after.find(same) || after.find((q) => !S.read[q.id]);
 
   return (
     <>
       <button className="back" onClick={onBack}>‹ Danh sách bài</button>
-      <div className="pmeta"><span className="tag">{p.lv} · {p.diff}</span><span className="tag">{p.genre}</span><span className="tag">{p.sents.length} câu</span>{read && <span className="tag ok">Đã đọc xong</span>}</div>
+      <div className="pmeta"><span className="tag">{p.lv} · {p.diff}</span><span className="tag">{p.genre}</span>{p.dang && <span className="tag" lang="ja">{p.dang}</span>}<span className="tag">{p.sents.length} câu</span>{read && <span className="tag ok">Đã đọc xong</span>}</div>
       <h1 className="ptitle" lang="ja">{p.title}</h1>
       <p className="psub">{p.vt}</p>
       <ReadAloud p={p} onSentence={onSentence} />
@@ -116,6 +119,7 @@ export default function Reader({ p, onBack, onNext, focusG }) {
         <span><i className="lg-st">từ</i> đang học</span><span><i className="mk">đoạn</i> đã tô</span><span><i className="lg-gr">ngữ pháp</i> chạm để xem</span>
       </div>
       <p className="note">Chạm vào từ kanji để xem nghĩa. Nhấn giữ rồi kéo để bôi đen một đoạn, nghĩa và cách đọc sẽ hiện ở dưới.</p>
+      {p.qs && <Quiz p={p} />}
       <Notes p={p} hls={myHls} />
       <div className="done-bar">
         <span>{read ? 'Bạn đã đọc xong bài này.' : 'Đọc hết bài rồi?'}</span>
@@ -255,6 +259,45 @@ export function Notes({ p, hls }) {
           </li>
         ))}
       </ol>
+    </section>
+  );
+}
+
+/* ---------- Câu hỏi đọc hiểu kiểu đề JLPT ---------- */
+const NUM = ['１', '２', '３', '４'];
+function Quiz({ p }) {
+  const key = 'docnhat-dh-' + p.id;
+  const [pick, setPickS] = useState(() => { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch (e) { return {}; } });
+  const setPick = (v) => { setPickS(v); try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) { /* bỏ qua */ } };
+  const done = p.qs.filter((_, i) => pick[i] != null);
+  const ok = p.qs.filter((q, i) => pick[i] === q.a).length;
+  return (
+    <section className="quiz">
+      <div className="quiz-head">
+        <h2>Câu hỏi</h2>
+        {done.length > 0 && <span className="muted">Đúng {ok}/{p.qs.length}{done.length < p.qs.length ? ` · còn ${p.qs.length - done.length} câu` : ''}</span>}
+      </div>
+      <p className="note">Đọc bài rồi chọn câu trả lời đúng nhất trong １・２・３・４.</p>
+      {p.qs.map((q, i) => {
+        const me = pick[i], ans = me != null;
+        return (
+          <div className="qz" key={i}>
+            <p className="qz-q" lang="ja"><b>問{i + 1}</b> {q.q}</p>
+            {ans && <p className="qz-vi">{q.qv}</p>}
+            <div className="qz-opts">
+              {q.o.map(([jp, vi], j) => (
+                <button key={j} disabled={ans} onClick={() => setPick({ ...pick, [i]: j })}
+                  className={'qz-o' + (ans && j === q.a ? ' right' : '') + (ans && j === me && j !== q.a ? ' wrong' : '')}>
+                  <span className="qz-n">{NUM[j]}</span>
+                  <span><span lang="ja">{jp}</span>{ans && <span className="qz-vi">{vi}</span>}</span>
+                </button>
+              ))}
+            </div>
+            {ans && <p className={'qz-why ' + (me === q.a ? 'ok' : 'no')}><b>{me === q.a ? 'Đúng.' : `Chưa đúng, đáp án là ${NUM[q.a]}.`}</b> {q.why}</p>}
+          </div>
+        );
+      })}
+      {done.length > 0 && <button className="btn soft" onClick={() => setPick({})}>Làm lại</button>}
     </section>
   );
 }

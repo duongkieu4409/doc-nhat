@@ -37,6 +37,10 @@ let n = 0;
 for (const { p, f } of all) {
   if (ids[p.id]) bad(f, `mã bài ${p.id} trùng với ${ids[p.id]}`);
   ids[p.id] = f;
+  // Bài đọc hiểu: mỗi câu hỏi có q, qv, 4 lựa chọn [tiếng Nhật, dịch], đáp án 0-3, giải thích
+  (p.qs || []).forEach((q, i) => {
+    if (!q.q || !q.qv || !q.why || q.o?.length !== 4 || q.o.some((o) => o.length !== 2 || !o[0] || !o[1]) || !(q.a >= 0 && q.a <= 3)) bad(f, `câu hỏi ${i + 1} thiếu phần hoặc sai dạng`);
+  });
   if (!['N5', 'N4', 'N3', 'N2', 'N1'].includes(p.lv) || !['Dễ', 'Trung bình', 'Khó'].includes(p.diff)) bad(f, 'lv hoặc diff sai');
   for (const para of p.paras) for (const s of para) {
     n++;

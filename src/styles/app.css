@@ -306,3 +306,25 @@ a.icon-btn{display:inline-grid;place-items:center;color:inherit;text-decoration:
 .sel-parts small{color:var(--ux-accent);font-size:.78rem}
 .sel-parts li > span:last-child{flex-basis:100%;font-size:.92rem}
 .sel-parts .muted{color:var(--ux-ink-3)}
+/* Câu hỏi đọc hiểu */
+.quiz{margin-top:20px;padding:16px;border-radius:20px;background:var(--ux-surface);box-shadow:inset 0 0 0 1px var(--ux-line-2)}
+.quiz-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.quiz-head h2{margin:0;font-size:1rem}
+.quiz .note{margin-top:4px}
+.qz{margin-top:16px;padding-top:16px;border-top:1px solid var(--ux-line-2)}
+.qz-q{margin:0;font-size:1rem;line-height:1.7}
+.qz-q b{margin-right:4px}
+.qz-vi{display:block;font-size:.8rem;color:var(--ux-ink-3);line-height:1.5;margin-top:2px}
+p.qz-vi{margin:4px 0 0}
+.qz-opts{display:grid;gap:8px;margin-top:12px}
+.qz-o{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;min-height:44px;padding:10px 12px;border:0;border-radius:12px;background:var(--ux-surface-2);color:var(--ux-ink);font:inherit;font-size:.95rem;line-height:1.6;cursor:pointer}
+.qz-o:disabled{cursor:default;opacity:1}
+.qz-o.right{background:var(--ux-accent-soft);box-shadow:inset 0 0 0 1.5px var(--ux-accent)}
+.qz-o.wrong{box-shadow:inset 0 0 0 1.5px var(--ux-danger)}
+.qz-n{flex:none;font-weight:600;color:var(--ux-ink-2)}
+.qz-o.right .qz-n{color:var(--ux-accent)}
+.qz-o.wrong .qz-n{color:var(--ux-danger)}
+.qz-why{margin:10px 0 0;font-size:.85rem;line-height:1.6;color:var(--ux-ink-2)}
+.qz-why.ok b{color:var(--ux-accent)}
+.qz-why.no b{color:var(--ux-danger)}
+.quiz>.btn{margin-top:16px}
