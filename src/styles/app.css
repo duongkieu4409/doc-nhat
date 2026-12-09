@@ -328,3 +328,112 @@ p.qz-vi{margin:4px 0 0}
 .qz-why.ok b{color:var(--ux-accent)}
 .qz-why.no b{color:var(--ux-danger)}
 .quiz>.btn{margin-top:16px}
+
+/* ===== Bố cục mới: thanh bên (màn rộng), thanh tìm kiếm trên, thẻ bài có ảnh ===== */
+.side{display:none}
+.gtop{display:flex;align-items:center;gap:8px;padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
+.gsearch{flex:1;min-width:0;display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;border-radius:999px;background:var(--ux-surface);box-shadow:inset 0 0 0 1px var(--ux-line);color:var(--ux-ink-3)}
+.gsearch:focus-within{box-shadow:inset 0 0 0 1.5px var(--ux-accent)}
+.gsearch svg,.gpill svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gsearch input{flex:1;min-width:0;border:0;background:none;color:var(--ux-ink);font:inherit;font-size:16px;outline:none}
+.gsearch input::placeholder{color:var(--ux-ink-3)}
+.gpill{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;background:var(--ux-surface);box-shadow:inset 0 0 0 1px var(--ux-line);color:var(--ux-ink-2);text-decoration:none;font-size:14px;font-weight:500;flex:none}
+.gpill svg{color:var(--ux-accent)}
+.gpill span{display:none}
+.gav{width:44px;height:44px;border-radius:50%;flex:none;background:#3A4F95;color:#fff;font-weight:600}
+.top .lead{display:flex;align-items:center;gap:12px}
+.ph-ic{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--ux-sel,var(--ux-accent-soft));box-shadow:inset 0 0 0 1px var(--ux-sel-line,var(--ux-line));color:var(--ux-accent-2)}
+.ph-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Nút chọn (segmented) */
+.lib-segs{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.lib-segs .u416-tl{background:var(--ux-surface);border-radius:999px}
+.lib-segs .u416-tl.compact{width:100%}
+.lib-segs .u416-th{border-radius:999px;background:var(--ux-sel,var(--ux-surface-3));box-shadow:inset 0 0 0 1px var(--ux-sel-line,var(--ux-line-2))}
+.lib-segs .u416-tab{border-radius:999px;height:40px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.lib-segs .u416-tab[aria-selected="true"]{color:var(--ux-accent-2)}
+.lib-segs .u416-tab svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Thanh công cụ: tiêu đề nhóm, sắp xếp, lưới hoặc danh sách */
+.lib-tools{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+.lib-tools h2{flex:1;margin:0;font-size:1rem;font-weight:600;color:var(--ux-ink)}
+.grp-h{margin:0 0 12px;font-size:1rem;font-weight:600;color:var(--ux-ink)}
+.grp{margin-top:24px}
+.sel{position:relative;display:flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:12px;background:var(--ux-surface);box-shadow:inset 0 0 0 1px var(--ux-line);color:var(--ux-ink-2);font-size:13.5px}
+.sel select{appearance:none;-webkit-appearance:none;border:0;background:none;color:inherit;font:inherit;padding-right:2px;outline:none;cursor:pointer}
+.sel select option{background:var(--ux-surface);color:var(--ux-ink)}
+.sel svg,.vw svg,.pc-meta svg,.pcard .go svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vw{display:flex;padding:3px;border-radius:12px;background:var(--ux-surface);box-shadow:inset 0 0 0 1px var(--ux-line)}
+.vw button{width:36px;height:34px;border-radius:9px;display:grid;place-items:center;color:var(--ux-ink-3)}
+.vw button[aria-pressed="true"]{background:var(--ux-sel,var(--ux-surface-3));color:var(--ux-accent-2)}
+
+/* Thẻ bài */
+.plist{display:flex;flex-direction:column;gap:10px}
+.pcard{display:flex;align-items:center;gap:14px;padding:8px;border-radius:18px;background:var(--ux-surface);box-shadow:inset 0 0 0 1px var(--ux-line);transition:background .2s,transform .35s var(--ux-ease)}
+.pcard + .pcard{margin-top:0}
+.pcard:hover{background:var(--ux-surface-2)}
+.pcard:focus-visible{outline:2px solid var(--ux-accent);outline-offset:2px}
+.pcard .thumb{width:96px;height:76px;border-radius:12px;object-fit:cover;flex:none;background:var(--ux-surface-3)}
+.pc-body{flex:1;min-width:0;display:flex;flex-direction:column}
+.pcard .jp{font-size:1.08rem;font-weight:600;line-height:1.4}
+.pcard .vn{color:var(--ux-ink-2);font-size:.82rem;margin-top:2px}
+.pc-meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:.74rem;color:var(--ux-ink-3)}
+.pc-meta span{display:inline-flex;align-items:center;gap:5px}
+.pcard .meta{margin-top:6px}
+.pcard .go{width:40px;height:40px;border-radius:50%;flex:none;display:none;place-items:center;box-shadow:inset 0 0 0 1px var(--ux-line);color:var(--ux-ink-2)}
+.pcard.soon{padding:14px 16px;margin-top:10px}
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.pcard.g{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden}
+.pcard.g .thumb{width:100%;height:auto;aspect-ratio:16/9;border-radius:0}
+.pcard.g .pc-body{padding:10px 12px 12px}
+.pcard.g .jp{font-size:.98rem}
+
+@media (min-width:640px){
+  .gpill span{display:inline}
+  .pcard .thumb{width:168px;height:96px}
+  .pcard .jp{font-size:1.22rem}
+  .pcard .go{display:grid;margin-right:8px}
+  .pgrid{grid-template-columns:repeat(3,1fr)}
+  .lib-segs .u416-tab{padding:0 20px}
+}
+
+/* Màn rộng: thanh bên cố định bên trái */
+@media (min-width:1024px){
+  .side{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:264px;padding:20px 14px;background:color-mix(in srgb,var(--ux-page) 70%,var(--ux-surface));box-shadow:inset -1px 0 0 var(--ux-line);z-index:15}
+  .brand{display:flex;align-items:center;gap:12px;padding:4px 8px 24px;color:inherit;text-decoration:none}
+  .brand .logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--ux-sel,var(--ux-accent-soft));box-shadow:inset 0 0 0 1px var(--ux-sel-line,var(--ux-line));color:var(--ux-accent-2)}
+  .brand svg,.side .nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .brand b{display:block;font-size:15px;font-weight:600}
+  .brand small{display:block;font-size:12px;color:var(--ux-ink-3)}
+  .side nav{display:flex;flex-direction:column;gap:4px}
+  .side .nav{display:flex;align-items:center;gap:14px;height:46px;padding:0 14px;border-radius:14px;color:var(--ux-ink-2);font-size:14.5px;text-align:left}
+  .side .nav:hover{background:var(--ux-surface)}
+  .side .nav.on{background:var(--ux-sel,var(--ux-accent-soft));box-shadow:inset 0 0 0 1px var(--ux-sel-line,var(--ux-line));color:var(--ux-accent-2);font-weight:500}
+  .side .nav em{margin-left:auto;font-style:normal;font-size:11px;font-weight:600;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--ux-accent);color:var(--ux-accent-ink);display:grid;place-items:center}
+  .daily{margin-top:auto;position:relative;overflow:hidden;height:168px;padding:16px;border-radius:18px;background:var(--ux-surface);box-shadow:inset 0 0 0 1px var(--ux-line);font-size:13px;color:var(--ux-ink-2)}
+  .daily b{display:block;color:var(--ux-ink);font-weight:600;margin-bottom:2px}
+  .daily svg{position:absolute;left:0;right:0;bottom:0;width:100%}
+  .app{max-width:1180px;margin-left:264px;margin-right:auto;padding-left:32px;padding-right:32px}
+  @media (min-width:1500px){.app{margin-left:calc(264px + (100vw - 264px - 1180px)/2)}}
+  .gtop{padding-top:20px}
+  .gsearch,.gpill{height:48px}.gav{width:46px;height:46px}
+  .top{padding-block:24px 20px}
+  .top h1{font-size:1.75rem}
+  .top .sub{font-size:.9rem;font-weight:400;color:var(--ux-ink-2)}
+  .ph-ic{width:58px;height:58px}.ph-ic svg{width:28px;height:28px}
+  main.rd{max-width:760px;margin:0 auto}
+  .tabbar{left:264px}
+  .tabbar{background:none}
+}
+.credits{font-size:.82rem;color:var(--ux-ink-3)}
+.credits summary{cursor:pointer;line-height:1.5}
+.credits ul{margin:8px 0 0;padding-left:18px}
+.credits a{color:var(--ux-accent)}
+@media (max-width:639px){
+  .top .sub{display:none}
+  .ph-ic{width:40px;height:40px}
+  .lib-segs .u416-tab svg{display:none}
+  .lib-segs .u416-tab{padding:0 12px;min-width:0}
+  .sel{padding:0 8px}.sel>svg:first-child{display:none}
+  .vw button{width:32px}
+}

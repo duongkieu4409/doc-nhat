@@ -4,74 +4,123 @@ import { useActions } from '../actions.js';
 import { PASSAGES, SOON, LEVELS, V, G, byId, describe, grammarSentence, norm } from '../lib/text.js';
 import { isDue, dueLabel } from '../lib/srs.js';
 import { Seg, AccList, Ruby, ExList, SearchBox, Icon } from '../components/ui.jsx';
+import { imgFor } from '../lib/anh.js';
 
 const DIFFS = ['Dễ', 'Trung bình', 'Khó'];
 
 /* ---------- Thư viện bài ---------- */
-export function Library({ onOpen }) {
+const ls = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* bỏ qua */ } };
+const isTv = (p) => p.genre === 'Kiểu truyền hình';
+const kindOf = (p) => (p.qs ? 'dh' : isTv(p) ? 'tv' : 'thuong');
+const KINDS = [['thuong', 'Bài đọc', 'doc'], ['tv', 'Truyền hình', 'tv'], ['dh', 'Đọc hiểu', 'book']];
+const mins = (p) => Math.max(2, Math.round(p.toks.length / 150) + (p.qs?.length || 0));
+
+function PCard({ p, onOpen, grid }) {
   const { S } = useStore();
-  let [lvl, setLvl] = useState(() => { try { return localStorage.getItem('docnhat-lvl') || 'N2'; } catch (e) { return 'N2'; } });
-  const pick = (v) => { setLvl(v); try { localStorage.setItem('docnhat-lvl', v); } catch (e) { /* bỏ qua */ } };
+  const nw = Object.values(S.words).filter((w) => w.pid === p.id).length;
+  const nh = S.hls.filter((h) => h.pid === p.id).length;
+  return (
+    <button className={'pcard' + (grid ? ' g' : '')} onClick={() => onOpen(p.id)}>
+      <img className="thumb" src={imgFor(p)} alt="" loading="lazy" />
+      <span className="pc-body">
+        <span className="jp" lang="ja">{p.title}</span>
+        <span className="vn">{p.vt}</span>
+        <span className="pc-meta">
+          <span><Icon n="bars" />{p.dang || p.genre} · {p.qs ? `${p.qs.length} câu hỏi` : `${p.sents.length} câu`}</span>
+          <span><Icon n="clock" />~{mins(p)} phút</span>
+        </span>
+        {(S.read[p.id] || nw > 0 || nh > 0) && (
+          <span className="meta">
+            {S.read[p.id] && <span className="tag ok">Đã đọc xong</span>}
+            {nw > 0 && <span className="tag">{nw} từ đã lưu</span>}
+            {nh > 0 && <span className="tag">{nh} câu đã tô</span>}
+          </span>
+        )}
+      </span>
+      {!grid && <span className="go" aria-hidden="true"><Icon n="next" /></span>}
+    </button>
+  );
+}
+
+function Tools({ title, sort, setSort, view, setView }) {
+  return (
+    <div className="lib-tools">
+      <h2>{title}</h2>
+      <label className="sel"><Icon n="list" /><select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sắp xếp">
+        <option value="new">Mới nhất</option><option value="old">Cũ nhất</option><option value="diff">Dễ trước</option>
+      </select><Icon n="down" /></label>
+      <div className="vw" role="group" aria-label="Kiểu hiển thị">
+        <button aria-pressed={view === 'grid'} onClick={() => setView('grid')} aria-label="Dạng lưới"><Icon n="grid" /></button>
+        <button aria-pressed={view === 'list'} onClick={() => setView('list')} aria-label="Dạng danh sách"><Icon n="rows" /></button>
+      </div>
+    </div>
+  );
+}
+
+export function Library({ onOpen, q = '' }) {
+  const { S } = useStore();
+  let [lvl, setLvl] = useState(() => ls('docnhat-lvl', 'N2'));
+  const pick = (v) => { setLvl(v); lsSet('docnhat-lvl', v); };
   // Bài đã đọc tách sang mục riêng để danh sách chính chỉ còn bài chưa đọc
   const [show, setShow] = useState('new');
-  // Tab Bài đọc và tab Truyền hình (bài văn nói kiểu chương trình TV)
-  const [kind, setKindS] = useState(() => { try { return localStorage.getItem('docnhat-kind') || 'thuong'; } catch (e) { return 'thuong'; } });
-  const setKind = (v) => { setKindS(v); try { localStorage.setItem('docnhat-kind', v); } catch (e) { /* bỏ qua */ } };
-  const isTv = (p) => p.genre === 'Kiểu truyền hình';
-  const isDh = (p) => !!p.qs; // bài đọc hiểu kiểu đề JLPT, có câu hỏi
-  const kindOf = (p) => (isDh(p) ? 'dh' : isTv(p) ? 'tv' : 'thuong');
+  const [kind, setKindS] = useState(() => ls('docnhat-kind', 'thuong'));
+  const setKind = (v) => { setKindS(v); lsSet('docnhat-kind', v); };
+  const [sort, setSortS] = useState(() => ls('docnhat-sort', 'new'));
+  const setSort = (v) => { setSortS(v); lsSet('docnhat-sort', v); };
+  const [view, setViewS] = useState(() => ls('docnhat-view', 'list'));
+  const setView = (v) => { setViewS(v); lsSet('docnhat-view', v); };
   const ofKind = (p) => kindOf(p) === kind;
   const lvls = kind === 'dh' ? ['N2', 'N1'] : LEVELS;
   if (!lvls.includes(lvl)) lvl = 'N1';
+  const order = (a) => {
+    const id = (p) => Number(p.id.slice(1)) || 0;
+    const r = [...a];
+    if (sort === 'new') r.sort((x, y) => id(y) - id(x));
+    else if (sort === 'old') r.sort((x, y) => id(x) - id(y));
+    return r;
+  };
+  const tools = (t) => <Tools title={t} sort={sort} setSort={setSort} view={view} setView={setView} />;
+  const list = (a) => <div className={view === 'grid' ? 'pgrid' : 'plist'}>{a.map((p) => <PCard key={p.id} p={p} onOpen={onOpen} grid={view === 'grid'} />)}</div>;
+
+  // Đang gõ tìm: lọc mọi bài theo tên tiếng Nhật, tên tiếng Việt, thể loại
+  const k = norm(q.trim());
+  if (k) {
+    const hit = order(PASSAGES.filter((p) => norm(`${p.title} ${p.vt} ${p.genre} ${p.dang || ''}`).includes(k)));
+    return (
+      <>
+        {tools(`${hit.length} bài khớp "${q.trim()}"`)}
+        {hit.length ? list(hit) : <p className="muted empty-note">Không có bài nào khớp. Thử tên tiếng Việt hoặc một chữ kanji trong tên bài.</p>}
+      </>
+    );
+  }
+
   const inLv = PASSAGES.filter((p) => p.lv === lvl && ofKind(p));
   const nRead = inLv.filter((p) => S.read[p.id]).length;
   const want = (p) => (show === 'done' ? !!S.read[p.id] : !S.read[p.id]);
+  const groups = DIFFS.map((d) => [d, order(inLv.filter((p) => p.diff === d && want(p))), show === 'new' && kind === 'thuong' ? SOON[lvl]?.[d] || [] : []]).filter(([, a, b]) => a.length || b.length);
   return (
     <>
-      <div style={{ marginBottom: 10 }}>
-        <Seg label="Loại bài" value={kind} onChange={setKind} options={[['thuong', 'Bài đọc'], ['tv', 'Truyền hình'], ['dh', 'Đọc hiểu']].map(([value, l]) => ({ value, label: `${l} (${PASSAGES.filter((p) => kindOf(p) === value).length})` }))} />
-      </div>
-      <Seg label="Cấp độ" compact value={lvl} onChange={pick} options={lvls.map((l) => ({ value: l, label: `${l} (${PASSAGES.filter((p) => p.lv === l && ofKind(p)).length})` }))} />
-      <div style={{ marginTop: 10 }}>
+      <div className="lib-segs">
+        <Seg label="Loại bài" value={kind} onChange={setKind} options={KINDS.map(([value, l, ic]) => ({ value, label: <><Icon n={ic} />{l} ({PASSAGES.filter((p) => kindOf(p) === value).length})</> }))} />
+        <Seg label="Cấp độ" compact value={lvl} onChange={pick} options={lvls.map((l) => ({ value: l, label: `${l} (${PASSAGES.filter((p) => p.lv === l && ofKind(p)).length})` }))} />
         <Seg label="Bài" value={show} onChange={setShow} options={[{ value: 'new', label: `Chưa đọc (${inLv.length - nRead})` }, { value: 'done', label: `Đã đọc (${nRead})` }]} />
       </div>
       {!inLv.length && <p className="muted empty-note">Chưa có bài {lvl} ở mục này.</p>}
       {show === 'done' && !nRead && <p className="muted empty-note">Chưa có bài {lvl} nào được đánh dấu đọc xong.</p>}
       {show === 'new' && inLv.length > 0 && nRead === inLv.length && <p className="muted empty-note">Bạn đã đọc hết bài {lvl}. Bài mới sẽ hiện ở đây khi có.</p>}
-      {DIFFS.map((d) => {
-        const real = PASSAGES.filter((p) => p.lv === lvl && p.diff === d && ofKind(p) && want(p));
-        const soon = show === 'new' && kind === 'thuong' ? SOON[lvl]?.[d] || [] : [];
-        if (!real.length && !soon.length) return null;
-        return (
-          <section className="grp" key={d}>
-            <h2>{lvl} · {d}</h2>
-            {real.map((p) => {
-              const nw = Object.values(S.words).filter((w) => w.pid === p.id).length;
-              const nh = S.hls.filter((h) => h.pid === p.id).length;
-              return (
-                <button key={p.id} className="pcard" onClick={() => onOpen(p.id)}>
-                  <span>
-                    <span className="jp" lang="ja">{p.title}</span>
-                    <span className="vn">{p.vt} · {p.genre} · {p.sents.length} câu</span>
-                    <span className="meta">
-                      {S.read[p.id] && <span className="tag ok">Đã đọc xong</span>}
-                      {nw > 0 && <span className="tag">{nw} từ đã lưu</span>}
-                      {nh > 0 && <span className="tag">{nh} câu đã tô</span>}
-                    </span>
-                  </span>
-                  <span className="go" aria-hidden="true">›</span>
-                </button>
-              );
-            })}
-            {soon.map(([j, v, g]) => (
-              <button key={j} className="pcard" disabled>
-                <span><span className="jp" lang="ja">{j}</span><span className="vn">{v} · {g}</span></span>
-                <span className="tag">Sắp có</span>
-              </button>
-            ))}
-          </section>
-        );
-      })}
+      {groups.map(([d, real, soon], i) => (
+        <section className="grp" key={d}>
+          {i === 0 ? tools(`${lvl} · ${d}`) : <h2 className="grp-h">{lvl} · {d}</h2>}
+          {list(real)}
+          {soon.map(([j, v, g]) => (
+            <button key={j} className="pcard soon" disabled>
+              <span className="pc-body"><span className="jp" lang="ja">{j}</span><span className="vn">{v} · {g}</span></span>
+              <span className="tag">Sắp có</span>
+            </button>
+          ))}
+        </section>
+      ))}
     </>
   );
 }

@@ -56,6 +56,19 @@
   --hl:#C9A93A; --hl-ink:#1B1713; --hl-done:#4A3F27; --star:#E8B640;
 }
 
+/* Chàm đêm: luôn tối, nền xanh than, điểm nhấn xanh chàm (aizome) */
+:root[data-palette="cham"]{
+  color-scheme:dark;
+  --ux-page:#0C111C; --ux-surface:#141B2B; --ux-surface-2:#1A2236; --ux-surface-3:#243049;
+  --ux-ink:#E8ECF5; --ux-ink-2:rgba(232,236,245,.72); --ux-ink-3:rgba(232,236,245,.48);
+  --ux-line:rgba(170,190,240,.09); --ux-line-2:rgba(170,190,240,.18);
+  --ux-accent:#8FA8F5; --ux-accent-2:#B3C4F8; --ux-accent-soft:rgba(143,168,245,.15); --ux-accent-ink:#0C111C;
+  --ux-sel:linear-gradient(180deg,#2B3C70,#1E2B52); --ux-sel-line:rgba(143,168,245,.38);
+  --ux-mint:#8FD3B0; --ux-warn:#F0B35E; --ux-danger:#F08C80;
+  --ux-shadow:rgba(0,0,0,.45); --ux-shadow-strong:rgba(0,0,0,.7);
+  --hl:#D9C14A; --hl-ink:#0C111C; --hl-done:#3D3C2C; --star:#F0BD3A;
+}
+
 /* Quy tắc nền của Lucian · MIT License (c) 2026 Seokwoooo */
 .ux,.ux *,.ux *::before,.ux *::after{box-sizing:border-box}
 .ux{font-family:var(--f-ui);color:var(--ux-ink);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;-webkit-tap-highlight-color:transparent;overflow-wrap:break-word}

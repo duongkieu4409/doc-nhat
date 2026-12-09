@@ -15,7 +15,8 @@ import Pronounce from './views/Pronounce.jsx';
 import Watch from './views/Watch.jsx';
 
 const TITLES = { read: 'Đọc bài', words: 'Từ đang học', sents: 'Câu đã tô', gram: 'Ngữ pháp văn nói', done: 'Đã thuộc', am: 'Luyện phát âm', xem: 'Xem video', set: 'Cài đặt', tra: 'Tra từ' };
-const SUB = ['set', 'tra']; // trang phụ: có nút quay lại, không thuộc thanh tab
+const SUB = ['set', 'tra'];
+const TIC = { read: 'book', xem: 'tv', words: 'star', sents: 'pen', gram: 'list', done: 'check', am: 'wave', set: 'gear', tra: 'search' }; // trang phụ: có nút quay lại, không thuộc thanh tab
 
 // Địa chỉ dạng #words, #read/p1 để nút Quay lại của điện thoại hoạt động đúng
 function parseHash() {
@@ -25,11 +26,11 @@ function parseHash() {
 }
 
 function useTheme(settings) {
-  const pal = settings?.palette || 'washi', mode = settings?.mode || 'auto';
+  const pal = settings?.mau || 'cham', mode = settings?.mode || 'auto';
   useEffect(() => {
     const mq = matchMedia('(prefers-color-scheme: dark)');
     const apply = () => {
-      const dark = pal === 'night' || mode === 'dark' || (mode === 'auto' && mq.matches);
+      const dark = pal === 'night' || pal === 'cham' || mode === 'dark' || (mode === 'auto' && mq.matches);
       document.documentElement.dataset.palette = pal;
       document.documentElement.dataset.theme = dark ? 'dark' : 'light';
       document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--ux-page').trim());
@@ -46,6 +47,7 @@ export default function App() {
   const [route, setRoute] = useState(parseHash);
   const [fc, setFc] = useState(null);
   const [focusG, setFocusG] = useState(null);
+  const [q, setQ] = useState('');
 
   useEffect(() => {
     const on = () => { setRoute(parseHash()); setFc(null); window.scrollTo(0, 0); };
@@ -73,18 +75,44 @@ export default function App() {
   const onOpenHl = (h) => { if (h.pid.startsWith('v-')) { go('xem', h.pid.slice(2)); return; } setFocusG(h.a); go('read', h.pid); };
   const passage = route.pid ? byId(route.pid) : null;
 
+  // Thanh bên (màn hình rộng): đủ các mục, kèm số mục đến hạn ôn
+  const side = [{ id: 'read', label: 'Đọc bài', icon: 'home' }, { id: 'xem', label: 'Xem video', icon: 'tv' }, { id: 'words', label: 'Từ vựng', icon: 'star', badge: dueW },
+    { id: 'sents', label: 'Câu đã tô', icon: 'pen', badge: dueH }, { id: 'gram', label: 'Ngữ pháp', icon: 'list' }, { id: 'done', label: 'Đã thuộc', icon: 'check' },
+    { id: 'am', label: 'Phát âm', icon: 'wave' }, { id: 'set', label: 'Cài đặt', icon: 'gear' }];
+  const nRead = Object.keys(S.read || {}).filter((k) => S.read[k]).length;
+  const onSearch = (v) => { setQ(v); if (route.tab !== 'read' || route.pid) go('read'); };
+
   return (
     <>
+      <aside className="side" aria-label="Thanh bên">
+        <a className="brand" href="#read"><span className="logo"><Icon n="book" /></span><span><b>Đọc Nhật Mỗi Ngày</b><small>Đọc tiếng Nhật N5 đến N1</small></span></a>
+        <nav>
+          {side.map((t) => (
+            <button key={t.id} className={'nav' + (route.tab === t.id ? ' on' : '')} aria-current={route.tab === t.id ? 'page' : undefined} onClick={() => { if (t.id === 'read') setQ(''); go(t.id); }}>
+              <Icon n={t.icon} /><span>{t.label}</span>{t.badge ? <em>{t.badge}</em> : null}
+            </button>
+          ))}
+        </nav>
+        <div className="daily">
+          <b>Học mỗi ngày</b><span>Đã đọc xong {nRead} bài. 6 giờ sáng có bài mới.</span>
+          <svg viewBox="0 0 220 96" aria-hidden="true"><path d="M0 96 64 40l22 14 34-34 100 76z" fill="#1F2A45" /><path d="M110 30l10-10 10 10-5 3-5-4-4 5z" fill="#DCE3F2" /><path d="M150 56h44M156 62h32" stroke="#C5463B" strokeWidth="5" /><path d="M160 60v36M184 60v36" stroke="#A9382F" strokeWidth="4" /><g fill="#E7A7B7"><circle cx="26" cy="62" r="6" /><circle cx="14" cy="74" r="5" /><circle cx="38" cy="78" r="4" /><circle cx="24" cy="86" r="5" /></g></svg>
+        </div>
+      </aside>
       <div className="app">
+        <div className="gtop">
+          <label className="gsearch"><Icon n="search" /><input type="search" placeholder="Tìm bài đọc, chủ đề…" value={q} onChange={(e) => onSearch(e.target.value)} aria-label="Tìm bài đọc" /></label>
+          <a className="gpill" href="https://gemini.google.com/app" target="_blank" rel="noreferrer" aria-label="Mở Google Gemini"><Icon n="spark" /><span>Google Gemini</span></a>
+          <button className="gav" onClick={() => go('set')} aria-label="Tài khoản và cài đặt">{(user?.email || 'K')[0].toUpperCase()}</button>
+        </div>
         <header className="top">
-          <div className="lead">{(SUB.includes(route.tab) || (route.tab === 'xem' && route.pid)) && <button className="icon-btn" onClick={() => (history.length > 1 ? history.back() : go(route.tab === 'xem' ? 'xem' : 'read'))} aria-label="Quay lại"><Icon n="back" /></button>}<div><h1>{TITLES[route.tab]}</h1>{route.tab === 'read' && !passage && <span className="sub">Bài đọc tiếng Nhật đời thường · N5 đến N1</span>}</div></div>
+          <div className="lead">{(SUB.includes(route.tab) || (route.tab === 'xem' && route.pid)) && <button className="icon-btn" onClick={() => (history.length > 1 ? history.back() : go(route.tab === 'xem' ? 'xem' : 'read'))} aria-label="Quay lại"><Icon n="back" /></button>}{!(route.tab === 'read' && passage) && !(route.tab === 'xem' && route.pid) && <span className="ph-ic" aria-hidden="true"><Icon n={TIC[route.tab]} /></span>}<div><h1>{TITLES[route.tab]}</h1>{route.tab === 'read' && !passage && <span className="sub">Bài đọc tiếng Nhật đời thường · N5 đến N1</span>}</div></div>
           {!SUB.includes(route.tab) && <div className="top-acts"><button className="top-btn" onClick={() => go('tra')}><Icon n="search" /><span>Tra từ</span></button><button className="top-btn" onClick={() => go('set')}><Icon n="gear" /><span>Cài đặt</span></button></div>}
         </header>
         {syncErr && <p className="sync-warn">Chưa lưu được lên tài khoản. Dữ liệu vẫn nằm trên máy và sẽ lưu lại khi có mạng.</p>}
-        <main>
+        <main className={passage || route.tab === "xem" && route.pid ? "rd" : undefined}>
           {route.tab === 'read' && (passage
             ? <Reader key={passage.id} p={passage} focusG={focusG} onBack={() => { setFocusG(null); go('read'); }} onNext={(id) => { setFocusG(null); go('read', id); window.scrollTo(0, 0); }} />
-            : <Library onOpen={(id) => go('read', id)} />)}
+            : <Library q={q} onOpen={(id) => go('read', id)} />)}
           {route.tab === 'words' && <Words onReview={onReview} />}
           {route.tab === 'sents' && <Sents onReview={onReview} onOpenHl={onOpenHl} />}
           {route.tab === 'gram' && <Grammar onReview={onReview} />}

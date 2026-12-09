@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { cloudOn, watchUser, loadCloud, saveCloud } from './lib/firebase.js';
 
-const EMPTY = { words: {}, hls: [], gram: {}, read: {}, look: {}, settings: { palette: 'washi', mode: 'auto' } };
+const EMPTY = { words: {}, hls: [], gram: {}, read: {}, look: {}, settings: { mode: 'auto' } };
 const keyFor = (uid) => `docnhat-v1-${uid || 'local'}`;
 
 function readLocal(uid) {

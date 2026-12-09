@@ -30,6 +30,12 @@ export function Seg({ options, value, onChange, label, compact }) {
     root.style.setProperty('--l', l + 'px');
     root.style.setProperty('--r', r + 'px');
     prev.current = i;
+    // Đo lại khi chữ (font web) tải xong hoặc khung đổi cỡ, để ô chọn khớp đúng nút
+    const fit = () => { const x = root.querySelectorAll('.u416-tab')[i]; if (!x) return; root.style.setProperty('--l', x.offsetLeft + 'px'); root.style.setProperty('--r', root.clientWidth - x.offsetLeft - x.offsetWidth + 'px'); };
+    const ro = new ResizeObserver(fit);
+    root.querySelectorAll('.u416-tab').forEach((x) => ro.observe(x));
+    document.fonts?.ready.then(fit);
+    return () => ro.disconnect();
   }, [value, options]);
   const onKey = (e) => {
     const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
@@ -147,6 +153,14 @@ export function SearchBox({ value, onChange, placeholder }) {
 }
 
 const PATHS = {
+  home: <path d="M4 11l8-6.5 8 6.5v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" />,
+  doc: <><path d="M6.5 3.5h8l4 4v13h-12z" /><path d="M9.5 12h6M9.5 16h6" /></>,
+  bars: <path d="M5.5 19.5v-6M10 19.5v-12M14.5 19.5v-9M19 19.5v-4" />,
+  clock: <><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></>,
+  grid: <><rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" /></>,
+  rows: <path d="M4 6h16M4 12h16M4 18h16" />,
+  down: <path d="M6.5 9.5l5.5 5.5 5.5-5.5" />,
+  spark: <path d="M12 3.5l1.9 6.6 6.6 1.9-6.6 1.9-1.9 6.6-1.9-6.6-6.6-1.9 6.6-1.9z" />,
   book: <><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z" /><path d="M12 6v13.5" /></>,
   wave: <path d="M3 12h2M7 8v8M11 4v16M15 7v10M19 10v4M21 12h0" />,
   search: <><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></>,
