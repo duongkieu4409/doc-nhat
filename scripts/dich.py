@@ -15,17 +15,23 @@ LO = 60  # số câu mỗi lần gọi
 class HetLuot(Exception): pass
 
 def goi(prompt):
-    while MODELS:
-        try: return goi1(prompt, MODELS[0])
+    # Mẫu đang bận (503) thì thử mẫu dự phòng cho lần gọi này; hết lượt ngày thì bỏ hẳn mẫu đó
+    i = 0
+    while i < len(MODELS):
+        try:
+            r = goi1(prompt, MODELS[i])
+            if r is not None: return r
+            print('Mẫu', MODELS[i], 'đang bận, thử mẫu khác', flush=True); i += 1
         except HetLuot:
-            print('Hết lượt miễn phí hôm nay của', MODELS.pop(0), flush=True)
-    raise HetLuot()
+            print('Hết lượt miễn phí hôm nay của', MODELS.pop(i), flush=True)
+    if not MODELS: raise HetLuot()
+    return None
 
 def goi1(prompt, MODEL):
     url = f'https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent'
     body = json.dumps({'contents': [{'parts': [{'text': prompt}]}],
                        'generationConfig': {'responseMimeType': 'application/json', 'temperature': 0.2}}).encode()
-    for thu in range(4):
+    for thu in range(3):
         try:
             req = urllib.request.Request(url, body, {'Content-Type': 'application/json', 'x-goog-api-key': KEY})
             r = json.load(urllib.request.urlopen(req, timeout=180))
