@@ -58,7 +58,7 @@ def dich_file(f):
     d = json.load(open(f, encoding='utf-8'))
     segs = d.get('segs') or []
     can = [i for i, g in enumerate(segs) if not g.get('t') or len(g.get('c') or []) != len(g['m'].split('/'))]
-    if not can and d.get('vocab') is not None and d.get('vt'): return False
+    if not can and d.get('vocab') and d.get('vt'): return False
     print(f, len(can), 'câu cần dịch', flush=True)
     vid = os.path.basename(f)[:-5]
     bao(vid, 'dich', 75, f'Gemini đang dịch: 0 / {len(can)} câu', True)
@@ -78,7 +78,7 @@ def dich_file(f):
             c = [str(y) for y in (x.get('c') or [])][:n]
             segs[i]['t'] = str(x.get('t') or '').strip()
             segs[i]['c'] = c + [''] * (n - len(c))
-    if d.get('vocab') is None or not d.get('vt'):
+    if not d.get('vocab') or not d.get('vt'):
         tu = sorted({w for g in segs for w in goc(g['m'])} | {w for g in segs for w in re.findall(r'[ァ-ヶー]{2,}', chu(g['m']))})
         r = goi('''Video tiếng Nhật tên: %s
 Câu đầu: %s
@@ -89,7 +89,11 @@ vocab có đủ mọi từ trong danh sách.''' % (d.get('title', ''), ' '.join(
         if r:
             d['vt'] = r.get('vt') or d.get('vt', '')
             d['lv'] = r.get('lv') or d.get('lv', '')
-            d['vocab'] = {k: v for k, v in (r.get('vocab') or {}).items() if isinstance(v, list) and len(v) == 3}
+            vc = r.get('vocab') or {}
+            if isinstance(vc, list):  # mẫu dự phòng đôi khi trả danh sách [{"từ":..,"đọc":..}] thay cho đối tượng
+                vc = {str(list(x.values())[0]): list(x.values())[1:4] for x in vc if isinstance(x, dict) and len(x) >= 4}
+            vc = {k: (list(v.values()) if isinstance(v, dict) else v) for k, v in vc.items()}
+            d['vocab'] = {k: [str(y) for y in v[:3]] for k, v in vc.items() if isinstance(v, list) and len(v) >= 3} or d.get('vocab') or {}
     json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     xong = all(g.get('t') for g in segs) and d.get('vt')
     bao(vid, 'xong' if xong else 'dich', 100 if xong else 95, 'Xong, tải lại trang là có bài' if xong else 'Còn câu chưa dịch, dịch tiếp ở lượt sau', True)
