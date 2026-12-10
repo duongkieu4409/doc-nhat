@@ -1,0 +1,193 @@
+{
+ "id": "20261210-120233",
+ "url": "https://www.tiktok.com/@nhk_news/video/7717273458199022869",
+ "note": "Thu chay nen",
+ "title": "「飲酒運転阻止の匠」に認定 特殊詐欺被害を未然に防いで「阻止の匠」に認定されてるコンビニ店長の山内剛さんが、新たに「飲酒運転阻止の匠」に認...",
+ "dur": 15,
+ "kenh": "nhk_news",
+ "nen": "TikTok",
+ "src": "file",
+ "file": "am/vid/20261210-120233.mp4",
+ "cach": "whisper",
+ "segs": [
+  {
+   "s": 0.0,
+   "e": 5.04,
+   "m": "コンビニエンスストアの/[店長:てんちょう]の/[山内:やまうち][武:たけし]さんは、/[新た:あらた]に/[飲酒:いんしゅ][運転:うんてん][阻止:そし]の/[巧:たくみ]",
+   "t": "Anh Yamauchi Takeshi, quản lý cửa hàng tiện lợi, mới đây đã trở thành bậc thầy ngăn chặn lái xe khi say...",
+   "c": [
+    "của cửa hàng tiện lợi",
+    "quản lý",
+    "anh Yamauchi Takeshi",
+    "mới đây",
+    "ngăn chặn lái xe khi say rượu",
+    "bậc"
+   ]
+  },
+  {
+   "s": 5.04,
+   "e": 6.18,
+   "m": "みに/[認定:にんてい]されました。",
+   "t": "...đã được công nhận danh hiệu này.",
+   "c": [
+    "thầy",
+    "đã được công nhận."
+   ]
+  },
+  {
+   "s": 6.36,
+   "e": 11.34,
+   "m": "[自転:じてん][車:しゃ]で/[来店:らいてん]した/[客:きゃく]から/[酒:さけ]の/[匂い:におい]が/する/ことに/[気づき:きづき:気づく]、/[飲酒:いんしゅ][運転:うんてん]の/[疑い:うたがい]",
+   "t": "Nhận thấy một vị khách đi xe đạp đến cửa hàng có mùi rượu, nghi ngờ người này lái xe trong tình trạng say xỉn...",
+   "c": [
+    "bằng xe đạp",
+    "đến cửa hàng",
+    "từ vị khách",
+    "rượu",
+    "mùi",
+    "có",
+    "việc",
+    "nhận thấy,",
+    "lái xe khi say rượu",
+    "nghi ngờ"
+   ]
+  },
+  {
+   "s": 11.34,
+   "e": 15.12,
+   "m": "が/あると/して/[警察:けいさつ]に/[通報:つうほう]して/[事故:じこ]を/[未然:みぜん]に/[防い:ふせい:防ぐ]だと/いう/ことです。",
+   "t": "...nên anh đã báo cho cảnh sát và ngăn chặn tai nạn xảy ra từ trước.",
+   "c": [
+    "có",
+    "rằng",
+    "cho là",
+    "cho cảnh sát",
+    "báo tin",
+    "tai nạn",
+    "từ trước",
+    "đã ngăn chặn",
+    "được biết là",
+    "như vậy."
+   ]
+  }
+ ],
+ "vt": "Được vinh danh là 'Bậc thầy ngăn chặn lái xe say rượu'",
+ "lv": "N2",
+ "vocab": {
+  "コンビニエンスストア": [
+   "コンビニエンスストア",
+   "",
+   "cửa hàng tiện lợi"
+  ],
+  "事故": [
+   "じこ",
+   "SỰ CỐ",
+   "tai nạn, sự cố"
+  ],
+  "匂い": [
+   "におい",
+   "MÙI",
+   "mùi hương, mùi vị"
+  ],
+  "客": [
+   "きゃく",
+   "KHÁCH",
+   "khách hàng"
+  ],
+  "山内": [
+   "やまうち",
+   "SƠN NỘI",
+   "họ Yamauchi"
+  ],
+  "巧": [
+   "たくみ",
+   "XẢO",
+   "bậc thầy, khéo léo"
+  ],
+  "店長": [
+   "てんちょう",
+   "ĐIẾM TRƯỞNG",
+   "cửa hàng trưởng"
+  ],
+  "新た": [
+   "あらた",
+   "TÂN",
+   "mới"
+  ],
+  "未然": [
+   "みぜん",
+   "VỊ NHIÊN",
+   "trước khi xảy ra"
+  ],
+  "来店": [
+   "らいてん",
+   "LAI ĐIẾM",
+   "đến quán, đến cửa hàng"
+  ],
+  "武": [
+   "たけし",
+   "VŨ",
+   "Takeshi (tên riêng)"
+  ],
+  "気づく": [
+   "きづく",
+   "KHÍ",
+   "nhận ra, để ý thấy"
+  ],
+  "疑い": [
+   "うたがい",
+   "NGHI",
+   "nghi ngờ"
+  ],
+  "自転": [
+   "じてん",
+   "TỰ CHUYỂN",
+   "tự xoay quanh trục"
+  ],
+  "認定": [
+   "にんてい",
+   "NHẬN ĐỊNH",
+   "công nhận, chứng nhận"
+  ],
+  "警察": [
+   "けいさつ",
+   "CẢNH SÁT",
+   "cảnh sát"
+  ],
+  "車": [
+   "くるま",
+   "XA",
+   "xe hơi, xe"
+  ],
+  "通報": [
+   "つうほう",
+   "THÔNG BÁO",
+   "báo cảnh sát, thông báo"
+  ],
+  "運転": [
+   "うんてん",
+   "VẬN CHUYỂN",
+   "lái xe"
+  ],
+  "酒": [
+   "さけ",
+   "TỬU",
+   "rượu"
+  ],
+  "防ぐ": [
+   "ふせぐ",
+   "PHÒNG",
+   "ngăn chặn, phòng ngừa"
+  ],
+  "阻止": [
+   "そし",
+   "TRỞ CHỈ",
+   "ngăn cản, ngăn chặn"
+  ],
+  "飲酒": [
+   "いんしゅ",
+   "ẨM TỬU",
+   "uống rượu"
+  ]
+ }
+}
