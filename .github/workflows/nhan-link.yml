@@ -1,0 +1,57 @@
+# Mỗi 5 phút hỏi máy chủ quét (Cloudflare Worker) có link mới từ tab Quét không.
+# Có thì ghi nguon/<mã>.md hoặc video-may/<mã>.json, đẩy lên main, rồi chạy quy trình "Lam phu de video".
+name: Nhan link tu tab Quet
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: nhan-link
+  cancel-in-progress: false
+jobs:
+  nhan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      QUET_URL: ${{ secrets.QUET_URL }}
+      QUET_MA: ${{ secrets.QUET_MA }}
+    steps:
+      - name: Hoi hang doi
+        id: hoi
+        run: |
+          [ -z "$QUET_URL" ] && { echo "Chua co QUET_URL"; exit 0; }
+          curl -fsS -m 30 -H "x-ma: $QUET_MA" "$QUET_URL/hang-doi" > "$RUNNER_TEMP/q.json"
+          n=$(python3 -c "import json;print(len(json.load(open('$RUNNER_TEMP/q.json'))['ds']))")
+          echo "Co $n link moi"; echo "n=$n" >> "$GITHUB_OUTPUT"
+      - if: steps.hoi.outputs.n != '0' && steps.hoi.outputs.n != ''
+        uses: actions/checkout@v4
+      - if: steps.hoi.outputs.n != '0' && steps.hoi.outputs.n != ''
+        name: Ghi link, day len, chay lam phu de
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - "$RUNNER_TEMP/q.json" <<'PY'
+          import json, os, re, sys
+          ids = []
+          for x in json.load(open(sys.argv[1]))['ds']:
+              i = re.sub(r'[^\w-]', '', x['id'])
+              if x.get('may'):
+                  os.makedirs('video-may', exist_ok=True)
+                  json.dump(x['may'], open(f'video-may/{i}.json', 'w', encoding='utf-8'), ensure_ascii=False)
+              elif re.match(r'https?://', x.get('url', '')):
+                  open(f'nguon/{i}.md', 'w', encoding='utf-8').write(x['url'].strip() + '\n' + x.get('note', '') + '\n')
+              ids.append(i)
+          json.dump({'ids': ids}, open(os.environ['RUNNER_TEMP'] + '/ids.json', 'w'))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add nguon video-may
+          if ! git diff --cached --quiet; then
+            git commit -qm "Them link tu tab Quet"
+            for i in 1 2 3; do git push -q origin HEAD:main && break; git pull -q --rebase origin main; done
+          fi
+          curl -fsS -m 30 -X POST -H "x-ma: $QUET_MA" -H 'content-type: application/json' --data @"$RUNNER_TEMP/ids.json" "$QUET_URL/nhan"
+          gh workflow run video.yml --ref main

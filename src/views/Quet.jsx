@@ -13,7 +13,7 @@ function Cfg({ onDone }) {
   const [url, setUrl] = useState(c.url), [ma, setMa] = useState(c.ma), [err, setErr] = useState('');
   const save = async () => {
     quetLuu(url, ma); setErr('');
-    try { await quetApi('/tien-do'); onDone(); } catch (e) { setErr(e.message); }
+    try { await quetApi('/tien-do?ids='); onDone(); } catch (e) { setErr(e.message); }
   };
   return (
     <div className="qt-box">
@@ -39,7 +39,7 @@ export default function Quet({ onOpen }) {
   useEffect(() => {
     if (!cfg || !cho.length) return;
     let dead = false;
-    const hoi = () => quetApi('/tien-do').then((d) => !dead && setTd(d)).catch(() => {});
+    const hoi = () => quetApi('/tien-do?ids=' + cho.map((x) => x.id).join(',')).then((d) => !dead && setTd(d.st)).catch(() => {});
     hoi(); const t = setInterval(hoi, 20000);
     return () => { dead = true; clearInterval(t); };
   }, [cfg, cho.length]);
@@ -73,7 +73,6 @@ export default function Quet({ onOpen }) {
   };
   const n = Object.values(chon).filter(Boolean).length;
   const loiCua = (id) => VIDEOS.find((v) => v.id === id)?.loi;
-  const chay = td?.chay;
 
   return (
     <div className="qt">
@@ -105,13 +104,14 @@ export default function Quet({ onOpen }) {
       {cho.length > 0 && <section className="qt-sec">
         <h2 className="vw-h">Đang làm</h2>
         <ul className="hist">{cho.map((x) => {
-          const loi = loiCua(x.id), conCho = td ? td.cho.includes(x.id) : true;
+          const loi = loiCua(x.id), st = td?.[x.id];
           return <li key={x.id}><span className="hist-w"><span lang="ja">{x.title}</span><small>{loi
             ? 'Không làm được: ' + loi
-            : conCho ? (chay?.trang_thai && chay.trang_thai !== 'completed' ? 'Máy chủ đang tải, chép lời và dịch' : 'Đang chờ máy chủ nhận việc')
-              : 'Đã xong, đang đưa lên web. Vài phút nữa tải lại trang là có'}</small></span></li>;
+            : st === 'cho' ? 'Đang chờ máy chủ nhận (tối đa khoảng 5 phút)'
+              : st === 'dang' ? 'Máy chủ đang tải, chép lời và dịch. Xong thì tải lại trang là có'
+                : 'Đang hỏi máy chủ…'}</small></span></li>;
         })}</ul>
-        <p className="note">Một video 3 phút mất khoảng 5 đến 10 phút. Có thể đóng web, máy chủ vẫn làm tiếp.</p>
+        <p className="note">Một video 3 phút mất khoảng 10 đến 20 phút tính cả lúc chờ. Có thể đóng web, máy chủ vẫn làm tiếp.</p>
       </section>}
 
       <section className="qt-sec">

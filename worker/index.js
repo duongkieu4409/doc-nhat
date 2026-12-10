@@ -1,23 +1,18 @@
 // Cloudflare Worker cho tab Quét của web Đọc Nhật Mỗi Ngày
 // GET  /quet?url=...  mở trang, tìm video trong trang (link video thì trả về chính nó)
-// POST /them          {url, note} ghi nguon/<mã>.md hoặc {may} ghi video-may/<mã>.json vào kho GitHub
-// GET  /tien-do       link đang chờ làm và lần chạy gần nhất của quy trình "Lam phu de video"
-// Biến môi trường (secret): GH_TOKEN (khoá GitHub chỉ cho kho doc-nhat), MA (mã người dùng nhập trên web)
-const REPO = 'duongkieu4409/doc-nhat';
+// POST /them          {url, note} hoặc {may} (phụ đề video trong máy): xếp vào hàng đợi (KV)
+// GET  /hang-doi      GitHub Actions (quy trình nhan-link.yml) lấy hàng đợi về, ghi nguon/ và video-may/
+// POST /nhan          {ids} GitHub đã nhận: xoá khỏi hàng đợi, đánh dấu đang làm
+// GET  /tien-do?ids=  trạng thái từng mã: cho (chờ GitHub nhận) hoặc dang (GitHub đang làm)
+// Cần: KV tên Q, secret MA (mã người dùng nhập trên web). Không cần khoá GitHub.
 const CHO_PHEP = ['https://duongkieu4409.github.io', 'http://localhost:5173'];
 const VIDEO_HOST = /(^|\.)(youtube\.com|youtu\.be|tiktok\.com|facebook\.com|fb\.watch|instagram\.com|x\.com|twitter\.com|nicovideo\.jp|vimeo\.com|dailymotion\.com|tver\.jp)$/;
 
 const cors = (o) => ({ 'Access-Control-Allow-Origin': CHO_PHEP.includes(o) ? o : CHO_PHEP[0], 'Access-Control-Allow-Headers': 'content-type,x-ma', 'Access-Control-Allow-Methods': 'GET,POST,OPTIONS', Vary: 'Origin' });
 const json = (d, o, st = 200) => new Response(JSON.stringify(d), { status: st, headers: { 'content-type': 'application/json; charset=utf-8', ...cors(o) } });
 
-async function gh(env, path, init = {}) {
-  const r = await fetch(`https://api.github.com/repos/${REPO}/${path}`, { ...init, headers: { authorization: `Bearer ${env.GH_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'doc-nhat-quet', ...(init.headers || {}) } });
-  return r.ok ? r.json() : Promise.reject(new Error(`GitHub ${r.status}`));
-}
-
 // Mã theo giờ Nhật: 20261210-153012
 const ma = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 19).replace(/[-:]/g, '').replace('T', '-');
-const b64 = (s) => { const u = new TextEncoder().encode(s); let x = ''; for (let i = 0; i < u.length; i += 8192) x += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(x); };
 const tuyetDoi = (u, goc) => { try { return new URL(u.replace(/&amp;/g, '&'), goc).href; } catch { return null; } };
 const meta = (h, k) => (h.match(new RegExp(`<meta[^>]+(?:property|name)=["']${k}["'][^>]*content=["']([^"']+)`, 'i')) || h.match(new RegExp(`<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["']${k}["']`, 'i')) || [])[1];
 const giai = (s) => (s || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim();
@@ -54,27 +49,33 @@ async function quet(url) {
 }
 
 async function them(env, b) {
-  const id = ma() + (b.so ? '-' + b.so : '');
   if (b.may) {
-    const v = { ...b.may, id: b.may.id || id };
-    await gh(env, `contents/video-may/${v.id}.json`, { method: 'PUT', body: JSON.stringify({ message: 'Them phu de video trong may', content: b64(JSON.stringify(v)) }) });
-    return { id: v.id };
+    const id = String(b.may.id || ma()).replace(/[^\w-]/g, '');
+    await env.Q.put('q:' + id, JSON.stringify({ id, may: { ...b.may, id } }));
+    await env.Q.put('st:' + id, 'cho', { expirationTtl: 86400 * 3 });
+    return { id };
   }
   if (!/^https?:\/\//.test(b.url || '')) throw new Error('Link không hợp lệ');
-  const md = `${b.url}\n${(b.note || '').replace(/\n/g, ' ').slice(0, 300)}\n`;
-  await gh(env, `contents/nguon/${id}.md`, { method: 'PUT', body: JSON.stringify({ message: 'Them link video tu tab Quet', content: b64(md) }) });
+  const id = ma() + (b.so ? '-' + b.so : '');
+  await env.Q.put('q:' + id, JSON.stringify({ id, url: b.url, note: (b.note || '').replace(/\n/g, ' ').slice(0, 300) }));
+  await env.Q.put('st:' + id, 'cho', { expirationTtl: 86400 * 3 });
   return { id };
 }
 
-async function tienDo(env) {
-  const [ng, vd, runs] = await Promise.all([
-    gh(env, 'contents/nguon'), gh(env, 'contents/src/data/video').catch(() => []),
-    gh(env, 'actions/workflows/video.yml/runs?per_page=1'),
-  ]);
-  const xong = new Set(vd.map((f) => f.name.replace(/\.json$/, '')));
-  const cho = ng.filter((f) => f.name.endsWith('.md') && !f.name.startsWith('_')).map((f) => f.name.slice(0, -3)).filter((id) => !xong.has(id));
-  const r = runs.workflow_runs?.[0];
-  return { cho, chay: r ? { trang_thai: r.status, ket_qua: r.conclusion, luc: r.updated_at } : null };
+async function hangDoi(env) {
+  const { keys } = await env.Q.list({ prefix: 'q:' });
+  return { ds: (await Promise.all(keys.map((k) => env.Q.get(k.name, 'json')))).filter(Boolean) };
+}
+
+async function nhan(env, ids) {
+  await Promise.all((ids || []).map(async (id) => { await env.Q.delete('q:' + id); await env.Q.put('st:' + id, 'dang', { expirationTtl: 86400 * 3 }); }));
+  return { ok: true };
+}
+
+async function tienDo(env, ids) {
+  const out = {};
+  await Promise.all(ids.slice(0, 40).map(async (id) => { out[id] = (await env.Q.get('st:' + id)) || ''; }));
+  return { st: out };
 }
 
 export default {
@@ -86,7 +87,9 @@ export default {
     try {
       if (p.pathname === '/quet') return json(await quet(p.searchParams.get('url') || ''), o);
       if (p.pathname === '/them' && req.method === 'POST') return json(await them(env, await req.json()), o);
-      if (p.pathname === '/tien-do') return json(await tienDo(env), o);
+      if (p.pathname === '/hang-doi') return json(await hangDoi(env), o);
+      if (p.pathname === '/nhan' && req.method === 'POST') return json(await nhan(env, (await req.json()).ids), o);
+      if (p.pathname === '/tien-do') return json(await tienDo(env, (p.searchParams.get('ids') || '').split(',').filter(Boolean)), o);
       return json({ loi: 'Không có đường này' }, o, 404);
     } catch (e) {
       return json({ loi: String(e.message || e) }, o, 500);
