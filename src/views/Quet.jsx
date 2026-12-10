@@ -83,7 +83,7 @@ export default function Quet({ onOpen }) {
           <button className="btn soft" onClick={dan}><Icon n="paste" />Dán</button>
           <button className="btn accent" disabled={!/^https?:\/\/\S+\.\S+/.test(link.trim()) || !!busy} onClick={quet}><Icon n="scan" />{busy === 'quet' ? 'Đang quét…' : 'Quét link'}</button>
         </div>
-        <p className="note">TikTok, Facebook, Instagram, X, hoặc trang báo có video. Video YouTube thì YouTube chặn máy chủ tải: hãy quay màn hình rồi chọn video trong máy ở mục Xem. Video dài hơn 20 phút bị bỏ qua.</p>
+        <p className="note">YouTube, TikTok, Facebook, Instagram, X, hoặc trang báo có video. Máy Mac ở nhà tải video nên Mac cần đang bật; Mac tắt thì máy chủ GitHub tự thử nhưng YouTube, TikTok hay chặn. Video dài hơn 20 phút bị bỏ qua.</p>
         {err && <p className="note err">{err}</p>}
       </div>
 
@@ -94,7 +94,7 @@ export default function Quet({ onOpen }) {
             <li key={x.url}><label className="qt-it">
               <input type="checkbox" checked={!!chon[i]} onChange={(e) => setChon({ ...chon, [i]: e.target.checked })} />
               <span className="qt-th">{x.anh ? <img src={x.anh} alt="" loading="lazy" /> : <Icon n="play" />}</span>
-              <span className="qt-b"><b lang="ja">{x.title || host(x.url)}</b><small>{/youtu/.test(x.url) ? 'YouTube chặn máy chủ tải, thường không làm được' : LOAI[x.loai] || ''} · {host(x.url)}</small></span>
+              <span className="qt-b"><b lang="ja">{x.title || host(x.url)}</b><small>{/youtu|tiktok/.test(x.url) ? 'Cần máy Mac ở nhà đang bật' : LOAI[x.loai] || ''} · {host(x.url)}</small></span>
             </label></li>
           ))}
         </ul>
