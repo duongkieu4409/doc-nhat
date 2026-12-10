@@ -118,6 +118,13 @@ export default function Kenh({ k, onOpen, onReload, onXoa }) {
         <div className="kt-seg" role="tablist">
           {LOC.map(([id, t]) => <button key={id} role="tab" aria-selected={loc === id} className={loc === id ? 'on' : ''} onClick={() => setLoc(id)}>{t}{id === 'moi' && moi.size ? ` ${moi.size}` : ''}</button>)}
         </div>
+        {hien.some((x) => tt(x) === 'chua') && (() => {
+          const cl = hien.filter((x) => tt(x) === 'chua'), het = cl.every((x) => chon[x.url]);
+          return <div className="kt-chon">
+            <span>{nChon ? `Đã chọn ${nChon} video` : 'Chạm video "Chưa làm" để chọn'}</span>
+            <button className="btn soft" onClick={() => setChon(het ? {} : { ...chon, ...Object.fromEntries(cl.map((x) => [x.url, true])) })}>{het ? 'Bỏ chọn' : `Chọn tất cả (${cl.length})`}</button>
+          </div>;
+        })()}
         {hien.length ? <div className={'kt-grid' + (doc ? '' : ' ngang')}>
           {hien.map((x, i) => {
             const s = tt(x);
