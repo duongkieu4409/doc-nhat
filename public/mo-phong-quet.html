@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mô phỏng tab Quét link</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--page:#0C111C;--s1:#141B2B;--s2:#1A2236;--s3:#243049;--ink:#E8ECF5;--ink2:rgba(232,236,245,.72);--ink3:rgba(232,236,245,.48);--line:rgba(170,190,240,.12);--acc:#8FA8F5;--acc2:#B3C4F8;--sel:linear-gradient(180deg,#2B3C70,#1E2B52);--ok:#8FD3B0;--hl:#D9C14A}
+*{box-sizing:border-box}body{margin:0;background:#070a12;color:var(--ink);font-family:'Be Vietnam Pro',system-ui,sans-serif}
+h1.t{font-size:20px;font-weight:600;margin:20px 24px 4px}p.d{margin:0 24px 16px;color:var(--ink2);font-size:14px;max-width:900px}
+.row{display:flex;gap:24px;overflow-x:auto;padding:8px 24px 32px;align-items:flex-start}
+.col{flex:none;width:375px}.cap{font-size:13px;color:var(--ink2);margin:0 0 8px;height:36px}.cap b{color:var(--acc2);margin-right:6px}
+.ph{width:375px;height:780px;border-radius:32px;background:var(--page);border:1px solid var(--line);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.sc{flex:1;overflow:hidden;padding:16px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hd{display:flex;align-items:center;gap:12px;margin:6px 0 16px}.ic{width:42px;height:42px;border-radius:50%;background:var(--sel);display:grid;place-items:center;color:var(--acc2);box-shadow:inset 0 0 0 1px rgba(143,168,245,.38)}
+.hd h2{margin:0;font-size:20px}.hd small{display:block;color:var(--ink3);font-size:12px}
+.paste{border-radius:20px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);padding:14px}
+.inp{display:flex;align-items:center;gap:8px;height:48px;padding:0 14px;border-radius:14px;background:var(--s2);color:var(--ink);font-size:14px;overflow:hidden;white-space:nowrap}
+.inp span{overflow:hidden;text-overflow:ellipsis}
+.btns{display:flex;gap:8px;margin-top:10px}.btn{flex:1;height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:600;background:var(--s2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.p{background:var(--acc);color:#0C111C;box-shadow:none}
+.src{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.chip{font-size:11.5px;padding:4px 10px;border-radius:999px;background:var(--s2);color:var(--ink2)}
+.lbl{font-size:13px;color:var(--ink3);margin:20px 0 8px;font-weight:500}
+.it{display:flex;gap:12px;align-items:center;padding:8px;border-radius:16px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);margin-bottom:8px}
+.th{width:96px;height:56px;border-radius:10px;flex:none;position:relative;overflow:hidden;background:#223}
+.th img{width:100%;height:100%;object-fit:cover}.th i{position:absolute;right:4px;bottom:4px;font-style:normal;font-size:10.5px;background:rgba(0,0,0,.7);padding:1px 5px;border-radius:5px}
+.it .b{flex:1;min-width:0}.it .n{font-size:14px;font-weight:500;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.it .m{font-size:11.5px;color:var(--ink3);margin-top:3px;display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--s3);color:var(--ink2)}.tag.ok{background:rgba(143,211,176,.15);color:var(--ok)}.tag.a{background:rgba(143,168,245,.15);color:var(--acc2)}
+.ck{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink3);flex:none;display:grid;place-items:center}.ck.on{background:var(--acc);box-shadow:none;color:#0C111C}
+.foot{padding:12px 16px 20px;background:linear-gradient(transparent,var(--page) 30%)}
+.page{font-size:12px;color:var(--ink3);display:flex;gap:6px;align-items:center;margin-bottom:12px}
+.steps{border-radius:20px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);padding:6px 16px}
+.st{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.st:last-child{border:0}
+.st .dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--s3);color:var(--ink3);font-size:12px}
+.st.done .dot{background:rgba(143,211,176,.18);color:var(--ok)}.st.now .dot{background:var(--acc);color:#0C111C}
+.st small{display:block;color:var(--ink3);font-size:11.5px}.st.wait{color:var(--ink3)}
+.bar{height:6px;border-radius:3px;background:var(--s3);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;width:62%;background:var(--acc)}
+.note{font-size:12.5px;color:var(--ink2);line-height:1.55;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--s2)}
+.vid{height:211px;background:#000;position:relative;flex:none}.vid img{width:100%;height:100%;object-fit:cover;opacity:.9}
+.sub{position:absolute;left:12px;right:12px;bottom:10px;text-align:center;font-family:'Shippori Mincho',serif;font-size:15px;text-shadow:0 1px 3px #000}
+.modes{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--s1);margin:12px 16px 0;box-shadow:inset 0 0 0 1px var(--line)}
+.modes span{flex:1;text-align:center;font-size:12.5px;padding:8px 0;border-radius:999px;color:var(--ink3)}.modes span.on{background:var(--sel);color:var(--acc2)}
+.lines{padding:10px 16px;overflow:hidden;flex:1}
+.ln{padding:10px 12px;border-radius:14px;margin-bottom:6px}
+.ln .j{font-family:'Shippori Mincho',serif;font-size:17px;line-height:1.9}.ln .v{font-size:12.5px;color:var(--ink3)}
+.ln.on{background:var(--s1);box-shadow:inset 0 0 0 1px rgba(143,168,245,.38)}.ln.on .v{color:var(--ink2)}
+ruby rt{font-size:9px;color:var(--ink3);font-family:'Be Vietnam Pro'}
+.w{border-bottom:1.5px solid var(--acc)}.mk{background:linear-gradient(transparent 20%,var(--hl) 20%,var(--hl) 85%,transparent 85%);color:#0C111C}
+.ctl{display:flex;justify-content:space-around;align-items:center;padding:10px 12px 22px;background:var(--s1);box-shadow:0 -1px 0 var(--line)}
+.ctl span{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:var(--ink2)}.ctl .pl{width:54px;height:54px;border-radius:50%;background:var(--acc);color:#0C111C;display:grid;place-items:center}
+.ctl .pl svg{width:24px;height:24px}.ctl .on{color:var(--acc2)}
+.rec{margin:12px 16px 0;border-radius:18px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);padding:14px}
+.wave{display:flex;gap:3px;align-items:center;height:36px;margin:8px 0}.wave i{flex:1;background:var(--acc);border-radius:2px;opacity:.8}.wave.me i{background:var(--ok)}
+.score{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink2)}
+.blank{display:inline-block;min-width:56px;border-bottom:1.5px dashed var(--acc);margin:0 2px}
+.typ{margin-top:10px;height:44px;border-radius:12px;background:var(--s2);display:flex;align-items:center;padding:0 12px;font-size:15px;font-family:'Shippori Mincho',serif}
+.les h3{font-family:'Shippori Mincho',serif;font-size:22px;margin:4px 0 2px}.les .vt{color:var(--ink2);font-size:13px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.card{border-radius:18px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);padding:14px;margin-bottom:10px}
+.card h4{margin:0 0 8px;font-size:13px;color:var(--ink3);font-weight:500}
+.rd{font-family:'Shippori Mincho',serif;font-size:16px;line-height:2.1}
+.voc{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px}.voc b{font-family:'Shippori Mincho',serif;font-size:15px;font-weight:600}.voc span{color:var(--ink2)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--s2);border-radius:22px 22px 0 0;padding:10px 18px 22px;box-shadow:0 -8px 30px rgba(0,0,0,.5)}
+.sheet .grab{width:40px;height:4px;border-radius:2px;background:var(--s3);margin:0 auto 12px}
+.sheet .w1{font-family:'Shippori Mincho',serif;font-size:28px}.sheet .w1 small{font-family:'Be Vietnam Pro';font-size:13px;color:var(--ink3);margin-left:8px}
+.sheet .hv{font-size:12px;color:var(--acc2);margin:2px 0 6px}.sheet .mn{font-size:15px;margin-bottom:12px}
+.sw{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--s1);margin:10px 16px 0;box-shadow:inset 0 0 0 1px var(--line)}.sw span{flex:1;text-align:center;font-size:12.5px;padding:7px 0;border-radius:999px;color:var(--ink3)}.sw span.on{background:var(--sel);color:var(--acc2)}
+.ln .st2{float:right;color:#F0BD3A}
+.tabs{display:flex;justify-content:space-around;padding:8px 4px 18px;background:var(--s1);box-shadow:0 -1px 0 var(--line)}
+.tabs span{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--ink3)}.tabs .on{color:var(--acc2)}
+</style></head><body>
+<h1 class="t">Mô phỏng tab mới "Quét": dán link, ra bài học như Miraa</h1>
+<p class="d">Bảy màn hình theo đúng thứ tự dùng: dán link, chọn video tìm thấy trong trang, chờ máy làm, học theo từng câu (phụ đề, nhại theo, nghe chép), rồi thành bài đọc trong mục Đọc. Ở cả kiểu Miraa lẫn kiểu bài viết đều chạm từ, lưu từ, tô câu, gắn sao như bài thường. Kéo ngang để xem hết.</p>
+<div class="row" id="row"></div>
+<script>
+const I={link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',scan:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/>',paste:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1"/>',film:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 12h18"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',play:'<path d="M8 5.5v13l10.5-6.5z"/>',prev:'<path d="M18 6l-8 6 8 6zM6 6v12"/>',next:'<path d="M6 6l8 6-8 6zM18 6v12"/>',loop:'<path d="M4 11V9a3 3 0 0 1 3-3h12l-3-3"/><path d="M20 13v2a3 3 0 0 1-3 3H5l3 3"/>',speed:'<path d="M4.5 17a8 8 0 1 1 15 0"/><path d="M12 13l4-4"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',book:'<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/>',tv:'<rect x="3" y="6" width="18" height="12.5" rx="2.5"/><path d="M8 21h8"/>',star:'<path d="M12 3.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z"/>',pen:'<path d="M14.5 4.5l5 5L10 19H5v-5z"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'};
+const ic=n=>`<svg viewBox="0 0 24 24">${I[n]}</svg>`;
+const A='/doc-nhat/anh/', a=k=>`${location.pathname.includes('doc-nhat')?A:'/anh/'}${k}.jpg`;
+const tabs=on=>`<div class="tabs">${[['book','Đọc'],['tv','Xem'],['scan','Quét'],['star','Từ'],['pen','Câu']].map(([i,t])=>`<span class="${t===on?'on':''}">${ic(i)}${t}</span>`).join('')}</div>`;
+const R=(k,r)=>`<ruby>${k}<rt>${r}</rt></ruby>`;
+const S=[
+['Dán link',`<div class="sc"><div class="hd"><span class="ic">${ic('scan')}</span><div><h2>Quét video</h2><small>Dán link, máy làm thành bài học</small></div></div>
+<div class="paste"><div class="inp">${ic('link')}<span>https://www3.nhk.or.jp/news/easy/k10014…</span></div>
+<div class="btns"><span class="btn">${ic('paste')}Dán</span><span class="btn p">${ic('scan')}Quét link</span></div>
+<div class="src"><span class="chip">YouTube</span><span class="chip">TikTok</span><span class="chip">Facebook</span><span class="chip">NHK, báo có video</span><span class="chip">Podcast</span></div></div>
+<div class="btns" style="margin-top:10px"><span class="btn">${ic('up')}Chọn video trong máy</span></div>
+<div class="lbl">Đã quét gần đây</div>
+<div class="it"><div class="th"><img src="${a('g3')}"><i>4:12</i></div><div class="b"><div class="n">東京の夜景を歩く</div><div class="m"><span class="tag ok">Xong</span><span>38 câu · N3</span></div></div></div>
+<div class="it"><div class="th"><img src="${a('canhsat')}"><i>1:05</i></div><div class="b"><div class="n">QR決済で不正 中国籍の3人逮捕</div><div class="m"><span class="tag ok">Xong</span><span>5 câu · N2</span></div></div></div>
+<div class="it"><div class="th"><img src="${a('g5')}"><i>8:40</i></div><div class="b"><div class="n">大阪・道頓堀の食べ歩き</div><div class="m"><span class="tag a">Đang chép lời 62%</span></div></div></div>
+</div>${tabs('Quét')}`],
+['Chọn video trong trang',`<div class="sc"><div class="hd"><span class="ic">${ic('globe')}</span><div><h2>Tìm thấy 3 video</h2><small>Trong trang bạn dán</small></div></div>
+<div class="page">${ic('link')}www3.nhk.or.jp/news/easy/…</div>
+<div class="it"><span class="ck on">${ic('check')}</span><div class="th"><img src="${a('thientai')}"><i>2:31</i></div><div class="b"><div class="n">台風10号 九州に近づく</div><div class="m"><span class="tag ok">Có phụ đề Nhật</span></div></div></div>
+<div class="it"><span class="ck"></span><div class="th"><img src="${a('giaothong')}"><i>1:48</i></div><div class="b"><div class="n">新幹線 一部区間で運転見合わせ</div><div class="m"><span class="tag">Chưa có phụ đề, máy sẽ nghe</span></div></div></div>
+<div class="it"><span class="ck"></span><div class="th"><img src="${a('nha')}"><i>0:52</i></div><div class="b"><div class="n">避難所の準備について</div><div class="m"><span class="tag">Chưa có phụ đề, máy sẽ nghe</span></div></div></div>
+<div class="lbl">Tuỳ chọn</div>
+<div class="it" style="padding:12px 14px"><div class="b"><div class="n">Cấp độ bài đọc</div><div class="m">Máy tự đoán theo từ vựng, có thể sửa</div></div><span class="tag a">Tự đoán ▾</span></div>
+<div class="it" style="padding:12px 14px"><div class="b"><div class="n">Thêm câu hỏi đọc hiểu</div><div class="m">3 câu hỏi kiểu JLPT sau bài</div></div><span class="ck on">${ic('check')}</span></div>
+</div><div class="foot"><span class="btn p">Làm bài từ 1 video</span></div>`],
+['Máy đang làm',`<div class="sc"><div class="hd"><span class="ic">${ic('film')}</span><div><h2>Đang làm bài</h2><small>台風10号 九州に近づく · 2:31</small></div></div>
+<div class="steps">
+<div class="st done"><span class="dot">${ic('check')}</span><div>Tải video<small>480p, 14MB</small></div></div>
+<div class="st done"><span class="dot">${ic('check')}</span><div>Lấy phụ đề tiếng Nhật<small>Trang có sẵn phụ đề, không cần nghe lại</small></div></div>
+<div class="st now"><span class="dot">3</span><div style="flex:1">Tách câu, thêm furigana, khớp giờ từng câu<small>18/29 câu</small><div class="bar"><i></i></div></div></div>
+<div class="st wait"><span class="dot">4</span><div>Dịch tiếng Việt từng câu, từng cụm</div></div>
+<div class="st wait"><span class="dot">5</span><div>Lập danh sách từ mới, ngữ pháp, câu hỏi</div></div>
+<div class="st wait"><span class="dot">6</span><div>Đưa lên web</div></div></div>
+<div class="note">Còn khoảng 2 phút. Bạn có thể đóng web, máy chủ vẫn làm tiếp. Xong bài sẽ hiện trong mục Quét và mục Xem.</div>
+</div>${tabs('Quét')}`],
+['Học từng câu (như Miraa)',`<div class="vid"><img src="${a('thientai')}"><div class="sub">${R('台風','たいふう')}は${R('九州','きゅうしゅう')}に${R('近','ちか')}づいています</div></div>
+<div class="modes"><span class="on">Phụ đề</span><span>Nhại theo</span><span>Nghe chép</span><span>Bài đọc</span></div>
+<div class="lines">
+<div class="ln"><div class="j">${R('大型','おおがた')}の<span class="w">${R('台風','たいふう')}</span>10${R('号','ごう')}は、</div><div class="v">Cơn bão lớn số 10</div></div>
+<div class="ln on"><div class="j"><span class="w">${R('九州','きゅうしゅう')}</span>に<span class="mk">${R('近','ちか')}づいています</span>。</div><div class="v">đang tiến gần đến Kyushu.</div></div>
+<div class="ln"><div class="j">${R('明日','あした')}の${R('朝','あさ')}にかけて、${R('非常','ひじょう')}に${R('強','つよ')}い${R('風','かぜ')}が${R('吹','ふ')}く${R('恐','おそ')}れがあります。</div><div class="v">Từ nay đến sáng mai có thể có gió rất mạnh.</div></div>
+<div class="ln"><div class="j">${R('早','はや')}めに${R('避難','ひなん')}してください。</div><div class="v">Hãy sơ tán sớm.</div></div>
+</div>
+<div class="ctl"><span>${ic('prev')}Câu trước</span><span class="on">${ic('loop')}Lặp câu</span><span class="pl">${ic('play')}</span><span>${ic('speed')}0.75×</span><span>${ic('next')}Câu sau</span></div>`],
+['Vẫn đủ chức năng của web',`<div class="vid" style="height:150px"><img src="${a('thientai')}"><div class="sub">${R('台風','たいふう')}は${R('九州','きゅうしゅう')}に${R('近','ちか')}づいています</div></div>
+<div class="sw"><span class="on">Kiểu Miraa (từng câu)</span><span>Kiểu bài viết</span></div>
+<div class="lines">
+<div class="ln"><div class="j">${R('大型','おおがた')}の<span class="w">${R('台風','たいふう')}</span>10${R('号','ごう')}は、</div><div class="v">Cơn bão lớn số 10</div></div>
+<div class="ln on"><span class="st2">★</span><div class="j"><span class="w">${R('九州','きゅうしゅう')}</span>に<span class="mk">${R('近','ちか')}づいています</span>。</div><div class="v">đang tiến gần đến Kyushu. (câu đã tô, đã gắn sao)</div></div>
+<div class="ln"><div class="j">${R('明日','あした')}の${R('朝','あさ')}にかけて、${R('非常','ひじょう')}に…</div></div>
+</div>
+<div class="sheet"><div class="grab"></div><div class="w1">避難<small>ひなん</small></div><div class="hv">TỴ NẠN · N3</div><div class="mn">sơ tán, lánh nạn</div>
+<div class="btns"><span class="btn">${ic('play')}Nghe</span><span class="btn p">${ic('star')}Gắn sao để học</span></div>
+<div class="note" style="margin-top:10px">Chạm từ: xem nghĩa, Hán Việt, lưu từ. Bôi đen: tô vàng câu. Giữ câu: gắn sao câu, lưu ngữ pháp. Từ và câu đã lưu vào chung mục Từ, Câu để ôn thẻ lật.</div></div>`],
+['Nhại theo và nghe chép',`<div class="vid" style="height:150px"><img src="${a('thientai')}"></div>
+<div class="modes"><span>Phụ đề</span><span class="on">Nhại theo</span><span>Nghe chép</span><span>Bài đọc</span></div>
+<div class="rec"><div class="j" style="font-family:'Shippori Mincho';font-size:17px">${R('九州','きゅうしゅう')}に${R('近','ちか')}づいています。</div>
+<div class="wave">${Array.from({length:34},(_,i)=>`<i style="height:${8+Math.abs(Math.sin(i*.7))*26}px"></i>`).join('')}</div>
+<div class="wave me">${Array.from({length:34},(_,i)=>`<i style="height:${6+Math.abs(Math.sin(i*.66+.4))*24}px"></i>`).join('')}</div>
+<div class="score"><span>Trên: người đọc · Dưới: bạn</span><span style="color:var(--ok)">Khớp 82%</span></div>
+<div class="btns"><span class="btn">${ic('play')}Nghe lại</span><span class="btn p">${ic('mic')}Giữ để nói</span></div></div>
+<div class="modes" style="margin-top:16px"><span>Phụ đề</span><span>Nhại theo</span><span class="on">Nghe chép</span><span>Bài đọc</span></div>
+<div class="rec"><div style="font-size:12.5px;color:var(--ink3)">Nghe rồi gõ chữ còn thiếu</div>
+<div class="j" style="font-family:'Shippori Mincho';font-size:17px;margin-top:6px">${R('明日','あした')}の${R('朝','あさ')}にかけて、<span class="blank"></span>${R('強','つよ')}い${R('風','かぜ')}が…</div>
+<div class="typ">ひじょうに</div>
+<div class="btns"><span class="btn">${ic('loop')}Nghe lại câu</span><span class="btn p">Kiểm tra</span></div></div>`],
+['Thành bài đọc trong mục Đọc',`<div class="sc les"><span class="tag a">Từ video · N3 · Trung bình</span>
+<h3>${R('台風','たいふう')}10${R('号','ごう')} ${R('九州','きゅうしゅう')}に${R('近','ちか')}づく</h3><div class="vt">Bão số 10 tiến gần Kyushu</div>
+<div class="meta"><span class="tag">29 câu</span><span class="tag">~6 phút</span><span class="tag">14 từ mới</span><span class="tag">3 câu hỏi</span></div>
+<div class="card"><h4>Bài đọc (chạm từ xem nghĩa, bôi đen tô câu, gắn sao như bài thường)</h4><div class="rd">${R('大型','おおがた')}の<span class="w">${R('台風','たいふう')}</span>10${R('号','ごう')}は、${R('九州','きゅうしゅう')}に<span class="mk">${R('近','ちか')}づいています</span>。${R('明日','あした')}の${R('朝','あさ')}にかけて…</div></div>
+<div class="card"><h4>Từ mới trong video</h4><div class="voc"><b>${R('避難','ひなん')}</b><span>TỴ NẠN · sơ tán</span><b>${R('恐','おそ')}れ</b><span>KHỦNG · có nguy cơ</span><b>${R('見合','みあ')}わせ</b><span>KIẾN HỢP · tạm hoãn</span></div></div>
+<div class="card"><h4>Ngữ pháp</h4><div class="voc"><b>〜にかけて</b><span>suốt từ… đến…</span><b>〜恐れがある</b><span>có nguy cơ…</span></div></div>
+<div class="btns"><span class="btn">${ic('play')}Xem lại video</span><span class="btn p">Làm câu hỏi</span></div>
+</div>${tabs('Đọc')}`]];
+document.getElementById('row').innerHTML=S.map(([c,h],i)=>`<div class="col"><p class="cap"><b>${i+1}</b>${c}</p><div class="ph">${h}</div></div>`).join('');
+</script></body></html>
