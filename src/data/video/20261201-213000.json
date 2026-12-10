@@ -114,310 +114,292 @@
   }
  ],
  "vocab": {
-  "逮捕": [
-   "たいほ",
-   "ĐÃI BỔ",
-   "bắt giữ"
+  "アカウント": [
+   "あかうんと",
+   "",
+   "tài khoản"
   ],
-  "容疑者": [
-   "ようぎしゃ",
-   "DUNG NGHI GIẢ",
-   "nghi phạm"
+  "クイックペイプラス": [
+   "くいっくぺいぷらす",
+   "",
+   "QUICPay+ (dịch vụ thanh toán không tiếp xúc)"
+  ],
+  "クレジットカード": [
+   "くれじっとかーど",
+   "",
+   "thẻ tín dụng"
+  ],
+  "ゲーム": [
+   "げーむ",
+   "",
+   "trò chơi điện tử, game"
+  ],
+  "ディスカウントストア": [
+   "でぃすかうんとすとあ",
+   "",
+   "cửa hàng giảm giá"
+  ],
+  "ペイペイ": [
+   "ぺいぺい",
+   "",
+   "PayPay (dịch vụ ví điện tử)"
+  ],
+  "万": [
+   "まん",
+   "VẠN",
+   "mười nghìn, vạn"
+  ],
+  "三郷": [
+   "みさと",
+   "TAM HƯƠNG",
+   "Misato (tên địa danh ở Saitama)"
   ],
   "不正": [
    "ふせい",
    "BẤT CHÍNH",
-   "bất chính, gian lận"
-  ],
-  "入手": [
-   "にゅうしゅ",
-   "NHẬP THỦ",
-   "có được, lấy được"
-  ],
-  "騙し取る": [
-   "だましとる",
-   "BIỂN THỦ",
-   "lừa lấy"
-  ],
-  "疑い": [
-   "うたがい",
-   "NGHI",
-   "sự nghi ngờ, bị nghi"
-  ],
-  "否認": [
-   "ひにん",
-   "PHỦ NHẬN",
-   "phủ nhận"
-  ],
-  "犯行": [
-   "はんこう",
-   "PHẠM HÀNH",
-   "hành vi phạm tội"
-  ],
-  "繰り返す": [
-   "くりかえす",
-   "SÀO PHẢN",
-   "lặp lại"
-  ],
-  "相当": [
-   "そうとう",
-   "TƯƠNG ĐƯƠNG",
-   "tương đương, trị giá"
-  ],
-  "警視庁": [
-   "けいしちょう",
-   "CẢNH THỊ SẢNH",
-   "Sở Cảnh sát Thủ đô Tokyo"
-  ],
-  "経路": [
-   "けいろ",
-   "KINH LỘ",
-   "con đường, đường đi"
-  ],
-  "玩具店": [
-   "がんぐてん",
-   "NGOẠN CỤ ĐIẾM",
-   "cửa hàng đồ chơi"
-  ],
-  "同様": [
-   "どうよう",
-   "ĐỒNG DẠNG",
-   "tương tự"
-  ],
-  "ゲーム機": [
-   "ゲームき",
-   "CƠ",
-   "máy chơi game"
-  ],
-  "ゲーム": [
-   "ゲーム",
-   "",
-   "trò chơi, game"
+   "bất chính, phi pháp, gian lận"
   ],
   "中国": [
    "ちゅうごく",
    "TRUNG QUỐC",
    "Trung Quốc"
   ],
-  "籍": [
-   "せき",
-   "TỊCH",
-   "quốc tịch, hộ tịch"
-  ],
-  "中国籍": [
-   "ちゅうごくせき",
-   "TRUNG QUỐC TỊCH",
-   "quốc tịch Trung Quốc"
+  "人": [
+   "ひと",
+   "NHÂN",
+   "người"
   ],
   "今年": [
    "ことし",
    "KIM NIÊN",
    "năm nay"
   ],
-  "千葉県": [
-   "ちばけん",
-   "THIÊN DIỆP HUYỆN",
-   "tỉnh Chiba"
-  ],
-  "松戸市": [
-   "まつどし",
-   "TÙNG HỘ THỊ",
-   "thành phố Matsudo"
-  ],
-  "埼玉県": [
-   "さいたまけん",
-   "KỲ NGỌC HUYỆN",
-   "tỉnh Saitama"
-  ],
-  "三郷市": [
-   "みさとし",
-   "TAM HƯƠNG THỊ",
-   "thành phố Misato"
-  ],
   "他人": [
    "たにん",
    "THA NHÂN",
    "người khác"
   ],
-  "アカウント": [
-   "アカウント",
-   "",
-   "tài khoản"
+  "以上": [
+   "いじょう",
+   "DĨ THƯỢNG",
+   "trở lên, trên"
+  ],
+  "以降": [
+   "いこう",
+   "DĨ HẬU",
+   "kể từ sau"
+  ],
+  "件": [
+   "けん",
+   "KIỆN",
+   "vụ, trường hợp"
   ],
   "使う": [
    "つかう",
    "SỬ",
    "dùng, sử dụng"
   ],
-  "持つ": [
-   "もつ",
-   "TRÌ",
-   "cầm, mang, có"
+  "入手": [
+   "にゅうしゅ",
+   "NHẬP THỦ",
+   "thu thập, nhận được, lấy được"
   ],
-  "ディスカウントストア": [
-   "ディスカウントストア",
-   "",
-   "cửa hàng giảm giá"
+  "全国": [
+   "ぜんこく",
+   "TOÀN QUỐC",
+   "toàn quốc"
   ],
-  "クレジットカード": [
-   "クレジットカード",
-   "",
-   "thẻ tín dụng"
-  ],
-  "情報": [
-   "じょうほう",
-   "TÌNH BÁO",
-   "thông tin"
+  "円": [
+   "えん",
+   "VIÊN",
+   "đồng Yên Nhật"
   ],
   "利用": [
    "りよう",
    "LỢI DỤNG",
    "sử dụng, tận dụng"
   ],
-  "調べ": [
-   "しらべ",
-   "ĐIỀU",
-   "cuộc điều tra, thẩm vấn"
-  ],
-  "調べる": [
-   "しらべる",
-   "ĐIỀU",
-   "điều tra, tra cứu"
-  ],
-  "対する": [
-   "たいする",
-   "ĐỐI",
-   "đối với"
-  ],
-  "容疑": [
-   "ようぎ",
-   "DUNG NGHI",
-   "nghi vấn phạm tội"
+  "千葉": [
+   "ちば",
+   "THIÊN DIỆP",
+   "Chiba (tên tỉnh)"
   ],
   "去年": [
    "きょねん",
    "KHỨ NIÊN",
    "năm ngoái"
   ],
-  "以降": [
-   "いこう",
-   "DĨ GIÁNG",
-   "từ ... trở đi"
-  ],
-  "全国": [
-   "ぜんこく",
-   "TOÀN QUỐC",
-   "cả nước"
-  ],
   "各地": [
    "かくち",
    "CÁC ĐỊA",
-   "các nơi"
+   "các nơi, các vùng"
   ],
-  "件": [
-   "けん",
-   "KIỆN",
-   "vụ (đơn vị đếm)"
+  "同様": [
+   "どうよう",
+   "ĐỒNG DẠNG",
+   "tương tự, giống như"
   ],
-  "近く": [
-   "ちかく",
-   "CẬN",
-   "gần, khoảng"
+  "否認": [
+   "ひにん",
+   "PHỦ NHẬN",
+   "phủ nhận, bác bỏ"
   ],
-  "万円": [
-   "まんえん",
-   "VẠN VIÊN",
-   "vạn yên (10.000 yên)"
+  "埼玉": [
+   "さいたま",
+   "KÌ NGỌC",
+   "Saitama (tên tỉnh)"
   ],
-  "以上": [
-   "いじょう",
-   "DĨ THƯỢNG",
-   "trở lên, hơn"
+  "大": [
+   "だい",
+   "ĐẠI",
+   "họ Đại (tên người) / lớn"
   ],
-  "人": [
-   "にん",
-   "NHÂN",
-   "người (đơn vị đếm)"
+  "大吉": [
+   "だいきち",
+   "ĐẠI CÁT",
+   "Đại Cát (tên riêng)"
+  ],
+  "子": [
+   "こ",
+   "TỬ",
+   "con, hậu tố tên người"
+  ],
+  "孫": [
+   "そん",
+   "TÔN",
+   "họ Tôn"
+  ],
+  "容疑": [
+   "ようぎ",
+   "DUNG NGHI",
+   "nghi ngờ, tình nghi"
+  ],
+  "対する": [
+   "たいする",
+   "ĐỐI",
+   "đối với, hướng tới"
+  ],
+  "市": [
+   "し",
+   "THỊ",
+   "thành phố"
+  ],
+  "庁": [
+   "ちょう",
+   "SẢNH",
+   "cơ quan, cục, sở (như Cảnh sát Tokyo)"
+  ],
+  "店": [
+   "みせ",
+   "ĐIẾM",
+   "cửa hàng, tiệm"
+  ],
+  "情報": [
+   "じょうほう",
+   "TÌNH BÁO",
+   "thông tin"
+  ],
+  "持つ": [
+   "もつ",
+   "TRÌ",
+   "cầm, mang, bị (nghi ngờ)"
+  ],
+  "書道": [
+   "しょどう",
+   "THƯ ĐẠO",
+   "Thư Đạo (tên riêng) / nghệ thuật thư pháp"
   ],
   "月": [
    "がつ",
    "NGUYỆT",
    "tháng"
   ],
-  "みる": [
-   "みる",
-   "",
-   "xem, cho là"
+  "松戸": [
+   "まつど",
+   "TÙNG HỘ",
+   "Matsudo (thành phố thuộc Chiba)"
   ],
-  "また": [
-   "また",
-   "",
-   "ngoài ra, lại"
+  "機": [
+   "き",
+   "CƠ",
+   "máy móc, thiết bị"
   ],
-  "ペイペイ": [
-   "ペイペイ",
-   "",
-   "PayPay (ví điện tử)"
-  ],
-  "クイックペイプラス": [
-   "クイックペイプラス",
-   "",
-   "QUICPay+ (thanh toán chạm)"
+  "犯行": [
+   "はんこう",
+   "PHẠM HÀNH",
+   "hành vi phạm tội"
   ],
   "玩具": [
    "がんぐ",
    "NGOẠN CỤ",
    "đồ chơi"
   ],
-  "機": [
-   "き",
-   "CƠ",
-   "máy, thiết bị"
+  "疑い": [
+   "うたがい",
+   "NGHI",
+   "sự nghi ngờ, cáo buộc"
   ],
-  "庁": [
-   "ちょう",
-   "SẢNH",
-   "cơ quan, sở (như 警視庁)"
+  "相当": [
+   "そうとう",
+   "TƯƠNG ĐƯƠNG",
+   "tương đương, trị giá khoảng"
+  ],
+  "県": [
+   "けん",
+   "HUYỆN",
+   "tỉnh (của Nhật)"
+  ],
+  "籍": [
+   "せき",
+   "TỊCH",
+   "quốc tịch, hộ tịch"
+  ],
+  "経路": [
+   "けいろ",
+   "KINH LỘ",
+   "lộ trình, nguồn gốc, kênh"
+  ],
+  "繰り返す": [
+   "くりかえす",
+   "SÀO PHẢN",
+   "lặp lại, tái diễn"
+  ],
+  "者": [
+   "しゃ",
+   "GIẢ",
+   "người"
+  ],
+  "調べ": [
+   "しらべ",
+   "ĐIỀU",
+   "quá trình điều tra, thẩm vấn"
+  ],
+  "調べる": [
+   "しらべる",
+   "ĐIỀU",
+   "điều tra, tìm hiểu"
   ],
   "警視": [
    "けいし",
    "CẢNH THỊ",
-   "cảnh sát (cấp bậc); trong 警視庁 là Sở Cảnh sát Thủ đô"
+   "cảnh thị (trong Sở Cảnh sát Tokyo - 警視庁)"
   ],
-  "千葉": [
-   "ちば",
-   "THIÊN DIỆP",
-   "Chiba (tên tỉnh)"
+  "近く": [
+   "ちかく",
+   "CẬN",
+   "gần, xấp xỉ"
   ],
-  "松戸": [
-   "まつど",
-   "TÙNG HỘ",
-   "Matsudo (tên thành phố ở Chiba)"
+  "逮捕": [
+   "たいほ",
+   "ĐÃI BỘ",
+   "bắt giữ"
   ],
-  "埼玉": [
-   "さいたま",
-   "KỲ NGỌC",
-   "Saitama (tên tỉnh)"
-  ],
-  "三郷": [
-   "みさと",
-   "TAM HƯƠNG",
-   "Misato (tên thành phố ở Saitama)"
-  ],
-  "万": [
-   "まん",
-   "VẠN",
-   "vạn, mười nghìn"
-  ],
-  "書道": [
-   "しょどう",
-   "THƯ ĐẠO",
-   "thư pháp (ở đây có thể là phần tên người do máy chép lại)"
-  ],
-  "大吉": [
-   "だいきち",
-   "ĐẠI CÁT",
-   "đại cát, rất may mắn (quẻ bói tốt nhất); cũng có thể là tên người"
+  "騙し取る": [
+   "だましとる",
+   "PHIẾN THỦ",
+   "lừa lấy, chiếm đoạt"
   ]
- }
+ },
+ "vt": "Bắt 3 người Trung Quốc dùng tài khoản thanh toán của người khác để lừa lấy hàng",
+ "lv": "N2"
 }
