@@ -1,0 +1,123 @@
+{
+ "id": "20261210-141354-2",
+ "url": "https://www.tiktok.com/@nhk_news/video/7717190735279295764",
+ "note": "Thu quet kenh",
+ "title": "【日本航空 全日空でシステム障害 チェックインなどに影響】 日本航空や全日空は復旧に向けた作業を進めていて、ホームページなどで最新の情報を...",
+ "dur": 11,
+ "kenh": "nhk_news",
+ "nen": "TikTok",
+ "src": "file",
+ "file": "am/vid/20261210-141354-2.mp4",
+ "cach": "whisper",
+ "segs": [
+  {
+   "s": 0.0,
+   "e": 6.68,
+   "m": "[全日空:ぜんにっくう]に/よりますと、/[午後:ごご]0[時:じ]45[分:ぶん]、/[手:て][荷物:にもつ][受託:じゅたく]システムや/[搭乗:とうじょう]ゲート",
+   "t": "Theo hãng All Nippon Airways, vào lúc 12 giờ 45 phút trưa, hệ thống nhận hành lý ký gửi và cửa lên máy bay",
+   "c": [
+    "hãng All Nippon Airways",
+    "theo như,",
+    "12 giờ 45 phút trưa,",
+    "hệ thống nhận hành lý ký gửi và",
+    "cửa lên máy bay"
+   ]
+  },
+  {
+   "s": 6.68,
+   "e": 11.12,
+   "m": "の/[改札:かいさつ][機:き]など、/[一部:いちぶ]の/システムに/[障害:しょうがい]が/[発生:はっせい]して/いると/いう/ことです。",
+   "t": "như máy soát vé cùng một số hệ thống khác đã gặp phải sự cố.",
+   "c": [
+    "của",
+    "máy soát vé v.v.,",
+    "một số",
+    "hệ thống",
+    "sự cố",
+    "phát sinh",
+    "rằng đang",
+    "nghe nói",
+    "là như vậy."
+   ]
+  }
+ ],
+ "vt": "Lỗi hệ thống JAL và ANA ảnh hưởng đến việc làm thủ tục",
+ "lv": "N3",
+ "vocab": {
+  "ゲート": [
+   "げーと",
+   "",
+   "cổng"
+  ],
+  "システム": [
+   "しすてむ",
+   "",
+   "hệ thống"
+  ],
+  "一部": [
+   "いちぶ",
+   "NHẤT BỘ",
+   "một phần"
+  ],
+  "全日空": [
+   "ぜんにくう",
+   "TOÀN NHẬT KHÔNG",
+   "hàng không ANA"
+  ],
+  "分": [
+   "ふん",
+   "PHÂN",
+   "phút"
+  ],
+  "午後": [
+   "ごご",
+   "NGOẠI HẬU",
+   "buổi chiều"
+  ],
+  "受託": [
+   "じゅたく",
+   "THỤ THÁC",
+   "nhận ký gửi"
+  ],
+  "手": [
+   "て",
+   "THỦ",
+   "tay"
+  ],
+  "搭乗": [
+   "とうじょう",
+   "ĐÁP THỪA",
+   "lên máy bay"
+  ],
+  "改札": [
+   "かいさつ",
+   "CẢI TRÁT",
+   "kiểm vé"
+  ],
+  "時": [
+   "じ",
+   "THỜI",
+   "giờ"
+  ],
+  "機": [
+   "き",
+   "CƠ",
+   "máy, thiết bị"
+  ],
+  "発生": [
+   "はっせい",
+   "PHÁT SINH",
+   "phát sinh"
+  ],
+  "荷物": [
+   "にもつ",
+   "HÀ VẬT",
+   "hành lý"
+  ],
+  "障害": [
+   "しょうがい",
+   "CHƯỚNG HẠI",
+   "sự cố, lỗi"
+  ]
+ }
+}
