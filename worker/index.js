@@ -78,12 +78,41 @@ async function tienDo(env, ids) {
   return { st: out };
 }
 
+// Tài khoản của người dùng cho tab Quét: tự tạo lần đầu, mật khẩu băm PBKDF2 lưu trong KV.
+// Đăng nhập đúng thì trả mã MA để web lưu trên máy.
+const b64 = (u) => btoa(String.fromCharCode(...new Uint8Array(u)));
+async function bam(mk, salt) {
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(mk), 'PBKDF2', false, ['deriveBits']);
+  return b64(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode(salt), iterations: 100000 }, k, 256));
+}
+async function taiKhoan(env, path, b) {
+  const tk = JSON.parse((await env.Q.get('tai-khoan')) || 'null');
+  if (path === '/tai-khoan') return { co: !!tk };
+  const ten = String(b.tk || '').trim().toLowerCase(), mk = String(b.mk || '');
+  if (path === '/dang-ky') {
+    if (tk) throw new Error('Đã có tài khoản, hãy đăng nhập');
+    if (ten.length < 3 || mk.length < 6) throw new Error('Tên ít nhất 3 ký tự, mật khẩu ít nhất 6 ký tự');
+    const salt = crypto.randomUUID();
+    await env.Q.put('tai-khoan', JSON.stringify({ ten, salt, bam: await bam(mk, salt) }));
+    return { ma: env.MA };
+  }
+  const kSai = 'sai:' + new Date().toISOString().slice(0, 10), sai = +(await env.Q.get(kSai)) || 0;
+  if (sai >= 20) throw new Error('Sai quá nhiều lần hôm nay, mai thử lại');
+  if (tk && ten === tk.ten && (await bam(mk, tk.salt)) === tk.bam) return { ma: env.MA };
+  await env.Q.put(kSai, String(sai + 1), { expirationTtl: 172800 });
+  throw new Error('Tên hoặc mật khẩu chưa đúng');
+}
+
 export default {
   async fetch(req, env) {
     const o = req.headers.get('origin') || '';
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors(o) });
-    if (!env.MA || req.headers.get('x-ma') !== env.MA) return json({ loi: 'Sai mã. Nhập lại mã trong Cài đặt.' }, o, 401);
     const p = new URL(req.url);
+    if (['/tai-khoan', '/dang-ky', '/dang-nhap'].includes(p.pathname)) {
+      try { return json(await taiKhoan(env, p.pathname, req.method === 'POST' ? await req.json() : {}), o); }
+      catch (e) { return json({ loi: String(e.message || e) }, o, 400); }
+    }
+    if (!env.MA || req.headers.get('x-ma') !== env.MA) return json({ loi: 'Cần đăng nhập lại ở tab Quét' }, o, 401);
     try {
       if (p.pathname === '/quet') return json(await quet(p.searchParams.get('url') || ''), o);
       if (p.pathname === '/them' && req.method === 'POST') return json(await them(env, await req.json()), o);

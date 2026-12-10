@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Icon } from '../components/ui.jsx';
 import { VIDEOS } from '../lib/video.js';
-import { quetApi, quetCfg, quetLuu } from '../lib/quet.js';
+import { QUET_URL_MAC_DINH, quetApi, quetCfg, quetLuu } from '../lib/quet.js';
 
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
@@ -9,20 +9,24 @@ const LOAI = { video: 'Link video', file: 'File video', trang: 'Để máy chủ
 const K_GUI = 'docnhat-quet-gui'; // các link đã gửi: [{id, url, title, ts}]
 
 function Cfg({ onDone }) {
-  const c = quetCfg();
-  const [url, setUrl] = useState(c.url), [ma, setMa] = useState(c.ma), [err, setErr] = useState('');
-  const save = async () => {
-    quetLuu(url, ma); setErr('');
-    try { await quetApi('/tien-do?ids='); onDone(); } catch (e) { setErr(e.message); }
+  const [co, setCo] = useState(null), [tk, setTk] = useState(''), [mk, setMk] = useState('');
+  const [err, setErr] = useState(''), [busy, setBusy] = useState(false);
+  useEffect(() => { quetApi('/tai-khoan').then((d) => setCo(d.co)).catch((e) => setErr(e.message)); }, []);
+  const go = async (e) => {
+    e.preventDefault(); setErr(''); setBusy(true);
+    try { const d = await quetApi(co ? '/dang-nhap' : '/dang-ky', { tk, mk }); quetLuu(QUET_URL_MAC_DINH, d.ma); onDone(); }
+    catch (x) { setErr(x.message); }
+    setBusy(false);
   };
+  if (co === null) return <div className="qt-box"><p className="note" style={{ marginTop: 0 }}>{err || 'Đang mở…'}</p></div>;
   return (
-    <div className="qt-box">
-      <p className="note" style={{ marginTop: 0 }}>Nhập mã của máy chủ quét (chỉ cần một lần trên mỗi máy).</p>
-      <label className="fld"><span>Địa chỉ máy chủ</span><input type="url" value={url} onChange={(e) => setUrl(e.target.value)} /></label>
-      <label className="fld"><span>Mã</span><input value={ma} onChange={(e) => setMa(e.target.value)} autoComplete="off" /></label>
-      <div className="acts"><button className="btn accent" disabled={!ma.trim()} onClick={save}>Lưu</button></div>
+    <form className="qt-box" onSubmit={go}>
+      <p className="note" style={{ marginTop: 0 }}>{co ? 'Đăng nhập để gửi video làm bài. Mỗi máy chỉ đăng nhập một lần.' : 'Lần đầu dùng: tự đặt tên đăng nhập và mật khẩu. Các máy khác đăng nhập bằng đúng tên và mật khẩu này.'}</p>
+      <label className="fld"><span>Tên đăng nhập</span><input name="username" autoComplete="username" autoCapitalize="none" value={tk} onChange={(e) => setTk(e.target.value)} /></label>
+      <label className="fld"><span>Mật khẩu</span><input name="password" type="password" autoComplete={co ? 'current-password' : 'new-password'} value={mk} onChange={(e) => setMk(e.target.value)} /></label>
+      <div className="acts"><button className="btn accent" disabled={busy || tk.trim().length < 3 || mk.length < 6}>{busy ? 'Đang gửi…' : co ? 'Đăng nhập' : 'Tạo tài khoản'}</button></div>
       {err && <p className="note err">{err}</p>}
-    </div>
+    </form>
   );
 }
 
@@ -126,7 +130,7 @@ export default function Quet({ onOpen }) {
           ))}
         </ul>
       </section>
-      <p className="note"><button className="linkish" onClick={() => setCfg(false)}>Đổi mã máy chủ</button></p>
+      <p className="note"><button className="linkish" onClick={() => { quetLuu(QUET_URL_MAC_DINH, ''); setCfg(false); }}>Đăng xuất</button></p>
     </div>
   );
 }
