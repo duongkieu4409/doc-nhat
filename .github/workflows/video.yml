@@ -18,7 +18,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
+      # Luôn lấy main mới nhất (không phải bản lúc bấm chạy) để không làm lại video lượt trước vừa làm
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/checkout@v4
         with:
           ref: am-thanh
@@ -66,4 +69,4 @@ jobs:
           git add src/data/video
           git diff --cached --quiet && exit 0
           git commit -qm "Them phu de video"
-          for i in 1 2 3; do git push -q origin HEAD:main && break; git pull -q --rebase origin main; done
+          for i in 1 2 3; do git push -q origin HEAD:main && break; git pull -q --rebase -X theirs origin main; done
