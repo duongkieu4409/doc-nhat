@@ -109,6 +109,7 @@ def lam_san(name, url, note, pre):
     if m.get('yt') and os.path.exists(mp4): os.remove(mp4)  # YouTube phát bằng khung nhúng, không cần giữ file
     segs = split_long(segs)
     base.update(cach=cach, segs=[{'s': g['s'], 'e': g['e'], 'm': markup(g['x']), 't': ''} for g in segs])
+    if not segs: base['loi'] = 'Video không có lời nói (chỉ có nhạc và chữ trên màn hình)'
     return base
 
 def lam(name, url, note):
