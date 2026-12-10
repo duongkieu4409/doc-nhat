@@ -2,7 +2,7 @@
 # (YouTube, TikTok chặn máy chủ GitHub nhưng không chặn mạng nhà), đẩy video lên nhánh am-thanh,
 # ghi nguon/<mã>.md lên main rồi gọi quy trình "Lam phu de video" để GitHub chép lời và dịch.
 # Cần: yt-dlp, gh (đã đăng nhập), file ~/.doc-nhat-ma.txt (mã máy chủ quét).
-import base64, json, os, subprocess, sys, tempfile, time, urllib.request
+import base64, json, os, ssl, subprocess, sys, tempfile, time, urllib.request
 from pathlib import Path
 
 REPO = 'duongkieu4409/doc-nhat'
@@ -12,6 +12,10 @@ COOKIE = Path.home() / '.yt-cookies.txt'
 TOI_DA = 1200  # giây
 PATH = os.environ.get('PATH', '') + ':/opt/homebrew/bin:/usr/local/bin:/Library/Frameworks/Python.framework/Versions/Current/bin'
 ENV = {**os.environ, 'PATH': PATH}
+try:
+    import certifi; SSL = ssl.create_default_context(cafile=certifi.where())
+except ImportError:
+    SSL = ssl.create_default_context()
 
 def log(*a): print(time.strftime('%m-%d %H:%M:%S'), *a, flush=True)
 def run(*a, **k): return subprocess.run(a, capture_output=True, text=True, env=ENV, **k)
@@ -19,7 +23,7 @@ def run(*a, **k): return subprocess.run(a, capture_output=True, text=True, env=E
 def api(path, body=None):
     req = urllib.request.Request(URL + path, json.dumps(body).encode() if body is not None else None,
                                  {'x-ma': MA, 'content-type': 'application/json', 'user-agent': 'doc-nhat-may-nha'})
-    return json.load(urllib.request.urlopen(req, timeout=30))
+    return json.load(urllib.request.urlopen(req, timeout=30, context=SSL))
 
 def gh_put(path, data, branch, msg):
     """Ghi một file vào kho GitHub qua API (không cần bản sao kho trên máy)."""
@@ -30,6 +34,37 @@ def gh_put(path, data, branch, msg):
     r = run('gh', 'api', '-X', 'PUT', f'repos/{REPO}/contents/{path}', '--input', f.name)
     os.unlink(f.name)
     if r.returncode: raise RuntimeError(f'Không ghi được {path}: {r.stderr[-200:]}')
+
+KHO = Path.home() / 'Library/Application Support/doc-nhat-may/am'
+def git(*a, check=True):
+    r = run('git', '-C', str(KHO), *a)
+    if check and r.returncode: raise RuntimeError('git ' + a[0] + ': ' + r.stderr[-200:])
+    return r.stdout.strip()
+
+def day_am(files, msg):
+    """Đẩy file (video lớn) lên nhánh am-thanh bằng git mà không tải cả nhánh về: chỉ lấy cây thư mục, thêm blob mới."""
+    if not (KHO / 'HEAD').exists() and not (KHO / '.git').exists():
+        KHO.parent.mkdir(parents=True, exist_ok=True)
+        r = run('git', 'clone', '--bare', '--filter=blob:none', '--depth', '1', '--single-branch', '--branch', 'am-thanh',
+                f'https://github.com/{REPO}.git', str(KHO))
+        if r.returncode: raise RuntimeError('git clone: ' + r.stderr[-200:])
+    for lan in range(3):
+        git('fetch', '-q', '--depth', '1', '--filter=blob:none', 'origin', 'am-thanh')
+        env_idx = str(KHO / 'may-nha.index')
+        os.environ['GIT_INDEX_FILE'] = env_idx; ENV['GIT_INDEX_FILE'] = env_idx
+        try:
+            git('read-tree', 'FETCH_HEAD')
+            for path, data in files.items():
+                p = subprocess.run(['git', '-C', str(KHO), 'hash-object', '-w', '--stdin'], input=data, capture_output=True, env=ENV)
+                git('update-index', '--add', '--cacheinfo', f'100644,{p.stdout.decode().strip()},{path}')
+            tree = git('write-tree')
+            c = git('commit-tree', tree, '-p', 'FETCH_HEAD', '-m', msg)
+        finally:
+            os.environ.pop('GIT_INDEX_FILE', None); ENV.pop('GIT_INDEX_FILE', None)
+        if run('git', '-C', str(KHO), 'push', '-q', 'origin', f'{c}:refs/heads/am-thanh').returncode == 0:
+            return
+        time.sleep(5)
+    raise RuntimeError('Không đẩy được video lên nhánh am-thanh')
 
 def ytdlp(*a):
     r = run('yt-dlp', *a)
@@ -47,19 +82,21 @@ def lam(x):
     if dur > TOI_DA: raise RuntimeError(f'Video dài {int(dur // 60)} phút, quá 20 phút')
     meta = {'url': url, 'title': info.get('title') or '', 'dur': dur, 'kenh': info.get('uploader') or info.get('channel') or '',
             'nen': info.get('extractor_key', ''), 'yt': info.get('id') if info.get('extractor_key') == 'Youtube' else None}
+    files = {}
     subs = info.get('subtitles') or {}
     lang = next((k for k in subs if k == 'ja' or k.startswith('ja-')), None)
     if lang:
         ytdlp('--skip-download', '--no-playlist', '--write-subs', '--sub-langs', lang, '--sub-format', 'vtt', '-o', str(work / 's'), url)
         v = next(work.glob('s*.vtt'), None)
-        if v: gh_put(f'vid/{i}.ja.vtt', v.read_bytes(), 'am-thanh', 'Them phu de goc')
+        if v: files[f'vid/{i}.ja.vtt'] = v.read_bytes()
     mp4 = work / 'v.mp4'
     ytdlp('--no-playlist', '-f', 'b[height<=480][ext=mp4]/bv*[height<=480]+ba/b[height<=480]/b', '-S', 'vcodec:h264,res:480',
           '--merge-output-format', 'mp4', '-o', str(mp4), url)
     if not mp4.exists(): raise RuntimeError('Không tải được video')
     if mp4.stat().st_size > 90e6: raise RuntimeError('Video nặng quá 90MB')
-    gh_put(f'vid/{i}.mp4', mp4.read_bytes(), 'am-thanh', 'Them video tu may nha')
-    gh_put(f'vid/{i}.info.json', json.dumps(meta, ensure_ascii=False).encode(), 'am-thanh', 'Them thong tin video')
+    files[f'vid/{i}.mp4'] = mp4.read_bytes()
+    files[f'vid/{i}.info.json'] = json.dumps(meta, ensure_ascii=False).encode()
+    day_am(files, 'Them video tu may nha')
     log(i, meta['title'][:40], f'{mp4.stat().st_size / 1e6:.1f}MB')
 
 def vong():
