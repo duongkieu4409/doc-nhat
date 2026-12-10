@@ -548,3 +548,6 @@ p.qz-vi{margin:4px 0 0}
 .kt-stp .ok{color:#8fd3b0}.kt-stp .ok i b{background:#8fd3b0}.kt-stp .now{color:var(--ux-accent)}
 .kt-chon{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;font-size:.8rem;color:var(--ux-ink-3)}
 .kt-chon .btn{height:36px;padding:0 14px;font-size:.8rem}
+.qt>*{min-width:0}.kt{min-width:0;overflow:hidden}
+.kt-tb>span[lang]{max-width:160px;overflow:hidden;text-overflow:ellipsis}
+.kt-chon .btn{white-space:nowrap;flex:none}.kt-chon span{min-width:0}
