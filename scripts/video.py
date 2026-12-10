@@ -98,7 +98,22 @@ def split_long(segs):
             out.append({'s': round(t, 2), 'e': round(t + d, 2), 'x': p.strip()}); t += d
     return out
 
+def lam_san(name, url, note, pre):
+    # Máy Mac ở nhà đã tải sẵn video (scripts/may-nha.py) vào nhánh am-thanh: vid/<mã>.mp4, .info.json, .ja.vtt
+    m = json.load(open(pre, encoding='utf-8'))
+    base = {'id': name, 'url': url, 'note': note, 'title': m.get('title', ''), 'dur': m.get('dur', 0), 'kenh': m.get('kenh', ''), 'nen': m.get('nen', '')}
+    mp4 = os.path.join(MEDIA, 'vid', name + '.mp4')
+    base.update(src='youtube', yt=m['yt']) if m.get('yt') else base.update(src='file', file=f'am/vid/{name}.mp4')
+    vtt = os.path.join(MEDIA, 'vid', name + '.ja.vtt')
+    segs, cach = (vtt_segs(vtt), 'phụ đề gốc') if os.path.exists(vtt) else (whisper(mp4), 'whisper')
+    if m.get('yt') and os.path.exists(mp4): os.remove(mp4)  # YouTube phát bằng khung nhúng, không cần giữ file
+    segs = split_long(segs)
+    base.update(cach=cach, segs=[{'s': g['s'], 'e': g['e'], 'm': markup(g['x']), 't': ''} for g in segs])
+    return base
+
 def lam(name, url, note):
+    pre = os.path.join(MEDIA, 'vid', name + '.info.json')
+    if os.path.exists(pre): return lam_san(name, url, note, pre)
     r = run('yt-dlp', '-J', '--no-playlist', url)
     info = json.loads(r.stdout or '{}')
     if not info and 'not a bot' in r.stderr:
