@@ -2,7 +2,7 @@
 # Mỗi link: lấy phụ đề tiếng Nhật có sẵn, không có thì tải tiếng và chép lời bằng Whisper,
 # tách từ bằng fugashi để có cách đọc, rồi ghi src/data/video/<tên file nguồn>.json.
 # Video không phải YouTube thì tải bản 480p vào thư mục media (nhánh am-thanh) để web phát được.
-# Nghĩa tiếng Việt (trường t của từng câu) để trống, routine soạn bài hằng sáng điền vào.
+# Nghĩa tiếng Việt (trường t của từng câu) để trống, scripts/dich.py (Gemini) điền vào.
 import json, os, re, subprocess, sys, glob, time
 
 NGUON, OUT, MEDIA = sys.argv[1], sys.argv[2], sys.argv[3]

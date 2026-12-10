@@ -1,0 +1,78 @@
+# Dịch phụ đề video bằng Gemini: điền t (nghĩa câu), c (nghĩa từng cụm), vt (tên tiếng Việt),
+# lv (cấp độ đoán) và vocab cho các file src/data/video/*.json còn thiếu nghĩa.
+# Cần biến môi trường GEMINI_API_KEY. Không có khoá thì bỏ qua, không báo lỗi.
+import json, os, re, sys, glob, time, urllib.request
+
+OUT = sys.argv[1] if len(sys.argv) > 1 else 'src/data/video'
+KEY = os.environ.get('GEMINI_API_KEY', '')
+MODEL = os.environ.get('GEMINI_MODEL', 'gemini-3.8-flash')
+LO = 60  # số câu mỗi lần gọi
+
+def goi(prompt):
+    url = f'https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent'
+    body = json.dumps({'contents': [{'parts': [{'text': prompt}]}],
+                       'generationConfig': {'responseMimeType': 'application/json', 'temperature': 0.2}}).encode()
+    for thu in range(4):
+        try:
+            req = urllib.request.Request(url, body, {'Content-Type': 'application/json', 'x-goog-api-key': KEY})
+            r = json.load(urllib.request.urlopen(req, timeout=180))
+            return json.loads(r['candidates'][0]['content']['parts'][0]['text'])
+        except Exception as e:
+            print('Gemini lỗi, thử lại:', str(e)[:200], flush=True); time.sleep(10 * (thu + 1))
+    return None
+
+chu = lambda m: re.sub(r'\[([^:\]]+):[^\]]*\]', r'\1', m).replace('/', '')
+goc = lambda m: [x[1] or x[0] for x in re.findall(r'\[([^:\]]+):[^:\]]*(?::([^\]]+))?\]', m)]
+
+LUAT = '''Bạn dịch phụ đề tiếng Nhật sang tiếng Việt cho người Việt học tiếng Nhật.
+Mỗi câu có "i", "jp" (câu tiếng Nhật) và "cum" (các cụm của câu, theo thứ tự).
+Trả về JSON {"cau":[{"i":số,"t":"nghĩa cả câu","c":["nghĩa cụm 1","nghĩa cụm 2",...]}]}.
+- "t": tiếng Việt tự nhiên, đọc cả câu trước và sau để hiểu đúng. Câu bị cắt giữa chừng thì dịch phần có.
+- "c": đúng bằng số cụm trong "cum", mỗi phần tử là nghĩa của cụm đó trong câu này, ngắn gọn.
+- Không dùng gạch ngang dài, không thêm chú thích.'''
+
+def dich_file(f):
+    d = json.load(open(f, encoding='utf-8'))
+    segs = d.get('segs') or []
+    can = [i for i, g in enumerate(segs) if not g.get('t') or len(g.get('c') or []) != len(g['m'].split('/'))]
+    if not can and d.get('vocab') is not None and d.get('vt'): return False
+    print(f, len(can), 'câu cần dịch', flush=True)
+    for k in range(0, len(can), LO):
+        lo = can[k:k + LO]
+        ds = [{'i': i, 'jp': chu(segs[i]['m']), 'cum': [chu(x) for x in segs[i]['m'].split('/')]} for i in lo]
+        canh = ' '.join(chu(segs[j]['m']) for j in range(max(0, lo[0] - 3), lo[0]))
+        r = goi(f'{LUAT}\nTên video: {d.get("title", "")}\nCâu ngay trước đoạn này (chỉ để hiểu): {canh}\n\n{json.dumps(ds, ensure_ascii=False)}')
+        if not r: continue
+        for x in r.get('cau', []):
+            i = x.get('i')
+            if i not in lo: continue
+            n = len(segs[i]['m'].split('/'))
+            c = [str(y) for y in (x.get('c') or [])][:n]
+            segs[i]['t'] = str(x.get('t') or '').strip()
+            segs[i]['c'] = c + [''] * (n - len(c))
+    if d.get('vocab') is None or not d.get('vt'):
+        tu = sorted({w for g in segs for w in goc(g['m'])} | {w for g in segs for w in re.findall(r'[ァ-ヶー]{2,}', chu(g['m']))})
+        r = goi('''Video tiếng Nhật tên: %s
+Câu đầu: %s
+Danh sách từ: %s
+Trả về JSON {"vt":"tên video dịch sang tiếng Việt, ngắn","lv":"cấp JLPT đoán theo độ khó: N5, N4, N3, N2 hoặc N1","vocab":{"từ":["cách đọc hiragana","HÁN VIỆT viết hoa (katakana thì để trống)","nghĩa tiếng Việt ngắn"]}}
+vocab có đủ mọi từ trong danh sách.''' % (d.get('title', ''), ' '.join(chu(g['m']) for g in segs[:5]), '、'.join(tu)))
+        if r:
+            d['vt'] = r.get('vt') or d.get('vt', '')
+            d['lv'] = r.get('lv') or d.get('lv', '')
+            d['vocab'] = {k: v for k, v in (r.get('vocab') or {}).items() if isinstance(v, list) and len(v) == 3}
+    json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    return True
+
+if not KEY: print('Chưa có GEMINI_API_KEY, bỏ qua bước dịch'); sys.exit(0)
+# Phụ đề video trong máy người dùng gửi lên (video-may/<mã>.json): tạo file video tương ứng để dịch
+for f in sorted(glob.glob('video-may/*.json')):
+    dst = os.path.join(OUT, os.path.basename(f))
+    if os.path.exists(dst): continue
+    v = json.load(open(f, encoding='utf-8'))
+    json.dump({'id': v['id'], 'title': v.get('name', ''), 'dur': v.get('dur', 0), 'src': 'local', 'cach': 'whisper',
+               'segs': [{'s': g['s'], 'e': g['e'], 'm': g['m'], 't': ''} for g in v.get('segs', [])]},
+              open(dst, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+for f in sorted(glob.glob(os.path.join(OUT, '*.json'))):
+    if json.load(open(f, encoding='utf-8')).get('loi'): continue
+    dich_file(f)

@@ -4,7 +4,7 @@ name: Lam phu de video
 on:
   push:
     branches: [main]
-    paths: ['nguon/**', 'scripts/video.py', '.github/workflows/video.yml']
+    paths: ['nguon/**', 'video-may/**', 'scripts/video.py', 'scripts/dich.py', '.github/workflows/video.yml']
   schedule:
     - cron: '0 */6 * * *'
   workflow_dispatch:
@@ -35,10 +35,21 @@ jobs:
           key: whisper-large-v3-turbo
       - run: pip install -q -U "yt-dlp[default]" faster-whisper fugashi unidic-lite
       - run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      # Cookie YouTube của tài khoản phụ (secret YT_COOKIES) để máy chủ tải được video YouTube
+      - name: Cookie YouTube
+        env:
+          YT_COOKIES: ${{ secrets.YT_COOKIES }}
+        run: |
+          [ -z "$YT_COOKIES" ] && exit 0
+          printf '%s\n' "$YT_COOKIES" > "$RUNNER_TEMP/cookies.txt"
+          mkdir -p ~/.config/yt-dlp && echo "--cookies $RUNNER_TEMP/cookies.txt" > ~/.config/yt-dlp/config
       - run: python scripts/video.py nguon src/data/video media
         env:
           MO_HINH: large-v3-turbo
           GIOI_HAN_GIAY: '4800'
+      - run: python scripts/dich.py src/data/video
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - name: Luu video vao nhanh am-thanh
         working-directory: media
         run: |

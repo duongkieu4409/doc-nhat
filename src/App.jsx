@@ -13,10 +13,11 @@ import Settings from './views/Settings.jsx';
 import Lookup from './views/Lookup.jsx';
 import Pronounce from './views/Pronounce.jsx';
 import Watch from './views/Watch.jsx';
+import Quet from './views/Quet.jsx';
 
-const TITLES = { read: 'Đọc bài', words: 'Từ đang học', sents: 'Câu đã tô', gram: 'Ngữ pháp văn nói', done: 'Đã thuộc', am: 'Luyện phát âm', xem: 'Xem video', set: 'Cài đặt', tra: 'Tra từ' };
+const TITLES = { read: 'Đọc bài', words: 'Từ đang học', sents: 'Câu đã tô', gram: 'Ngữ pháp văn nói', done: 'Đã thuộc', am: 'Luyện phát âm', xem: 'Xem video', quet: 'Quét video', set: 'Cài đặt', tra: 'Tra từ' };
 const SUB = ['set', 'tra'];
-const TIC = { read: 'book', xem: 'tv', words: 'star', sents: 'pen', gram: 'list', done: 'check', am: 'wave', set: 'gear', tra: 'search' }; // trang phụ: có nút quay lại, không thuộc thanh tab
+const TIC = { read: 'book', xem: 'tv', quet: 'scan', words: 'star', sents: 'pen', gram: 'list', done: 'check', am: 'wave', set: 'gear', tra: 'search' }; // trang phụ: có nút quay lại, không thuộc thanh tab
 
 // Địa chỉ dạng #words, #read/p1 để nút Quay lại của điện thoại hoạt động đúng
 function parseHash() {
@@ -65,10 +66,10 @@ export default function App() {
   const tabs = [
     { id: 'read', label: 'Đọc', icon: 'book' },
     { id: 'xem', label: 'Xem', icon: 'tv' },
+    { id: 'quet', label: 'Quét', icon: 'scan' },
     { id: 'words', label: 'Từ', icon: 'star', badge: dueW },
     { id: 'sents', label: 'Câu', icon: 'pen', badge: dueH },
     { id: 'gram', label: 'Ngữ pháp', icon: 'list' },
-    { id: 'done', label: 'Thuộc', icon: 'check' },
     { id: 'am', label: 'Phát âm', icon: 'wave' },
   ];
   const onReview = (kind, st, onlyDue) => setFc({ kind, st, onlyDue });
@@ -76,7 +77,7 @@ export default function App() {
   const passage = route.pid ? byId(route.pid) : null;
 
   // Thanh bên (màn hình rộng): đủ các mục, kèm số mục đến hạn ôn
-  const side = [{ id: 'read', label: 'Đọc bài', icon: 'home' }, { id: 'xem', label: 'Xem video', icon: 'tv' }, { id: 'words', label: 'Từ vựng', icon: 'star', badge: dueW },
+  const side = [{ id: 'read', label: 'Đọc bài', icon: 'home' }, { id: 'xem', label: 'Xem video', icon: 'tv' }, { id: 'quet', label: 'Quét video', icon: 'scan' }, { id: 'words', label: 'Từ vựng', icon: 'star', badge: dueW },
     { id: 'sents', label: 'Câu đã tô', icon: 'pen', badge: dueH }, { id: 'gram', label: 'Ngữ pháp', icon: 'list' }, { id: 'done', label: 'Đã thuộc', icon: 'check' },
     { id: 'am', label: 'Phát âm', icon: 'wave' }, { id: 'set', label: 'Cài đặt', icon: 'gear' }];
   const nRead = Object.keys(S.read || {}).filter((k) => S.read[k]).length;
@@ -94,7 +95,7 @@ export default function App() {
           ))}
         </nav>
         <div className="daily">
-          <b>Học mỗi ngày</b><span>Đã đọc xong {nRead} bài. 6 giờ sáng có bài mới.</span>
+          <b>Học mỗi ngày</b><span>Đã đọc xong {nRead} bài. Dán link video ở mục Quét để có bài mới.</span>
           <svg viewBox="0 0 220 96" aria-hidden="true"><path d="M0 96 64 40l22 14 34-34 100 76z" fill="#1F2A45" /><path d="M110 30l10-10 10 10-5 3-5-4-4 5z" fill="#DCE3F2" /><path d="M150 56h44M156 62h32" stroke="#C5463B" strokeWidth="5" /><path d="M160 60v36M184 60v36" stroke="#A9382F" strokeWidth="4" /><g fill="#E7A7B7"><circle cx="26" cy="62" r="6" /><circle cx="14" cy="74" r="5" /><circle cx="38" cy="78" r="4" /><circle cx="24" cy="86" r="5" /></g></svg>
         </div>
       </aside>
@@ -119,6 +120,7 @@ export default function App() {
           {route.tab === 'done' && <Done onReview={onReview} onOpenHl={onOpenHl} />}
           {route.tab === 'am' && <Pronounce />}
           {route.tab === 'xem' && <Watch key={route.pid || ''} vid={route.pid} onOpen={(id) => go('xem', id)} />}
+          {route.tab === 'quet' && <Quet onOpen={(id) => go('xem', id)} />}
           {route.tab === 'set' && <Settings />}
           {route.tab === 'tra' && <Lookup onOpen={(id) => go('read', id)} />}
         </main>

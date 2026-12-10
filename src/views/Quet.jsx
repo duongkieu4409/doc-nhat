@@ -1,0 +1,132 @@
+import { useEffect, useState } from 'react';
+import { Icon } from '../components/ui.jsx';
+import { VIDEOS } from '../lib/video.js';
+import { quetApi, quetCfg, quetLuu } from '../lib/quet.js';
+
+const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
+const LOAI = { video: 'Link video', file: 'File video', trang: 'Để máy chủ tự tìm trong trang' };
+const K_GUI = 'docnhat-quet-gui'; // các link đã gửi: [{id, url, title, ts}]
+
+function Cfg({ onDone }) {
+  const c = quetCfg();
+  const [url, setUrl] = useState(c.url), [ma, setMa] = useState(c.ma), [err, setErr] = useState('');
+  const save = async () => {
+    quetLuu(url, ma); setErr('');
+    try { await quetApi('/tien-do'); onDone(); } catch (e) { setErr(e.message); }
+  };
+  return (
+    <div className="qt-box">
+      <p className="note" style={{ marginTop: 0 }}>Nhập mã của máy chủ quét (chỉ cần một lần trên mỗi máy).</p>
+      <label className="fld"><span>Địa chỉ máy chủ</span><input type="url" value={url} onChange={(e) => setUrl(e.target.value)} /></label>
+      <label className="fld"><span>Mã</span><input value={ma} onChange={(e) => setMa(e.target.value)} autoComplete="off" /></label>
+      <div className="acts"><button className="btn accent" disabled={!ma.trim()} onClick={save}>Lưu</button></div>
+      {err && <p className="note err">{err}</p>}
+    </div>
+  );
+}
+
+export default function Quet({ onOpen }) {
+  const [cfg, setCfg] = useState(!!quetCfg().ma);
+  const [link, setLink] = useState(''), [busy, setBusy] = useState(''), [err, setErr] = useState('');
+  const [kq, setKq] = useState(null), [chon, setChon] = useState({});
+  const [gui, setGui] = useState(() => JSON.parse(localStorage.getItem(K_GUI) || '[]'));
+  const [td, setTd] = useState(null);
+  const xong = new Set(VIDEOS.map((v) => v.id));
+  const cho = gui.filter((x) => !xong.has(x.id));
+
+  // Còn link đang làm thì hỏi tiến độ mỗi 20 giây
+  useEffect(() => {
+    if (!cfg || !cho.length) return;
+    let dead = false;
+    const hoi = () => quetApi('/tien-do').then((d) => !dead && setTd(d)).catch(() => {});
+    hoi(); const t = setInterval(hoi, 20000);
+    return () => { dead = true; clearInterval(t); };
+  }, [cfg, cho.length]);
+
+  if (!cfg) return <Cfg onDone={() => setCfg(true)} />;
+
+  const dan = async () => { try { setLink((await navigator.clipboard.readText()).trim()); } catch { setErr('Trình duyệt không cho đọc bộ nhớ tạm, hãy dán bằng tay.'); } };
+  const quet = async () => {
+    setErr(''); setKq(null); setBusy('quet');
+    try {
+      const d = await quetApi('/quet?url=' + encodeURIComponent(link.trim()));
+      setKq(d); setChon(d.ds.length ? { 0: true } : {});
+    } catch (e) { setErr('Không quét được trang: ' + e.message); }
+    setBusy('');
+  };
+  const lam = async () => {
+    setErr(''); setBusy('lam');
+    const ds = kq.ds.filter((_, i) => chon[i]);
+    const moi = [];
+    try {
+      for (let i = 0; i < ds.length; i++) {
+        const x = ds[i];
+        const r = await quetApi('/them', { url: x.url, note: [x.title, kq.trang !== x.url ? 'Từ trang ' + kq.trang : ''].filter(Boolean).join(' · '), so: ds.length > 1 ? i + 1 : 0 });
+        moi.push({ id: r.id, url: x.url, title: x.title || host(x.url), ts: Date.now() });
+      }
+    } catch (e) { setErr('Gửi chưa được: ' + e.message); }
+    const all = [...moi, ...gui].slice(0, 30);
+    localStorage.setItem(K_GUI, JSON.stringify(all)); setGui(all);
+    if (moi.length) { setKq(null); setLink(''); }
+    setBusy('');
+  };
+  const n = Object.values(chon).filter(Boolean).length;
+  const loiCua = (id) => VIDEOS.find((v) => v.id === id)?.loi;
+  const chay = td?.chay;
+
+  return (
+    <div className="qt">
+      <div className="qt-box">
+        <label className="qt-inp"><Icon n="link" /><input type="url" inputMode="url" value={link} onChange={(e) => setLink(e.target.value)}
+          onKeyDown={(e) => e.key === 'Enter' && link.trim() && quet()} placeholder="Dán link video hoặc trang có video" aria-label="Link" /></label>
+        <div className="acts">
+          <button className="btn soft" onClick={dan}><Icon n="paste" />Dán</button>
+          <button className="btn accent" disabled={!/^https?:\/\/\S+\.\S+/.test(link.trim()) || !!busy} onClick={quet}><Icon n="scan" />{busy === 'quet' ? 'Đang quét…' : 'Quét link'}</button>
+        </div>
+        <p className="note">YouTube, TikTok, Facebook, Instagram, X, hoặc trang báo, NHK có video. Video dài hơn 20 phút bị bỏ qua.</p>
+        {err && <p className="note err">{err}</p>}
+      </div>
+
+      {kq && <section className="qt-sec">
+        <h2 className="vw-h">{kq.ds.length > 1 ? `Tìm thấy ${kq.ds.length} video` : 'Video tìm thấy'}</h2>
+        <ul className="qt-list">
+          {kq.ds.map((x, i) => (
+            <li key={x.url}><label className="qt-it">
+              <input type="checkbox" checked={!!chon[i]} onChange={(e) => setChon({ ...chon, [i]: e.target.checked })} />
+              <span className="qt-th">{x.anh ? <img src={x.anh} alt="" loading="lazy" /> : <Icon n="play" />}</span>
+              <span className="qt-b"><b lang="ja">{x.title || host(x.url)}</b><small>{LOAI[x.loai] || ''} · {host(x.url)}</small></span>
+            </label></li>
+          ))}
+        </ul>
+        <div className="acts"><button className="btn accent wide" disabled={!n || !!busy} onClick={lam}>{busy === 'lam' ? 'Đang gửi…' : `Làm bài từ ${n} video`}</button></div>
+      </section>}
+
+      {cho.length > 0 && <section className="qt-sec">
+        <h2 className="vw-h">Đang làm</h2>
+        <ul className="hist">{cho.map((x) => {
+          const loi = loiCua(x.id), conCho = td ? td.cho.includes(x.id) : true;
+          return <li key={x.id}><span className="hist-w"><span lang="ja">{x.title}</span><small>{loi
+            ? 'Không làm được: ' + loi
+            : conCho ? (chay?.trang_thai && chay.trang_thai !== 'completed' ? 'Máy chủ đang tải, chép lời và dịch' : 'Đang chờ máy chủ nhận việc')
+              : 'Đã xong, đang đưa lên web. Vài phút nữa tải lại trang là có'}</small></span></li>;
+        })}</ul>
+        <p className="note">Một video 3 phút mất khoảng 5 đến 10 phút. Có thể đóng web, máy chủ vẫn làm tiếp.</p>
+      </section>}
+
+      <section className="qt-sec">
+        <h2 className="vw-h">Đã có bài</h2>
+        <ul className="qt-list">
+          {VIDEOS.filter((v) => v.segs?.length).slice(0, 30).map((v) => (
+            <li key={v.id}><button className="qt-it" onClick={() => onOpen(v.id)}>
+              <span className="qt-th">{v.src === 'youtube' ? <img src={`https://i.ytimg.com/vi/${v.yt}/mqdefault.jpg`} alt="" loading="lazy" /> : <Icon n="play" />}{v.dur ? <i>{mmss(v.dur)}</i> : null}</span>
+              <span className="qt-b"><b lang="ja">{v.title}</b><small>{[v.vt, v.lv, `${v.segs.length} câu`, v.segs.every((g) => g.t) ? '' : 'chưa có nghĩa'].filter(Boolean).join(' · ')}</small></span>
+              <Icon n="next" />
+            </button></li>
+          ))}
+        </ul>
+      </section>
+      <p className="note"><button className="linkish" onClick={() => setCfg(false)}>Đổi mã máy chủ</button></p>
+    </div>
+  );
+}

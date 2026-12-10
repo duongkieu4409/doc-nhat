@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useStore } from '../store.jsx';
 import { useActions } from '../actions.js';
 import { cloudOn, logout } from '../lib/firebase.js';
-import { Seg } from '../components/ui.jsx';
+import { Seg, Icon } from '../components/ui.jsx';
 import { PASSAGES } from '../lib/text.js';
 import { speak, VOICES, voiceOf } from '../lib/speech.js';
 import Nguon from '../components/Nguon.jsx';
@@ -67,6 +67,7 @@ export default function Settings() {
           <div><b>{count(S.words, 'learn')}</b><span>từ đang học</span></div>
           <div><b>{count(S.words, 'done') + S.hls.filter((h) => h.st === 'done').length + count(S.gram, 'done')}</b><span>mục đã thuộc</span></div>
         </div>
+        <div className="acts" style={{ marginTop: 10 }}><a className="btn soft" href="#done"><Icon n="check" />Xem mục đã thuộc</a></div>
       </section>
 
       <section className="set-sec">

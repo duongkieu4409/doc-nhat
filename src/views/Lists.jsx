@@ -50,7 +50,7 @@ function Tools({ title, sort, setSort, view, setView }) {
       <label className="sel"><Icon n="list" /><select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sắp xếp">
         <option value="new">Mới nhất</option><option value="old">Cũ nhất</option><option value="diff">Dễ trước</option>
       </select><Icon n="down" /></label>
-      <div className="vw" role="group" aria-label="Kiểu hiển thị">
+      <div className="vtog" role="group" aria-label="Kiểu hiển thị">
         <button aria-pressed={view === 'grid'} onClick={() => setView('grid')} aria-label="Dạng lưới"><Icon n="grid" /></button>
         <button aria-pressed={view === 'list'} onClick={() => setView('list')} aria-label="Dạng danh sách"><Icon n="rows" /></button>
       </div>
