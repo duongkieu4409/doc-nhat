@@ -2,7 +2,7 @@ name = "doc-nhat-quet"
 main = "index.js"
 compatibility_date = "2026-12-01"
 
-# Hàng đợi link từ tab Quét (id điền sau khi tạo: npx wrangler kv namespace create Q)
+# Hàng đợi link từ tab Quét
 [[kv_namespaces]]
 binding = "Q"
-id = "CHUA_TAO"
+id = "9900a6d940bd40baa6eeb956a2038bf1"

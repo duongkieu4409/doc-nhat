@@ -48,7 +48,7 @@ jobs:
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add nguon video-may
+          git add nguon; [ -d video-may ] && git add video-may
           if ! git diff --cached --quiet; then
             git commit -qm "Them link tu tab Quet"
             for i in 1 2 3; do git push -q origin HEAD:main && break; git pull -q --rebase origin main; done
