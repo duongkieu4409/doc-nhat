@@ -132,7 +132,12 @@ def vong():
 
 if __name__ == '__main__':
     log('Bắt đầu')
+    lan_kenh = 0
     while True:
+        # Mỗi 30 phút nhờ máy chủ xếp việc lấy video mới cho các kênh đã lưu (kênh nào quá 3 giờ chưa cập nhật)
+        if time.time() - lan_kenh > 1800:
+            try: log('Kênh cần lấy video mới:', api('/kenh-tu-dong', {})['n']); lan_kenh = time.time()
+            except Exception as e: log('Lỗi kênh tự động:', e)
         try: vong()
         except Exception as e: log('Lỗi vòng:', e)
         if '--mot-lan' in sys.argv: break

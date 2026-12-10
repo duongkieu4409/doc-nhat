@@ -3,7 +3,8 @@
 // POST /them          {url, note} hoặc {may} (phụ đề video trong máy): xếp vào hàng đợi (KV)
 // GET  /hang-doi      GitHub Actions (quy trình nhan-link.yml) lấy hàng đợi về, ghi nguon/ và video-may/
 // POST /nhan          {ids} GitHub đã nhận: xoá khỏi hàng đợi, đánh dấu đang làm
-// GET  /quet với link kênh: xếp việc lấy danh sách cho máy Mac; GET /kenh?id= web hỏi kết quả; POST /kenh-kq Mac gửi kết quả
+// Kênh: /quet với link kênh tạo bản ghi kenh:<slug> và xếp việc cho máy Mac; GET /kenh-ds; POST /kenh-sua, /them-nhieu;
+// POST /kenh-kq (Mac gửi danh sách), /kenh-tu-dong (Mac xếp việc lấy video mới cho kênh lâu chưa cập nhật)
 // GET  /tien-do?ids=  trạng thái từng mã: cho (chờ GitHub nhận) hoặc dang (GitHub đang làm)
 // Cần: KV tên Q, secret MA (mã người dùng nhập trên web). Không cần khoá GitHub.
 const CHO_PHEP = ['https://duongkieu4409.github.io', 'http://localhost:5173'];
@@ -19,14 +20,65 @@ const meta = (h, k) => (h.match(new RegExp(`<meta[^>]+(?:property|name)=["']${k}
 const giai = (s) => (s || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim();
 
 // Link kênh (TikTok, YouTube): máy chủ bị chặn nên nhờ máy Mac ở nhà lấy danh sách video
-const KENH = /tiktok\.com\/@[^/?#]+\/?(\?|#|$)|youtube\.com\/(@[^/?#]+|channel\/[^/?#]+|c\/[^/?#]+)(\/(videos|shorts|streams))?\/?(\?|#|$)/;
+const KENH = /tiktok\.com\/@[^/?#]+\/?(\?|#|$)|youtube\.com\/(@[^/?#]+|channel\/[^/?#]+|c\/[^/?#]+)(\/(videos|shorts|streams))?\/?(\?|#|$)|facebook\.com\/[^/?#]+\/(videos|reels)\/?(\?|#|$)/;
+// Mã kênh từ link: tt-nhk_news, yt-annnewsch, fb-fnn
+function slugKenh(url) {
+  const u = new URL(url), p = u.pathname.split('/').filter(Boolean);
+  const nen = /tiktok/.test(u.hostname) ? 'tt' : /youtube/.test(u.hostname) ? 'yt' : 'fb';
+  const ten = (p[0] === 'channel' || p[0] === 'c' ? p[1] : p[0]).replace(/^@/, '');
+  return nen + '-' + ten.toLowerCase().replace(/[^\w.-]/g, '').slice(0, 60);
+}
+const NEN = { tt: 'TikTok', yt: 'YouTube', fb: 'Facebook' };
+async function layKenh(env, slug) {
+  const id = 'k-' + ma() + '-' + slug;
+  await env.Q.put('q:' + id, JSON.stringify({ id, ts: Date.now(), kenh: (await env.Q.get('kenh:' + slug, 'json')).url, slug }));
+  return id;
+}
+// Mỗi kênh một bản ghi: {slug, url, nen, ten, ds:[{url,title,anh,dur}], moi:[url], gui:{url:id}, capNhat, tuLam, cho}
+async function taoKenh(env, url) {
+  const slug = slugKenh(url), k = await env.Q.get('kenh:' + slug, 'json');
+  if (!k) await env.Q.put('kenh:' + slug, JSON.stringify({ slug, url, nen: NEN[slug.slice(0, 2)], ten: slug.slice(3), ds: [], moi: [], gui: {}, capNhat: 0, tuLam: false, tao: Date.now() }));
+  await suaKenh(env, slug, (x) => { x.cho = Date.now(); });
+  await layKenh(env, slug);
+  return slug;
+}
+async function suaKenh(env, slug, f) {
+  const k = await env.Q.get('kenh:' + slug, 'json');
+  if (!k) throw new Error('Không có kênh này');
+  await f(k);
+  await env.Q.put('kenh:' + slug, JSON.stringify(k));
+  return k;
+}
+async function dsKenh(env) {
+  const { keys } = await env.Q.list({ prefix: 'kenh:' });
+  return { ds: (await Promise.all(keys.map((x) => env.Q.get(x.name, 'json')))).filter(Boolean).sort((a, b) => a.tao - b.tao) };
+}
+// Gửi nhiều video của kênh đi làm bài trong một lần
+async function themNhieu(env, b) {
+  const ids = {}, ds = (b.ds || []).slice(0, 150), goc = ma();
+  for (let i = 0; i < ds.length; i++) {
+    if (!/^https?:\/\//.test(ds[i].url || '')) continue;
+    const id = goc + '-' + (i + 1);
+    await env.Q.put('q:' + id, JSON.stringify({ id, ts: Date.now(), url: ds[i].url, note: (ds[i].title || '').replace(/\n/g, ' ').slice(0, 300) }));
+    await env.Q.put('st:' + id, 'cho', { expirationTtl: 86400 * 3 });
+    ids[ds[i].url] = id;
+  }
+  if (b.slug) await suaKenh(env, b.slug, (k) => { Object.assign(k.gui, ids); });
+  return { ids };
+}
+// Máy Mac gọi định kỳ: kênh nào lâu chưa cập nhật (3 giờ) thì xếp việc lấy video mới
+async function tuDong(env) {
+  const { ds } = await dsKenh(env), q = (await hangDoi(env)).ds;
+  let n = 0;
+  for (const k of ds) {
+    if (Date.now() - (k.capNhat || 0) < 3 * 3600e3 || q.some((x) => x.slug === k.slug)) continue;
+    await layKenh(env, k.slug); n++;
+  }
+  return { n };
+}
 async function quet(env, url) {
   const u = new URL(url);
-  if (KENH.test(url)) {
-    const id = 'k-' + ma();
-    await env.Q.put('q:' + id, JSON.stringify({ id, ts: Date.now(), kenh: url }));
-    return { trang: url, kenh: id, ds: [] };
-  }
+  if (KENH.test(url)) return { trang: url, kenh: await taoKenh(env, url), ds: [] };
   if (VIDEO_HOST.test(u.hostname)) return { trang: url, ds: [{ url, title: '', loai: 'video' }] };
   const r = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile Safari/604.1', 'accept-language': 'ja,vi;q=0.8' }, redirect: 'follow' });
   const ct = r.headers.get('content-type') || '';
@@ -80,16 +132,38 @@ async function nhan(env, ids) {
   return { ok: true };
 }
 
-// Máy Mac gửi danh sách video của kênh; web hỏi lại bằng mã k-...
+// Máy Mac gửi danh sách video của kênh: gộp vào bản ghi kênh, đánh dấu video mới, tự làm bài nếu kênh bật
 async function kenhKq(env, b) {
-  const id = String(b.id || '').replace(/[^\w-]/g, '');
-  await env.Q.put('kq:' + id, JSON.stringify({ ds: (b.ds || []).slice(0, 300), loi: b.loi || '', ten: b.ten || '' }), { expirationTtl: 86400 * 7 });
+  const id = String(b.id || '').replace(/[^\w.-]/g, '');
+  const job = await env.Q.get('q:' + id, 'json');
   await env.Q.delete('q:' + id);
+  if (!job?.slug) return { ok: true };
+  let moi = [];
+  const k = await suaKenh(env, job.slug, (k) => {
+    k.cho = 0;
+    if (b.loi && !(b.ds || []).length) { k.loi = b.loi; return; }
+    k.loi = '';
+    const cu = new Set(k.ds.map((x) => x.url)), dauTien = !k.ds.length;
+    const ds = (b.ds || []).slice(0, 300);
+    moi = dauTien ? [] : ds.filter((x) => !cu.has(x.url)).map((x) => x.url);
+    const giu = k.ds.filter((x) => !ds.some((y) => y.url === x.url));
+    k.ds = [...ds, ...giu].slice(0, 400);
+    k.moi = [...new Set([...moi, ...(k.moi || [])])];
+    if (b.ten) k.ten = k.tenRieng || b.ten;
+    k.capNhat = Date.now();
+  });
+  if (k.tuLam && moi.length) await themNhieu(env, { slug: k.slug, ds: k.ds.filter((x) => moi.includes(x.url) && !k.gui[x.url]) });
   return { ok: true };
 }
-async function kenh(env, id) {
-  const kq = await env.Q.get('kq:' + id, 'json');
-  return kq || { cho: true };
+async function kenhSua(env, b) {
+  const slug = String(b.slug || '');
+  if (b.xoa) { await env.Q.delete('kenh:' + slug); return { ok: true }; }
+  if (b.lay) { await suaKenh(env, slug, (k) => { k.cho = Date.now(); }); await layKenh(env, slug); return { ok: true }; }
+  return { kenh: await suaKenh(env, slug, (k) => {
+    if (typeof b.tuLam === 'boolean') k.tuLam = b.tuLam;
+    if (b.ten) { k.ten = String(b.ten).slice(0, 60); k.tenRieng = k.ten; }
+    if (b.daXem) k.moi = [];
+  }) };
 }
 async function tienDo(env, ids) {
   const out = {};
@@ -138,7 +212,10 @@ export default {
       if (p.pathname === '/hang-doi') return json(await hangDoi(env), o);
       if (p.pathname === '/nhan' && req.method === 'POST') return json(await nhan(env, (await req.json()).ids), o);
       if (p.pathname === '/kenh-kq' && req.method === 'POST') return json(await kenhKq(env, await req.json()), o);
-      if (p.pathname === '/kenh') return json(await kenh(env, (p.searchParams.get('id') || '').replace(/[^\w-]/g, '')), o);
+      if (p.pathname === '/kenh-ds') return json(await dsKenh(env), o);
+      if (p.pathname === '/kenh-sua' && req.method === 'POST') return json(await kenhSua(env, await req.json()), o);
+      if (p.pathname === '/them-nhieu' && req.method === 'POST') return json(await themNhieu(env, await req.json()), o);
+      if (p.pathname === '/kenh-tu-dong' && req.method === 'POST') return json(await tuDong(env), o);
       if (p.pathname === '/tien-do') return json(await tienDo(env, (p.searchParams.get('ids') || '').split(',').filter(Boolean)), o);
       return json({ loi: 'Không có đường này' }, o, 404);
     } catch (e) {

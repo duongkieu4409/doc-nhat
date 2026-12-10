@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Icon } from '../components/ui.jsx';
 import { VIDEOS } from '../lib/video.js';
+import Kenh, { chuDau } from './Kenh.jsx';
 import { QUET_URL_MAC_DINH, quetApi, quetCfg, quetLuu } from '../lib/quet.js';
 
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
 const LOAI = { video: 'Link video', file: 'File video', trang: 'Để máy chủ tự tìm trong trang' };
 const K_GUI = 'docnhat-quet-gui'; // các link đã gửi: [{id, url, title, ts}]
-const K_KENH = 'docnhat-quet-kenh'; // kênh đang chờ máy Mac lấy danh sách: {id, url}
+const K_TAB = 'docnhat-quet-tab'; // tab kênh đang mở
 const TAI_MAC = /tiktok\.com|youtube\.com|youtu\.be/;
 
 function Cfg({ onDone }) {
@@ -38,22 +39,19 @@ export default function Quet({ onOpen }) {
   const [kq, setKq] = useState(null), [chon, setChon] = useState({});
   const [gui, setGui] = useState(() => JSON.parse(localStorage.getItem(K_GUI) || '[]'));
   const [td, setTd] = useState(null);
-  const [kenh, setKenh] = useState(() => JSON.parse(localStorage.getItem(K_KENH) || 'null'));
-  const luuKenh = (k) => { k ? localStorage.setItem(K_KENH, JSON.stringify(k)) : localStorage.removeItem(K_KENH); setKenh(k); };
-
-  // Link kênh: máy Mac ở nhà lấy danh sách video, web hỏi kết quả mỗi 5 giây
+  // Mỗi kênh đã quét là một tab; danh sách kênh lưu trên máy chủ nên máy nào cũng thấy
+  const [kenhs, setKenhs] = useState([]);
+  const [tab, setTabRaw] = useState(() => localStorage.getItem(K_TAB) || '');
+  const setTab = (t) => { t ? localStorage.setItem(K_TAB, t) : localStorage.removeItem(K_TAB); setTabRaw(t); window.scrollTo(0, 0); };
+  const taiKenh = () => quetApi('/kenh-ds').then((d) => setKenhs(d.ds)).catch(() => {});
+  const choKenh = kenhs.some((k) => k.cho);
   useEffect(() => {
-    if (!cfg || !kenh) return;
-    let dead = false;
-    const hoi = () => quetApi('/kenh?id=' + kenh.id).then((d) => {
-      if (dead || d.cho) return;
-      luuKenh(null);
-      if (d.loi) setErr(d.loi);
-      else { setKq({ trang: kenh.url, tieuDe: d.ten, ds: d.ds }); setChon({}); }
-    }).catch(() => {});
-    hoi(); const t = setInterval(hoi, 5000);
-    return () => { dead = true; clearInterval(t); };
-  }, [cfg, kenh?.id]);
+    if (!cfg) return;
+    taiKenh(); const t = setInterval(taiKenh, choKenh ? 5000 : 60000);
+    return () => clearInterval(t);
+  }, [cfg, choKenh]);
+  const kSel = kenhs.find((k) => k.slug === tab);
+
   const xong = new Set(VIDEOS.map((v) => v.id));
   const cho = gui.filter((x) => !xong.has(x.id));
 
@@ -73,7 +71,7 @@ export default function Quet({ onOpen }) {
     setErr(''); setKq(null); setBusy('quet');
     try {
       const d = await quetApi('/quet?url=' + encodeURIComponent(link.trim()));
-      if (d.kenh) luuKenh({ id: d.kenh, url: d.trang });
+      if (d.kenh) { await taiKenh(); setTab(d.kenh); setLink(''); }
       else { setKq(d); setChon(d.ds.length ? { 0: true } : {}); }
     } catch (e) { setErr('Không quét được trang: ' + e.message); }
     setBusy('');
@@ -98,8 +96,22 @@ export default function Quet({ onOpen }) {
   const daGui = new Set([...gui.map((x) => x.url), ...VIDEOS.map((v) => v.url).filter(Boolean)]);
   const loiCua = (id) => VIDEOS.find((v) => v.id === id)?.loi;
 
+  const hang = kenhs.length > 0 && (
+    <div className="kt-tabs" role="tablist" aria-label="Kênh đã lưu">
+      <button role="tab" aria-selected={!kSel} className={'kt-tb' + (!kSel ? ' on' : '')} onClick={() => setTab('')}><Icon n="plus" />Dán link</button>
+      {kenhs.map((k) => (
+        <button key={k.slug} role="tab" aria-selected={kSel?.slug === k.slug} className={'kt-tb' + (kSel?.slug === k.slug ? ' on' : '')} onClick={() => setTab(k.slug)}>
+          <span className={'kt-av ' + k.nen}>{chuDau(k.ten)}</span><span lang="ja">{k.ten}</span>{k.moi?.length ? <em>{k.moi.length}</em> : null}
+        </button>
+      ))}
+    </div>
+  );
+
+  if (kSel) return <div className="qt">{hang}<Kenh k={kSel} onOpen={onOpen} onReload={taiKenh} onXoa={() => { setTab(''); taiKenh(); }} /></div>;
+
   return (
     <div className="qt">
+      {hang}
       <div className="qt-box">
         <label className="qt-inp"><Icon n="link" /><input type="url" inputMode="url" value={link} onChange={(e) => setLink(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && link.trim() && quet()} placeholder="Dán link video hoặc trang có video" aria-label="Link" /></label>
@@ -107,14 +119,9 @@ export default function Quet({ onOpen }) {
           <button className="btn soft" onClick={dan}><Icon n="paste" />Dán</button>
           <button className="btn accent" disabled={!/^https?:\/\/\S+\.\S+/.test(link.trim()) || !!busy} onClick={quet}><Icon n="scan" />{busy === 'quet' ? 'Đang quét…' : 'Quét link'}</button>
         </div>
-        <p className="note">Link video, link kênh TikTok hoặc YouTube (ví dụ tiktok.com/@nhk_news), hoặc trang báo có video. Video TikTok, YouTube do máy Mac ở nhà tải: Mac tắt thì link nằm chờ, bật Mac lên là tự làm tiếp. Video dài hơn 20 phút bị bỏ qua.</p>
+        <p className="note">Link video, trang báo có video, hoặc link kênh TikTok, YouTube, Facebook (ví dụ tiktok.com/@nhk_news): mỗi kênh thành một tab riêng. Video TikTok, YouTube do máy Mac ở nhà tải: Mac tắt thì link nằm chờ, bật Mac lên là tự làm tiếp. Video dài hơn 20 phút bị bỏ qua.</p>
         {err && <p className="note err">{err}</p>}
       </div>
-
-      {kenh && <section className="qt-sec">
-        <h2 className="vw-h">Đang lấy danh sách video của kênh</h2>
-        <p className="note">Máy Mac ở nhà đang lấy tối đa 100 video mới nhất, thường mất dưới 1 phút. Mac đang tắt thì bật lên là danh sách tự hiện ở đây. <button className="linkish" onClick={() => luuKenh(null)}>Huỷ</button></p>
-      </section>}
 
       {kq && <section className="qt-sec">
         <h2 className="vw-h">{kq.tieuDe && kq.ds.length > 1 ? kq.tieuDe + ' · ' : ''}{kq.ds.length > 1 ? `${kq.ds.length} video` : 'Video tìm thấy'}</h2>
@@ -132,6 +139,17 @@ export default function Quet({ onOpen }) {
           ))}
         </ul>
         <div className="acts"><button className="btn accent wide" disabled={!n || !!busy} onClick={lam}>{busy === 'lam' ? 'Đang gửi…' : `Làm bài từ ${n} video`}</button></div>
+      </section>}
+
+      {kenhs.length > 0 && <section className="qt-sec">
+        <h2 className="vw-h">Kênh đã lưu</h2>
+        <ul className="qt-list">{kenhs.map((k) => (
+          <li key={k.slug}><button className="qt-it" onClick={() => setTab(k.slug)}>
+            <span className={'kt-av lon ' + k.nen}>{chuDau(k.ten)}</span>
+            <span className="qt-b"><b lang="ja">{k.ten}</b><small>{[k.nen, k.cho ? 'đang lấy danh sách' : `${k.ds.length} video`, `${k.ds.filter((x) => VIDEOS.some((v) => v.url === x.url && v.segs?.length)).length} có bài`].join(' · ')}</small></span>
+            {k.moi?.length ? <span className="kt-new">{k.moi.length} mới</span> : <Icon n="next" />}
+          </button></li>
+        ))}</ul>
       </section>}
 
       {cho.length > 0 && <section className="qt-sec">
