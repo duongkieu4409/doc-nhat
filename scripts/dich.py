@@ -1,14 +1,25 @@
 # Dịch phụ đề video bằng Gemini: điền t (nghĩa câu), c (nghĩa từng cụm), vt (tên tiếng Việt),
 # lv (cấp độ đoán) và vocab cho các file src/data/video/*.json còn thiếu nghĩa.
 # Cần biến môi trường GEMINI_API_KEY. Không có khoá thì bỏ qua, không báo lỗi.
-import json, os, re, sys, glob, time, urllib.request
+import urllib.error, json, os, re, sys, glob, time, urllib.request
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'src/data/video'
 KEY = os.environ.get('GEMINI_API_KEY', '')
-MODEL = os.environ.get('GEMINI_MODEL', 'gemini-3.8-flash')
+# Gói miễn phí: mỗi mẫu có hạn mức riêng mỗi ngày (khoảng 20 lượt). Hết lượt mẫu này thì chuyển mẫu sau;
+# hết cả thì dừng, video còn lại dịch nốt ở lần chạy sau (quy trình chạy lại mỗi 6 giờ).
+MODELS = [os.environ.get('GEMINI_MODEL', 'gemini-3.8-flash'), 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite']
 LO = 60  # số câu mỗi lần gọi
 
+class HetLuot(Exception): pass
+
 def goi(prompt):
+    while MODELS:
+        try: return goi1(prompt, MODELS[0])
+        except HetLuot:
+            print('Hết lượt miễn phí hôm nay của', MODELS.pop(0), flush=True)
+    raise HetLuot()
+
+def goi1(prompt, MODEL):
     url = f'https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent'
     body = json.dumps({'contents': [{'parts': [{'text': prompt}]}],
                        'generationConfig': {'responseMimeType': 'application/json', 'temperature': 0.2}}).encode()
@@ -17,6 +28,10 @@ def goi(prompt):
             req = urllib.request.Request(url, body, {'Content-Type': 'application/json', 'x-goog-api-key': KEY})
             r = json.load(urllib.request.urlopen(req, timeout=180))
             return json.loads(r['candidates'][0]['content']['parts'][0]['text'])
+        except urllib.error.HTTPError as e:
+            m = e.read().decode('utf-8', 'ignore')
+            if e.code == 429 and 'per day' in m.lower() or e.code == 404: raise HetLuot()
+            print('Gemini lỗi, thử lại:', e.code, m[:200], flush=True); time.sleep(10 * (thu + 1))
         except Exception as e:
             print('Gemini lỗi, thử lại:', str(e)[:200], flush=True); time.sleep(10 * (thu + 1))
     return None
@@ -75,4 +90,6 @@ for f in sorted(glob.glob('video-may/*.json')):
               open(dst, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 for f in sorted(glob.glob(os.path.join(OUT, '*.json'))):
     if json.load(open(f, encoding='utf-8')).get('loi'): continue
-    dich_file(f)
+    try: dich_file(f)
+    except HetLuot:
+        print('Hết lượt Gemini miễn phí hôm nay, các video còn lại dịch ở lần chạy sau'); break

@@ -99,19 +99,36 @@ def lam(x):
     day_am(files, 'Them video tu may nha')
     log(i, meta['title'][:40], f'{mp4.stat().st_size / 1e6:.1f}MB')
 
+def kenh(x):
+    """Lấy danh sách video của kênh (tối đa 100 video mới nhất) gửi về máy chủ cho web hiện."""
+    r = ytdlp('--flat-playlist', '-I', '1:100', '-J', x['kenh'])
+    d = json.loads(r.stdout or '{}')
+    ds = []
+    for e in d.get('entries') or []:
+        u = e.get('url') or ''
+        if not u.startswith('http'): u = 'https://www.youtube.com/watch?v=' + e.get('id', '')
+        th = e.get('thumbnails') or []
+        anh = th[0].get('url') if th and e.get('ie_key') == 'TikTok' else (f"https://i.ytimg.com/vi/{e.get('id')}/mqdefault.jpg" if 'youtu' in u else '')
+        ds.append({'url': u, 'title': (e.get('title') or e.get('description') or '')[:120], 'loai': 'video', 'anh': anh, 'dur': e.get('duration') or 0})
+    ten = d.get('channel') or (d['entries'][0].get('channel') if d.get('entries') else '') or d.get('title') or ''
+    api('/kenh-kq', {'id': x['id'], 'ds': ds, 'ten': ten, 'loi': '' if ds else 'Không lấy được video của kênh: ' + r.stderr.strip()[-150:]})
+    log(x['id'], 'kênh', ten, len(ds), 'video')
+
 def vong():
-    ds = [x for x in api('/hang-doi')['ds'] if x.get('url')]
-    if not ds: return
-    xong = []
-    for x in ds:
+    ds = api('/hang-doi')['ds']
+    # Việc lấy danh sách kênh trước (người dùng đang chờ trên web), rồi tải từng video.
+    # Làm xong video nào báo máy chủ ngay video đó, nên tắt Mac giữa chừng thì lần sau làm tiếp phần còn lại.
+    for x in [x for x in ds if x.get('kenh')]:
+        try: kenh(x)
+        except Exception as e: log(x['id'], 'lỗi kênh:', e)
+    for x in sorted([x for x in ds if x.get('url')], key=lambda x: x['id']):
         note = x.get('note', '')
         try: lam(x)
         except Exception as e:
             log(x['id'], 'lỗi:', e); note = (note + ' · ' if note else '') + 'Máy nhà: ' + str(e)[:150]
         gh_put(f'nguon/{x["id"]}.md', (x['url'] + '\n' + note + '\n').encode(), 'main', 'Them link tu tab Quet (may nha)')
-        xong.append(x['id'])
-    api('/nhan', {'ids': xong})  # file nguon/ mới trên main tự chạy quy trình Lam phu de video
-    log('Đã gửi', len(xong), 'link')
+        api('/nhan', {'ids': [x['id']]})  # file nguon/ mới trên main tự chạy quy trình Lam phu de video
+        log('Đã gửi', x['id'])
 
 if __name__ == '__main__':
     log('Bắt đầu')
@@ -119,4 +136,4 @@ if __name__ == '__main__':
         try: vong()
         except Exception as e: log('Lỗi vòng:', e)
         if '--mot-lan' in sys.argv: break
-        time.sleep(30)
+        time.sleep(15)

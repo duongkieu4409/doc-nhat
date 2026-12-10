@@ -24,7 +24,7 @@ jobs:
         run: |
           [ -z "$QUET_URL" ] && { echo "Chua co QUET_URL"; exit 0; }
           curl -fsS -m 30 -H "x-ma: $QUET_MA" "$QUET_URL/hang-doi" > "$RUNNER_TEMP/q.json"
-          n=$(python3 -c "import json;print(len(json.load(open('$RUNNER_TEMP/q.json'))['ds']))")
+          n=$(python3 -c "import json,re;print(len([x for x in json.load(open('$RUNNER_TEMP/q.json'))['ds'] if not x.get('kenh') and not re.search(r'tiktok\.com|youtube\.com|youtu\.be', x.get('url', ''))]))")
           echo "Co $n link moi"; echo "n=$n" >> "$GITHUB_OUTPUT"
       - if: steps.hoi.outputs.n != '0' && steps.hoi.outputs.n != ''
         uses: actions/checkout@v4
@@ -39,6 +39,9 @@ jobs:
           for x in json.load(open(sys.argv[1]))['ds']:
               i = re.sub(r'[^\w-]', '', x['id'])
               # Link mới dưới 3 phút để máy Mac ở nhà (scripts/may-nha.py) nhận trước, Mac tắt thì GitHub làm
+              if x.get('kenh'): continue  # lấy danh sách kênh: chỉ máy Mac làm được
+              # TikTok, YouTube chặn máy chủ GitHub: để chờ máy Mac bật lên tự tải
+              if re.search(r'tiktok\.com|youtube\.com|youtu\.be', x.get('url', '')): continue
               if x.get('url') and time.time() * 1000 - x.get('ts', 0) < 180000: continue
               if x.get('may'):
                   os.makedirs('video-may', exist_ok=True)
