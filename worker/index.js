@@ -57,7 +57,7 @@ async function them(env, b) {
   }
   if (!/^https?:\/\//.test(b.url || '')) throw new Error('Link không hợp lệ');
   const id = ma() + (b.so ? '-' + b.so : '');
-  await env.Q.put('q:' + id, JSON.stringify({ id, url: b.url, note: (b.note || '').replace(/\n/g, ' ').slice(0, 300) }));
+  await env.Q.put('q:' + id, JSON.stringify({ id, ts: Date.now(), url: b.url, note: (b.note || '').replace(/\n/g, ' ').slice(0, 300) }));
   await env.Q.put('st:' + id, 'cho', { expirationTtl: 86400 * 3 });
   return { id };
 }

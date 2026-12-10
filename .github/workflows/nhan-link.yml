@@ -34,10 +34,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 - "$RUNNER_TEMP/q.json" <<'PY'
-          import json, os, re, sys
+          import json, os, re, sys, time
           ids = []
           for x in json.load(open(sys.argv[1]))['ds']:
               i = re.sub(r'[^\w-]', '', x['id'])
+              # Link mới dưới 3 phút để máy Mac ở nhà (scripts/may-nha.py) nhận trước, Mac tắt thì GitHub làm
+              if x.get('url') and time.time() * 1000 - x.get('ts', 0) < 180000: continue
               if x.get('may'):
                   os.makedirs('video-may', exist_ok=True)
                   json.dump(x['may'], open(f'video-may/{i}.json', 'w', encoding='utf-8'), ensure_ascii=False)
@@ -54,4 +56,4 @@ jobs:
             for i in 1 2 3; do git push -q origin HEAD:main && break; git pull -q --rebase origin main; done
           fi
           curl -fsS -m 30 -X POST -H "x-ma: $QUET_MA" -H 'content-type: application/json' --data @"$RUNNER_TEMP/ids.json" "$QUET_URL/nhan"
-          gh workflow run video.yml --ref main
+          grep -q '"ids": \[\]' "$RUNNER_TEMP/ids.json" || gh workflow run video.yml --ref main
