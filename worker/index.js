@@ -165,10 +165,24 @@ async function kenhSua(env, b) {
     if (b.daXem) k.moi = [];
   }) };
 }
-async function tienDo(env, ids) {
-  const out = {};
-  await Promise.all(ids.slice(0, 40).map(async (id) => { out[id] = (await env.Q.get('st:' + id)) || ''; }));
-  return { st: out };
+// Tiến độ: st:<id> là trạng thái chung (cho, dang); td:<id> là {buoc: tai|chep|dich|xong, pct 0-100, ct, t} do Mac và GitHub báo.
+// mac: lần cuối máy Mac hỏi hàng đợi (ghi tối đa 10 phút một lần vì KV miễn phí chỉ cho 1000 lượt ghi mỗi ngày).
+async function tienDo(env, ids, coTd) {
+  const st = {}, td = {};
+  await Promise.all(ids.slice(0, 40).map(async (id) => {
+    st[id] = (await env.Q.get('st:' + id)) || '';
+    if (coTd) { const x = await env.Q.get('td:' + id, 'json'); if (x) td[id] = x; }
+  }));
+  return { st, td, mac: +(await env.Q.get('mac')) || 0 };
+}
+async function baoTienDo(env, b) {
+  const id = String(b.id || '').replace(/[^\w.-]/g, '');
+  if (!id) throw new Error('Thiếu mã video');
+  await env.Q.put('td:' + id, JSON.stringify({ buoc: String(b.buoc || ''), pct: Math.max(0, Math.min(100, +b.pct || 0)), ct: String(b.ct || '').slice(0, 160), t: Date.now() }), { expirationTtl: 86400 * 3 });
+  return { ok: true };
+}
+async function macSong(env) {
+  if (Date.now() - (+(await env.Q.get('mac')) || 0) > 540e3) await env.Q.put('mac', String(Date.now()));
 }
 
 // Tài khoản của người dùng cho tab Quét: tự tạo lần đầu, mật khẩu băm PBKDF2 lưu trong KV.
@@ -209,14 +223,15 @@ export default {
     try {
       if (p.pathname === '/quet') return json(await quet(env, p.searchParams.get('url') || ''), o);
       if (p.pathname === '/them' && req.method === 'POST') return json(await them(env, await req.json()), o);
-      if (p.pathname === '/hang-doi') return json(await hangDoi(env), o);
+      if (p.pathname === '/hang-doi') { if (/may-nha/.test(req.headers.get('user-agent') || '')) await macSong(env); return json(await hangDoi(env), o); }
+      if (p.pathname === '/tien-do-bao' && req.method === 'POST') return json(await baoTienDo(env, await req.json()), o);
       if (p.pathname === '/nhan' && req.method === 'POST') return json(await nhan(env, (await req.json()).ids), o);
       if (p.pathname === '/kenh-kq' && req.method === 'POST') return json(await kenhKq(env, await req.json()), o);
       if (p.pathname === '/kenh-ds') return json(await dsKenh(env), o);
       if (p.pathname === '/kenh-sua' && req.method === 'POST') return json(await kenhSua(env, await req.json()), o);
       if (p.pathname === '/them-nhieu' && req.method === 'POST') return json(await themNhieu(env, await req.json()), o);
       if (p.pathname === '/kenh-tu-dong' && req.method === 'POST') return json(await tuDong(env), o);
-      if (p.pathname === '/tien-do') return json(await tienDo(env, (p.searchParams.get('ids') || '').split(',').filter(Boolean)), o);
+      if (p.pathname === '/tien-do') return json(await tienDo(env, (p.searchParams.get('ids') || '').split(',').filter(Boolean), p.searchParams.has('td')), o);
       return json({ loi: 'Không có đường này' }, o, 404);
     } catch (e) {
       return json({ loi: String(e.message || e) }, o, 500);

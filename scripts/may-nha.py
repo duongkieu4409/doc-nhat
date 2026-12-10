@@ -2,7 +2,7 @@
 # (YouTube, TikTok chặn máy chủ GitHub nhưng không chặn mạng nhà), đẩy video lên nhánh am-thanh,
 # ghi nguon/<mã>.md lên main rồi gọi quy trình "Lam phu de video" để GitHub chép lời và dịch.
 # Cần: yt-dlp, gh (đã đăng nhập), file ~/.doc-nhat-ma.txt (mã máy chủ quét).
-import base64, json, os, ssl, subprocess, sys, tempfile, time, urllib.request
+import base64, json, os, re, ssl, subprocess, sys, tempfile, time, urllib.request
 from pathlib import Path
 
 REPO = 'duongkieu4409/doc-nhat'
@@ -66,6 +66,33 @@ def day_am(files, msg):
         time.sleep(5)
     raise RuntimeError('Không đẩy được video lên nhánh am-thanh')
 
+_bao = {}
+def bao(vid, buoc, pct, ct='', ngay=False):
+    """Báo % về tab Quét (tải video là 0-30% của cả quá trình). Báo thưa vì KV miễn phí giới hạn lượt ghi."""
+    c = _bao.get(vid)
+    if not ngay and c and pct - c[0] < 10 and time.time() - c[1] < 30: return
+    _bao[vid] = (pct, time.time())
+    try: api('/tien-do-bao', {'id': vid, 'buoc': buoc, 'pct': int(pct), 'ct': ct})
+    except Exception as e: log('Không báo được tiến độ:', e)
+
+def tai_co_tien_do(vid, *a):
+    """Tải video bằng yt-dlp, đọc dòng [download] xx% để báo tiến độ."""
+    def chay(extra):
+        p = subprocess.Popen(['yt-dlp', *extra, '--newline', *a], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=ENV)
+        cao, out = 0, []
+        for dong in p.stdout:
+            out.append(dong)
+            m = re.search(r'\[download\]\s+([\d.]+)%.*?(?:ETA\s+([\d:]+))?\s*$', dong)
+            if m:
+                cao = max(cao, float(m.group(1)))
+                bao(vid, 'tai', 2 + 26 * cao / 100, 'Máy Mac đang tải: ' + str(int(cao)) + '%' + (' · còn ' + m.group(2) if m.group(2) else ''))
+        p.wait()
+        return p.returncode, ''.join(out[-20:])
+    rc, err = chay([])
+    if rc and COOKIE.exists() and ('Sign in' in err or 'not a bot' in err):
+        rc, err = chay(['--cookies', str(COOKIE)])
+    return rc
+
 def ytdlp(*a):
     r = run('yt-dlp', *a)
     if r.returncode and COOKIE.exists() and ('Sign in' in r.stderr or 'not a bot' in r.stderr):
@@ -90,13 +117,16 @@ def lam(x):
         v = next(work.glob('s*.vtt'), None)
         if v: files[f'vid/{i}.ja.vtt'] = v.read_bytes()
     mp4 = work / 'v.mp4'
-    ytdlp('--no-playlist', '-f', 'b[height<=480][ext=mp4]/bv*[height<=480]+ba/b[height<=480]/b', '-S', 'vcodec:h264,res:480',
+    bao(i, 'tai', 1, 'Máy Mac bắt đầu tải', True)
+    tai_co_tien_do(i, '--no-playlist', '-f', 'b[height<=480][ext=mp4]/bv*[height<=480]+ba/b[height<=480]/b', '-S', 'vcodec:h264,res:480',
           '--merge-output-format', 'mp4', '-o', str(mp4), url)
     if not mp4.exists(): raise RuntimeError('Không tải được video')
     if mp4.stat().st_size > 90e6: raise RuntimeError('Video nặng quá 90MB')
     files[f'vid/{i}.mp4'] = mp4.read_bytes()
     files[f'vid/{i}.info.json'] = json.dumps(meta, ensure_ascii=False).encode()
+    bao(i, 'tai', 28, 'Đang đưa video lên GitHub', True)
     day_am(files, 'Them video tu may nha')
+    bao(i, 'tai', 30, 'Đã tải xong, chờ GitHub chép lời', True)
     log(i, meta['title'][:40], f'{mp4.stat().st_size / 1e6:.1f}MB')
 
 def kenh(x):

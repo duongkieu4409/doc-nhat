@@ -4,7 +4,7 @@ name: Lam phu de video
 on:
   push:
     branches: [main]
-    paths: ['nguon/**', 'video-may/**', 'scripts/video.py', 'scripts/dich.py', '.github/workflows/video.yml']
+    paths: ['nguon/**', 'video-may/**', 'scripts/video.py', 'scripts/dich.py', 'scripts/bao.py', '.github/workflows/video.yml']
   schedule:
     - cron: '0 */6 * * *'
   workflow_dispatch:
@@ -48,10 +48,14 @@ jobs:
           mkdir -p ~/.config/yt-dlp && echo "--cookies $RUNNER_TEMP/cookies.txt" > ~/.config/yt-dlp/config
       - run: python scripts/video.py nguon src/data/video media
         env:
+          QUET_URL: ${{ secrets.QUET_URL }}
+          QUET_MA: ${{ secrets.QUET_MA }}
           MO_HINH: large-v3-turbo
           GIOI_HAN_GIAY: '4800'
       - run: python scripts/dich.py src/data/video
         env:
+          QUET_URL: ${{ secrets.QUET_URL }}
+          QUET_MA: ${{ secrets.QUET_MA }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - name: Luu video vao nhanh am-thanh
         working-directory: media

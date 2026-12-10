@@ -4,6 +4,9 @@
 # Video không phải YouTube thì tải bản 480p vào thư mục media (nhánh am-thanh) để web phát được.
 # Nghĩa tiếng Việt (trường t của từng câu) để trống, scripts/dich.py (Gemini) điền vào.
 import json, os, re, subprocess, sys, glob, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from bao import bao
+DANG = {'id': '', 'dur': 0}  # video đang chép lời, để báo % về tab Quét
 
 NGUON, OUT, MEDIA = sys.argv[1], sys.argv[2], sys.argv[3]
 MODEL = os.environ.get('MO_HINH', 'small')
@@ -44,6 +47,7 @@ def whisper(audio):
     # Chia câu ngắn: ngắt sau đuôi câu (ます, です, た...) khi đã đủ 12 chữ, hoặc khi dài quá 32 chữ
     out, cur = [], None
     for g in segs:
+        if DANG['dur']: bao(DANG['id'], 'chep', 30 + 45 * min(1, g.end / DANG['dur']), f'GitHub đang chép lời: giây {int(g.end)} / {int(DANG["dur"])}')
         for w in g.words or []:
             t = w.word.strip()
             if not t: continue
@@ -102,12 +106,14 @@ def lam_san(name, url, note, pre):
     # Máy Mac ở nhà đã tải sẵn video (scripts/may-nha.py) vào nhánh am-thanh: vid/<mã>.mp4, .info.json, .ja.vtt
     m = json.load(open(pre, encoding='utf-8'))
     base = {'id': name, 'url': url, 'note': note, 'title': m.get('title', ''), 'dur': m.get('dur', 0), 'kenh': m.get('kenh', ''), 'nen': m.get('nen', '')}
+    DANG.update(id=name, dur=m.get('dur') or 0); bao(name, 'chep', 30, 'GitHub bắt đầu chép lời', True)
     mp4 = os.path.join(MEDIA, 'vid', name + '.mp4')
     base.update(src='youtube', yt=m['yt']) if m.get('yt') else base.update(src='file', file=f'am/vid/{name}.mp4')
     vtt = os.path.join(MEDIA, 'vid', name + '.ja.vtt')
     segs, cach = (vtt_segs(vtt), 'phụ đề gốc') if os.path.exists(vtt) else (whisper(mp4), 'whisper')
     if m.get('yt') and os.path.exists(mp4): os.remove(mp4)  # YouTube phát bằng khung nhúng, không cần giữ file
     segs = split_long(segs)
+    bao(name, 'chep', 75, f'Đã chép {len(segs)} câu, chờ dịch', True)
     base.update(cach=cach, segs=[{'s': g['s'], 'e': g['e'], 'm': markup(g['x']), 't': ''} for g in segs])
     if not segs: base['loi'] = 'Video không có lời nói (chỉ có nhạc và chữ trên màn hình)'
     return base
