@@ -63,7 +63,9 @@ def dich_file(f):
         canh = ' '.join(chu(segs[j]['m']) for j in range(max(0, lo[0] - 3), lo[0]))
         r = goi(f'{LUAT}\nTên video: {d.get("title", "")}\nCâu ngay trước đoạn này (chỉ để hiểu): {canh}\n\n{json.dumps(ds, ensure_ascii=False)}')
         if not r: continue
+        if isinstance(r, list): r = {'cau': r}  # mẫu dự phòng đôi khi trả thẳng danh sách
         for x in r.get('cau', []):
+            if not isinstance(x, dict): continue
             i = x.get('i')
             if i not in lo: continue
             n = len(segs[i]['m'].split('/'))
@@ -77,6 +79,7 @@ Câu đầu: %s
 Danh sách từ: %s
 Trả về JSON {"vt":"tên video dịch sang tiếng Việt, ngắn","lv":"cấp JLPT đoán theo độ khó: N5, N4, N3, N2 hoặc N1","vocab":{"từ":["cách đọc hiragana","HÁN VIỆT viết hoa (katakana thì để trống)","nghĩa tiếng Việt ngắn"]}}
 vocab có đủ mọi từ trong danh sách.''' % (d.get('title', ''), ' '.join(chu(g['m']) for g in segs[:5]), '、'.join(tu)))
+        if isinstance(r, list): r = r[0] if r and isinstance(r[0], dict) else None
         if r:
             d['vt'] = r.get('vt') or d.get('vt', '')
             d['lv'] = r.get('lv') or d.get('lv', '')
