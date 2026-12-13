@@ -14,10 +14,11 @@ import Lookup from './views/Lookup.jsx';
 import Pronounce from './views/Pronounce.jsx';
 import Watch from './views/Watch.jsx';
 import Quet from './views/Quet.jsx';
+import TuVungPdf from './views/TuVungPdf.jsx';
 
-const TITLES = { read: 'Đọc bài', words: 'Từ đang học', sents: 'Câu đã tô', gram: 'Ngữ pháp văn nói', done: 'Đã thuộc', am: 'Luyện phát âm', xem: 'Xem video', quet: 'Quét video', set: 'Cài đặt', tra: 'Tra từ' };
+const TITLES = { read: 'Đọc bài', words: 'Từ đang học', sents: 'Câu đã tô', gram: 'Ngữ pháp văn nói', done: 'Đã thuộc', am: 'Luyện phát âm', xem: 'Xem video', quet: 'Quét video', pdf: 'Từ vựng PDF', set: 'Cài đặt', tra: 'Tra từ' };
 const SUB = ['set', 'tra'];
-const TIC = { read: 'book', xem: 'tv', quet: 'scan', words: 'star', sents: 'pen', gram: 'list', done: 'check', am: 'wave', set: 'gear', tra: 'search' }; // trang phụ: có nút quay lại, không thuộc thanh tab
+const TIC = { read: 'book', xem: 'tv', quet: 'scan', pdf: 'doc', words: 'star', sents: 'pen', gram: 'list', done: 'check', am: 'wave', set: 'gear', tra: 'search' }; // trang phụ: có nút quay lại, không thuộc thanh tab
 
 // Địa chỉ dạng #words, #read/p1 để nút Quay lại của điện thoại hoạt động đúng
 function parseHash() {
@@ -67,6 +68,7 @@ export default function App() {
     { id: 'read', label: 'Đọc', icon: 'book' },
     { id: 'xem', label: 'Xem', icon: 'tv' },
     { id: 'quet', label: 'Quét', icon: 'scan' },
+    { id: 'pdf', label: 'PDF', icon: 'doc' },
     { id: 'words', label: 'Từ', icon: 'star', badge: dueW },
     { id: 'sents', label: 'Câu', icon: 'pen', badge: dueH },
     { id: 'gram', label: 'Ngữ pháp', icon: 'list' },
@@ -77,7 +79,7 @@ export default function App() {
   const passage = route.pid ? byId(route.pid) : null;
 
   // Thanh bên (màn hình rộng): đủ các mục, kèm số mục đến hạn ôn
-  const side = [{ id: 'read', label: 'Đọc bài', icon: 'home' }, { id: 'xem', label: 'Xem video', icon: 'tv' }, { id: 'quet', label: 'Quét video', icon: 'scan' }, { id: 'words', label: 'Từ vựng', icon: 'star', badge: dueW },
+  const side = [{ id: 'read', label: 'Đọc bài', icon: 'home' }, { id: 'xem', label: 'Xem video', icon: 'tv' }, { id: 'quet', label: 'Quét video', icon: 'scan' }, { id: 'pdf', label: 'Từ vựng PDF', icon: 'doc' }, { id: 'words', label: 'Từ vựng', icon: 'star', badge: dueW },
     { id: 'sents', label: 'Câu đã tô', icon: 'pen', badge: dueH }, { id: 'gram', label: 'Ngữ pháp', icon: 'list' }, { id: 'done', label: 'Đã thuộc', icon: 'check' },
     { id: 'am', label: 'Phát âm', icon: 'wave' }, { id: 'set', label: 'Cài đặt', icon: 'gear' }];
   const nRead = Object.keys(S.read || {}).filter((k) => S.read[k]).length;
@@ -121,6 +123,7 @@ export default function App() {
           {route.tab === 'am' && <Pronounce />}
           {route.tab === 'xem' && <Watch key={route.pid || ''} vid={route.pid} onOpen={(id) => go('xem', id)} />}
           {route.tab === 'quet' && <Quet onOpen={(id) => go('xem', id)} />}
+          {route.tab === 'pdf' && <TuVungPdf />}
           {route.tab === 'set' && <Settings />}
           {route.tab === 'tra' && <Lookup onOpen={(id) => go('read', id)} />}
         </main>
