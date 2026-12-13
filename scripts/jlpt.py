@@ -11,7 +11,7 @@ GIOI_HAN = int(os.environ.get('GIOI_HAN', '12'))
 MODELS = [os.environ.get('GEMINI_MODEL', 'gemini-3.8-flash'), 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite']
 D = 'src/data/jlpt'
 BAI = 26  # số từ mỗi bài
-LO_DICH, LO_VD = int(os.environ.get('LO_DICH', '100')), 10
+LO_DICH, LO_VD = int(os.environ.get('LO_DICH', '100')), int(os.environ.get('LO_VD', '10'))
 
 class HetLuot(Exception): pass
 luot = 0

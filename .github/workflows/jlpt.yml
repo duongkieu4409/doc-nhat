@@ -10,6 +10,7 @@ on:
       gioi_han: {default: '5'}
       chi_dich: {default: ''}
       lo_dich: {default: '100'}
+      lo_vd: {default: '10'}
 permissions:
   contents: write
 concurrency:
@@ -32,6 +33,7 @@ jobs:
           GIOI_HAN: ${{ inputs.gioi_han || '5' }}
           CHI_DICH: ${{ inputs.chi_dich }}
           LO_DICH: ${{ inputs.lo_dich || '100' }}
+          LO_VD: ${{ inputs.lo_vd || '10' }}
       - name: Luu vao main
         run: |
           git config user.name "github-actions[bot]"
