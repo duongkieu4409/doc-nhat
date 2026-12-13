@@ -6,6 +6,7 @@ import { Icon } from '../components/ui.jsx';
 import { V } from '../lib/text.js';
 import { quetApi } from '../lib/quet.js';
 import { manh, ngayStr } from '../lib/jlpt.js';
+import { hayNoi, cauHayNoi } from '../lib/jlpt.js';
 import { toBoTu, toCau } from './InA4.jsx';
 
 const KIEU = [['chu', 'Dán đoạn văn'], ['tu', 'Danh sách từ'], ['anh', 'Ảnh']];
@@ -145,7 +146,7 @@ export default function TuTao({ J, vd, hoc, act, moIn, setKt }) {
     {kq && <div className="tv-card">
       <input className="tt-ten" value={kq.ten} onChange={(e) => setKq({ ...kq, ten: e.target.value })} aria-label="Tên bộ" />
       <p>{kq.ds.length} từ{kq.cau.length ? ` · ${kq.cau.length} câu` : ''}. Bấm dấu × để bỏ từ không cần học.</p>
-      <div className="tv-luoi">{kq.ds.map((x) => <span key={x.w} className="tt-tu"><b lang="ja">{x.w}</b><small>{x.m || 'chưa có nghĩa'}</small>
+      <div className="tv-luoi">{kq.ds.map((x) => <span key={x.w} className="tt-tu"><b lang="ja">{x.w}{hayNoi(x.w) && <span className="sao-w" aria-label="hay dùng khi nói">★</span>}</b><small>{x.m || 'chưa có nghĩa'}</small>
         <button aria-label={'Bỏ ' + x.w} onClick={() => setKq({ ...kq, ds: kq.ds.filter((y) => y.w !== x.w) })}><Icon n="x" /></button></span>)}</div>
       {nut(kq, 'tao-moi')}
       <button className="btn soft tt-luu" onClick={luu}>Lưu bộ này</button>

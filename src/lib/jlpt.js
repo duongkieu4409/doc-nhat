@@ -8,8 +8,9 @@ const KJ = /[一-龯々]/;
 
 let cache = null;
 export function loadJlpt() {
-  if (!cache) cache = Promise.all([import('../data/jlpt/n2.json'), import('../data/jlpt/n1.json'), import('../data/jlpt/vd.json')])
-    .then(([a, b, c]) => {
+  if (!cache) cache = Promise.all([import('../data/jlpt/n2.json'), import('../data/jlpt/n1.json'), import('../data/jlpt/vd.json'), import('../data/jlpt/noi.json')])
+    .then(([a, b, c, d]) => {
+      NOI = d.default;
       const n2 = a.default.map(tu), n1 = b.default.map(tu);
       const cap = {};
       n2.forEach((x) => { cap[x.w] = 'N2'; }); n1.forEach((x) => { cap[x.w] = 'N1'; });
@@ -18,7 +19,21 @@ export function loadJlpt() {
   return cache;
 }
 // Mục trong file: [từ, cách đọc, Hán Việt, nghĩa Việt, nghĩa Anh]
-const tu = ([w, r, hv, vi, en]) => ({ w, r: r || '', hv, m: vi || en, chuaDich: !vi });
+const tu = ([w, r, hv, vi, en]) => ({ w, r: r || '', hv, m: vi || en, chuaDich: !vi, noi: hayNoi(w) });
+
+// Từ hay dùng khi nói chuyện: xuất hiện từ 100 lần trở lên trong phụ đề phim, phim truyền hình (noi.json).
+// Danh sách gốc tách đuôi động từ (呆れる → 呆れ) nên tra thêm dạng bỏ một chữ kana cuối.
+let NOI = {};
+export function hayNoi(w) {
+  if (!w || w[0] === '～' || w.length < 2) return false;
+  if (NOI[w]) return true;
+  return /[ぁ-ん]$/.test(w) && w.length > 2 && !!NOI[w.slice(0, -1)];
+}
+// Câu hay dùng khi nói: phần lớn từ có chữ Hán, Katakana trong câu là từ hay nói
+export function cauHayNoi(toks) {
+  const ds = toks.map((t) => t.v || t.s).filter((s) => /[一-龯々ァ-ヶ]/.test(s) && s.length >= 2);
+  return ds.length > 0 && ds.filter(hayNoi).length / ds.length >= 0.75;
+}
 
 export function useJlpt() {
   const [d, setD] = useState(null);

@@ -5,6 +5,7 @@ import { Icon } from '../components/ui.jsx';
 import { V, byId } from '../lib/text.js';
 import '../lib/video.js'; // dựng sẵn bài từ video để lấy câu đã lưu trong video
 import { useJlpt, chia, BO, viecHomNay, ngayStr, daThuoc } from '../lib/jlpt.js';
+import { hayNoi, cauHayNoi } from '../lib/jlpt.js';
 import { hlMeaning } from './Lists.jsx';
 import InA4, { toBoTu, toCau } from './InA4.jsx';
 import KiemTra from './KiemTra.jsx';
@@ -29,7 +30,7 @@ function BoCard({ ten, sub, ds, daIn, thuoc, nKw, onIn, onXem, moi }) {
   return (
     <div className="tv-bo">
       <div className="r"><b>{ten}</b><span>{moi || (daIn ? 'đã in' : '')}</span></div>
-      <p>{sub}{nKw != null ? ` · ví dụ kaiwa ${nKw}/${ds.length} từ` : ''}</p>
+      <p>{sub} · <span className="sao-w">★</span> {ds.filter((x) => hayNoi(x.w)).length} từ hay nói{nKw != null ? ` · ví dụ kaiwa ${nKw}/${ds.length}` : ''}</p>
       <div className="kt-bar" aria-label={`Đã thuộc ${t}%`}><i style={{ width: t + '%' }} /></div>
       <div className="row2"><button className="btn accent" onClick={onIn}><Icon n="down" />Tải PDF</button><button className="btn soft" onClick={onXem}>Xem trước</button></div>
     </div>
@@ -94,7 +95,8 @@ export default function TuVungPdf() {
     body = <>
       <div className="tv-card"><b>Từ {lv} theo danh sách JLPT</b>
         <p>{L.length} từ {lv} (đã bỏ từ trùng với cấp thấp hơn), chia thành {Math.ceil(L.length / BO)} bộ 52 từ. Từ có trong bài đọc, video trên web xếp lên đầu.{chua ? ` Còn ${chua} từ đang chờ Gemini dịch nghĩa tiếng Việt, tạm hiện nghĩa tiếng Anh.` : ''}</p>
-        <p className="tv-nguon">Nguồn danh sách: open-anki-jlpt-decks (giấy phép MIT), dựa trên danh sách JLPT của Jonathan Waller.</p></div>
+        <p><span className="sao-w">★</span> là từ hay dùng khi nói chuyện: xuất hiện từ 100 lần trở lên trong phụ đề phim và phim truyền hình Nhật.</p>
+        <p className="tv-nguon">Nguồn danh sách: open-anki-jlpt-decks (giấy phép MIT), dựa trên danh sách JLPT của Jonathan Waller. Dấu ★: FrequencyWords (giấy phép MIT, phụ đề OpenSubtitles).</p></div>
       <Loc value={loc} onChange={setLoc} opts={LOC} />
       {listBo(dsBo(L, tab, `JLPT ${lv}`))}
     </>;
@@ -120,7 +122,7 @@ export default function TuVungPdf() {
         <div className="row2"><button className="btn accent" disabled={!L.length} onClick={() => moIn('cau', 'Câu đã lưu', toCau(L, 'Câu đã lưu'), true)}><Icon n="down" />Tải PDF ({Math.ceil(L.length / 16)} tờ)</button>
           <button className="btn soft" disabled={!L.length} onClick={() => moIn('cau', 'Câu đã lưu', toCau(L, 'Câu đã lưu'), false)}>Xem trước</button></div></div>
       <Loc value={loc === 'hoc' ? 'tat' : loc} onChange={setLoc} opts={[['tat', 'Tất cả'], ['chua', 'Chưa in']]} />
-      {L.slice(0, 40).map((c) => <div key={c.id} className="tv-cau"><p lang="ja">{c.toks.map((x) => x.s).join('')}</p><span>{c.m}</span></div>)}
+      {L.slice(0, 40).map((c) => <div key={c.id} className="tv-cau"><p lang="ja">{c.toks.map((x) => x.s).join('')}{cauHayNoi(c.toks) && <span className="sao-c">★ hay nói</span>}</p><span>{c.m}</span></div>)}
     </> : <div className="empty"><b>Chưa lưu câu nào</b>Bôi đen một đoạn trong bài rồi bấm "Lưu và tô vàng".</div>;
   }
 
@@ -175,9 +177,9 @@ function HomNay({ J, hoc, vd, kho, thuoc, daIn, moIn, setKt, act }) {
       {v.kt.length > 0 && <button className="tv-link" onClick={() => inBai(false)}>Xem trước các tờ</button>}
     </div>
     {v.loai === 'moi' && <div className="tv-card"><b>Từ hôm nay</b>
-      <div className="tv-luoi">{v.kt.map((x) => <span key={x.w} className={thuoc(x.w) ? 'ok' : ''}><b lang="ja">{x.w}</b><small>{(x.m || '').split(',')[0]}</small></span>)}</div></div>}
+      <div className="tv-luoi">{v.kt.map((x) => <span key={x.w} className={thuoc(x.w) ? 'ok' : ''}><b lang="ja">{x.w}{hayNoi(x.w) && <span className="sao-w" aria-label="hay dùng khi nói">★</span>}</b><small>{(x.m || '').split(',')[0]}</small></span>)}</div></div>}
     {v.on.length > 0 && <div className="tv-card"><b>Từ sai cần ôn</b>
-      <div className="tv-luoi">{v.on.map((x) => <span key={x.w}><b lang="ja">{x.w}</b><small>{(x.m || '').split(',')[0]}</small></span>)}</div>
+      <div className="tv-luoi">{v.on.map((x) => <span key={x.w}><b lang="ja">{x.w}{hayNoi(x.w) && <span className="sao-w" aria-label="hay dùng khi nói">★</span>}</b><small>{(x.m || '').split(',')[0]}</small></span>)}</div>
       <div className="row2"><button className="btn soft" onClick={() => setKt({ ds: v.on, ten: 'Ôn từ sai' })}>Ôn {v.on.length} từ sai</button></div></div>}
     <div className="tv-card tv-tien">
       <b>Tiến độ</b>

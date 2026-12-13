@@ -652,3 +652,10 @@ p.qz-vi{margin:4px 0 0}
 .a4.kw td.w .l1{font-size:13pt}.a4.kw td.w .l2{font-size:11.5pt}.a4.kw td.w .l3{font-size:10pt}.a4.kw td.w .l4{font-size:9pt}
 .a4.kw td.j rt{font-size:5.6pt}
 .a4.kw td.c div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ★ hay dùng khi nói */
+.a4 .sao{font:normal 7pt Arial;color:#b8860b;margin-left:.4mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.a4 footer{display:flex;justify-content:space-between;gap:4mm}.a4 footer .ghi-sao{color:#666}
+.a4 .lg .ghi-sao .sao{border:0}
+.sao-w{color:#e0b84c;font-size:.7em;margin-left:3px;vertical-align:super}
+.tv-cau .sao-c{color:#e0b84c;font-size:.75rem;margin-left:6px}
+.tv-bo p .sao-w{vertical-align:baseline;margin:0}

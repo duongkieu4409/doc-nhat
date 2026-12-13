@@ -3,7 +3,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Icon } from '../components/ui.jsx';
-import { chia, manh, coKanji, BAI } from '../lib/jlpt.js';
+import { chia, manh, coKanji, BAI, hayNoi, cauHayNoi } from '../lib/jlpt.js';
+
+const Sao = ({ w }) => (hayNoi(w) ? <b className="sao">★</b> : null);
+const GHI_SAO = <span className="ghi-sao"><b className="sao">★</b> hay dùng khi nói chuyện</span>;
 
 // Furigana chỉ đặt trên phần chữ Hán: bỏ phần kana giống nhau ở đầu và cuối từ (呆れる/あきれる → 呆[あき]れる)
 const KANA = /[ぁ-んァ-ヶー]/;
@@ -53,12 +56,12 @@ function ToTuVung({ ds, t, so, bd }) {
         {Array.from({ length: BAI }, (_, i) => (
           <tr key={i}>
             {[L[i], P[i]].map((x, j) => x ? [
-              <td key={'k' + j} className="k"><i>{bd + i + j * BAI + 1}</i><R w={x.w} r={x.r} /></td>,
+              <td key={'k' + j} className="k"><i>{bd + i + j * BAI + 1}<Sao w={x.w} /></i><R w={x.w} r={x.r} /></td>,
               <td key={'n' + j} className="n">{ngan(x.m)}</td>] : [<td key={'k' + j} className="k" />, <td key={'n' + j} className="n" />])}
           </tr>
         ))}
       </tbody></table>
-      <footer>Đọc Nhật · bản từ vựng</footer>
+      <footer>{GHI_SAO}Đọc Nhật · bản từ vựng</footer>
     </section>
   );
 }
@@ -68,9 +71,9 @@ function ToLuyenViet({ ds, t, so, bd }) {
     <section className="a4 lv">
       <Dau t={t} sub={`Bản luyện viết · từ ${bd + 1} đến ${bd + ds.length}`} so={so} />
       <table><colgroup><col className="k" /><col /><col /><col /></colgroup><tbody>
-        {Array.from({ length: BAI }, (_, i) => <tr key={i}><td className="k">{ds[i] && <><i>{bd + i + 1}</i>{ds[i].w}</>}</td><td /><td /><td /></tr>)}
+        {Array.from({ length: BAI }, (_, i) => <tr key={i}><td className="k">{ds[i] && <><i>{bd + i + 1}<Sao w={ds[i].w} /></i>{ds[i].w}</>}</td><td /><td /><td /></tr>)}
       </tbody></table>
-      <footer>Đọc Nhật · bản luyện viết</footer>
+      <footer>{GHI_SAO}Đọc Nhật · bản luyện viết</footer>
     </section>
   );
 }
@@ -84,7 +87,7 @@ function ToKaiwa({ ds, vd, t, so, thuoc }) {
         <tbody>
           {ds.map(({ x, so: n }) => vd[x.w].map(([nghia, j, v, g, k], i) => (
             <tr key={x.w + i}>
-              {i === 0 && <td className="w" rowSpan={vd[x.w].length}><i>{n}</i><span className={'tw l' + Math.min(4, Math.max(0, x.w.length - 3))}><R w={x.w} r={x.r} /></span><small>{x.hv}</small></td>}
+              {i === 0 && <td className="w" rowSpan={vd[x.w].length}><i>{n}<Sao w={x.w} /></i><span className={'tw l' + Math.min(4, Math.max(0, x.w.length - 3))}><R w={x.w} r={x.r} /></span><small>{x.hv}</small></td>}
               <td className="m"><b>{i + 1}</b> {nghia}</td>
               <td className="j"><div lang="ja"><Cau m={j} w={x.w} /></div><p>{v}{g && <span> · {g}</span>}</p></td>
               <td className="c"><span className={'ck' + (thuoc?.(x.w) ? ' on' : '')} />{k.map((c) => <div key={c} lang="ja"><Cum c={c} w={x.w} /></div>)}</td>
@@ -92,7 +95,7 @@ function ToKaiwa({ ds, vd, t, so, thuoc }) {
           )))}
         </tbody>
       </table>
-      <p className="lg"><span><u className="hl">Tô vàng</u>: từ đang học</span><span><b>を, に</b> gạch chân: trợ từ đi kèm</span><span>□ đánh dấu khi đã thuộc</span></p>
+      <p className="lg"><span><u className="hl">Tô vàng</u>: từ đang học</span><span><b>を, に</b> gạch chân: trợ từ đi kèm</span><span>□ đánh dấu khi đã thuộc</span>{GHI_SAO}</p>
       <footer>Đọc Nhật · bản ví dụ kaiwa</footer>
     </section>
   );
@@ -104,9 +107,9 @@ function ToCau({ ds, t, so, bd }) {
     <section className="a4 cau">
       <Dau t={t} sub={`Bản câu · câu ${bd + 1} đến ${bd + ds.length}`} so={so} />
       <table><colgroup><col style={{ width: '60%' }} /><col /></colgroup><tbody>
-        {ds.map((c, i) => <tr key={i}><td className="j"><i>{bd + i + 1}</i><span lang="ja">{c.toks.map((x, k) => (x.r && x.r !== x.s && coKanji(x.s) ? <ruby key={k}>{x.s}<rt>{x.r}</rt></ruby> : <span key={k}>{x.s}</span>))}</span></td><td className="t">{c.m}</td></tr>)}
+        {ds.map((c, i) => <tr key={i}><td className="j"><i>{bd + i + 1}{cauHayNoi(c.toks) && <b className="sao">★</b>}</i><span lang="ja">{c.toks.map((x, k) => (x.r && x.r !== x.s && coKanji(x.s) ? <ruby key={k}>{x.s}<rt>{x.r}</rt></ruby> : <span key={k}>{x.s}</span>))}</span></td><td className="t">{c.m}</td></tr>)}
       </tbody></table>
-      <footer>Đọc Nhật · bản câu</footer>
+      <footer>{GHI_SAO}Đọc Nhật · bản câu</footer>
     </section>
   );
 }
