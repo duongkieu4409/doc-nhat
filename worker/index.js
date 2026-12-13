@@ -6,6 +6,7 @@
 // Kênh: /quet với link kênh tạo bản ghi kenh:<slug> và xếp việc cho máy Mac; GET /kenh-ds; POST /kenh-sua, /them-nhieu;
 // POST /kenh-kq (Mac gửi danh sách), /kenh-tu-dong (Mac xếp việc lấy video mới cho kênh lâu chưa cập nhật)
 // GET  /tien-do?ids=  trạng thái từng mã: cho (chờ GitHub nhận) hoặc dang (GitHub đang làm)
+// POST /tao         nhờ Gemini lấy từ vựng từ chữ, danh sách từ hoặc ảnh (tab Từ vựng PDF)
 // Cần: KV tên Q, secret MA (mã người dùng nhập trên web). Không cần khoá GitHub.
 const CHO_PHEP = ['https://duongkieu4409.github.io', 'http://localhost:5173'];
 const VIDEO_HOST = /(^|\.)(youtube\.com|youtu\.be|tiktok\.com|facebook\.com|fb\.watch|instagram\.com|x\.com|twitter\.com|nicovideo\.jp|vimeo\.com|dailymotion\.com|tver\.jp)$/;
@@ -210,6 +211,35 @@ async function taiKhoan(env, path, b) {
   throw new Error('Tên hoặc mật khẩu chưa đúng');
 }
 
+
+// POST /tao {loai:'chu'|'tu'|'anh', chu, anh (base64), mime}: nhờ Gemini lấy từ vựng (và câu) cho tab Từ vựng PDF > Tự tạo
+// Cần secret GEMINI_API_KEY
+const MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
+const LUAT = 'Mỗi từ: w (dạng từ điển), r (hiragana, rỗng nếu w toàn kana), hv (âm Hán Việt VIẾT HOA, rỗng nếu không có kanji), m (1 đến 3 nghĩa tiếng Việt ngắn, cách nhau dấu phẩy). ';
+async function tao(env, b) {
+  if (!env.GEMINI_API_KEY) throw new Error('Máy chủ chưa có khoá Gemini');
+  const loai = b.loai, chu = String(b.chu || '').slice(0, 12000);
+  let hoi, parts = [];
+  if (loai === 'tu') hoi = 'Danh sách từ tiếng Nhật dưới đây (mỗi dòng một từ). Trả JSON {"tu":[...]} đúng thứ tự, giữ mọi từ. ' + LUAT + '\n\n' + chu;
+  else hoi = (loai === 'anh' ? 'Đọc chữ tiếng Nhật trong ảnh. ' : 'Đoạn tiếng Nhật dưới đây. ')
+    + 'Trả JSON {"tu":[...],"cau":[...]}. "tu": mọi từ vựng đáng học từ trình độ N4 trở lên (bỏ trợ từ, từ quá cơ bản, tên riêng), không trùng, theo thứ tự xuất hiện. ' + LUAT
+    + '"cau": từng câu trong bài, mỗi câu {"j": câu gốc, chữ Hán có cách đọc dạng [漢字:かんじ], "v": nghĩa tiếng Việt tự nhiên}.' + (loai === 'anh' ? '' : '\n\n' + chu);
+  parts.push({ text: hoi });
+  if (loai === 'anh') parts.push({ inline_data: { mime_type: b.mime || 'image/jpeg', data: String(b.anh || '') } });
+  let loi = '';
+  for (const m of MODELS) {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${env.GEMINI_API_KEY}`, {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: 'application/json', temperature: 0.2 } }),
+    });
+    if (!r.ok) { loi = r.status === 429 ? 'Gemini hết lượt hôm nay, mai thử lại' : 'Gemini lỗi ' + r.status; continue; }
+    const d = await r.json();
+    try { const x = JSON.parse(d.candidates[0].content.parts.map((p) => p.text || '').join('')); return { tu: x.tu || [], cau: x.cau || [] }; }
+    catch { loi = 'Gemini trả lời lạ'; }
+  }
+  throw new Error(loi);
+}
+
 export default {
   async fetch(req, env) {
     const o = req.headers.get('origin') || '';
@@ -222,6 +252,7 @@ export default {
     if (!env.MA || req.headers.get('x-ma') !== env.MA) return json({ loi: 'Cần đăng nhập lại ở tab Quét' }, o, 401);
     try {
       if (p.pathname === '/quet') return json(await quet(env, p.searchParams.get('url') || ''), o);
+      if (p.pathname === '/tao' && req.method === 'POST') return json(await tao(env, await req.json()), o);
       if (p.pathname === '/them' && req.method === 'POST') return json(await them(env, await req.json()), o);
       if (p.pathname === '/hang-doi') { if (/may-nha/.test(req.headers.get('user-agent') || '')) await macSong(env); return json(await hangDoi(env), o); }
       if (p.pathname === '/tien-do-bao' && req.method === 'POST') return json(await baoTienDo(env, await req.json()), o);

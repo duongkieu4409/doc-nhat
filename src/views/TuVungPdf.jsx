@@ -8,8 +8,9 @@ import { useJlpt, chia, BO, viecHomNay, ngayStr, daThuoc } from '../lib/jlpt.js'
 import { hlMeaning } from './Lists.jsx';
 import InA4, { toBoTu, toCau } from './InA4.jsx';
 import KiemTra from './KiemTra.jsx';
+import TuTao from './TuTao.jsx';
 
-const TABS = [['nay', 'Hôm nay'], ['n1', 'JLPT N1'], ['n2', 'JLPT N2'], ['luu', 'Từ đã lưu'], ['bai', 'N1, N2 trong bài'], ['cau', 'Câu đã lưu']];
+const TABS = [['nay', 'Hôm nay'], ['n1', 'JLPT N1'], ['n2', 'JLPT N2'], ['luu', 'Từ đã lưu'], ['bai', 'N1, N2 trong bài'], ['cau', 'Câu đã lưu'], ['tao', 'Tự tạo']];
 const lsGet = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* bỏ qua */ } };
 
@@ -97,7 +98,8 @@ export default function TuVungPdf() {
       <Loc value={loc} onChange={setLoc} opts={LOC} />
       {listBo(dsBo(L, tab, `JLPT ${lv}`))}
     </>;
-  } else if (tab === 'luu') {
+  } else if (tab === 'tao') body = <TuTao J={J} vd={vd} hoc={hoc} act={act} moIn={moIn} setKt={setKt} />;
+  else if (tab === 'luu') {
     const L = loc === 'hoc' ? luu.filter((x) => x.st === 'learn') : luu;
     body = luu.length ? <>
       <div className="tv-card"><b>{luu.length} từ đã lưu</b><p>Từ bạn gắn sao khi đọc bài hoặc xem video, cũ trước mới sau.</p></div>
