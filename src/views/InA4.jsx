@@ -31,7 +31,8 @@ function Cau({ m, w }) {
   });
 }
 // Cụm đi kèm: gạch chân trợ từ đứng ngay trước từ đang học
-function Cum({ c, w }) {
+function Cum({ c: c0, w }) {
+  const c = c0.replace(/\[([^:\]]+):[^\]]*\]/g, '$1');
   const dau = w.replace(/^～/, '')[0];
   const i = c.indexOf(dau);
   if (i > 0 && /[をにがでとへ]/.test(c[i - 1])) return <>{c.slice(0, i - 1)}<b>{c[i - 1]}</b>{c.slice(i)}</>;
@@ -83,7 +84,7 @@ function ToKaiwa({ ds, vd, t, so, thuoc }) {
         <tbody>
           {ds.map(({ x, so: n }) => vd[x.w].map(([nghia, j, v, g, k], i) => (
             <tr key={x.w + i}>
-              {i === 0 && <td className="w" rowSpan={vd[x.w].length}><i>{n}</i><R w={x.w} r={x.r} /><small>{x.hv}</small></td>}
+              {i === 0 && <td className="w" rowSpan={vd[x.w].length}><i>{n}</i><span className={'tw l' + Math.min(4, Math.max(0, x.w.length - 3))}><R w={x.w} r={x.r} /></span><small>{x.hv}</small></td>}
               <td className="m"><b>{i + 1}</b> {nghia}</td>
               <td className="j"><div lang="ja"><Cau m={j} w={x.w} /></div><p>{v}{g && <span> · {g}</span>}</p></td>
               <td className="c"><span className={'ck' + (thuoc?.(x.w) ? ' on' : '')} />{k.map((c) => <div key={c} lang="ja"><Cum c={c} w={x.w} /></div>)}</td>
@@ -117,16 +118,31 @@ export function toBoTu({ ds, t, bd = 0, vd = {}, kaiwa = true }) {
   if (kaiwa) {
     const co = ds.map((x, i) => ({ x, so: bd + i + 1 })).filter(({ x }) => vd[x.w]?.length);
     let trang = [], dong = 0;
-    co.forEach((y) => { const n = vd[y.x.w].length; if (dong + n > 15 && trang.length) { out.push({ k: 'kw', ds: trang, t }); trang = []; dong = 0; } trang.push(y); dong += n; });
+    // Ước sơ bộ khoảng 15 dòng nghĩa mỗi tờ; khi hiện ra, tờ nào tràn thì InA4 tự đẩy từ cuối sang tờ sau
+    const cao = () => 15.5;
+    co.forEach((y) => { const n = vd[y.x.w].reduce((a, v) => a + cao(v), 0); if (dong + n > 245 && trang.length) { out.push({ k: 'kw', ds: trang, t }); trang = []; dong = 0; } trang.push(y); dong += n; });
     if (trang.length) out.push({ k: 'kw', ds: trang, t });
   }
   return out;
 }
 export const toCau = (cau, t) => chia(cau, 16).map((p, i) => ({ k: 'cau', ds: p, t, bd: i * 16 }));
 
-export default function InA4({ trang, ten, vd, thuoc, inNgay, onClose, onDaIn }) {
+export default function InA4({ trang: trang0, ten, vd, thuoc, inNgay, onClose, onDaIn }) {
   const [z, setZ] = useState(0.45);
   const box = useRef(null);
+  const [trang, setTrang] = useState(trang0);
+  // Đo tờ kaiwa thật: tờ nào tràn thì chuyển từ cuối của tờ đó sang đầu tờ sau (tạo tờ mới nếu cần)
+  useLayoutEffect(() => {
+    const ds = box.current.querySelectorAll('.a4');
+    const i = trang.findIndex((p, k) => p.k === 'kw' && p.ds.length > 1 && ds[k] && ds[k].scrollHeight > ds[k].clientHeight + 1);
+    if (i < 0) return;
+    const p = trang[i], cuoi = p.ds[p.ds.length - 1], sau = trang[i + 1];
+    const moi = [...trang];
+    moi[i] = { ...p, ds: p.ds.slice(0, -1) };
+    if (sau && sau.k === 'kw' && sau.t === p.t) moi[i + 1] = { ...sau, ds: [cuoi, ...sau.ds] };
+    else moi.splice(i + 1, 0, { k: 'kw', ds: [cuoi], t: p.t });
+    setTrang(moi);
+  }, [trang]);
   useLayoutEffect(() => {
     const fit = () => setZ(Math.min(1, (box.current.clientWidth - 24) / 794));
     fit(); addEventListener('resize', fit); return () => removeEventListener('resize', fit);
