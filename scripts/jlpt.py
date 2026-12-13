@@ -11,7 +11,7 @@ GIOI_HAN = int(os.environ.get('GIOI_HAN', '12'))
 MODELS = [os.environ.get('GEMINI_MODEL', 'gemini-3.8-flash'), 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite']
 D = 'src/data/jlpt'
 BAI = 26  # số từ mỗi bài
-LO_DICH, LO_VD = 100, 10
+LO_DICH, LO_VD = int(os.environ.get('LO_DICH', '100')), 10
 
 class HetLuot(Exception): pass
 luot = 0
@@ -117,12 +117,13 @@ if __name__ == '__main__':
     ds = thu_tu(L2, L1)
     try:
         # Ví dụ cho 4 bài sắp học (chưa có ví dụ) đi trước, rồi dịch nghĩa, rồi viết thêm ví dụ
-        sap = [x for x in ds if x[0] not in vd][:BAI * 4]
+        sap = [] if os.environ.get('CHI_DICH') else [x for x in ds if x[0] not in vd][:BAI * 4]
         for _ in dich(sap): ghi(f'{D}/n2.json', L2); ghi(f'{D}/n1.json', L1)
         for _ in vi_du(sap, vd): ghi(f'{D}/vd.json', vd)
         for L, f in ((L2, 'n2'), (L1, 'n1')):
             for _ in dich(L): ghi(f'{D}/{f}.json', L)
-        for _ in vi_du(ds, vd): ghi(f'{D}/vd.json', vd)
+        if not os.environ.get('CHI_DICH'):
+            for _ in vi_du(ds, vd): ghi(f'{D}/vd.json', vd)
     except HetLuot:
         print('Dừng: hết lượt Gemini của lần chạy này', flush=True)
     print('Còn thiếu nghĩa:', sum(1 for x in L2 + L1 if not x[3]), '· có ví dụ:', len(vd), 'từ', flush=True)

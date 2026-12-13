@@ -6,6 +6,10 @@ on:
   schedule:
     - cron: '30 1,4,7,10,13,16,19,22 * * *'
   workflow_dispatch:
+    inputs:
+      gioi_han: {default: '5'}
+      chi_dich: {default: ''}
+      lo_dich: {default: '100'}
 permissions:
   contents: write
 concurrency:
@@ -25,7 +29,9 @@ jobs:
       - run: python scripts/jlpt.py
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GIOI_HAN: '5'
+          GIOI_HAN: ${{ inputs.gioi_han || '5' }}
+          CHI_DICH: ${{ inputs.chi_dich }}
+          LO_DICH: ${{ inputs.lo_dich || '100' }}
       - name: Luu vao main
         run: |
           git config user.name "github-actions[bot]"
