@@ -95,7 +95,7 @@ export default function TuVungPdf() {
     body = <>
       <div className="tv-card"><b>Từ {lv} theo danh sách JLPT</b>
         <p>{L.length} từ {lv} (đã bỏ từ trùng với cấp thấp hơn), chia thành {Math.ceil(L.length / BO)} bộ 52 từ. Từ có trong bài đọc, video trên web xếp lên đầu.{chua ? ` Còn ${chua} từ đang chờ Gemini dịch nghĩa tiếng Việt, tạm hiện nghĩa tiếng Anh.` : ''}</p>
-        <p><span className="sao-w">★</span> là từ hay dùng khi nói chuyện: xuất hiện từ 100 lần trở lên trong phụ đề phim và phim truyền hình Nhật.</p>
+        <p><span className="sao-w">★</span> là từ hay dùng khi nói chuyện đời thường: Gemini chấm từng từ, kết hợp số lần xuất hiện trong phụ đề phim và phim truyền hình Nhật.</p>
         <p className="tv-nguon">Nguồn danh sách: open-anki-jlpt-decks (giấy phép MIT), dựa trên danh sách JLPT của Jonathan Waller. Dấu ★: FrequencyWords (giấy phép MIT, phụ đề OpenSubtitles).</p></div>
       <Loc value={loc} onChange={setLoc} opts={LOC} />
       {listBo(dsBo(L, tab, `JLPT ${lv}`))}

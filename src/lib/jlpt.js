@@ -8,9 +8,9 @@ const KJ = /[一-龯々]/;
 
 let cache = null;
 export function loadJlpt() {
-  if (!cache) cache = Promise.all([import('../data/jlpt/n2.json'), import('../data/jlpt/n1.json'), import('../data/jlpt/vd.json'), import('../data/jlpt/noi.json')])
-    .then(([a, b, c, d]) => {
-      NOI = d.default;
+  if (!cache) cache = Promise.all([import('../data/jlpt/n2.json'), import('../data/jlpt/n1.json'), import('../data/jlpt/vd.json'), import('../data/jlpt/noi.json'), import('../data/jlpt/noi-gemini.json')])
+    .then(([a, b, c, d, e]) => {
+      NOI = d.default; GEM = e.default;
       const n2 = a.default.map(tu), n1 = b.default.map(tu);
       const cap = {};
       n2.forEach((x) => { cap[x.w] = 'N2'; }); n1.forEach((x) => { cap[x.w] = 'N1'; });
@@ -23,9 +23,13 @@ const tu = ([w, r, hv, vi, en]) => ({ w, r: r || '', hv, m: vi || en, chuaDich: 
 
 // Từ hay dùng khi nói chuyện: xuất hiện từ 100 lần trở lên trong phụ đề phim, phim truyền hình (noi.json).
 // Danh sách gốc tách đuôi động từ (呆れる → 呆れ) nên tra thêm dạng bỏ một chữ kana cuối.
-let NOI = {};
+// Gemini chấm thêm (noi-gemini.json): 2 rất hay nói, 1 thỉnh thoảng, 0 chủ yếu văn viết. 2 thì có ★, 0 thì không,
+// 1 hoặc chưa chấm thì xét theo phụ đề phim.
+let NOI = {}, GEM = {};
 export function hayNoi(w) {
-  if (!w || w[0] === '～' || w.length < 2) return false;
+  if (!w) return false;
+  if (GEM[w] === 2) return true;
+  if (GEM[w] === 0 || w[0] === '～' || w.length < 2) return false;
   if (NOI[w]) return true;
   return /[ぁ-ん]$/.test(w) && w.length > 2 && !!NOI[w.slice(0, -1)];
 }

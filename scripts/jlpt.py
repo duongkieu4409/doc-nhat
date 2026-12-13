@@ -11,6 +11,7 @@ GIOI_HAN = int(os.environ.get('GIOI_HAN', '12'))
 MODELS = [os.environ.get('GEMINI_MODEL', 'gemini-3.8-flash'), 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite']
 D = 'src/data/jlpt'
 BAI = 26  # số từ mỗi bài
+LO_CHAM = int(os.environ.get('LO_CHAM', '250'))
 LO_DICH, LO_VD = int(os.environ.get('LO_DICH', '100')), int(os.environ.get('LO_VD', '10'))
 
 class HetLuot(Exception): pass
@@ -82,6 +83,23 @@ def dich(L):
         print('Đã dịch', sum(1 for x in lo if x[3]), '/', len(lo), flush=True)
         yield
 
+CHAM = '''Bạn là giáo viên tiếng Nhật. Chấm mức độ người Nhật dùng mỗi từ khi NÓI CHUYỆN ĐỜI THƯỜNG
+(với bạn bè, gia đình, đồng nghiệp, mua sắm, ở nhà, đi lại), không tính tin tức, văn viết, phim hành động.
+2 = rất hay nói hằng ngày; 1 = thỉnh thoảng nói; 0 = chủ yếu dùng trong văn viết, tin tức, chuyên ngành.
+Trả về JSON {"từ": 0|1|2}, giữ nguyên khoá đúng như từ đã cho, đủ mọi từ.'''
+
+def cham(ds, noi):
+    can = [x for x in ds if x[0] not in noi]
+    for k in range(0, len(can), LO_CHAM):
+        lo = can[k:k + LO_CHAM]
+        r = goi(CHAM + '\n\n' + json.dumps([[x[0], x[1], x[3] or x[4]] for x in lo], ensure_ascii=False))
+        if not isinstance(r, dict): continue
+        for x in lo:
+            v = r.get(x[0])
+            if v in (0, 1, 2, '0', '1', '2'): noi[x[0]] = int(v)
+        print('Đã chấm', sum(1 for x in lo if x[0] in noi), '/', len(lo), flush=True)
+        yield
+
 def thu_tu(L2, L1):
     """Thứ tự học: bài 1 N2, bài 1 N1, bài 2 N2, ..."""
     out = []
@@ -114,9 +132,12 @@ if __name__ == '__main__':
     if not KEY: print('Chưa có GEMINI_API_KEY, bỏ qua'); sys.exit(0)
     L2, L1 = doc(f'{D}/n2.json', []), doc(f'{D}/n1.json', [])
     vd = doc(f'{D}/vd.json', {})
+    noi = doc(f'{D}/noi-gemini.json', {})
     ds = thu_tu(L2, L1)
     try:
         # Ví dụ cho 4 bài sắp học (chưa có ví dụ) đi trước, rồi dịch nghĩa, rồi viết thêm ví dụ
+        # Chấm từ hay nói (ít lượt, làm trước)
+        for _ in cham(ds, noi): ghi(f'{D}/noi-gemini.json', noi)
         sap = [] if os.environ.get('CHI_DICH') else [x for x in ds if x[0] not in vd][:BAI * 4]
         for _ in dich(sap): ghi(f'{D}/n2.json', L2); ghi(f'{D}/n1.json', L1)
         for _ in vi_du(sap, vd): ghi(f'{D}/vd.json', vd)
