@@ -96,6 +96,10 @@ def sach_kw(b):
     if len(th) != 4 or len(tu) != 3 or not all(cau_ok(x['j']) for x in th): return None
     return {'hook': s(b.get('hook')), 'tieu': s(b.get('tieu')), 'thoai': th, 'tu': tu, 'cap': s(b.get('cap'))}
 
+def lay_bai(r):  # Gemini có khi trả về {bai:[...]}, có khi trả thẳng danh sách
+    if isinstance(r, dict): r = r.get('bai', [])
+    return [b for b in r if isinstance(b, dict)] if isinstance(r, list) else []
+
 def them(kho, loai, ds):
     for b in ds:
         kho[loai].append({'id': f'{loai}{len(kho[loai]) + 1}', **b})
@@ -107,14 +111,14 @@ if __name__ == '__main__':
         dung = {t['w'] for b in kho['tv'] for t in b['tu']}
         while len(kho['tv']) < GIU * 3:  # bài từ vựng đăng mỗi ngày nên giữ nhiều hơn
             r = goi(TV.format(n=3, da='、'.join(sorted(dung)) or 'chưa có'))
-            ds = [sach_tv(b) for b in (r or {}).get('bai', [])]
+            ds = [sach_tv(b) for b in lay_bai(r)]
             ds = [b for b in ds if b and not ({t['w'] for t in b['tu']} & dung)]
             for b in ds: dung |= {t['w'] for t in b['tu']}
             them(kho, 'tv', ds); ghi(F, kho); print('tv:', len(kho['tv']), flush=True)
         for loai, P, sach, ten in (('pb', PB, sach_pb, lambda b: b['a']['w'] + '/' + b['b']['w']), ('kw', KW, sach_kw, lambda b: b['tieu'])):
             while len(kho[loai]) < GIU:
                 r = goi(P.format(n=5, da=', '.join(ten(b) for b in kho[loai]) or 'chưa có'))
-                ds = [sach(b) for b in (r or {}).get('bai', [])]
+                ds = [sach(b) for b in lay_bai(r)]
                 co = {ten(b) for b in kho[loai]}
                 them(kho, loai, [b for b in ds if b and ten(b) not in co]); ghi(F, kho); print(loai + ':', len(kho[loai]), flush=True)
     except HetLuot:

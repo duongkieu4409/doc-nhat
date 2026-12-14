@@ -31,6 +31,7 @@ jobs:
           GIOI_HAN: ${{ inputs.gioi_han || '20' }}
           GIU: ${{ inputs.giu || '14' }}
       - name: Luu vao main
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
