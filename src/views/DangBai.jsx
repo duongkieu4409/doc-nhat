@@ -12,7 +12,13 @@ const ABC = 'ABC';
 const FURI = /\[([^:\]]+):([^\]]+)\]/g;
 const tran = (j = '') => j.replace(FURI, '$1'); // chỉ chữ
 const doc = (j = '') => j.replace(FURI, '$2'); // cả câu bằng kana
+const furi = (j = '') => j.replace(FURI, '$1（$2）'); // 漢字（よみ）
 const tuDoc = (w, r) => (r && r !== w ? `${w}（${r}）` : w);
+const Tu = ({ x }) => <ruby lang="ja">{x.w}<rt>{x.r && x.r !== x.w ? x.r : ''}</rt></ruby>;
+// Chữ có lẫn từ tiếng Nhật của bài: hiện furigana cho các từ đó (chen) hoặc thêm （よみ） khi chép (chenChu)
+const timTu = (t, ds) => { const co = ds.filter((x) => x.r && x.r !== x.w && t.includes(x.w)).sort((a, b) => b.w.length - a.w.length); return co.length ? new RegExp('(' + co.map((x) => x.w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')') : null; };
+function chen(t = '', ds) { const re = timTu(t, ds); if (!re) return t; return t.split(re).map((p, i) => (i % 2 ? <Tu key={i} x={ds.find((x) => x.w === p)} /> : p)); }
+function chenChu(t = '', ds) { const re = timTu(t, ds); if (!re) return t; return t.split(re).map((p, i) => (i % 2 ? tuDoc(p, ds.find((x) => x.w === p).r) : p)).join(''); }
 
 // Hiện chữ Hán kèm furigana
 function R({ j }) {
@@ -30,16 +36,16 @@ function anhCua(loai, b, dapCu) {
   if (loai === 'tv') {
     const ds = b.tu;
     return [
-      { ten: 'Bìa', xem: <><small>TỪ VỰNG KAIWA</small><h3>{b.hook}</h3><p>{b.sub}</p><p className="db-chips" lang="ja">{ds.map((x) => <span key={x.w}>{x.w}</span>)}</p><p className="db-mo">Vuốt →</p></>,
-        chu: `TỪ VỰNG KAIWA\n${b.hook}\n${b.sub}\n${ds.map((x) => x.w).join('   ')}\nVuốt →` },
+      { ten: 'Bìa', xem: <><small>TỪ VỰNG KAIWA</small><h3>{chen(b.hook, ds)}</h3><p>{b.sub}</p><p className="db-chips">{ds.map((x) => <span key={x.w}><Tu x={x} /></span>)}</p><p className="db-mo">Vuốt →</p></>,
+        chu: `TỪ VỰNG KAIWA\n${chenChu(b.hook, ds)}\n${b.sub}\n${ds.map((x) => tuDoc(x.w, x.r)).join('   ')}\nVuốt →` },
       ...ds.map((x, i) => ({ ten: `Từ ${i + 1}/5`, xem: <><small>{b.chu} · {i + 1}/5</small>
         <div className="db-tu"><ruby lang="ja">{x.w}<rt>{x.r && x.r !== x.w ? x.r : ''}</rt></ruby>{x.hv && <em>{x.hv}</em>}<b>{x.m}</b>{x.nhan && <i className="db-nhan">{x.nhan}</i>}</div>
         <small>Người Nhật nói thế này</small>{x.dung.map((d, k) => <div key={k} className="db-dung"><b>{d.y}</b><Cau j={d.cau} vn={d.vn} /></div>)}</>,
         chu: `${b.chu} · ${i + 1}/5\n${tuDoc(x.w, x.r)}${x.hv ? '\n' + x.hv : ''}\n${x.m}${x.nhan ? '\n[' + x.nhan + ']' : ''}\n\nNgười Nhật nói thế này:\n${x.dung.map((d) => `• ${d.y}\n${cauChu(d.cau, d.vn)}`).join('\n\n')}` })),
       { ten: 'Bảng ôn', xem: <><h3>Ôn lại 5 từ hôm nay</h3><ul className="db-on">{ds.map((x) => <li key={x.w}><span lang="ja">{tuDoc(x.w, x.r)}</span><b>{x.m}</b></li>)}</ul><p>Lưu lại, tối nay che nghĩa đọc thử nhé</p></>,
         chu: `Ôn lại 5 từ hôm nay\n${ds.map((x) => `☐ ${tuDoc(x.w, x.r)}  ${x.m}`).join('\n')}\nLưu lại, tối nay che nghĩa đọc thử nhé` },
-      { ten: 'Câu đố', xem: <><h3>Đố bạn điền từ nào?</h3><Cau j={b.do.cau} vn={b.do.vn} /><ol className="db-chon" lang="ja">{b.do.chon.map((c, i) => <li key={c} className={i === b.do.dap ? 'dung' : ''}>{ABC[i]}. {c}</li>)}</ol><p>Comment A, B hay C nhé. Mai có đáp án</p></>,
-        chu: `Đố bạn điền từ nào?\n${cauChu(b.do.cau, b.do.vn)}\n${b.do.chon.map((c, i) => `${ABC[i]}. ${c}`).join('\n')}\nComment A, B hay C nhé. Mai có đáp án`,
+      { ten: 'Câu đố', xem: <><h3>Đố bạn điền từ nào?</h3><Cau j={b.do.cau} vn={b.do.vn} /><ol className="db-chon" lang="ja">{b.do.chon.map((c, i) => <li key={c} className={i === b.do.dap ? 'dung' : ''}>{ABC[i]}. <R j={c} /></li>)}</ol><p>Comment A, B hay C nhé. Mai có đáp án</p></>,
+        chu: `Đố bạn điền từ nào?\n${cauChu(b.do.cau, b.do.vn)}\n${b.do.chon.map((c, i) => `${ABC[i]}. ${furi(c)}`).join('\n')}\nComment A, B hay C nhé. Mai có đáp án`,
         ghi: `Đáp án: ${ABC[b.do.dap]}. ${b.do.chon[b.do.dap]}` },
       cap((dapCu ? dapCu + '\n\n' : '') + b.cap),
     ];
@@ -49,16 +55,15 @@ function anhCua(loai, b, dapCu) {
       <div className="khi"><small>Dùng khi</small>{x.khi}</div>{x.vd.map((v, k) => <Cau key={k} j={v.cau} vn={v.vn} />)}</div>;
     const chuCot = (x) => `${tuDoc(x.w, x.r)}\n${x.m}\nDùng khi: ${x.khi}\n${x.vd.map((v) => cauChu(v.cau, v.vn)).join('\n')}`;
     return [
-      { ten: 'Cả bài trong 1 ảnh', xem: <><h3>{b.hook}</h3><p className="db-khac">Khác nhau ở chỗ: <b>{b.khac}</b></p><div className="db-2cot">{cot(b.a, 'a')}{cot(b.b, 'b')}</div>
-        <p className="db-meo">Nhớ nhanh: {b.nho[0]}<br />{b.nho[1]}</p></>,
-        chu: `${b.hook}\n\nKhác nhau ở chỗ: ${b.khac}\n\n[Cột trái]\n${chuCot(b.a)}\n\n[Cột phải]\n${chuCot(b.b)}\n\nNhớ nhanh: ${b.nho[0]}\n${b.nho[1]}` },
+      { ten: 'Cả bài trong 1 ảnh', xem: <><h3>{chen(b.hook, [b.a, b.b])}</h3><p className="db-khac">Khác nhau ở chỗ: <b>{b.khac}</b></p><div className="db-2cot">{cot(b.a, 'a')}{cot(b.b, 'b')}</div>
+        <p className="db-meo">Nhớ nhanh: {chen(b.nho[0], [b.a, b.b])}<br />{chen(b.nho[1], [b.a, b.b])}</p></>,
+        chu: `${chenChu(b.hook, [b.a, b.b])}\n\nKhác nhau ở chỗ: ${b.khac}\n\n[Cột trái]\n${chuCot(b.a)}\n\n[Cột phải]\n${chuCot(b.b)}\n\nNhớ nhanh: ${chenChu(b.nho[0], [b.a, b.b])}\n${chenChu(b.nho[1], [b.a, b.b])}` },
       cap(b.cap),
     ];
   }
-  const tw = b.tu.map((x) => x.w);
   return [
-    { ten: 'Bìa', xem: <><small>KAIWA 1 PHÚT · {b.tieu}</small><h3>{b.hook}</h3><Cau j={b.thoai[0].j} /><Cau j={b.thoai[1].j} /><p>3 từ học được: <span lang="ja">{tw.join('・')}</span></p><p className="db-mo">Vuốt →</p></>,
-      chu: `KAIWA 1 PHÚT · ${b.tieu}\n${b.hook}\n${tran(b.thoai[0].j)}\n${tran(b.thoai[1].j)}\n3 từ học được: ${tw.join('・')}\nVuốt →` },
+    { ten: 'Bìa', xem: <><small>KAIWA 1 PHÚT · {b.tieu}</small><h3>{chen(b.hook, b.tu)}</h3><Cau j={b.thoai[0].j} /><Cau j={b.thoai[1].j} /><p>3 từ học được: {b.tu.map((x, i) => <span key={x.w}>{i ? '・' : ''}<Tu x={x} /></span>)}</p><p className="db-mo">Vuốt →</p></>,
+      chu: `KAIWA 1 PHÚT · ${b.tieu}\n${b.hook}\n${tran(b.thoai[0].j)}\n${tran(b.thoai[1].j)}\n3 từ học được: ${b.tu.map((x) => tuDoc(x.w, x.r)).join('・')}\nVuốt →` },
     { ten: 'Hội thoại', xem: <div className="db-thoai">{b.thoai.map((x, i) => <div key={i} className={'b ' + (x.ai === 'A' ? 'l' : 'r')}><Cau j={x.j} vn={x.vn} /></div>)}<p>Đọc to theo 3 lần cho quen miệng</p></div>,
       chu: `${b.thoai.map((x) => `${x.ai}: ${cauChu(x.j, x.vn)}`).join('\n\n')}\n\nĐọc to theo 3 lần cho quen miệng` },
     { ten: 'Từ cần nhớ', xem: <><h3>Từ cần nhớ</h3>{b.tu.map((x) => <div key={x.w} className="db-nho"><b lang="ja">{tuDoc(x.w, x.r)}</b> {x.m}<Cau j={x.cau} vn={x.vn} /></div>)}</>,

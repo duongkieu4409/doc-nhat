@@ -18,6 +18,9 @@ Luật viết:
 - Tiếng Việt đời thường, câu ngắn, đọc là hiểu. Không dùng gạch ngang dài, không emoji, không bịa số liệu.
 - Tiếng Nhật đúng kiểu người Nhật nói ngoài đời: văn nói thân mật (bạn bè, đồng nghiệp trẻ) hoặc lịch sự nhẹ ở cửa hàng, công ty. Câu ngắn dưới 25 chữ.
 - Mọi chữ Hán trong câu tiếng Nhật viết kèm cách đọc dạng [漢字:よみ], ví dụ [席:せき][取:と]っといて！ Không ghi cách đọc cho hiragana, katakana.
+- Câu tiếng Việt (trường "vn") phải đủ ý, đọc riêng vẫn hiểu ai nói với ai, cái gì, của ai. Câu nào cần bối cảnh thì thêm bối cảnh ngắn trong ngoặc ở đầu.
+  Ví dụ dở: "Ghi tên công ty giúp tôi." Ví dụ tốt: "(Nói với nhân viên khi xin hoá đơn) Phần tên người nhận, ghi tên công ty tôi nhé."
+  Câu tiếng Nhật cũng phải đủ ý, không cụt đến mức đứng riêng không hiểu.
 - Trường "w" viết chữ thường không kèm cách đọc, cách đọc để ở "r" bằng hiragana ("" nếu từ không có chữ Hán).
 - Tiêu đề, hook phải gây tò mò, nói thẳng vào điều người học hay sai hoặc hay thắc mắc, đọc 2 giây là muốn vuốt xem. Ví dụ hook tốt:
   "Cùng là hoá đơn, bạn có biết khi nào phải xin 領収書 không?"
@@ -35,9 +38,9 @@ Mỗi từ có 3 đến 5 cách dùng khác nhau hay gặp nhất (nghĩa khác 
 Mẫu JSON: {{"bai":[{{"chu":"Nói mỗi ngày (nhãn chủ đề, tối đa 4 chữ)","hook":"Sách không dạy, nhưng người Nhật nói cả ngày","sub":"1 câu phụ, tối đa 10 chữ",
  "tu":[{{"w":"取る","r":"とる","hv":"THỦ (âm Hán Việt viết HOA, từ không có chữ Hán thì để trống)","m":"nghĩa chung ngắn, tối đa 6 chữ","nhan":"nhãn ngắn: '1 từ, 4 cách dùng' hoặc 'từ giới trẻ'",
    "dung":[{{"y":"lấy đồ (tên cách dùng, tối đa 4 chữ)","cau":"そこの[塩:しお]、[取:と]って。","vn":"Lấy giùm mình lọ muối đó."}}, ... 3 đến 5 cách dùng]}}, ... đủ 5 từ],
- "do":{{"cau":"một câu mới, chỗ cần điền viết ＿＿","vn":"nghĩa, chỗ trống viết ___","chon":["từ A","từ B","từ C"],"dap":0}},
+ "do":{{"cau":"một câu mới, chỗ cần điền viết ＿＿","vn":"nghĩa, chỗ trống viết ___","chon":["[取:と]っ","ウケ","[微妙:びみょう]"],"dap":0}},
  "cap":"..."}}]}}
-"do": 3 lựa chọn là 3 trong 5 từ của bài, "dap" là số thứ tự đáp án đúng (0, 1 hoặc 2).'''
+"do": 3 lựa chọn là 3 trong 5 từ của bài, viết đúng dạng điền vào câu và kèm cách đọc [漢字:よみ], "dap" là số thứ tự đáp án đúng (0, 1 hoặc 2).'''
 
 PB = CHUNG + '''
 
