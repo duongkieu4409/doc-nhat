@@ -40,8 +40,8 @@ function anhCua(loai, b, dapCu) {
         chu: `TỪ VỰNG KAIWA\n${chenChu(b.hook, ds)}\n${b.sub}\n${ds.map((x) => tuDoc(x.w, x.r)).join('   ')}\nVuốt →` },
       ...ds.map((x, i) => ({ ten: `Từ ${i + 1}/5`, xem: <><small>{b.chu} · {i + 1}/5</small>
         <div className="db-tu"><ruby lang="ja">{x.w}<rt>{x.r && x.r !== x.w ? x.r : ''}</rt></ruby>{x.hv && <em>{x.hv}</em>}<b>{x.m}</b>{x.nhan && <i className="db-nhan">{x.nhan}</i>}</div>
-        <small>Người Nhật nói thế này</small>{x.dung.map((d, k) => <div key={k} className="db-dung"><b>{d.y}</b><Cau j={d.cau} vn={d.vn} /></div>)}</>,
-        chu: `${b.chu} · ${i + 1}/5\n${tuDoc(x.w, x.r)}${x.hv ? '\n' + x.hv : ''}\n${x.m}${x.nhan ? '\n[' + x.nhan + ']' : ''}\n\nNgười Nhật nói thế này:\n${x.dung.map((d) => `• ${d.y}\n${cauChu(d.cau, d.vn)}`).join('\n\n')}` })),
+        <small>Người Nhật nói thế này</small>{x.dung.map((d, k) => <div key={k} className="db-dung"><b>{d.y}</b><Cau j={d.cau} vn={d.vn} /></div>)}{x.luu && <p className="db-meo">Lưu ý: <R j={x.luu} /></p>}</>,
+        chu: `${b.chu} · ${i + 1}/5\n${tuDoc(x.w, x.r)}${x.hv ? '\n' + x.hv : ''}\n${x.m}${x.nhan ? '\n[' + x.nhan + ']' : ''}\n\nNgười Nhật nói thế này:\n${x.dung.map((d) => `• ${d.y}\n${cauChu(d.cau, d.vn)}`).join('\n\n')}${x.luu ? '\n\nLưu ý: ' + furi(x.luu) : ''}` })),
       { ten: 'Bảng ôn', xem: <><h3>Ôn lại 5 từ hôm nay</h3><ul className="db-on">{ds.map((x) => <li key={x.w}><span lang="ja">{tuDoc(x.w, x.r)}</span><b>{x.m}</b></li>)}</ul><p>Lưu lại, tối nay che nghĩa đọc thử nhé</p></>,
         chu: `Ôn lại 5 từ hôm nay\n${ds.map((x) => `☐ ${tuDoc(x.w, x.r)}  ${x.m}`).join('\n')}\nLưu lại, tối nay che nghĩa đọc thử nhé` },
       { ten: 'Câu đố', xem: <><h3>Đố bạn điền từ nào?</h3><Cau j={b.do.cau} vn={b.do.vn} /><ol className="db-chon" lang="ja">{b.do.chon.map((c, i) => <li key={c} className={i === b.do.dap ? 'dung' : ''}>{ABC[i]}. <R j={c} /></li>)}</ol><p>Comment A, B hay C nhé. Mai có đáp án</p></>,

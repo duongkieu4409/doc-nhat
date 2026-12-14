@@ -36,7 +36,7 @@ Soạn {n} bài "Từ vựng kaiwa". Mỗi bài 5 từ người Nhật dùng nhi
 Không dùng lại các từ đã có: {da}.
 Mỗi từ có 3 đến 5 cách dùng khác nhau hay gặp nhất (nghĩa khác nhau hoặc cụm đi kèm khác nhau, kiểu 責任を取る, 塩を取る, 席を取る, 休みを取る), mỗi cách dùng 1 câu nói đời thường.
 Mẫu JSON: {{"bai":[{{"chu":"Nói mỗi ngày (nhãn chủ đề, tối đa 4 chữ)","hook":"Sách không dạy, nhưng người Nhật nói cả ngày","sub":"1 câu phụ, tối đa 10 chữ",
- "tu":[{{"w":"取る","r":"とる","hv":"THỦ (âm Hán Việt viết HOA, từ không có chữ Hán thì để trống)","m":"nghĩa chung ngắn, tối đa 6 chữ","nhan":"nhãn ngắn: '1 từ, 4 cách dùng' hoặc 'từ giới trẻ'",
+ "tu":[{{"w":"取る","r":"とる","hv":"THỦ (âm Hán Việt viết HOA, từ không có chữ Hán thì để trống)","m":"nghĩa chung ngắn, tối đa 6 chữ","nhan":"nhãn ngắn: '1 từ, 4 cách dùng' hoặc 'từ giới trẻ'","luu":"1 lưu ý ngắn khi dùng, tối đa 16 chữ (nói với ai, dễ nhầm với từ nào), chữ Hán viết [漢字:よみ]",
    "dung":[{{"y":"lấy đồ (tên cách dùng, tối đa 4 chữ)","cau":"そこの[塩:しお]、[取:と]って。","vn":"Lấy giùm mình lọ muối đó."}}, ... 3 đến 5 cách dùng]}}, ... đủ 5 từ],
  "do":{{"cau":"một câu mới, chỗ cần điền viết ＿＿","vn":"nghĩa, chỗ trống viết ___","chon":["[取:と]っ","ウケ","[微妙:びみょう]"],"dap":0}},
  "cap":"..."}}]}}
@@ -73,7 +73,7 @@ def sach_tv(b):
     for x in b.get('tu') or []:
         dung = [{'y': s(d.get('y')), **cau(d)} for d in x.get('dung') or [] if cau_ok(s(d.get('cau')))][:5]
         if not s(x.get('w')) or len(dung) < 3: continue
-        tu.append({'w': s(x.get('w')), 'r': s(x.get('r')), 'hv': s(x.get('hv')), 'm': s(x.get('m')), 'nhan': s(x.get('nhan')), 'dung': dung})
+        tu.append({'w': s(x.get('w')), 'r': s(x.get('r')), 'hv': s(x.get('hv')), 'm': s(x.get('m')), 'nhan': s(x.get('nhan')), 'luu': s(x.get('luu')), 'dung': dung})
     d = b.get('do') or {}
     chon = [s(c) for c in d.get('chon') or []]
     if len(tu) != 5 or len(chon) != 3 or d.get('dap') not in (0, 1, 2) or '＿' not in s(d.get('cau')): return None
