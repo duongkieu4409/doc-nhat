@@ -65,15 +65,21 @@ Mẫu JSON: {{"bai":[{{"hook":"Tiêu đề bìa gây tò mò, tối đa 10 chữ
 
 s = lambda x: str(x or '').strip()
 TRAN = lambda j: re.sub(r'\[([^:\]]+):[^\]]+\]', r'\1', j)  # bỏ cách đọc
-def cau_ok(j): return bool(j) and '[' not in TRAN(j) and len(TRAN(j)) <= 40
-def cau(x): return {'cau': s(x.get('cau')), 'vn': s(x.get('vn'))}
+def cau_ok(j): return bool(j) and '[' not in TRAN(j) and len(TRAN(j)) <= 40 and not re.search(r'[A-Za-z]', TRAN(j)) and all(re.fullmatch(r'[ぁ-ゟァ-ヿー]+', m) for m in re.findall(r'\[[^:\]]+:([^\]]+)\]', j))
+def jp(t): return re.sub(r'[ 　]+', '', s(t))  # câu tiếng Nhật không có dấu cách
+def cau(x): return {'cau': jp(x.get('cau')), 'vn': s(x.get('vn'))}
+def goc(w):  # phần chắc chắn có trong câu dùng từ w (từ chia đuôi vẫn khớp)
+    k = re.match(r'[一-龯々]+', w)
+    return k.group(0) if k else (w[:-1] if len(w) > 2 else w)
+def luu_ok(t): return s(t) if s(t) and '漢字' not in t and 'よみ' not in t else ''
 
 def sach_tv(b):
     tu = []
     for x in b.get('tu') or []:
-        dung = [{'y': s(d.get('y')), **cau(d)} for d in x.get('dung') or [] if cau_ok(s(d.get('cau')))][:5]
+        w = s(x.get('w'))
+        dung = [{'y': s(d.get('y')), **cau(d)} for d in x.get('dung') or [] if cau_ok(jp(d.get('cau'))) and goc(w) in TRAN(jp(d.get('cau')))][:5]
         if not s(x.get('w')) or len(dung) < 3: continue
-        tu.append({'w': s(x.get('w')), 'r': s(x.get('r')), 'hv': s(x.get('hv')), 'm': s(x.get('m')), 'nhan': s(x.get('nhan')), 'luu': s(x.get('luu')), 'dung': dung})
+        tu.append({'w': s(x.get('w')), 'r': s(x.get('r')), 'hv': s(x.get('hv')), 'm': s(x.get('m')), 'nhan': s(x.get('nhan')), 'luu': luu_ok(x.get('luu')), 'dung': dung})
     d = b.get('do') or {}
     chon = [s(c) for c in d.get('chon') or []]
     if len(tu) != 5 or len(chon) != 3 or d.get('dap') not in (0, 1, 2) or '＿' not in s(d.get('cau')): return None
@@ -84,14 +90,14 @@ def sach_pb(b):
     out = {'hook': s(b.get('hook')), 'khac': s(b.get('khac')), 'cap': s(b.get('cap'))}
     for k in 'ab':
         x = b.get(k) or {}
-        vd = [cau(v) for v in x.get('vd') or [] if cau_ok(s(v.get('cau')))][:2]
+        vd = [cau(v) for v in x.get('vd') or [] if cau_ok(jp(v.get('cau')))][:2]
         out[k] = {'w': s(x.get('w')), 'r': s(x.get('r')), 'm': s(x.get('m')), 'khi': s(x.get('khi')), 'vd': vd}
         if not out[k]['w'] or len(vd) < 2: return None
     out['nho'] = [s(m) for m in b.get('nho') or []][:2]
     return out if len(out['nho']) == 2 and out['hook'] else None
 
 def sach_kw(b):
-    th = [{'ai': s(x.get('ai')) or 'AB'[i % 2], 'j': s(x.get('j')), 'vn': s(x.get('vn'))} for i, x in enumerate(b.get('thoai') or [])]
+    th = [{'ai': s(x.get('ai')) or 'AB'[i % 2], 'j': jp(x.get('j')), 'vn': s(x.get('vn'))} for i, x in enumerate(b.get('thoai') or [])]
     tu = [{f: s(x.get(f)) for f in ('w', 'r', 'm', 'cau', 'vn')} for x in b.get('tu') or []]
     if len(th) != 4 or len(tu) != 3 or not all(cau_ok(x['j']) for x in th): return None
     return {'hook': s(b.get('hook')), 'tieu': s(b.get('tieu')), 'thoai': th, 'tu': tu, 'cap': s(b.get('cap'))}
@@ -101,12 +107,18 @@ def lay_bai(r):  # Gemini có khi trả về {bai:[...]}, có khi trả thẳng 
     return [b for b in r if isinstance(b, dict)] if isinstance(r, list) else []
 
 def them(kho, loai, ds):
+    so = max([int(b['id'][2:]) for b in kho[loai]] + [0])  # id không trùng dù đã bỏ bài
     for b in ds:
-        kho[loai].append({'id': f'{loai}{len(kho[loai]) + 1}', **b})
+        so += 1
+        kho[loai].append({'id': f'{loai}{so}', **b})
 
 if __name__ == '__main__':
     if not jlpt.KEY: print('Chưa có GEMINI_API_KEY, bỏ qua'); sys.exit(0)
     kho = doc(F, {'tv': [], 'pb': [], 'kw': []})
+    # Soát lại bài cũ theo luật mới, bài không đạt thì bỏ (giữ id bài đạt)
+    for loai, sach in (('tv', sach_tv), ('pb', sach_pb), ('kw', sach_kw)):
+        kho[loai] = [{'id': b['id'], **c} for b in kho[loai] if (c := sach(b))]
+    print('Sau khi soát lại:', {k: len(v) for k, v in kho.items()}, flush=True)
     try:
         dung = {t['w'] for b in kho['tv'] for t in b['tu']}
         while len(kho['tv']) < GIU * 3:  # bài từ vựng đăng mỗi ngày nên giữ nhiều hơn
