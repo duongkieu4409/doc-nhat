@@ -698,3 +698,12 @@ p.qz-vi{margin:4px 0 0}
 .db-ghi{margin:0;padding:6px 14px 10px;font-size:.75rem;color:#2f9e44}
 .db-tay{white-space:pre-wrap;font:inherit;font-size:.88rem;line-height:1.55;margin:0;padding:14px 16px}
 .db-sua{padding:10px}.db-sua textarea{width:100%;box-sizing:border-box;font:inherit;font-size:.9rem;line-height:1.5;border-radius:10px;border:1px solid #ccc;padding:10px;background:#fff;color:#2b2b2b}
+.db-nhan{display:inline-block;font-style:normal;font-size:.7rem;font-weight:700;background:#2b2b2b;color:#fff;border-radius:999px;padding:2px 10px;margin-top:4px}
+.db-dung{margin-top:8px;border-left:5px solid #ffd43b;padding-left:8px}.db-dung:nth-of-type(2n){border-color:#74c0fc}.db-dung>b{font-size:.75rem;color:#e8590c}.db-dung .db-cau{margin-top:2px}
+.db-khac{background:#2b2b2b;color:#fff;border-radius:10px;padding:8px 12px;text-align:center}.db-khac b{color:#ffd43b}
+.db-2cot{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.db-cot{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08);font-size:.8rem}
+.db-cot .dau{color:#fff;text-align:center;padding:8px 6px}.db-cot.a .dau{background:#e03131}.db-cot.b .dau{background:#1c7ed6}
+.db-cot .dau ruby{font-size:1.4rem;line-height:1.5}.db-cot .dau rt{color:#fff}.db-cot .dau span{display:block;font-size:.72rem}
+.db-cot .khi{text-align:center;font-weight:700;padding:6px;border-bottom:1px dashed #ccc}.db-cot .khi small{display:block;margin:0;font-size:.65rem}
+.db-cot .db-cau{box-shadow:none;padding:6px 8px}.db-cot .db-cau .j{font-size:.95rem}

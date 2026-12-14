@@ -1,122 +1,110 @@
 # Soạn sẵn kho bài đăng Facebook, TikTok cho tab "Bài đăng" bằng Gemini (src/data/dang.json).
-# 3 loại bài, mỗi bài là một chùm ảnh vuốt ngang:
-#  tv: Từ vựng mỗi ngày (bìa, 5 trang từ kèm câu hay nói, bảng ôn, câu đố)
-#  pb: Phân biệt 2 từ dễ nhầm (bìa, 2 trang từ, mẹo nhớ + câu đố)
-#  kw: Kaiwa 1 phút (bìa, hội thoại, từ cần nhớ, điền từ)
+# 3 loại bài:
+#  tv: Từ vựng kaiwa (bìa có hook, 5 trang từ, mỗi từ 3 đến 5 cách dùng kèm câu, bảng ôn, câu đố)
+#  pb: Phân biệt 2 từ (1 ảnh: hook, điểm khác, 2 cột từ, nhớ nhanh)
+#  kw: Kaiwa 1 phút (bìa, hội thoại, từ cần nhớ)
 # Chữ Hán có cách đọc viết dạng [漢字:よみ] giống vd.json.
-# Mỗi lần chạy chỉ soạn thêm khi kho còn ít bài chưa dùng (GIU bài mỗi loại).
-import json, os, random, re, sys
+# Mỗi lần chạy chỉ soạn thêm khi kho còn ít bài (GIU bài mỗi loại).
+import json, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import jlpt
 from jlpt import goi, doc, ghi, HetLuot
 
 F = 'src/data/dang.json'
-GIU = int(os.environ.get('GIU', '14'))  # số bài mỗi loại muốn có sẵn
-D = jlpt.D
+GIU = int(os.environ.get('GIU', '14'))
 
-CHUNG = '''Viết cho người Việt đang học tiếng Nhật (trình độ N3 đến N2), đăng lên Facebook và TikTok.
+CHUNG = '''Viết bài đăng Facebook, TikTok cho người Việt học tiếng Nhật giao tiếp (đang ở hoặc sắp sang Nhật).
 Luật viết:
-- Tiếng Việt đời thường, câu ngắn, ai đọc cũng hiểu ngay. Không dùng gạch ngang dài, không emoji.
-- Tiếng Nhật tự nhiên như người Nhật nói ngoài đời (văn nói thân mật hoặc lịch sự nhẹ), câu ngắn dưới 25 chữ.
-- Mọi chữ Hán trong câu tiếng Nhật viết kèm cách đọc dạng [漢字:よみ], ví dụ [次:つぎ]の[駅:えき]で[乗:の]り[換:か]えだよ。 Không ghi cách đọc cho hiragana, katakana.
-- Trường "w" (từ) viết chữ thường không kèm cách đọc, cách đọc để ở trường "r" bằng hiragana.
-- "hv" là âm Hán Việt viết HOA (từ katakana thì để tiếng Anh gốc viết HOA).
-- Caption "cap": 2 câu ngắn rủ người xem lưu bài và bình luận, rồi xuống dòng 4 đến 6 hashtag (#hoctiengnhat #tiengnhat ...).
+- Tiếng Việt đời thường, câu ngắn, đọc là hiểu. Không dùng gạch ngang dài, không emoji, không bịa số liệu.
+- Tiếng Nhật đúng kiểu người Nhật nói ngoài đời: văn nói thân mật (bạn bè, đồng nghiệp trẻ) hoặc lịch sự nhẹ ở cửa hàng, công ty. Câu ngắn dưới 25 chữ.
+- Mọi chữ Hán trong câu tiếng Nhật viết kèm cách đọc dạng [漢字:よみ], ví dụ [席:せき][取:と]っといて！ Không ghi cách đọc cho hiragana, katakana.
+- Trường "w" viết chữ thường không kèm cách đọc, cách đọc để ở "r" bằng hiragana ("" nếu từ không có chữ Hán).
+- Tiêu đề, hook phải gây tò mò, nói thẳng vào điều người học hay sai hoặc hay thắc mắc, đọc 2 giây là muốn vuốt xem. Ví dụ hook tốt:
+  "Cùng là hoá đơn, bạn có biết khi nào phải xin 領収書 không?"
+  "Sách không dạy, nhưng người Nhật nói cả ngày"
+  "Nói 大丈夫 sai lúc, người Nhật hiểu ngược ý bạn"
+  "Ở Nhật nghe 微妙 hoài mà không biết nghĩa là gì?"
+- Caption "cap": 2 câu ngắn rủ người xem lưu bài và bình luận, rồi xuống dòng 4 đến 6 hashtag (#hoctiengnhat #tiengnhat #kaiwa ...).
 Chỉ trả về JSON đúng mẫu.'''
 
 TV = CHUNG + '''
 
-Soạn {n} bài "Từ vựng mỗi ngày". Mỗi bài có 1 chủ đề đời thường ở Nhật (đi tàu, đi siêu thị, ở công ty, đi khám bệnh, thuê nhà, nhắn tin với bạn...) và đúng 5 từ LẤY TỪ DANH SÁCH bên dưới hợp với chủ đề. Không lặp chủ đề đã có: {da}.
-Mẫu JSON: {{"bai":[{{"chu":"Đi tàu ở Nhật","tieu":"5 từ phải biết khi đi tàu ở Nhật",
- "tu":[{{"w":"改札","r":"かいさつ","hv":"CẢI TRÁT","m":"cổng soát vé (nghĩa ngắn, tối đa 5 chữ)",
-   "cau":"câu hay nói có dùng từ này","vn":"nghĩa câu","kem":["[改札口:かいさつぐち] cửa soát vé"]}}, ... đủ 5 từ],
+Soạn {n} bài "Từ vựng kaiwa". Mỗi bài 5 từ người Nhật dùng nhiều trong nói chuyện hằng ngày: từ thông dụng có nhiều cách dùng (取る, かける, 気になる, ちゃんと, 微妙, 適当, 結構...) và từ giới trẻ hay nói (ウケる, エモい, ガチ, 推し, ドタキャン, ググる...). Mỗi bài có 1 chủ đề gom các từ (ví dụ: từ đa nghĩa nói cả ngày, từ giới trẻ trên mạng, từ hay nghe ở chỗ làm thêm, từ khi nhắn tin LINE...).
+Không dùng lại các từ đã có: {da}.
+Mỗi từ có 3 đến 5 cách dùng khác nhau hay gặp nhất (nghĩa khác nhau hoặc cụm đi kèm khác nhau, kiểu 責任を取る, 塩を取る, 席を取る, 休みを取る), mỗi cách dùng 1 câu nói đời thường.
+Mẫu JSON: {{"bai":[{{"chu":"Nói mỗi ngày (nhãn chủ đề, tối đa 4 chữ)","hook":"Sách không dạy, nhưng người Nhật nói cả ngày","sub":"1 câu phụ, tối đa 10 chữ",
+ "tu":[{{"w":"取る","r":"とる","hv":"THỦ (âm Hán Việt viết HOA, từ không có chữ Hán thì để trống)","m":"nghĩa chung ngắn, tối đa 6 chữ","nhan":"nhãn ngắn: '1 từ, 4 cách dùng' hoặc 'từ giới trẻ'",
+   "dung":[{{"y":"lấy đồ (tên cách dùng, tối đa 4 chữ)","cau":"そこの[塩:しお]、[取:と]って。","vn":"Lấy giùm mình lọ muối đó."}}, ... 3 đến 5 cách dùng]}}, ... đủ 5 từ],
  "do":{{"cau":"một câu mới, chỗ cần điền viết ＿＿","vn":"nghĩa, chỗ trống viết ___","chon":["từ A","từ B","từ C"],"dap":0}},
  "cap":"..."}}]}}
-"kem": 1 cụm hay đi kèm từ đó, viết "cụm tiếng Nhật nghĩa tiếng Việt". "do": 3 lựa chọn là 3 trong 5 từ của bài, "dap" là số thứ tự đáp án đúng (0, 1 hoặc 2).
-Danh sách từ (từ | cách đọc | nghĩa):
-{ds}'''
+"do": 3 lựa chọn là 3 trong 5 từ của bài, "dap" là số thứ tự đáp án đúng (0, 1 hoặc 2).'''
 
 PB = CHUNG + '''
 
-Soạn {n} bài "Phân biệt 2 từ": mỗi bài là 1 cặp từ người Việt hay dùng nhầm (ví dụ 領収書 và レシート, 見る và 見える, 直す và 治す, 作る và 造る, 暑い và 熱い, 思う và 考える...). Không lặp cặp đã có: {da}.
-Phần giải thích cực ngắn và dễ hiểu: so với thứ quen thuộc ở Việt Nam, nói khi nào dùng. Mẹo nhớ đúng 2 dòng ngắn, đối nhau.
-Mẫu JSON: {{"bai":[{{"tieu":"Cùng là \\"hoá đơn\\" nhưng khác nhau đó",
- "a":{{"w":"領収書","r":"りょうしゅうしょ","hv":"LĨNH THU THƯ","giong":"Hoá đơn đỏ (giống cái gì ở Việt Nam, tối đa 8 chữ)","dung":"Mua đồ cho công ty, cần nộp lại để lấy tiền (tối đa 14 chữ)","cau":"[領収書:りょうしゅうしょ]ください。","vn":"Cho tôi xin hoá đơn."}},
- "b":{{...giống a}},
- "meo":["Công ty trả tiền → 領収書","Mình trả tiền → レシート"],
- "do":{{"hoi":"câu hỏi tình huống tiếng Việt, ví dụ: Mua cơm trưa cho mình ở konbini thì xin gì?","dap":1}},
+Soạn {n} bài "Phân biệt 2 từ", mỗi bài gói trong 1 ảnh. Mỗi bài là 1 cặp từ người Việt hay dùng nhầm khi nói chuyện (ví dụ 領収書 và レシート, 見る và 見える, 聞く và 聴く, 直す và 治す, 暑い và 熱い, 思う và 考える, あげる và くれる, 知る và わかる...). Không lặp cặp đã có: {da}.
+Giải thích bằng đúng 1 điểm khác nhau quan trọng nhất, nói cực ngắn để ai cũng nhớ.
+Mẫu JSON: {{"bai":[{{"hook":"Cùng là hoá đơn, bạn có biết khi nào phải xin 領収書 không?","khac":"AI TRẢ TIỀN (điểm khác, tối đa 5 chữ, viết HOA)",
+ "a":{{"w":"領収書","r":"りょうしゅうしょ","m":"giấy biên nhận, như hoá đơn đỏ (tối đa 8 chữ)","khi":"Công ty trả tiền (tối đa 6 chữ)",
+      "vd":[{{"cau":"[領収書:りょうしゅうしょ]ください。","vn":"Cho tôi xin hoá đơn."}},{{"cau":"...","vn":"..."}}]}},
+ "b":{{...giống a, đúng 2 câu vd}},
+ "nho":["Đi công tác, tiếp khách → 領収書","Đi chợ, mua đồ cho mình → レシート"],
  "cap":"..."}}]}}
-"dap" là 0 nếu đáp án là từ a, 1 nếu là từ b.'''
+"nho": đúng 2 dòng ngắn, mỗi dòng là 1 tình huống cụ thể dẫn tới 1 từ.'''
 
 KW = CHUNG + '''
 
-Soạn {n} bài "Kaiwa 1 phút": mỗi bài là 1 tình huống đời thường ở Nhật (đi karaoke, hẹn bạn đi ăn, xin nghỉ làm, hỏi đường, mua điện thoại...), hội thoại 4 câu giữa A và B. Không lặp tình huống đã có: {da}.
-Chọn 3 từ đáng học (N3 đến N2, người Nhật hay nói) có trong hội thoại.
-Mẫu JSON: {{"bai":[{{"tieu":"Đi karaoke, sắp hết giờ (tối đa 6 chữ)",
+Soạn {n} bài "Kaiwa 1 phút": mỗi bài 1 tình huống đời thường ở Nhật (đi karaoke, hẹn bạn đi ăn, xin nghỉ làm thêm, nhắn LINE huỷ hẹn, hỏi đường...), hội thoại 4 câu giữa A và B. Không lặp tình huống đã có: {da}.
+Chọn 3 từ hoặc cụm đáng học (người Nhật hay nói, có thể là từ giới trẻ) có trong hội thoại.
+Mẫu JSON: {{"bai":[{{"hook":"Tiêu đề bìa gây tò mò, tối đa 10 chữ","tieu":"Tên tình huống ngắn, ví dụ: Đi karaoke, sắp hết giờ",
  "thoai":[{{"ai":"A","j":"あと10[分:ぷん]だって。","vn":"Còn 10 phút nữa đấy."}}, ... đủ 4 câu A, B, A, B],
  "tu":[{{"w":"延長","r":"えんちょう","m":"gia hạn, kéo dài","cau":"một câu khác dùng từ này","vn":"nghĩa"}}, ... đủ 3 từ],
- "dien":[{{"dong":1,"tu":"延長"}},{{"dong":2,"tu":"終電"}}],
- "cap":"..."}}]}}
-"dien": 2 chỗ để người xem điền, "dong" là số thứ tự câu (0 đến 3), "tu" là chữ có thật trong câu đó (viết y hệt, không kèm cách đọc).'''
+ "cap":"..."}}]}}'''
 
 s = lambda x: str(x or '').strip()
 TRAN = lambda j: re.sub(r'\[([^:\]]+):[^\]]+\]', r'\1', j)  # bỏ cách đọc
-
 def cau_ok(j): return bool(j) and '[' not in TRAN(j) and len(TRAN(j)) <= 40
+def cau(x): return {'cau': s(x.get('cau')), 'vn': s(x.get('vn'))}
 
-def sach_tv(b, hop):
+def sach_tv(b):
     tu = []
     for x in b.get('tu') or []:
-        w = s(x.get('w'))
-        if w not in hop or not cau_ok(s(x.get('cau'))): continue
-        tu.append({'w': w, 'r': s(x.get('r')) or hop[w][1], 'hv': s(x.get('hv')), 'm': s(x.get('m')), 'cau': s(x.get('cau')), 'vn': s(x.get('vn')),
-                   'kem': [s(k) for k in (x.get('kem') or []) if s(k)][:1]})
+        dung = [{'y': s(d.get('y')), **cau(d)} for d in x.get('dung') or [] if cau_ok(s(d.get('cau')))][:5]
+        if not s(x.get('w')) or len(dung) < 3: continue
+        tu.append({'w': s(x.get('w')), 'r': s(x.get('r')), 'hv': s(x.get('hv')), 'm': s(x.get('m')), 'nhan': s(x.get('nhan')), 'dung': dung})
     d = b.get('do') or {}
     chon = [s(c) for c in d.get('chon') or []]
     if len(tu) != 5 or len(chon) != 3 or d.get('dap') not in (0, 1, 2) or '＿' not in s(d.get('cau')): return None
-    return {'chu': s(b.get('chu')), 'tieu': s(b.get('tieu')), 'tu': tu,
+    return {'chu': s(b.get('chu')), 'hook': s(b.get('hook')), 'sub': s(b.get('sub')), 'tu': tu,
             'do': {'cau': s(d['cau']), 'vn': s(d.get('vn')), 'chon': chon, 'dap': d['dap']}, 'cap': s(b.get('cap'))}
 
 def sach_pb(b):
-    out = {'tieu': s(b.get('tieu')), 'cap': s(b.get('cap'))}
+    out = {'hook': s(b.get('hook')), 'khac': s(b.get('khac')), 'cap': s(b.get('cap'))}
     for k in 'ab':
         x = b.get(k) or {}
-        out[k] = {f: s(x.get(f)) for f in ('w', 'r', 'hv', 'giong', 'dung', 'cau', 'vn')}
-        if not out[k]['w'] or not cau_ok(out[k]['cau']): return None
-    out['meo'] = [s(m) for m in b.get('meo') or []][:2]
-    d = b.get('do') or {}
-    if len(out['meo']) != 2 or d.get('dap') not in (0, 1): return None
-    out['do'] = {'hoi': s(d.get('hoi')), 'dap': d['dap']}
-    return out
+        vd = [cau(v) for v in x.get('vd') or [] if cau_ok(s(v.get('cau')))][:2]
+        out[k] = {'w': s(x.get('w')), 'r': s(x.get('r')), 'm': s(x.get('m')), 'khi': s(x.get('khi')), 'vd': vd}
+        if not out[k]['w'] or len(vd) < 2: return None
+    out['nho'] = [s(m) for m in b.get('nho') or []][:2]
+    return out if len(out['nho']) == 2 and out['hook'] else None
 
 def sach_kw(b):
     th = [{'ai': s(x.get('ai')) or 'AB'[i % 2], 'j': s(x.get('j')), 'vn': s(x.get('vn'))} for i, x in enumerate(b.get('thoai') or [])]
     tu = [{f: s(x.get(f)) for f in ('w', 'r', 'm', 'cau', 'vn')} for x in b.get('tu') or []]
-    dien = [{'dong': x.get('dong'), 'tu': s(x.get('tu'))} for x in b.get('dien') or []]
     if len(th) != 4 or len(tu) != 3 or not all(cau_ok(x['j']) for x in th): return None
-    dien = [x for x in dien if isinstance(x['dong'], int) and 0 <= x['dong'] < 4 and x['tu'] and x['tu'] in TRAN(th[x['dong']]['j'])]
-    if not dien: return None
-    return {'tieu': s(b.get('tieu')), 'thoai': th, 'tu': tu, 'dien': dien[:2], 'cap': s(b.get('cap'))}
+    return {'hook': s(b.get('hook')), 'tieu': s(b.get('tieu')), 'thoai': th, 'tu': tu, 'cap': s(b.get('cap'))}
 
 def them(kho, loai, ds):
     for b in ds:
-        if b: kho[loai].append({'id': f'{loai}{len(kho[loai]) + 1}', **b})
+        kho[loai].append({'id': f'{loai}{len(kho[loai]) + 1}', **b})
 
 if __name__ == '__main__':
     if not jlpt.KEY: print('Chưa có GEMINI_API_KEY, bỏ qua'); sys.exit(0)
     kho = doc(F, {'tv': [], 'pb': [], 'kw': []})
-    L2, L1 = doc(f'{D}/n2.json', []), doc(f'{D}/n1.json', [])
-    gem = doc(f'{D}/noi-gemini.json', {})
-    hop = {x[0]: x for x in L2 + L1 if x[3] and gem.get(x[0]) == 2 and x[0][0] != '～'}
-    dung = {t['w'] for b in kho['tv'] for t in b['tu']}
     try:
+        dung = {t['w'] for b in kho['tv'] for t in b['tu']}
         while len(kho['tv']) < GIU * 3:  # bài từ vựng đăng mỗi ngày nên giữ nhiều hơn
-            can = [x for w, x in hop.items() if w not in dung]
-            if len(can) < 30: break
-            random.seed(len(kho['tv'])); lo = random.sample(can, 80)
-            r = goi(TV.format(n=4, da=', '.join(b['chu'] for b in kho['tv'][-40:]) or 'chưa có',
-                              ds='\n'.join(f'{x[0]} | {x[1] or x[0]} | {x[3]}' for x in lo)))
-            ds = [sach_tv(b, hop) for b in (r or {}).get('bai', [])]
+            r = goi(TV.format(n=3, da='、'.join(sorted(dung)) or 'chưa có'))
+            ds = [sach_tv(b) for b in (r or {}).get('bai', [])]
             ds = [b for b in ds if b and not ({t['w'] for t in b['tu']} & dung)]
             for b in ds: dung |= {t['w'] for t in b['tu']}
             them(kho, 'tv', ds); ghi(F, kho); print('tv:', len(kho['tv']), flush=True)
