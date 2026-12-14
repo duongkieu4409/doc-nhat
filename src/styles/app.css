@@ -659,3 +659,42 @@ p.qz-vi{margin:4px 0 0}
 .sao-w{color:#e0b84c;font-size:.7em;margin-left:3px;vertical-align:super}
 .tv-cau .sao-c{color:#e0b84c;font-size:.75rem;margin-left:6px}
 .tv-bo p .sao-w{vertical-align:baseline;margin:0}
+
+/* Tab Bài đăng */
+.db-the{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;width:100%;text-align:left;border:0;font:inherit;color:inherit;cursor:pointer;border-radius:18px;background:var(--ux-surface);box-shadow:inset 0 0 0 1px var(--ux-line);padding:14px;margin-bottom:10px;position:relative;padding-right:40px}
+.db-the b{flex-basis:100%;font-size:.95rem}.db-the small{flex-basis:100%;font-size:.78rem;color:var(--ux-ink-3)}
+.db-the svg{position:absolute;right:14px;top:50%;width:18px;height:18px;margin-top:-9px;fill:none;stroke:var(--ux-ink-3);stroke-width:1.6}
+.db-loai{font-size:.7rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--ux-surface-3)}
+.db-loai.tv{color:#e8590c}.db-loai.pb{color:#1c7ed6}.db-loai.kw{color:#2f9e44}
+.db-con{font-size:.8rem;text-align:center}
+.db-ve{display:inline-flex;align-items:center;gap:4px;margin:0 0 10px;text-decoration:none}.db-ve svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+.db-anh{border-radius:18px;background:#fffdf6;color:#2b2b2b;box-shadow:inset 0 0 0 1px var(--ux-line);margin-bottom:12px;overflow:hidden;background-image:linear-gradient(#e9f1fb 1px,transparent 1px),linear-gradient(90deg,#e9f1fb 1px,transparent 1px);background-size:22px 22px}
+.db-anh.cap{background:var(--ux-surface);color:var(--ux-ink)}
+.db-anh header{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;background:rgba(255,224,102,.35);font-size:.8rem}
+.db-anh.cap header{background:var(--ux-surface-2)}
+.db-anh header span{flex:1;color:#6b6b6b}
+.db-nut{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 10px;border:0;border-radius:999px;background:#fff;color:#2b2b2b;font:inherit;font-size:.78rem;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.db-nut svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6}
+.db-xem{padding:14px 16px 16px;font-size:.88rem;line-height:1.5}
+.db-xem h3{font-size:1.15rem;margin:2px 0 8px;line-height:1.3}
+.db-xem small{display:block;font-size:.7rem;font-weight:700;color:#868e96;letter-spacing:.04em;margin-top:6px}
+.db-xem p{margin:8px 0 0}
+.db-xem rt{color:#e8590c;font-size:.55em}
+.db-tu{text-align:center;background:#fff;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.08);padding:14px 10px;margin:8px 0 12px}
+.db-tu ruby{font-size:2.2rem;line-height:1.5}.db-tu em{display:block;font-style:normal;font-size:.7rem;color:#868e96;letter-spacing:.08em}.db-tu b{display:block;color:#1864ab;font-size:1.05rem}
+.db-cau{background:#fff;border-radius:6px;padding:8px 12px;margin-top:6px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.db-cau .j{font-size:1.05rem;line-height:1.9}.db-cau .v{font-size:.8rem;color:#555}
+.db-chips span{display:inline-block;background:#fff;border-radius:6px;padding:3px 10px;margin:0 6px 6px 0;box-shadow:0 2px 6px rgba(0,0,0,.08);font-size:1.05rem}
+.db-mo{text-align:right;font-weight:700}
+.db-on{list-style:none;margin:0;padding:0}.db-on li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed #ccc}.db-on b{color:#1864ab;font-weight:600;text-align:right}
+.db-chon{list-style:none;padding:0;margin:8px 0 0}.db-chon li{background:#fff;border:1.5px dashed #adb5bd;border-radius:10px;padding:6px 12px;margin-bottom:6px}
+.db-chon li.dung{border-color:#2f9e44;border-style:solid}
+.db-dl{margin:0}.db-dl dt{font-size:.75rem;font-weight:700;color:#e03131;margin-top:8px}.db-dl dd{margin:0}
+.db-meo{background:#fff;border-radius:6px;padding:10px 12px;font-weight:700;line-height:1.7}
+.db-thoai .b{max-width:88%}.db-thoai .b.r{margin-left:auto}.db-thoai .b.r .db-cau{background:#d0ebff}
+.db-nho{margin-top:10px}
+.db-cap{white-space:pre-wrap;color:var(--ux-ink)}
+.db-anh.cap .db-xem{padding-top:4px}
+.db-ghi{margin:0;padding:6px 14px 10px;font-size:.75rem;color:#2f9e44}
+.db-tay{white-space:pre-wrap;font:inherit;font-size:.88rem;line-height:1.55;margin:0;padding:14px 16px}
+.db-sua{padding:10px}.db-sua textarea{width:100%;box-sizing:border-box;font:inherit;font-size:.9rem;line-height:1.5;border-radius:10px;border:1px solid #ccc;padding:10px;background:#fff;color:#2b2b2b}

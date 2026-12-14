@@ -1,0 +1,40 @@
+name: Soan bai dang
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/dang.py', '.github/workflows/dang.yml']
+  schedule:
+    - cron: '0 20 * * *'
+  workflow_dispatch:
+    inputs:
+      gioi_han: {default: '20'}
+      giu: {default: '14'}
+permissions:
+  contents: write
+concurrency:
+  group: jlpt
+  cancel-in-progress: false
+jobs:
+  dang:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/dang.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GIOI_HAN: ${{ inputs.gioi_han || '20' }}
+          GIU: ${{ inputs.giu || '14' }}
+      - name: Luu vao main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/dang.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "Soan bai dang"
+          for i in 1 2 3; do git push -q origin HEAD:main && break; git pull -q --rebase -X theirs origin main; done
