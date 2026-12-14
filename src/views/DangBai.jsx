@@ -74,6 +74,18 @@ function anhCua(loai, b, dapCu) {
 
 let cache = null;
 const taiKho = () => (cache ||= import('../data/dang.json').then((m) => m.default));
+// Ảnh 9:16 do GitHub vẽ sẵn mỗi lần đưa web lên (scripts/ve-anh.mjs → anh/ds.json)
+let cacheAnh = null;
+const taiAnh = () => (cacheAnh ||= fetch('anh/ds.json').then((r) => (r.ok ? r.json() : { bai: [] })).catch(() => ({ bai: [] })));
+async function luuAnh(urls, setToast) {
+  const bao = (msg) => setToast({ id: Date.now(), msg });
+  try {
+    const files = await Promise.all(urls.map(async (u, i) => new File([await (await fetch(u)).blob()], `anh-${i + 1}.png`, { type: 'image/png' })));
+    if (navigator.canShare?.({ files })) { await navigator.share({ files }); return; }
+    files.forEach((f) => { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); });
+    bao(`Đã tải ${files.length} ảnh`);
+  } catch (e) { if (e?.name !== 'AbortError') bao('Không tải được ảnh, thử lại sau'); }
+}
 
 export default function DangBai() {
   const { S, act, setToast } = useStore();
@@ -81,7 +93,8 @@ export default function DangBai() {
   const [seg, setSeg] = useState('nay');
   const [mo, setMo] = useState(null); // id bài đang mở
   const [sua, setSua] = useState(null); // { i, chu }
-  useEffect(() => { taiKho().then(setKho); }, []);
+  const [dsAnh, setDsAnh] = useState({});
+  useEffect(() => { taiKho().then(setKho); taiAnh().then((d) => setDsAnh(Object.fromEntries((d.bai || []).map((x) => [x.id, x])))); }, []);
   useEffect(() => { scrollTo(0, 0); setSua(null); }, [mo]);
   if (!kho) return <p className="muted">Đang tải...</p>;
 
@@ -111,11 +124,15 @@ export default function DangBai() {
     return <>
       <button className="tv-link db-ve" onClick={() => setMo(null)}><Icon n="back" />Danh sách bài</button>
       <div className="tv-card"><div className="r"><b>{b.hook}</b><span>{LOAI[l]} · {anh.length - 1} ảnh</span></div>
-        <p>{st.da?.[b.id] ? `Đã đăng ngày ${st.da[b.id].split('-').reverse().join('/')}.` : 'Chép chữ từng ảnh sang công cụ làm ảnh, xong bấm Đã đăng.'}</p>
+        <p>{st.da?.[b.id] ? `Đã đăng ngày ${st.da[b.id].split('-').reverse().join('/')}.` : dsAnh[b.id] ? 'Lưu ảnh làm sẵn, đăng kèm caption, xong bấm Đã đăng.' : 'Chép chữ từng ảnh sang công cụ làm ảnh, xong bấm Đã đăng.'}</p>
         <div className="row2"><button className="btn accent" onClick={() => chep(tatChu)}><Icon n="paste" />Chép cả bài</button>
           {st.da?.[b.id] ? <button className="btn soft" onClick={() => doi((d) => { delete d.da[b.id]; })}>Bỏ đánh dấu</button>
             : <button className="btn soft" onClick={() => doi((d) => { d.da[b.id] = hom; }, 'Đã đánh dấu đăng')}><Icon n="check" />Đã đăng</button>}</div>
       </div>
+      {dsAnh[b.id] && <div className="tv-card db-png"><div className="r"><b>Ảnh 9:16 làm sẵn</b><span>{dsAnh[b.id].anh.length} ảnh</span></div>
+        <div className="db-png-ds">{dsAnh[b.id].anh.map((u, i) => <a key={u} href={u} target="_blank" rel="noreferrer"><img src={u} alt={`Ảnh ${i + 1}`} loading="lazy" /></a>)}</div>
+        <button className="btn accent" onClick={() => luuAnh(dsAnh[b.id].anh, setToast)}><Icon n="down" />Lưu cả bài vào máy</button>
+        <p className="muted">Ảnh vẽ theo chữ gốc. Nếu bạn sửa chữ bên dưới, ảnh chưa đổi theo.</p></div>}
       {anh.map((a, i) => <section key={i} className={'db-anh' + (a.cap ? ' cap' : '')}>
         <header><b>{a.cap ? 'Caption' : `Ảnh ${i + 1}`}</b><span>{a.cap ? '' : a.ten}</span>
           <button className="db-nut" onClick={() => setSua(sua?.i === i ? null : { i, chu: chuCua(i) })}><Icon n="pen" />Sửa</button>

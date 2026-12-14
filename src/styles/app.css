@@ -707,3 +707,8 @@ p.qz-vi{margin:4px 0 0}
 .db-cot .dau ruby{font-size:1.4rem;line-height:1.5}.db-cot .dau rt{color:#fff}.db-cot .dau span{display:block;font-size:.72rem}
 .db-cot .khi{text-align:center;font-weight:700;padding:6px;border-bottom:1px dashed #ccc}.db-cot .khi small{display:block;margin:0;font-size:.65rem}
 .db-cot .db-cau{box-shadow:none;padding:6px 8px}.db-cot .db-cau .j{font-size:.95rem}
+
+.db-png-ds{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scroll-snap-type:x mandatory}
+.db-png-ds a{flex:none;scroll-snap-align:start}
+.db-png-ds img{width:120px;aspect-ratio:9/16;border-radius:8px;border:1px solid var(--line, #ddd);display:block}
+.db-png .btn{width:100%}
