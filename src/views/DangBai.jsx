@@ -74,9 +74,9 @@ function anhCua(loai, b, dapCu) {
 
 let cache = null;
 const taiKho = () => (cache ||= import('../data/dang.json').then((m) => m.default));
-// Ảnh 9:16 do GitHub vẽ sẵn mỗi lần đưa web lên (scripts/ve-anh.mjs → anh/ds.json)
+// Ảnh 9:16 do GitHub vẽ sẵn mỗi lần đưa web lên (scripts/ve-anh.mjs → anh-dang/ds.json)
 let cacheAnh = null;
-const taiAnh = () => (cacheAnh ||= fetch('anh/ds.json').then((r) => (r.ok ? r.json() : { bai: [] })).catch(() => ({ bai: [] })));
+const taiAnh = () => (cacheAnh ||= fetch('anh-dang/ds.json').then((r) => (r.ok ? r.json() : { bai: [] })).catch(() => ({ bai: [] })));
 async function luuAnh(urls, setToast) {
   const bao = (msg) => setToast({ id: Date.now(), msg });
   try {

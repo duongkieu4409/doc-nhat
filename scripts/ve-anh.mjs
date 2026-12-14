@@ -1,4 +1,4 @@
-// Vẽ ảnh 9:16 cho mọi bài trong src/data/dang.json và ghi danh sách anh/ds.json (cho Klipo lấy đăng).
+// Vẽ ảnh 9:16 cho mọi bài trong src/data/dang.json và ghi danh sách anh-dang/ds.json (cho Klipo lấy đăng).
 // Chạy sau `npm run build`: node scripts/ve-anh.mjs [thư mục ra, mặc định dist]
 // Bài không đổi so với lần trước thì tải lại ảnh cũ từ web thay vì vẽ lại (nhanh hơn nhiều).
 // Cần Chrome trên máy (máy chạy GitHub ubuntu-latest có sẵn).
@@ -9,9 +9,9 @@ import { trangCua } from './mau-anh.mjs';
 
 const WEB = process.env.WEB || 'https://duongkieu4409.github.io/doc-nhat/';
 const RA = process.argv[2] || 'dist';
-const CU = process.env.DS_CU || WEB + 'anh/ds.json'; // danh sách lần trước
+const CU = process.env.DS_CU || WEB + 'anh-dang/ds.json'; // danh sách lần trước
 const kho = JSON.parse(readFileSync(process.env.KHO || 'src/data/dang.json', 'utf8'));
-mkdirSync(`${RA}/anh`, { recursive: true });
+mkdirSync(`${RA}/anh-dang`, { recursive: true });
 const MAU = createHash('sha1').update(readFileSync(new URL('./mau-anh.mjs', import.meta.url))).digest('hex').slice(0, 6);
 const bam = (b) => createHash('sha1').update(MAU + JSON.stringify(b)).digest('hex').slice(0, 8);
 
@@ -35,7 +35,7 @@ for (const loai of ['tv', 'pb', 'kw']) {
   for (const b of kho[loai] || []) {
     const h = bam(b);
     const old = cuTheoId[b.id];
-    const thuMuc = `anh/${b.id}-${h}`;
+    const thuMuc = `anh-dang/${b.id}-${h}`;
     mkdirSync(`${RA}/${thuMuc}`, { recursive: true });
     const trang = trangCua(loai, b);
     const anh = trang.map((_, i) => `${WEB}${thuMuc}/${i + 1}.png`);
@@ -86,6 +86,6 @@ for (const loai of ['tv', 'pb', 'kw']) {
   }
 }
 await browser.close();
-moi.sort((a, b) => (a.ngay_goi_y + a.thu_tu < b.ngay_goi_y + b.thu_tu ? -1 : 1));
-writeFileSync(`${RA}/anh/ds.json`, JSON.stringify({ cap_nhat: new Date().toISOString(), bai: moi }, null, 1));
+moi.sort((a, b) => (a.ngay_goi_y + a.thu_tu < b.ngay_goi_y + b.thu_tu ? 1 : -1)); // mới trước
+writeFileSync(`${RA}/anh-dang/ds.json`, JSON.stringify({ cap_nhat: new Date().toISOString(), bai: moi }, null, 1));
 console.log(`Ảnh bài đăng: vẽ mới ${ve} bài, giữ ${giu} bài, tổng ${moi.length} bài`);
