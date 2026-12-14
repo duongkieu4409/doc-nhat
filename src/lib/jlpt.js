@@ -23,13 +23,13 @@ const tu = ([w, r, hv, vi, en]) => ({ w, r: r || '', hv, m: vi || en, chuaDich: 
 
 // Từ hay dùng khi nói chuyện: xuất hiện từ 100 lần trở lên trong phụ đề phim, phim truyền hình (noi.json).
 // Danh sách gốc tách đuôi động từ (呆れる → 呆れ) nên tra thêm dạng bỏ một chữ kana cuối.
-// Gemini chấm thêm (noi-gemini.json): 2 rất hay nói, 1 thỉnh thoảng, 0 chủ yếu văn viết. 2 thì có ★, 0 thì không,
-// 1 hoặc chưa chấm thì xét theo phụ đề phim.
+// Từ N1, N2 do Gemini chấm (noi-gemini.json): 2 rất hay nói hằng ngày thì có ★, 1 hoặc 0 thì không.
+// Từ ngoài danh sách JLPT (từ đã lưu, tự tạo) chưa được chấm thì xét theo phụ đề phim.
 let NOI = {}, GEM = {};
 export function hayNoi(w) {
   if (!w) return false;
-  if (GEM[w] === 2) return true;
-  if (GEM[w] === 0 || w[0] === '～' || w.length < 2) return false;
+  if (GEM[w] !== undefined) return GEM[w] === 2;
+  if (w[0] === '～' || w.length < 2) return false;
   if (NOI[w]) return true;
   return /[ぁ-ん]$/.test(w) && w.length > 2 && !!NOI[w.slice(0, -1)];
 }
