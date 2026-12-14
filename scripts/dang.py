@@ -19,7 +19,7 @@ Luật viết:
 - Tiếng Nhật đúng kiểu người Nhật nói ngoài đời: văn nói thân mật (bạn bè, đồng nghiệp trẻ) hoặc lịch sự nhẹ ở cửa hàng, công ty. Câu ngắn dưới 25 chữ.
 - Mọi chữ Hán trong câu tiếng Nhật viết kèm cách đọc dạng [漢字:よみ], ví dụ [席:せき][取:と]っといて！ Không ghi cách đọc cho hiragana, katakana.
 - Câu tiếng Việt (trường "vn") phải đủ ý, đọc riêng vẫn hiểu ai nói với ai, cái gì, của ai. Câu nào cần bối cảnh thì thêm bối cảnh ngắn trong ngoặc ở đầu.
-  Ví dụ dở: "Ghi tên công ty giúp tôi." Ví dụ tốt: "(Nói với nhân viên khi xin hoá đơn) Phần tên người nhận, ghi tên công ty tôi nhé."
+  Ví dụ dở: "Ghi tên công ty giúp tôi." Ví dụ tốt: "(Nhân viên hỏi ghi tên ai lên hoá đơn) Ghi tên công ty tôi đang làm nhé."
   Câu tiếng Nhật cũng phải đủ ý, không cụt đến mức đứng riêng không hiểu.
 - Trường "w" viết chữ thường không kèm cách đọc, cách đọc để ở "r" bằng hiragana ("" nếu từ không có chữ Hán).
 - Tiêu đề, hook phải gây tò mò, nói thẳng vào điều người học hay sai hoặc hay thắc mắc, đọc 2 giây là muốn vuốt xem. Ví dụ hook tốt:
