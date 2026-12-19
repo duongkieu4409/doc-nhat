@@ -45,7 +45,8 @@ def goi(prompt):
             if r is not None: time.sleep(6); return r
             i += 1
         except HetLuot:
-            print('Hết lượt hôm nay của', MODELS.pop(i), flush=True)
+            try: print('Hết lượt hôm nay của', MODELS.pop(i), flush=True)  # nhiều luồng có thể bỏ cùng lúc
+            except IndexError: pass
     if not MODELS: raise HetLuot()
     return None
 

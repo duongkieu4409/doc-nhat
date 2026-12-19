@@ -94,33 +94,53 @@ def lay(r, k):
 def so_moi(ds, _):
     return max([int(x['id'][1:]) for x in ds] + [0]) + 1
 
+def tao_cau(kc, cd):
+    da = '、'.join(sorted({x['tk']['w'] for x in kc['cau']})) or 'chưa có'
+    return [c for c in (sach_cau(x) for x in lay(goi(CAU.format(n=15, cd=cd, da=da[-3000:])), 'cau')) if c]
+
+def tao_bjt(kb, cap, phan):
+    ten, dang = PHAN[phan]
+    da = '; '.join(x['tieu'] for x in kb['q'] if x['phan'] == phan)[-2500:] or 'chưa có'
+    return [q for q in (sach_bjt(x, phan) for x in lay(goi(BJT.format(n=8, ten=ten, cap=cap, muc=CAP[cap], dang=dang, da=da)), 'q')) if q]
+
 if __name__ == '__main__':
+    import time
+    from concurrent.futures import ThreadPoolExecutor
     if not jlpt.KEY: print('Chưa có GEMINI_API_KEY, bỏ qua'); sys.exit(0)
+    SONG = int(os.environ.get('SONG_SONG', '1'))  # số lượt gọi Gemini chạy cùng lúc cho mỗi loại
+    HET_GIO = time.time() + int(os.environ.get('THOI_GIAN', '0') or 10 ** 9)  # chạy tối đa bao nhiêu giây
     kc, kb = doc(FC, {'cau': []}), doc(FB, {'q': []})
+    loai_bjt = [(c, p) for c in ('J2', 'J1') for p in ('nghe', 'nghedoc', 'doc')]
+    def an_toan(fn, *a):
+        try: return fn(*a)
+        except HetLuot: raise
+        except Exception as e: print('Lỗi một lượt:', str(e)[:120], flush=True); return []
     try:
-        # Xen kẽ: 1 lượt câu thông dụng, 1 lượt BJT, đến khi hết lượt hoặc đủ kho
-        loai_bjt = [(c, p) for c in ('J2', 'J1') for p in ('nghe', 'nghedoc', 'doc')]
-        while len(kc['cau']) < TOI_DA_CAU or len(kb['q']) < TOI_DA_BJT:
-            if len(kc['cau']) < TOI_DA_CAU:
+        with ThreadPoolExecutor(SONG * 2) as ex:
+            while (len(kc['cau']) < TOI_DA_CAU or len(kb['q']) < TOI_DA_BJT) and time.time() < HET_GIO:
+                # Mỗi vòng: SONG lượt câu thông dụng (chủ đề đang ít câu nhất) và SONG lượt BJT (loại đang ít nhất), chạy cùng lúc
                 dem = {c: sum(1 for x in kc['cau'] if x['cd'] == c) for c in CHU_DE}
-                cd = min(CHU_DE, key=lambda c: (dem[c], random.random()))  # chủ đề đang ít câu nhất
-                da = '、'.join(sorted({x['tk']['w'] for x in kc['cau']})) or 'chưa có'
-                ds = [c for c in (sach_cau(x) for x in lay(goi(CAU.format(n=15, cd=cd, da=da[-3000:])), 'cau')) if c]
-                co = {x['tk']['w'] for x in kc['cau']}
-                for c in ds:
-                    if c['tk']['w'] in co: continue
-                    co.add(c['tk']['w'])
-                    kc['cau'].append({'id': f'c{so_moi(kc["cau"], "c")}', 'cd': cd, **c})
-                ghi(FC, kc); print('cau:', len(kc['cau']), cd, flush=True)
-            if len(kb['q']) < TOI_DA_BJT:
-                dem = {k: sum(1 for x in kb['q'] if (x['cap'], x['phan']) == k) for k in loai_bjt}
-                cap, phan = min(loai_bjt, key=lambda k: (dem[k], random.random()))
-                ten, dang = PHAN[phan]
-                da = '; '.join(x['tieu'] for x in kb['q'] if x['phan'] == phan)[-2500:] or 'chưa có'
-                ds = [q for q in (sach_bjt(x, phan) for x in lay(goi(BJT.format(n=8, ten=ten, cap=cap, muc=CAP[cap], dang=dang, da=da)), 'q')) if q]
-                for q in ds:
-                    kb['q'].append({'id': f'b{so_moi(kb["q"], "b")}', 'cap': cap, 'phan': phan, **q})
-                ghi(FB, kb); print('bjt:', len(kb['q']), cap, phan, flush=True)
+                cds = sorted(CHU_DE, key=lambda c: (dem[c], random.random()))[:SONG] if len(kc['cau']) < TOI_DA_CAU else []
+                demb = {k: sum(1 for x in kb['q'] if (x['cap'], x['phan']) == k) for k in loai_bjt}
+                bs = sorted(loai_bjt, key=lambda k: (demb[k], random.random()))[:SONG] if len(kb['q']) < TOI_DA_BJT else []
+                fc = [(cd, ex.submit(an_toan, tao_cau, kc, cd)) for cd in cds]
+                fb = [(k, ex.submit(an_toan, tao_bjt, kb, *k)) for k in bs]
+                het = False
+                for cd, f in fc:
+                    try: ds = f.result()
+                    except HetLuot: het = True; continue
+                    co = {x['tk']['w'] for x in kc['cau']}
+                    for c in ds or []:
+                        if c['tk']['w'] in co: continue
+                        co.add(c['tk']['w'])
+                        kc['cau'].append({'id': f'c{so_moi(kc["cau"], "c")}', 'cd': cd, **c})
+                for (cap, phan), f in fb:
+                    try: ds = f.result()
+                    except HetLuot: het = True; continue
+                    for q in ds or []:
+                        kb['q'].append({'id': f'b{so_moi(kb["q"], "b")}', 'cap': cap, 'phan': phan, **q})
+                ghi(FC, kc); ghi(FB, kb); print('cau:', len(kc['cau']), 'bjt:', len(kb['q']), flush=True)
+                if het: raise HetLuot()
     except HetLuot:
         print('Dừng: hết lượt Gemini của lần chạy này', flush=True)
     print('Kho:', len(kc['cau']), 'câu,', len(kb['q']), 'câu BJT', flush=True)

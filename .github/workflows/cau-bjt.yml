@@ -9,6 +9,8 @@ on:
   workflow_dispatch:
     inputs:
       gioi_han: {default: '20'}
+      song_song: {default: '1'}
+      thoi_gian: {default: '0'}
 permissions:
   contents: write
 concurrency:
@@ -17,7 +19,7 @@ concurrency:
 jobs:
   soan:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,6 +31,8 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GIOI_HAN: ${{ inputs.gioi_han || '20' }}
+          SONG_SONG: ${{ inputs.song_song || '1' }}
+          THOI_GIAN: ${{ inputs.thoi_gian || '0' }}
       - name: Luu vao main
         if: always()
         run: |
