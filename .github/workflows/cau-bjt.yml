@@ -5,10 +5,10 @@ on:
     branches: [main]
     paths: ['scripts/cau-bjt.py', '.github/workflows/cau-bjt.yml']
   schedule:
-    - cron: '0 19 * * *'
+    - cron: '0 1,9,17 * * *'  # 3 lần mỗi ngày đến khi đủ kho
   workflow_dispatch:
     inputs:
-      gioi_han: {default: '12'}
+      gioi_han: {default: '20'}
 permissions:
   contents: write
 concurrency:
@@ -28,7 +28,7 @@ jobs:
       - run: python scripts/cau-bjt.py
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GIOI_HAN: ${{ inputs.gioi_han || '12' }}
+          GIOI_HAN: ${{ inputs.gioi_han || '20' }}
       - name: Luu vao main
         if: always()
         run: |

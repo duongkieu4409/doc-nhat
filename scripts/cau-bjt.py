@@ -8,7 +8,7 @@ import jlpt
 from jlpt import goi, doc, ghi, HetLuot
 
 FC, FB = 'src/data/cau.json', 'src/data/bjt.json'
-TOI_DA_CAU, TOI_DA_BJT = int(os.environ.get('TOI_DA_CAU', '800')), int(os.environ.get('TOI_DA_BJT', '400'))
+TOI_DA_CAU, TOI_DA_BJT = int(os.environ.get('TOI_DA_CAU', '1200')), int(os.environ.get('TOI_DA_BJT', '1000'))
 
 CHU_DE = ['Đi khám bệnh', 'Nha sĩ', 'Hiệu thuốc', 'Konbini', 'Siêu thị', 'Quán ăn', 'Izakaya, nhậu', 'Quán cà phê', 'Tàu xe, đi lại',
           'Thời tiết, mùa', 'Than thở, cảm xúc', 'Bạn bè tán gẫu', 'Hẹn hò, người yêu', 'Công ty, đồng nghiệp', 'Làm thêm', 'Hàng xóm, nhà ở',
@@ -105,7 +105,7 @@ if __name__ == '__main__':
                 dem = {c: sum(1 for x in kc['cau'] if x['cd'] == c) for c in CHU_DE}
                 cd = min(CHU_DE, key=lambda c: (dem[c], random.random()))  # chủ đề đang ít câu nhất
                 da = '、'.join(sorted({x['tk']['w'] for x in kc['cau']})) or 'chưa có'
-                ds = [c for c in (sach_cau(x) for x in lay(goi(CAU.format(n=8, cd=cd, da=da[-3000:])), 'cau')) if c]
+                ds = [c for c in (sach_cau(x) for x in lay(goi(CAU.format(n=15, cd=cd, da=da[-3000:])), 'cau')) if c]
                 co = {x['tk']['w'] for x in kc['cau']}
                 for c in ds:
                     if c['tk']['w'] in co: continue
@@ -117,7 +117,7 @@ if __name__ == '__main__':
                 cap, phan = min(loai_bjt, key=lambda k: (dem[k], random.random()))
                 ten, dang = PHAN[phan]
                 da = '; '.join(x['tieu'] for x in kb['q'] if x['phan'] == phan)[-2500:] or 'chưa có'
-                ds = [q for q in (sach_bjt(x, phan) for x in lay(goi(BJT.format(n=5, ten=ten, cap=cap, muc=CAP[cap], dang=dang, da=da)), 'q')) if q]
+                ds = [q for q in (sach_bjt(x, phan) for x in lay(goi(BJT.format(n=8, ten=ten, cap=cap, muc=CAP[cap], dang=dang, da=da)), 'q')) if q]
                 for q in ds:
                     kb['q'].append({'id': f'b{so_moi(kb["q"], "b")}', 'cap': cap, 'phan': phan, **q})
                 ghi(FB, kb); print('bjt:', len(kb['q']), cap, phan, flush=True)
