@@ -108,7 +108,7 @@ if __name__ == '__main__':
     from concurrent.futures import ThreadPoolExecutor
     if not jlpt.KEY: print('Chưa có GEMINI_API_KEY, bỏ qua'); sys.exit(0)
     SONG = int(os.environ.get('SONG_SONG', '1'))  # số lượt gọi Gemini chạy cùng lúc cho mỗi loại
-    HET_GIO = time.time() + int(os.environ.get('THOI_GIAN', '0') or 10 ** 9)  # chạy tối đa bao nhiêu giây
+    HET_GIO = time.time() + (int(os.environ.get('THOI_GIAN') or 0) or 10 ** 9)  # chạy tối đa bao nhiêu giây
     kc, kb = doc(FC, {'cau': []}), doc(FB, {'q': []})
     loai_bjt = [(c, p) for c in ('J2', 'J1') for p in ('nghe', 'nghedoc', 'doc')]
     def an_toan(fn, *a):

@@ -3,7 +3,7 @@ name: Soan cau va BJT
 on:
   push:
     branches: [main]
-    paths: ['scripts/cau-bjt.py', '.github/workflows/cau-bjt.yml']
+    paths: ['.github/workflows/cau-bjt.yml']
   schedule:
     - cron: '0 1,9,17 * * *'  # 3 lần mỗi ngày đến khi đủ kho
   workflow_dispatch:
