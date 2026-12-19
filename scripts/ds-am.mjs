@@ -26,4 +26,9 @@ for (const k in vocab) { const r = Array.isArray(vocab[k]) ? vocab[k][0] : vocab
 const { ACCENT, PAIRS } = await imp('src/data/phat-am.js');
 for (const g of ACCENT) for (const it of g.items) out.set(amKey(it.s), it.s);
 for (const g of PAIRS) for (const pair of g.items) for (const it of pair) { const t = it.r || it.w; out.set(amKey(t), t); }
+// Tab Câu thông dụng và BJT: đọc câu (bỏ cách đọc [漢字:よみ]), giống chữ web đưa cho speak()
+const tran = (j) => j.replace(/\[([^:\]]+):[^\]]+\]/g, '$1');
+const docJson = (p) => { try { return JSON.parse(fs.readFileSync(path.join(root, p), 'utf8')); } catch { return {}; } };
+for (const c of docJson('src/data/cau.json').cau || []) for (const j of [c.j, c.dap?.j]) if (j) { const t = tran(j); out.set(amKey(t), t); }
+for (const q of docJson('src/data/bjt.json').q || []) if (q.phan !== 'doc') for (const j of [q.bai, ...(q.phan === 'nghe' ? q.chon : [])]) { const t = tran(j).replace(/\n/g, ''); out.set(amKey(t), t); }
 process.stdout.write(JSON.stringify([...out].map(([h, t]) => ({ h, t }))));

@@ -1,0 +1,40 @@
+# Gemini soạn câu thông dụng (src/data/cau.json) và câu hỏi BJT (src/data/bjt.json) mỗi ngày
+name: Soan cau va BJT
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/cau-bjt.py', '.github/workflows/cau-bjt.yml']
+  schedule:
+    - cron: '0 19 * * *'
+  workflow_dispatch:
+    inputs:
+      gioi_han: {default: '12'}
+permissions:
+  contents: write
+concurrency:
+  group: jlpt
+  cancel-in-progress: false
+jobs:
+  soan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/cau-bjt.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GIOI_HAN: ${{ inputs.gioi_han || '12' }}
+      - name: Luu vao main
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/cau.json src/data/bjt.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "Soan cau thong dung va BJT"
+          for i in 1 2 3; do git push -q origin HEAD:main && break; git pull -q --rebase -X theirs origin main; done
