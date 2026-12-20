@@ -5,6 +5,7 @@ import { PASSAGES, SOON, LEVELS, V, G, byId, describe, grammarSentence, norm } f
 import { isDue, dueLabel } from '../lib/srs.js';
 import { Seg, AccList, Ruby, ExList, SearchBox, Icon } from '../components/ui.jsx';
 import { imgFor } from '../lib/anh.js';
+import { useKhoCau } from '../lib/cau.js';
 
 const DIFFS = ['Dễ', 'Trung bình', 'Khó'];
 
@@ -160,9 +161,10 @@ function useWordItems(st, q) {
 }
 function useHlItems(st, q) {
   const { S } = useStore();
+  const kho = useKhoCau(); // đoạn tô trong tab Câu thông dụng chỉ hiện khi kho câu đã tải
   return useMemo(() => S.hls.filter((h) => h.st === st && byId(h.pid))
     .filter((h) => !q || [h.text, h.reading, hlMeaning(h)].some((x) => norm(x).includes(norm(q))))
-    .sort((a, b) => b.ts - a.ts).map((h) => ({ key: h.id, item: h })), [S.hls, st, q]);
+    .sort((a, b) => b.ts - a.ts).map((h) => ({ key: h.id, item: h })), [S.hls, st, q, kho]);
 }
 function useGramItems(st, q) {
   const { S } = useStore();
@@ -180,7 +182,7 @@ const gramHead = (S) => ({ key }) => (
 function WordBody({ k, item, mode, A }) {
   const v = V[k], p = item.pid && byId(item.pid);
   return (<>
-    <p className="hv">Hán Việt · {v.hv}</p>
+    {v.hv && <p className="hv">Hán Việt · {v.hv}</p>}
     <ExList ex={v.ex} />
     {p && <p className="due">Gặp trong bài <span lang="ja">{p.title}</span></p>}
     {mode === 'learn' && <p className="due">{dueLabel(item)}</p>}
@@ -199,7 +201,7 @@ function HlBody({ h, mode, A, onOpenHl }) {
     <Ctx h={h} />
     {mode === 'learn' && <p className="due">{dueLabel(h)}</p>}
     <div className="acts">
-      <button className="btn soft" onClick={() => onOpenHl(h)}>{h.pid.startsWith('v-') ? 'Mở video' : 'Mở bài'}</button>
+      <button className="btn soft" onClick={() => onOpenHl(h)}>{h.pid.startsWith('v-') ? 'Mở video' : h.pid.startsWith('c-') ? 'Mở câu' : 'Mở bài'}</button>
       {mode === 'learn' ? <button className="btn soft" onClick={() => A.hlSet(h.id, 'done')}>Gỡ sao · chuyển sang Đã thuộc</button>
         : <button className="btn accent" onClick={() => A.hlSet(h.id, 'learn')}>Học lại</button>}
       <button className="btn danger" onClick={() => A.hlRemove(h.id)}>Bỏ tô</button>

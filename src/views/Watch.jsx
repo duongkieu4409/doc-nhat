@@ -92,7 +92,7 @@ function SegNav({ i, n, prev, next, children }) {
 function Jp({ g }) {
   return <p className="sh-jp" lang="ja">{g.ch.map((c, k) => <span key={k}>{c.toks.map((x) => /[一-鿿々]/.test(x.s) && x.r !== x.s ? <Ruby key={x.g} k={x.s} r={x.r} /> : <span key={x.g}>{x.s}</span>)}</span>)}</p>;
 }
-function Shadow({ g, i, n, prev, next, play }) {
+export function Shadow({ g, i, n, prev, next, play }) {
   const [rec, setRec] = useState(null), [on, setOn] = useState(false), [bars, setBars] = useState([]), [err, setErr] = useState('');
   const mr = useRef(null), t0 = useRef(0);
   useEffect(() => () => { mr.current?.stream?.getTracks().forEach((t) => t.stop()); if (rec) URL.revokeObjectURL(rec.url); }, []);
@@ -124,7 +124,7 @@ function Shadow({ g, i, n, prev, next, play }) {
       <Jp g={g} />
       {g.t && <p className="sh-vi">{g.t}</p>}
       {bars.length > 0 && <div className="sh-wave" aria-hidden="true">{bars.map((b, k) => <i key={k} style={{ height: 4 + b * 32 }} />)}</div>}
-      {rec && <p className="note">Giọng gốc dài {goc.toFixed(1)} giây, bạn nói {rec.dur.toFixed(1)} giây{Math.abs(rec.dur - goc) / goc < 0.15 ? ', nhịp khá khớp' : rec.dur > goc ? ', hơi chậm hơn' : ', hơi nhanh hơn'}.</p>}
+      {rec && g.e != null && <p className="note">Giọng gốc dài {goc.toFixed(1)} giây, bạn nói {rec.dur.toFixed(1)} giây{Math.abs(rec.dur - goc) / goc < 0.15 ? ', nhịp khá khớp' : rec.dur > goc ? ', hơi chậm hơn' : ', hơi nhanh hơn'}.</p>}
       {err && <p className="note err">{err}</p>}
       <div className="acts">
         <button className="btn soft" onClick={play}><Icon n="play" />Giọng gốc</button>
@@ -136,7 +136,7 @@ function Shadow({ g, i, n, prev, next, play }) {
 }
 
 // ---------- Nghe chép: che một cụm có kanji, nghe rồi gõ lại ----------
-function Dictate({ g, i, n, prev, next, play }) {
+export function Dictate({ g, i, n, prev, next, play }) {
   const k = useMemo(() => {
     let best = -1, len = 0;
     g.ch.forEach((c, j) => { const t = c.toks.map((x) => x.s).join(''); if (/[一-鿿々ァ-ヶ]/.test(t) && t.length > len) { best = j; len = t.length; } });

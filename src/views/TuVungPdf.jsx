@@ -1,4 +1,5 @@
 // Tab lớn "Từ vựng PDF": học theo lịch mỗi ngày, in bộ từ JLPT N1/N2, từ đã lưu, từ N1/N2 trong bài, câu đã lưu
+import { useKhoCau } from '../lib/cau.js';
 import { useMemo, useState } from 'react';
 import { useStore } from '../store.jsx';
 import { Icon } from '../components/ui.jsx';
@@ -65,10 +66,11 @@ export default function TuVungPdf() {
     for (const k in V) { const c = J.cap[k]; if (c) o[c].push({ w: k, r: V[k].r, hv: V[k].hv, m: V[k].m }); }
     return o;
   }, [J]);
+  const khoCau = useKhoCau();
   const cau = useMemo(() => S.hls.filter((h) => byId(h.pid)).sort((a, b) => a.ts - b.ts).map((h) => {
     const p = byId(h.pid);
     return { id: h.id, st: h.st, toks: p.toks.slice(h.a, h.b + 1).map((t) => ({ s: t.s, r: t.r })), m: hlMeaning(h) };
-  }), [S.hls]);
+  }), [S.hls, khoCau]);
 
   if (!J) return <p className="muted" style={{ padding: 20 }}>Đang tải danh sách từ…</p>;
 

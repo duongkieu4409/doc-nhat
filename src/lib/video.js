@@ -35,8 +35,9 @@ function ro(toks) {
   return romaji(r);
 }
 
-export function prep(v) {
-  const p = { id: 'v-' + v.id, vid: v.id, title: v.title || v.name || '', vt: '', lv: 'Video', diff: '', genre: 'Video', paras: [], toks: [], sents: [] };
+// ma: mã bài dựng ra, mặc định v-<mã video>; tab Câu thông dụng dùng c-<mã câu>
+export function prep(v, ma = 'v-' + v.id) {
+  const p = { id: ma, vid: v.id, title: v.title || v.name || '', vt: '', lv: 'Video', diff: '', genre: 'Video', paras: [], toks: [], sents: [] };
   const segs = (v.segs || []).map((g, si) => {
     const start = p.toks.length;
     merge(parse(g.m)).forEach((t) => { t.si = si; t.pi = si; t.g = p.toks.length; p.toks.push(t); });

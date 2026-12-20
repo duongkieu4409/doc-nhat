@@ -101,7 +101,7 @@ function faces(it, S, rev) {
     const vn = <div className="vn-big">{v.m}</div>;
     const back = (<>
       <div className="w-big" style={{ fontSize: '2rem' }}><Ruby k={it.key} r={v.r} /></div>
-      <p className="hv">Hán Việt · {v.hv}</p><p className="mean">{v.m}</p><ExList ex={v.ex} />
+      {v.hv && <p className="hv">Hán Việt · {v.hv}</p>}<p className="mean">{v.m}</p><ExList ex={v.ex} />
     </>);
     return [rev ? vn : jp, back];
   }

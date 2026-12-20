@@ -162,7 +162,7 @@ export function WordSheet({ k, r, h, pid, onClose, onHl }) {
   return (
     <Sheet kicker="Từ vựng" onClose={onClose}>
       <div className="w-big"><Ruby k={k} r={v.r} /></div>
-      <p className="hv">Hán Việt · {v.hv}</p>
+      {v.hv && <p className="hv">Hán Việt · {v.hv}</p>}
       <p className="mean">{v.m}</p>
       {v.ex && <details><summary>Câu hay dùng ({v.ex.length})</summary><ExList ex={v.ex} /></details>}
       <div className="acts">
@@ -203,7 +203,8 @@ export function GramSheet({ id, onClose }) {
   );
 }
 
-export function SelSheet({ p, a, b, onClose }) {
+// luu=false: đoạn không thuộc câu nào (chữ Nhật trong lời giải thích), chỉ xem nghĩa và nghe
+export function SelSheet({ p, a, b, onClose, luu = true }) {
   const { S } = useStore();
   const A = useActions();
   const d = describe(p, a, b);
@@ -226,7 +227,7 @@ export function SelSheet({ p, a, b, onClose }) {
       {d.full && <p className="sel-full">Cả câu: {d.full}</p>}
       <div className="acts">
         <SpeakBtn text={d.text} />
-        {ex ? (<>
+        {!luu ? null : ex ? (<>
           <span className="tag ok" style={{ alignSelf: 'center' }}>Đã lưu ở tab Câu</span>
           <button className="btn danger" onClick={() => { A.hlRemove(ex.id); onClose(); }}>Bỏ tô (nhấn nhầm)</button>
         </>) : <button className="btn accent" onClick={save}><Icon n="pen" />Lưu và tô vàng</button>}

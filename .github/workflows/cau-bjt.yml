@@ -33,12 +33,18 @@ jobs:
           GIOI_HAN: ${{ inputs.gioi_han || '20' }}
           SONG_SONG: ${{ inputs.song_song || '1' }}
           THOI_GIAN: ${{ inputs.thoi_gian || '0' }}
+      # Tách từ câu mới và thêm nghĩa từ còn thiếu, để chạm từ và bôi đen được
+      - if: always()
+        run: pip install -q fugashi unidic-lite && python scripts/tach.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GIOI_HAN: '10'
       - name: Luu vao main
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/shadow.json src/data/bjt.json
+          git add src/data/shadow.json src/data/cau-tach.json src/data/tu-cau.json src/data/bjt.json
           git diff --cached --quiet && exit 0
           git commit -qm "Soan cau shadowing va BJT"
           for i in 1 2 3; do git push -q origin HEAD:main && break; git pull -q --rebase -X theirs origin main; done

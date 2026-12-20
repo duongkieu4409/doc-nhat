@@ -27,7 +27,7 @@ const TIC = { read: 'book', xem: 'tv', quet: 'scan', pdf: 'doc', dang: 'spark', 
 function parseHash() {
   const h = location.hash.replace('#', '');
   const tab = h.split(/[/-]/)[0], pid = h.slice(tab.length + 1) || null;
-  return { tab: TITLES[tab] ? tab : 'read', pid: tab === 'read' ? (pid && byId(pid) ? pid : null) : tab === 'xem' ? pid : null };
+  return { tab: TITLES[tab] ? tab : 'read', pid: tab === 'read' ? (pid && byId(pid) ? pid : null) : tab === 'xem' || tab === 'cau' ? pid : null };
 }
 
 function useTheme(settings) {
@@ -81,8 +81,8 @@ export default function App() {
     { id: 'am', label: 'Phát âm', icon: 'wave' },
   ];
   const onReview = (kind, st, onlyDue) => setFc({ kind, st, onlyDue });
-  const onOpenHl = (h) => { if (h.pid.startsWith('v-')) { go('xem', h.pid.slice(2)); return; } setFocusG(h.a); go('read', h.pid); };
-  const passage = route.pid ? byId(route.pid) : null;
+  const onOpenHl = (h) => { if (h.pid.startsWith('v-')) { go('xem', h.pid.slice(2)); return; } if (h.pid.startsWith('c-')) { go('cau', h.pid.split('-')[1]); return; } setFocusG(h.a); go('read', h.pid); };
+  const passage = route.pid && route.tab !== 'cau' ? byId(route.pid) : null;
 
   // Thanh bên (màn hình rộng): đủ các mục, kèm số mục đến hạn ôn
   const side = [{ id: 'read', label: 'Đọc bài', icon: 'home' }, { id: 'xem', label: 'Xem video', icon: 'tv' }, { id: 'quet', label: 'Quét video', icon: 'scan' }, { id: 'pdf', label: 'Từ vựng PDF', icon: 'doc' }, { id: 'cau', label: 'Câu thông dụng', icon: 'rows' }, { id: 'bjt', label: 'BJT', icon: 'bars' }, { id: 'dang', label: 'Bài đăng', icon: 'spark' }, { id: 'words', label: 'Từ vựng', icon: 'star', badge: dueW },
@@ -131,7 +131,7 @@ export default function App() {
           {route.tab === 'quet' && <Quet onOpen={(id) => go('xem', id)} />}
           {route.tab === 'pdf' && <TuVungPdf />}
           {route.tab === 'dang' && <DangBai />}
-          {route.tab === 'cau' && <CauTD />}
+          {route.tab === 'cau' && <CauTD mo={route.pid} onMo={(id) => go('cau', id)} />}
           {route.tab === 'bjt' && <Bjt />}
           {route.tab === 'set' && <Settings />}
           {route.tab === 'tra' && <Lookup onOpen={(id) => go('read', id)} />}
