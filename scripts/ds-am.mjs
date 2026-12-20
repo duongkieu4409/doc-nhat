@@ -30,5 +30,7 @@ for (const g of PAIRS) for (const pair of g.items) for (const it of pair) { cons
 const tran = (j) => j.replace(/\[([^:\]]+):[^\]]+\]/g, '$1');
 const docJson = (p) => { try { return JSON.parse(fs.readFileSync(path.join(root, p), 'utf8')); } catch { return {}; } };
 for (const c of docJson('src/data/cau.json').cau || []) for (const j of [c.j, c.dap?.j]) if (j) { const t = tran(j); out.set(amKey(t), t); }
+const { tachVe } = await imp('src/lib/ve.js');
+for (const c of docJson('src/data/shadow.json').cau || []) for (const j of [c.j, c.th, ...tachVe(c.j)]) { const t = tran(j); out.set(amKey(t), t); }
 for (const q of docJson('src/data/bjt.json').q || []) if (q.phan !== 'doc') for (const j of [q.bai, ...(q.phan === 'nghe' ? q.chon : [])]) { const t = tran(j).replace(/\n/g, ''); out.set(amKey(t), t); }
 process.stdout.write(JSON.stringify([...out].map(([h, t]) => ({ h, t }))));

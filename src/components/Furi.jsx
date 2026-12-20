@@ -13,9 +13,11 @@ export function F({ j = '' }) {
 }
 export const Tu = ({ x }) => <ruby lang="ja">{x.w}<rt>{x.r && x.r !== x.w ? x.r : ''}</rt></ruby>;
 
-// Đọc to theo giọng và tốc độ người dùng chọn trong Cài đặt; cham: đọc chậm hơn
+// Đọc to theo giọng và tốc độ người dùng chọn trong Cài đặt; cham: đọc chậm hơn, lan: số lần đọc lặp
 export function useDoc() {
   const { S } = useStore();
   const st = S.settings || {};
-  return (j, cham) => speak(tran(j).replace(/\n/g, ''), { rate: (st.ttsRate ?? 1) * (cham ? 0.75 : 1), volume: st.ttsVol ?? 1, voice: st.ttsVoice });
+  return function doc(j, cham, lan = 1) {
+    speak(tran(j).replace(/\n/g, ''), { rate: (st.ttsRate ?? 1) * (cham ? 0.75 : 1), volume: st.ttsVol ?? 1, voice: st.ttsVoice, onend: lan > 1 ? () => doc(j, cham, lan - 1) : undefined });
+  };
 }

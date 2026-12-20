@@ -762,3 +762,18 @@ p.qz-vi{margin:4px 0 0}
 .bj-phan .t{min-width:0}
 .ct-lon .row2 .btn{padding:0 10px;font-size:.82rem;white-space:nowrap}
 .bj-top .tv-link{display:inline-flex;align-items:center;gap:4px;margin:0}.bj-top svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+
+/* Câu thông dụng: 2 tab nhỏ và phần luyện shadowing */
+.ct-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--ux-line-2);margin-bottom:14px}
+.ct-tabs button{border:0;background:none;font:inherit;font-size:.92rem;color:var(--ux-ink-3);padding:12px 4px;min-height:44px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.ct-tabs button.on{color:var(--ux-ink);font-weight:600;border-color:var(--ux-accent)}
+.ct-j mark{background:var(--ux-accent-soft);color:inherit;border-radius:4px;padding:2px 0}
+.ct-dau{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ct-ai{font-size:.78rem;color:var(--ux-ink-3)}
+.ct .che{filter:blur(9px);user-select:none}
+.ct-ve{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:none;color:inherit;font-family:var(--f-jp);font-size:1.08rem;line-height:1.9;padding:8px 0;min-height:44px;cursor:pointer}
+.ct-ve+.ct-ve{border-top:1px solid var(--ux-line-2)}
+.ct-ve i{flex:none;width:16px;font:600 .8rem var(--f-ui);color:var(--ux-ink-3)}.ct-ve span{flex:1}.ct-ve svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;width:16px;height:16px;color:var(--ux-ink-3)}
+.ct-gi p{margin:0 0 12px;line-height:1.6;font-size:.92rem;color:var(--ux-ink-2)}.ct-gi p:last-child{margin-bottom:0}
+.ct-gi b{display:block;font-size:.8rem;font-weight:600;color:var(--ux-ink-3)}
+.ct-gi .jp{display:block;font-family:var(--f-jp);font-size:1.08rem;line-height:1.9;color:var(--ux-ink)}.ct-gi .ct-k .jp{font-size:1.25rem;font-weight:600}
+.ct-cu{display:flex;justify-content:center;width:100%;min-height:44px;margin-top:8px}
