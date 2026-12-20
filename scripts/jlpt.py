@@ -34,8 +34,11 @@ def goi1(prompt, model):
             print('Gemini lỗi, thử lại:', str(e)[:150], flush=True); time.sleep(15 * (thu + 1))
     return None
 
-def goi(prompt):
+def goi(prompt, ds=None):
+    """ds: danh sách model riêng (phần cần chất lượng), mặc định dùng MODELS"""
     global luot
+    MODELS = globals()['MODELS'] if ds is None else ds
+    if not MODELS: raise HetLuot()
     if luot >= GIOI_HAN: raise HetLuot()
     luot += 1
     i = 0

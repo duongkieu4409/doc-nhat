@@ -1,13 +1,15 @@
 # Soạn kho src/data/shadow.json cho 2 tab nhỏ của "Câu thông dụng" (luyện shadowing, tầm N2 đến N1):
 #  t=1 Phản xạ & sắc thái: rào đón, từ chối khéo, góp ý, phàn nàn nhẹ...
 #  t=2 Cụm từ cố định: cặp từ, quán dụng người Việt hay ghép sai
-# Mỗi lượt gồm 2 lần gọi Gemini: 1 lần soạn, 1 lần soát lại. Câu không qua soát thì bỏ.
+# Model lấy từ MODEL bên dưới. Mỗi lượt gồm 2 lần gọi Gemini: 1 lần soạn, 1 lần soát lại. Câu không qua soát thì bỏ.
 import json, os, random, re
 from jlpt import goi
 
 F = 'src/data/shadow.json'
 TOI_DA = int(os.environ.get('TOI_DA_SHADOW', '500'))  # mỗi tab
 LO = 12
+# Chỉ dùng model tốt: model lite viết câu gượng và tự soát vẫn để lọt. Hết lượt thì nghỉ, hôm sau soạn tiếp
+MODEL = ['gemini-3.8-flash', 'gemini-3.5-flash']
 
 CD = {
     1: ['Từ chối khéo', 'Nhắc việc', 'Góp ý', 'Phàn nàn nhẹ', 'Nhờ vả', 'Xin lỗi, giải thích', 'Kể chuyện xui', 'Động viên', 'Đổi hẹn', 'Hỏi dò', 'Không đồng ý', 'Lẩm bẩm'],
@@ -31,6 +33,9 @@ QUY TẮC CHO CÂU TIẾNG NHẬT "j":
 4. Mẫu nối ý có thể dùng: 〜はずなのに, 〜つもりだったんですが, 〜わけにもいかないし, 〜どころじゃなくて, 〜てたまらない, 〜かねない, 〜かと思いきや, 〜せいか, 〜あげく, 〜羽目になる, 〜わけじゃないんだけど, 〜かなって, 〜ちゃって. Mỗi câu tối đa 1 mẫu nặng kiểu luyện thi (あげく, 羽目になる, わけにはいかない, どころではない, かねない, かと思いきや, ざるを得ない, てたまらない). Cả lượt, mỗi mẫu nặng dùng tối đa 1 lần. Còn lại nối bằng けど, から, し, て, のに như nói thật.
 5. Giọng "casual": nói với bạn, người nhà hoặc độc thoại, thể thường. Giọng "polite": です・ます mềm ở chỗ làm hoặc xã giao, không dùng kính ngữ nặng.
 6. Mọi chữ Hán viết kèm cách đọc [漢字:よみ], ví dụ [話:はなし]が[噛:か]み[合:あ]わない. Không sót chữ Hán nào. Không ghi cách đọc cho kana. Không dùng chữ Latin.
+7. Giữ một giọng từ đầu đến cuối câu. "polite" không kết bằng からさ, だよ, しようね. "casual" không có です, ます.
+8. Đúng nghĩa của mẫu: 〜羽目になる chỉ dùng khi rơi vào việc không muốn (落ち着ける羽目になった là sai), 〜かねない chỉ dùng cho nguy cơ xấu. Không gắn mẫu vào câu cho có.
+9. Các vế phải liên quan hợp lý với nhau, đúng một chuyện. Chuyện cho sẵn không hợp với kiểu câu thì được đổi chuyện.
 
 TIẾNG VIỆT: đời thường, dịch thoát ý, không dịch từng chữ. Không gạch ngang dài, không emoji. Không khẳng định quá điều bạn chắc.
 '''
@@ -80,6 +85,8 @@ def sach(x, t, g, cd):
     if not 25 <= len(TRAN(j)) <= 66 or '、' not in j: return None
     if sum(n in TRAN(j) for n in NANG) > 1: return None
     if t == 2 and not c['ng']: return None
+    lich = re.search(r'です|ます|ました|まし[てょ]|ません|でしょう|ください', TRAN(j))
+    if bool(lich) != (g == 'polite'): return None
     c['k'], c['ng'] = TRAN(c['k']), TRAN(c['ng']) if t == 2 else ''
     return {'t': t, 'g': g, 'cd': cd, 'ai': c['ai'], 'j': j, 'd': d if d in j else '', 'vn': c['vn'], 'k': c['k'], 'm': c['m'], 'ng': c['ng'], 'gi': c['gi'], 'th': th, 'tv': c['tv']}
 
@@ -111,14 +118,14 @@ def tao(kho, t):
     mau = '\n'.join(json.dumps({k: c[k] for k in ('j', 'd', 'vn', 'k', 'm', 'ng', 'gi', 'th', 'tv')}, ensure_ascii=False) for c in random.sample(cung[:6], min(3, len(cung))))
     da = '、'.join(c['k'] for c in cung)[-4000:] or 'chưa có'
     out = {}
-    for x in ds(goi(CHUNG + RIENG[t] + MAU.format(mau=mau, n=LO, de='\n'.join(de), da=da)), 'cau'):
+    for x in ds(goi(CHUNG + RIENG[t] + MAU.format(mau=mau, n=LO, de='\n'.join(de), da=da), MODEL), 'cau'):
         try: i = int(x.get('so')) - 1
         except (TypeError, ValueError): continue
         if 0 <= i < LO and i not in out:
             c = sach(x, t, giongs[i], cds[i])
             if c: out[i] = c
     if not out: print('shadow: cả lượt sai mẫu', flush=True); return []
-    r = goi(SOAT + json.dumps([{'so': i + 1, **{k: c[k] for k in ('g', 'ai', 'j', 'vn', 'k', 'm', 'ng', 'gi', 'th', 'tv')}} for i, c in out.items()], ensure_ascii=False))
+    r = goi(SOAT + json.dumps([{'so': i + 1, **{k: c[k] for k in ('g', 'ai', 'j', 'vn', 'k', 'm', 'ng', 'gi', 'th', 'tv')}} for i, c in out.items()], ensure_ascii=False), MODEL)
     dat = {str(x.get('so')) for x in ds(r, 'kq') if x.get('ok') is True}
     for x in ds(r, 'kq'):
         if x.get('ok') is not True: print('shadow rớt:', s(x.get('loi'))[:120], flush=True)

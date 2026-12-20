@@ -78,11 +78,12 @@ if __name__ == '__main__':
         try: return fn(*a)
         except HetLuot: raise
         except Exception as e: print('Lỗi một lượt:', str(e)[:120], flush=True); return []
+    nghi = False  # model tốt hết lượt: ngừng câu shadowing, BJT vẫn chạy tiếp
     try:
         with ThreadPoolExecutor(SONG * 2) as ex:
-            while (shadow.chon_tab(ks['cau']) or len(kb['q']) < TOI_DA_BJT) and time.time() < HET_GIO:
+            while ((not nghi and shadow.chon_tab(ks['cau'])) or len(kb['q']) < TOI_DA_BJT) and time.time() < HET_GIO:
                 # Mỗi vòng: SONG lượt câu shadowing và SONG lượt BJT (loại đang ít nhất), chạy cùng lúc
-                tab = shadow.chon_tab(ks['cau'])
+                tab = None if nghi else shadow.chon_tab(ks['cau'])
                 demb = {k: sum(1 for x in kb['q'] if (x['cap'], x['phan']) == k) for k in loai_bjt}
                 bs = sorted(loai_bjt, key=lambda k: (demb[k], random.random()))[:SONG] if len(kb['q']) < TOI_DA_BJT else []
                 fc = [ex.submit(an_toan, shadow.tao, list(ks['cau']), tab) for _ in range(SONG)] if tab else []
@@ -90,7 +91,7 @@ if __name__ == '__main__':
                 het = False
                 for f in fc:
                     try: shadow.them(ks['cau'], f.result() or [])
-                    except HetLuot: het = True
+                    except HetLuot: nghi = True; print('shadow: model tốt hết lượt, nghỉ', flush=True)
                 for (cap, phan), f in fb:
                     try: ds = f.result()
                     except HetLuot: het = True; continue
